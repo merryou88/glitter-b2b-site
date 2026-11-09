@@ -135,13 +135,23 @@ status: current
 
 ### REQ-BLOG-014：下一批 Blog 真实内容缺口选题
 - 状态：active
-- 当前规则：下一批优先 Blog 选题必须填补真实 B2B 面料采购缺口，每篇只服务一个搜索意图，并且每篇文章只链接一个语义匹配的应用页和 2–4 个真实相关产品。优先选题为：`Nylon Spandex vs Polyester Spandex for Foil Fabric`、`90 vs 150 vs 180 vs 200 GSM Performance Fabric`、`Dot vs Scale vs Snakeskin vs Gradient Foil Finish`、`How to Test Foil Fabric After Sewing and Stretching`、`How Much Fabric Is Needed for Dancewear or Costume Production`。
+- 当前规则：下一批优先 Blog 选题必须填补真实 B2B 面料采购缺口，每篇只服务一个搜索意图，并且每篇文章只链接一个语义匹配的应用页和 2–4 个真实相关产品。剩余优先选题为：`Dot vs Scale vs Snakeskin vs Gradient Foil Finish`、`How to Test Foil Fabric After Sewing and Stretching`、`How Much Fabric Is Needed for Dancewear or Costume Production`。GSM 选料主题已由 REQ-BLOG-020 覆盖；Nylon Spandex vs Polyester Spandex 已有公开文章。
 - 验收条件：新增上述文章时不得把多个搜索意图混写在一篇文章中；正文需围绕实际采购判断、样品测试、规格选择或用量估算展开；每篇推荐产品必须来自真实公开产品 slug，并避免所有文章链接同一批产品。
 - 影响模块：`blog-knowledge`、`content-data`、`product-catalog`
 - 代码路径：`src/data/blogArticles.js`、`src/pages/blog/index.astro`、`src/pages/blog/[slug].astro`
 - 测试路径：`npm run build`、公开 Blog 数据检查
 - 最后变更编号：CHG-20261008-005-blog-content-gap-backlog
-- 待确认事项：其余四篇选题的具体写作顺序、对应应用页和产品清单可在实际写作前逐篇确认
+- 待确认事项：其余选题的具体写作顺序、对应应用页和产品清单可在实际写作前逐篇确认
+
+### REQ-BLOG-020：舞蹈服与舞台服装面料 GSM 选料指南
+- 状态：active
+- 当前规则：公开博客包含 `How to Choose GSM for Dancewear and Stage Costume Fabric`，聚焦如何把 GSM 与服装版型、底布、幅宽、弹力、表面效果和样布评估结合起来筛选舞蹈服及舞台服装面料。产品中不同 GSM 数值只可作为真实规格示例，不得将单一克重描述为某种服装的通用标准、质量等级或性能保证；可链接既有 GSM/oz 换算文章作补充。
+- 验收条件：文章生成 `/blog/how-to-choose-gsm-dancewear-stage-costume-fabric/`；正文包含 GSM 边界说明、按服装用途选样、真实产品规格表、样布/试缝检查、询价字段、检查清单和 FAQ；只关联一个语义匹配的应用页和 2–4 个真实相关产品；产品规格、图片和内链有效；英文表达不编造未经确认的性能或测试结果。
+- 影响模块：`blog-knowledge`、`content-data`、`product-catalog`
+- 代码路径：`src/data/blogArticles.js`、`src/pages/blog/index.astro`、`src/pages/blog/[slug].astro`
+- 测试路径：`npm run build`、`npm run validate:products`、检查生成页的 title/description、应用页和产品链接
+- 最后变更编号：CHG-20261106-001-gsm-fabric-selection-guide
+- 待确认事项：搜索表现上线后需用 Search Console 数据复核
 
 ### REQ-BLOG-015：公开 Blog 统一机构署名
 - 状态：active

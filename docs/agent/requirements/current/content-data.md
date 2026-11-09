@@ -20,7 +20,7 @@ status: current
 - 影响模块：`content-data`、`blog-knowledge`
 - 代码路径：`src/data/blogArticles.js`
 - 测试路径：`npm run build`
-- 最后变更编号：待确认
+- 最后变更编号：CHG-20261106-001-gsm-fabric-selection-guide
 - 待确认事项：`src/data/products.json` 仅在 `src/legacy/[id].astro.bak` 出现，不属于当前主站数据链
 
 ### REQ-DATA-003：公开产品集合聚焦表演服装
