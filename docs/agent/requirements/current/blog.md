@@ -155,12 +155,12 @@ status: current
 
 ### REQ-BLOG-015：公开 Blog 统一机构署名
 - 状态：active
-- 当前规则：所有公开 Blog 文章在标题区统一显示 `Written by Nixia Fabric Editorial Team`；Article Schema 的作者继续使用真实机构 `Organization: Nixia Fabric`。当前不设置个人作者或独立技术审核人，不得为了 E-E-A-T 虚构姓名或审核关系。
-- 验收条件：每篇公开 Blog 页面显示一次统一机构署名；JSON-LD 的 `author.@type` 为 `Organization` 且 `author.name` 为 `Nixia Fabric`；不出现虚构的 `reviewedBy`。
+- 当前规则：所有公开 Blog 文章在标题区统一显示 `Written by Nixia Fabric Editorial Team`；Article Schema 的作者继续使用真实机构 `Organization: nixiafabric`（固定机构 @id，Nixia Fabric 为展示别名）。当前不设置个人作者或独立技术审核人，不得为了 E-E-A-T 虚构姓名或审核关系。
+- 验收条件：每篇公开 Blog 页面显示一次统一机构署名；JSON-LD 的 `author.@type` 为 `Organization` 且 `author.name` 为 `nixiafabric`，author/publisher 指向 `https://nixiafabric.com/#organization`；不出现虚构的 `reviewedBy`。
 - 影响模块：`blog-knowledge`
 - 代码路径：`src/pages/blog/[slug].astro`
 - 测试路径：`npm run build`；检查生成 Blog 页面可见署名和 Article JSON-LD
-- 最后变更编号：CHG-20261008-006-blog-organization-byline
+- 最后变更编号：CHG-20261204-003-p0-business-facts-alignment
 - 待确认事项：如未来公开真实个人作者，再单独增加 Person 资料与作者页
 
 ### REQ-BLOG-016：Blog 发布与实质更新日期
@@ -199,3 +199,12 @@ status: current
 - 当前规则：发布舞台服饰面料样品检查指南，覆盖选样、伸缩、灯光、缝纫及批量采购确认，并关联实际产品和舞台应用页。
 - 验收条件：文章生成独立 SEO 标题和描述，检查步骤不声称未经验证的性能，链接有效。
 
+
+### REQ-BLOG-021：文章采购事实与当前产品政策一致
+- 状态：active
+- 当前规则：Full-Print 采购指南、美国买家 RFQ 指南、nylon/polyester 底布对比文章同步最新成分、现货发货 3–5 天、按需生产 7–15 天和定制样准备 3–5 自然日；取消 ≤500m 的旧发货特例。相关免费样品描述限定标准现货布样；泳帽选料文章同步该边界。四篇实质更改文章 updatedDate 为 2026-12-04，原 date 保留。
+- 验收条件：文章正文/FAQ 与产品、样品政策一致；发布与更新日期区分，不虚构报告或已验证性能。
+- 代码路径：`src/data/blogArticles.js`、`src/pages/blog/[slug].astro`
+- 测试路径：`npm run build`，生成 HTML 正文与 JSON-LD 核对
+- 最后变更编号：CHG-20261204-003-p0-business-facts-alignment
+- 待确认事项：无；具体报告覆盖范围按款号与买家要求确认，不推断测试结果。

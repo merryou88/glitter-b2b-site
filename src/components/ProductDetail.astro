@@ -92,9 +92,9 @@ const isMadeToOrder = product.inStock !== true;
 const madeToOrderAvailability = "Made to Order";
 const stockAvailability = "In Stock";
 const stockSamplePolicy =
-  "Free stock sample; preparation in 1-3 working days. Buyer covers international shipping.";
+  "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping.";
 const customSamplePolicy =
-  "Custom sample; customization fee applies; preparation in 3-5 days. Buyer covers international shipping.";
+  "Custom sample; customization fee applies; preparation in 3-5 calendar days. Buyer covers international shipping.";
 const standardBulkLeadTime = "7-15 days";
 const standardPackaging =
   "Roll packing with paper tube inside, plastic bag outside; can follow customer requirement";
@@ -383,6 +383,7 @@ const b2bRows = [
     label: "Lead Time",
     value: `${displayLeadTime} ${dispatchUnit}`,
   },
+  { label: "Stock Dispatch", value: isMadeToOrder ? "" : "3-5 days after order and stock confirmation" },
   { label: "Available Colors", value: availableColors },
   { label: "Sample", value: displaySampleNote },
   { label: "OEM / ODM", value: b2bValue(["OEM / ODM", "OEM/ODM"]) },
@@ -971,7 +972,7 @@ const heroVideo = product.video
                 <path d="M9 20v-6h6v6" />
               </svg>
             </span>
-            <span>Ready Stock &amp; Custom Development</span>
+            <span>{isMadeToOrder ? "Made-to-Order & Custom Development" : "Ready Stock & Custom Development"}</span>
           </h2>
           <div class="oem-grid">
             {product.stockDevelopment.map((item) => (

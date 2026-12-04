@@ -20,14 +20,14 @@ const certifications = [
   {
     name: "SGS Test Report",
     standard: "SGS Testing Available",
-    desc: "SGS testing can be arranged according to the product, application and destination market. Existing reports may be available for selected materials; additional testing can be arranged upon request.",
+    desc: "SGS testing can be arranged according to the product, application and destination market. Existing applicable reports are available for selected materials; confirm the product and report scope before relying on a report. Additional testing can be arranged upon request.",
     requestNote: "SGS test report",
     icon: "shield",
   },
   {
     name: "REACH Compliance Report",
     standard: "REACH Documentation Available",
-    desc: "REACH-related documentation and testing can be arranged according to buyer requirements, product scope and destination market. Please confirm the required standard before ordering.",
+    desc: "Request existing applicable documentation for review against your selected product and destination market. We confirm whether it covers your REACH requirements; additional testing can be arranged if needed.",
     requestNote: "REACH compliance report",
     icon: "document",
   },
@@ -35,12 +35,12 @@ const certifications = [
 
 const qualitySteps = [
   {
-    title: "Raw Material Testing",
-    desc: "Incoming raw materials tested for composition, purity, and consistency before production begins.",
+    title: "Raw Material Checks",
+    desc: "Confirm incoming material specifications and agreed inspection items before production. Composition or chemical testing, when required, is agreed separately.",
   },
   {
     title: "In-Process Quality Control",
-    desc: "Each production batch monitored for thickness, adhesion strength, color accuracy, and surface finish.",
+    desc: "Confirm the in-process inspection plan for the selected fabric, including agreed color, surface and specification checks.",
   },
   {
     title: "Finished Product Testing",
@@ -48,7 +48,7 @@ const qualitySteps = [
   },
   {
     title: "Batch Traceability",
-    desc: "Every shipment includes batch numbers for full traceability from raw material to delivery.",
+    desc: "Confirm the batch identification and available production and shipment records for your order before dispatch.",
   },
 ];
 ---
@@ -71,9 +71,9 @@ const qualitySteps = [
       <span class="eyebrow">Quality Assurance</span>
       <h1>Testing &amp; Compliance Support</h1>
       <p class="page-hero__desc">
-        SGS, REACH and buyer-specific test reports can be arranged according to the
-        product, application and destination market. We confirm testing scope,
-        standards and lead time before proceeding.
+        Existing applicable test reports are available on request. We confirm coverage for
+        the selected product, test items and destination market; additional SGS, REACH
+        or buyer-specific testing can be arranged when needed.
       </p>
     </div>
   </section>
@@ -126,7 +126,7 @@ const qualitySteps = [
       <div class="section-header section-header--center">
         <span class="eyebrow">Quality Control</span>
         <h2>Documented Quality Control Process</h2>
-        <p>From raw material to finished performance fabric — every step is monitored and documented.</p>
+        <p>Confirm the inspection plan and available quality records for your selected fabric and order.</p>
       </div>
       <div class="qc-grid">
         {qualitySteps.map((step, i) => (
@@ -170,12 +170,12 @@ const qualitySteps = [
       <span class="eyebrow">Need Test Reports?</span>
       <h2>Request Certification Documents</h2>
       <p style="max-width: 600px; margin: var(--space-lg) auto var(--space-2xl);">
-        Full test reports and certification documents are available upon request.
-        Contact us with your specific requirements.
+        Existing applicable reports are available upon request. Send the product code,
+        required test items and destination market so we can confirm report coverage or arrange additional testing.
       </p>
       <div class="btn-group" style="justify-content: center;">
         <CTAButton href="/contact/" variant="primary" size="lg" rfq>Request Documents</CTAButton>
-        <CTAButton href="/sample-policy/" variant="secondary" size="lg" rfq>Request Free Sample</CTAButton>
+        <CTAButton href="/sample-policy/" variant="secondary" size="lg" rfq>Request Samples</CTAButton>
       </div>
     </div>
   </section>

@@ -1,8 +1,8 @@
 ---
 /**
  * Sample Policy Page — /sample-policy
- * Independent page explaining free swatch policy
- * CTA priority: Request Free Sample > Get Custom Quote
+ * Independent page explaining stock and custom sample policies
+ * CTA priority: Request Samples > Get Custom Quote
  */
 import Layout from "@layouts/Layout.astro";
 import CTAButton from "@components/CTAButton.astro";
@@ -25,15 +25,15 @@ const faqData = {
       name: "Are the swatch samples free?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes, fabric swatches are free of charge. Customers bear the shipping cost only.",
+        text: "Standard stock swatches are free. Custom samples require a customization fee. The buyer covers international shipping. Sample size and availability are confirmed before dispatch.",
       },
     },
     {
       "@type": "Question",
-      name: "How long does it take to receive samples?",
+      name: "How long does sample preparation take?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Sample turnaround is 3-7 business days depending on customization and shipping destination.",
+        text: "Standard stock swatches are prepared in 1-3 working days. Custom samples are prepared in 3-5 calendar days after details are confirmed. International transit time is separate and depends on the destination and shipping method.",
       },
     },
     {
@@ -41,7 +41,15 @@ const faqData = {
       name: "Can I request custom colors for swatches?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes, we offer Custom Color Matching. Provide a Pantone reference or physical sample and we will match it.",
+        text: "Yes. Send a Pantone reference or physical sample for a custom color review. A customization fee applies; approve the physical sample before bulk production.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What backing options are available?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Base fabric and available samples are confirmed for the selected product. Send the product code and intended use so we can confirm the composition, stretch and sampling options.",
       },
     },
   ],
@@ -60,8 +68,8 @@ const sampleSteps = [
   },
   {
     step: "03",
-    title: "Receive Swatches",
-    desc: "Samples shipped in 3-7 business days. Evaluate color, texture, and quality firsthand.",
+    title: "Prepare & Dispatch",
+    desc: "Stock swatches: 1-3 working days preparation. Custom samples: 3-5 calendar days preparation. International transit is additional.",
   },
   {
     step: "04",
@@ -80,7 +88,7 @@ const sampleIncludes = [
 ---
 
 <Layout
-  title="Fabric Sample Policy | Free Foil Swatches"
+  title="Fabric Samples & Policy | Nixia Fabric"
   description="Request foil fabric swatches for stage costumes, performance wear, dancewear and party apparel before placing a bulk order."
   keywords="foil fabric sample, foil fabric swatch, stage costume fabric sample, dancewear fabric sample, performance wear fabric sample"
   canonical="https://nixiafabric.com/sample-policy/"
@@ -96,7 +104,7 @@ const sampleIncludes = [
         <span class="breadcrumb__current">Sample Policy</span>
       </nav>
       <span class="eyebrow">Sample Policy</span>
-      <h1>Request Free Sample</h1>
+      <h1>Request Samples</h1>
       <p class="page-hero__desc">
         Request foil fabric swatches to review color, shine, stretch and surface effect before bulk
         production. Custom color, foil effect and base fabric references can be discussed by project.
@@ -152,15 +160,16 @@ const sampleIncludes = [
             <span class="include-card__label">Shipping</span>
             <span class="include-card__value">Customer bears cost</span>
             <p class="include-card__desc">
-              Samples are free. You only pay for shipping.
+              Standard stock swatches are free; custom samples require a customization fee.
+              The buyer pays international shipping.
               Express shipping available via DHL, FedEx, or UPS.
             </p>
             <div class="include-card__divider"></div>
-            <span class="include-card__label">Turnaround</span>
-            <span class="include-card__value">3-7 Business Days</span>
+            <span class="include-card__label">Sample Preparation</span>
+            <span class="include-card__value">Stock: 1–3 working days</span>
             <p class="include-card__desc">
-              From request confirmation to shipment dispatch.
-              Custom color matching may require additional time.
+              Custom samples: 3–5 calendar days after details are confirmed.
+              Preparation and international transit are separate; confirm shipping time for your destination.
             </p>
           </div>
         </div>
@@ -176,36 +185,12 @@ const sampleIncludes = [
         <h2>Sample Policy Questions</h2>
       </div>
       <div class="faq-list">
-        <div class="faq-item">
-          <h3 class="faq-item__question">Are the swatch samples free?</h3>
-          <p class="faq-item__answer">
-            Yes, fabric swatches are free of charge. Customers bear the shipping cost only.
-            We believe in letting you evaluate the material quality before committing to bulk orders.
-          </p>
-        </div>
-        <div class="faq-item">
-          <h3 class="faq-item__question">How long does it take to receive samples?</h3>
-          <p class="faq-item__answer">
-            Sample turnaround is 3-7 business days depending on customization requirements
-            and shipping destination. Express shipping is available for urgent requests.
-          </p>
-        </div>
-        <div class="faq-item">
-          <h3 class="faq-item__question">Can I request custom colors for swatches?</h3>
-          <p class="faq-item__answer">
-            Yes, we offer Custom Color Matching. Provide a Pantone reference or physical sample
-            and our team will match the color precisely. Custom color samples may require
-            additional processing time.
-          </p>
-        </div>
-        <div class="faq-item">
-          <h3 class="faq-item__question">What backing options are available?</h3>
-          <p class="faq-item__answer">
-            We offer two backing types: Elastic Knitted (flexible, stretchable) and PU Coated
-            (durable, water-resistant). Both options can be included in your sample package
-            for comparison.
-          </p>
-        </div>
+        {faqData.mainEntity.map((faq) => (
+          <div class="faq-item">
+            <h3 class="faq-item__question">{faq.name}</h3>
+            <p class="faq-item__answer">{faq.acceptedAnswer.text}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -214,13 +199,13 @@ const sampleIncludes = [
   <section class="section section--dark">
     <div class="container text-center">
       <span class="eyebrow">Ready to Request?</span>
-      <h2>Get Your Free Samples Today</h2>
+      <h2>Request Samples for Your Project</h2>
       <p style="max-width: 600px; margin: var(--space-lg) auto var(--space-2xl);">
         Fill out the contact form with your product requirements and end-use application.
         Our team will respond within 24 hours.
       </p>
       <div class="btn-group" style="justify-content: center;">
-        <CTAButton href="/contact/" variant="primary" size="lg" rfq>Request Free Sample</CTAButton>
+        <CTAButton href="/contact/" variant="primary" size="lg" rfq>Request Samples</CTAButton>
         <CTAButton href="/products/" variant="secondary" size="lg">Discover Fabrics</CTAButton>
       </div>
     </div>

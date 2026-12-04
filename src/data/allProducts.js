@@ -86,7 +86,7 @@ export const allProducts = [
       baseMaterial: "95% Polyester 5% Spandex",
       thickness: "",
       moq: "200m",
-      leadTime: "To be confirmed",
+      leadTime: "7-15 days",
     },
     specTable: [
       { label: "Product Type", value: "Rainbow Stripe Foil 4-Way Stretch Fabric" },
@@ -106,7 +106,7 @@ export const allProducts = [
       { label: "MOQ", value: "200m" },
       { label: "Supply type", value: "Factory wholesale supply with OEM/ODM support" },
       { label: "Sample", value: "Availability, preparation time and shipping to be confirmed by project" },
-      { label: "Bulk Lead time", value: "To be confirmed according to order quantity and production requirements" },
+      { label: "Bulk Lead time", value: "7-15 days production" },
       { label: "Available Colors", value: "2 colors available; custom colors on request" },
       { label: "OEM / ODM", value: "OEM/ODM support; custom color details to be confirmed" },
       { label: "Testing & Compliance", value: "To be confirmed according to buyer requirements" },
@@ -125,7 +125,7 @@ export const allProducts = [
     colorCount: 2,
     tags: ["rainbow-stripe", "foil", "spandex", "4-way-stretch", "stage-costume", "dancewear", "performance-outfit", "carnival-costume"],
     availableColors: "2 colors available; custom colors on request",
-    sampleNote: "Custom sample; customization fee applies; preparation in 3-5 days. Buyer covers international shipping.",
+    sampleNote: "Custom sample; customization fee applies; preparation in 3-5 calendar days. Buyer covers international shipping.",
     customizationNote: "OEM/ODM support; custom color details to be confirmed",
     packaging: "To be confirmed in quotation",
     tradeTerms: "To be confirmed in quotation",
@@ -282,7 +282,7 @@ export const allProducts = [
       baseMaterial: "Spandex / stretch fabric",
       thickness: "0.35–0.40 mm",
       moq: "50m Stock / 200m Custom",
-      leadTime: "1-3",
+      leadTime: "7-15 days",
     },
     specTable: [
       { label: "Name", value: "Iridescent Spandex Laser Foil 4-Way Stretch Fabric" },
@@ -300,8 +300,8 @@ export const allProducts = [
     b2bTable: [
       { label: "MOQ", value: "50m Stock / 200m Custom" },
       { label: "Supply type", value: "In-stock available" },
-      { label: "Sample", value: "Free stock sample; preparation in 1-3 working days. Buyer covers international shipping." },
-      { label: "Bulk Lead time", value: "1-3 working days after payment and stock confirmation for orders ≤ 500 m / 547 yd; 7-15 working days when production is required" },
+      { label: "Sample", value: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping." },
+      { label: "Bulk Lead time", value: "7-15 days production" },
       { label: "OEM / ODM", value: "Custom color, width, new fabric development & private label available" },
       { label: "Testing & Compliance", value: "SGS / REACH on request" },
       { label: "Package type", value: "Roll packing with paper tube inside, plastic bag outside; can follow customer requirement" },
@@ -319,7 +319,7 @@ export const allProducts = [
     colorCount: 1,
     tags: ["metallic", "hot-stamping", "spandex", "dancewear", "stage-costume", "performance-wear", "party-wear"],
     availableColors: "1 standard color",
-    sampleNote: "Free stock sample; preparation in 1-3 working days. Buyer covers international shipping.",
+    sampleNote: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping.",
     customizationNote: "OEM / ODM available for bulk development",
     packaging: "Roll packing, export carton",
     tradeTerms: "FOB, CIF upon quotation",
@@ -364,7 +364,7 @@ export const allProducts = [
       },
     ],
     samplePrompt:
-      "Request a fabric sample to confirm color, stretch and surface effect before bulk order. Sample is free; buyer covers shipping.",
+      "Request a fabric sample to confirm color, stretch and surface effect before bulk order. The standard stock swatch is free; custom sampling is charged. Buyer covers international shipping.",
     faqList: [
       {
         question: "What is this iridescent laser stretch fabric used for?",
@@ -384,7 +384,7 @@ export const allProducts = [
       {
         question: "Can I request a sample before placing a bulk order?",
         answer:
-          "Yes. This is an in-stock product. The stock sample is free and prepared in 1-3 working days. The buyer covers international shipping.",
+          "Yes. This is an in-stock product. The standard stock swatch is free and prepared in 1-3 working days. The buyer covers international shipping.",
       },
       {
         question: "What is the fabric width and weight?",
@@ -415,7 +415,7 @@ export const allProducts = [
     slug: "rainbow-iridescent-laser-foil-nylon-spandex-fabric",
     metaTitle: "Rainbow Iridescent Foil 4-Way Stretch Spandex",
     metaDesc:
-      "Rainbow iridescent foil stretch fabric for bodysuits, swimwear and stagewear. In stock. MOQ: 50m Stock / 200m Custom. Free stock samples.",
+      "Rainbow iridescent foil stretch fabric for bodysuits, swimwear and stagewear. In stock. MOQ: 50m Stock / 200m Custom. Free stock swatches.",
     title: "Rainbow Iridescent Foil 4-Way Stretch Spandex Fabric",
     sku: "H2013120101",
     mainImageUrl: "/images/products/H2013120101/main/rainbow-iridescent-laser-foil-nylon-spandex-fabric-main-1.webp",
@@ -463,7 +463,7 @@ export const allProducts = [
       baseMaterial: "92% Polyester 8% Spandex",
       thickness: "",
       moq: "50m Stock / 200m Custom",
-      leadTime: "To be confirmed",
+      leadTime: "7-15 days",
     },
     specTable: [
       { label: "Product Type", value: "Rainbow Iridescent Foil 4-Way Stretch Spandex Fabric" },
@@ -483,8 +483,8 @@ export const allProducts = [
     b2bTable: [
       { label: "MOQ", value: "50m Stock / 200m Custom" },
       { label: "Supply type", value: "Factory wholesale supply with OEM/ODM support" },
-      { label: "Sample", value: "Free stock sample; preparation in 1-3 working days. Buyer covers international shipping." },
-      { label: "Bulk Lead time", value: "7-15 working days" },
+      { label: "Sample", value: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping." },
+      { label: "Bulk Lead time", value: "7-15 days production" },
       { label: "Available Colors", value: "15 colors available; custom colors on request" },
       { label: "OEM / ODM", value: "Custom colors and OEM/ODM support available" },
       { label: "Testing & Compliance", value: "To be confirmed according to buyer requirements" },
@@ -504,7 +504,7 @@ export const allProducts = [
     colorCount: 15,
     tags: ["rainbow", "iridescent", "foil", "polyester-spandex", "4-way-stretch", "bodysuit", "swimwear", "dancewear", "stage-costume"],
     availableColors: "15 colors available; custom colors on request",
-    sampleNote: "Free stock sample; preparation in 1-3 working days. Buyer covers international shipping.",
+    sampleNote: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping.",
     customizationNote: "Custom colors and OEM/ODM support available",
     packaging: "Roll packing with paper tube inside, plastic bag outside; can follow customer requirement",
     tradeTerms: "To be confirmed in quotation",
@@ -695,7 +695,7 @@ export const allProducts = [
       baseMaterial: "92% Polyester 8% Spandex",
       thickness: "",
       moq: "200m",
-      leadTime: "To be confirmed",
+      leadTime: "7-15 days",
     },
     specTable: [
       { label: "Product Type", value: "Gradient Rainbow Dot Foil Knit Fabric" },
@@ -715,8 +715,8 @@ export const allProducts = [
     b2bTable: [
       { label: "MOQ", value: "200m" },
       { label: "Supply type", value: "Factory wholesale supply with OEM/ODM support" },
-      { label: "Sample", value: "Custom sample; customization fee applies; preparation in 3-5 days. Buyer covers international shipping." },
-      { label: "Bulk Lead time", value: "7-15 working days" },
+      { label: "Sample", value: "Custom sample; customization fee applies; preparation in 3-5 calendar days. Buyer covers international shipping." },
+      { label: "Bulk Lead time", value: "7-15 days production" },
       { label: "Available Colors", value: "15 colors available; custom colors on request" },
       { label: "OEM / ODM", value: "Custom colors and OEM/ODM support available" },
       { label: "Testing & Compliance", value: "To be confirmed according to buyer requirements" },
@@ -735,7 +735,7 @@ export const allProducts = [
     colorCount: 15,
     tags: ["gradient", "rainbow-dot", "dot-foil", "knit-jacquard", "slight-stretch", "stage-costume", "performance-wear", "dancewear", "costume-accessories"],
     availableColors: "15 colors available; custom colors on request",
-    sampleNote: "Custom sample; customization fee applies; preparation in 3-5 days. Buyer covers international shipping.",
+    sampleNote: "Custom sample; customization fee applies; preparation in 3-5 calendar days. Buyer covers international shipping.",
     customizationNote: "Custom colors and OEM/ODM support available",
     packaging: "Roll packing with paper tube inside, plastic bag outside; can follow customer requirement",
     tradeTerms: "To be confirmed in quotation",
@@ -925,7 +925,7 @@ export const allProducts = [
       baseMaterial: "98% Polyester 2% Spandex",
       thickness: "",
       moq: "200m",
-      leadTime: "To be confirmed",
+      leadTime: "7-15 days",
     },
     specTable: [
       { label: "Product Type", value: "Rainbow Fingerprint Dot Foil Ice-Silk Knit Fabric" },
@@ -945,8 +945,8 @@ export const allProducts = [
     b2bTable: [
       { label: "MOQ", value: "200m" },
       { label: "Supply type", value: "Factory wholesale supply with OEM/ODM support" },
-      { label: "Sample", value: "Custom sample; customization fee applies; preparation in 3-5 days. Buyer covers international shipping." },
-      { label: "Bulk Lead time", value: "7-15 working days" },
+      { label: "Sample", value: "Custom sample; customization fee applies; preparation in 3-5 calendar days. Buyer covers international shipping." },
+      { label: "Bulk Lead time", value: "7-15 days production" },
       { label: "Available Colors", value: "To be confirmed; custom colors on request" },
       { label: "OEM / ODM", value: "Custom colors and OEM/ODM support available" },
       { label: "Testing & Compliance", value: "To be confirmed according to buyer requirements" },
@@ -966,7 +966,7 @@ export const allProducts = [
     colorCount: 0,
     tags: ["rainbow-fingerprint-dot", "dot-foil", "ice-silk-knit", "stretch-knit", "dresses", "tops", "formalwear", "stage-costume", "dancewear"],
     availableColors: "To be confirmed; custom colors on request",
-    sampleNote: "Custom sample; customization fee applies; preparation in 3-5 days. Buyer covers international shipping.",
+    sampleNote: "Custom sample; customization fee applies; preparation in 3-5 calendar days. Buyer covers international shipping.",
     customizationNote: "Custom colors and OEM/ODM support available",
     packaging: "Roll packing with paper tube inside, plastic bag outside; can follow customer requirement",
     tradeTerms: "To be confirmed in quotation",
@@ -1002,7 +1002,7 @@ export const allProducts = [
       },
       {
         title: "Confirmed Production Details",
-        desc: "The current specifications are 145 cm width, 150 GSM weight, 200m MOQ, 30s yarn count and hot-stamping foil finishing.",
+        desc: "The current specifications are 57-inch width, 150 GSM weight, 200m MOQ, 30s yarn count and hot-stamping foil finishing.",
       },
       {
         title: "Custom Color Support",
@@ -1015,7 +1015,7 @@ export const allProducts = [
     ],
     valueStory: {
       title: "Why Choose This Rainbow Fingerprint Dot Foil Fabric?",
-      body: "This product combines a rainbow fingerprint-dot foil surface with a 98% polyester 2% spandex, 4-way stretch knit base for dresses, tops, formalwear, stage costumes and dancewear. The confirmed 145 cm width, 150 GSM weight and 200m MOQ support production planning, while color availability and compliance details can be confirmed during sampling and quotation review.",
+      body: "This product combines a rainbow fingerprint-dot foil surface with a 98% polyester 2% spandex, 4-way stretch knit base for dresses, tops, formalwear, stage costumes and dancewear. The confirmed 57-inch width, 150 GSM weight and 200m MOQ support production planning, while color availability and compliance details can be confirmed during sampling and quotation review.",
     },
     applicationsHeading: "Recommended Applications",
     buyerApplications: [
@@ -1080,7 +1080,7 @@ export const allProducts = [
       {
         question: "What fabric specifications still need confirmation?",
         answer:
-          "Color count, density, testing and compliance details should be confirmed before bulk quotation. The source data confirms 145 cm width, 150 GSM weight, 98% polyester 2% spandex, 4-way stretch, 30s yarn count and hot-stamping foil finishing.",
+          "Color count, density, testing and compliance details should be confirmed before bulk quotation. The source data confirms 57-inch width, 150 GSM weight, 98% polyester 2% spandex, 4-way stretch, 30s yarn count and hot-stamping foil finishing.",
       },
       {
         question: "Can I request a sample before bulk production?",
@@ -1174,7 +1174,7 @@ export const allProducts = [
       baseMaterial: "92% Polyester 8% Spandex",
       thickness: "",
       moq: "200m",
-      leadTime: "To be confirmed",
+      leadTime: "7-15 days",
     },
     specTable: [
       { label: "Product Type", value: "Holographic Mermaid Scale Milk Silk 4-Way Stretch Fabric" },
@@ -1194,8 +1194,8 @@ export const allProducts = [
     b2bTable: [
       { label: "MOQ", value: "200m" },
       { label: "Supply type", value: "Factory wholesale supply with OEM/ODM support" },
-      { label: "Sample", value: "Custom sample; customization fee applies; preparation in 3-5 days. Buyer covers international shipping." },
-      { label: "Bulk Lead time", value: "7-15 working days" },
+      { label: "Sample", value: "Custom sample; customization fee applies; preparation in 3-5 calendar days. Buyer covers international shipping." },
+      { label: "Bulk Lead time", value: "7-15 days production" },
       { label: "Available Colors", value: "11 colors available; custom colors on request" },
       { label: "OEM / ODM", value: "Custom colors and OEM/ODM support available" },
       { label: "Testing & Compliance", value: "To be confirmed according to buyer requirements" },
@@ -1214,7 +1214,7 @@ export const allProducts = [
     colorCount: 11,
     tags: ["holographic", "mermaid-scale", "milk-silk", "4-way-stretch", "high-stretch", "stage-costume", "dancewear", "performance-outfit", "mermaid-skirts"],
     availableColors: "11 colors available; custom colors on request",
-    sampleNote: "Custom sample; customization fee applies; preparation in 3-5 days. Buyer covers international shipping.",
+    sampleNote: "Custom sample; customization fee applies; preparation in 3-5 calendar days. Buyer covers international shipping.",
     customizationNote: "Custom colors and OEM/ODM support available",
     packaging: "Roll packing with paper tube inside, plastic bag outside; can follow customer requirement",
     tradeTerms: "To be confirmed in quotation",
@@ -1359,7 +1359,8 @@ export const allProducts = [
     metaDesc:
       "Full-print foil spandex milk-silk with 4-way stretch for stage costumes and dancewear. Ready stock, samples and 50m Stock / 200m Custom MOQ.",
     title: "Full-Print Metallic Foil 4-Way Stretch Fabric for Stage Costumes",
-    sku: "P0002",
+    sku: "H2013060101",
+    legacySkus: ["P0002"],
     mainImageUrl: "/images/products/H2013060101/main/full-print-hot-stamping-spandex-milk-silk-main-1.webp",
     mainImageWebp: "/images/products/H2013060101/main/full-print-hot-stamping-spandex-milk-silk-main-1.webp",
     mainImageAlt:
@@ -1405,7 +1406,7 @@ export const allProducts = [
       baseMaterial: "95% Polyester, 5% Spandex",
       thickness: "0.35‑0.4mm",
       moq: "50m Stock / 200m Custom",
-      leadTime: "1-3",
+      leadTime: "7-15 days",
     },
     specTable: [
       { label: "Product Type", value: "Full-print hot-stamping foil fabric" },
@@ -1417,14 +1418,14 @@ export const allProducts = [
       { label: "Hand-feel", value: "Soft, smooth, elastic recovery" },
       { label: "MOQ", value: "50m Stock / 200m Custom" },
       { label: "Stock Status", value: "In-stock, ready to ship" },
-      { label: "Sampling", value: "Free stock sample; preparation in 1-3 working days. Buyer covers international shipping." },
+      { label: "Sampling", value: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping." },
       { label: "Customization", value: "Custom patterns, colors, width & backing on bulk orders" },
     ],
     b2bTable: [
       { label: "MOQ", value: "50m Stock / 200m Custom" },
       { label: "Supply type", value: "In-stock available" },
-      { label: "Sample", value: "Free stock sample; preparation in 1-3 working days. Buyer covers international shipping." },
-      { label: "Bulk Lead time", value: "1-3 working days after payment and stock confirmation for orders ≤ 500 m / 547 yd; 7-15 working days when production is required" },
+      { label: "Sample", value: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping." },
+      { label: "Bulk Lead time", value: "7-15 days production" },
       { label: "Port", value: "Ningbo / Shanghai" },
       { label: "OEM / ODM", value: "Custom color, width, new fabric development & private label available" },
       { label: "Testing & Compliance", value: "SGS / REACH testing can be arranged according to buyer requirements" },
@@ -1470,7 +1471,7 @@ export const allProducts = [
     colorCount: 22,
     tags: ["printed", "hot-stamping", "spandex", "dancewear", "stage-costume", "performance-wear", "party-wear"],
     availableColors: "22 stock colors, support custom color",
-    sampleNote: "Free stock sample; preparation in 1-3 working days. Buyer covers international shipping.",
+    sampleNote: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping.",
     customizationNote: "Custom print patterns & custom foil colors",
     packaging: "Roll packing, export carton",
     tradeTerms: "FOB, CIF upon quotation",
@@ -1555,7 +1556,7 @@ export const allProducts = [
       baseMaterial: "95% Polyester 5% Spandex",
       thickness: "",
       moq: "200m",
-      leadTime: "To be confirmed",
+      leadTime: "7-15 days",
     },
     specTable: [
       { label: "Product Type", value: "Double-Layer Pleated Foil Knit Fabric" },
@@ -1575,8 +1576,8 @@ export const allProducts = [
     b2bTable: [
       { label: "MOQ", value: "200m" },
       { label: "Supply type", value: "18 colors available; stock status confirmed by quotation" },
-      { label: "Sample", value: "Custom sample; customization fee applies; preparation in 3-5 days. Buyer covers international shipping." },
-      { label: "Bulk Lead time", value: "To be confirmed according to order quantity and production requirements" },
+      { label: "Sample", value: "Custom sample; customization fee applies; preparation in 3-5 calendar days. Buyer covers international shipping." },
+      { label: "Bulk Lead time", value: "7-15 days production" },
       { label: "Port", value: "Ningbo / Shanghai" },
       { label: "OEM / ODM", value: "Custom colors and OEM/ODM development available" },
       { label: "Testing & Compliance", value: "To be confirmed according to buyer requirements" },
@@ -1596,7 +1597,7 @@ export const allProducts = [
     colorCount: 18,
     tags: ["pleated-foil", "foil", "knit", "stage-costume", "performance-skirts", "dancewear", "formalwear"],
     availableColors: "18 colors available; custom colors on request",
-    sampleNote: "Custom sample; customization fee applies; preparation in 3-5 days. Buyer covers international shipping.",
+    sampleNote: "Custom sample; customization fee applies; preparation in 3-5 calendar days. Buyer covers international shipping.",
     customizationNote: "Custom colors and OEM/ODM development available",
     packaging: "Roll packing; export packing available upon quotation",
     tradeTerms: "FOB, CIF upon quotation",
@@ -1784,7 +1785,7 @@ export const allProducts = [
       baseMaterial: "100% Polyester",
       thickness: "",
       moq: "50m Stock / 200m Custom",
-      leadTime: "1-3",
+      leadTime: "7-15 days",
     },
     specTable: [
       { label: "Product Type", value: "Foil Stretch Knit Fabric" },
@@ -1803,8 +1804,8 @@ export const allProducts = [
     b2bTable: [
       { label: "MOQ", value: "50m Stock / 200m Custom" },
       { label: "Supply type", value: "Ready stock available; custom development available" },
-      { label: "Sample", value: "Free stock sample; preparation in 1-3 working days. Buyer covers international shipping." },
-      { label: "Bulk Lead time", value: "1-3 working days after payment and stock confirmation for orders ≤ 500 m / 547 yd; 7-15 working days when production is required" },
+      { label: "Sample", value: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping." },
+      { label: "Bulk Lead time", value: "7-15 days production" },
       { label: "Port", value: "Ningbo / Shanghai" },
       { label: "OEM / ODM", value: "Custom foil fabric development based on customer sample or requirements" },
       { label: "Testing & Compliance", value: "SGS / REACH testing can be arranged according to buyer requirements" },
@@ -1826,7 +1827,7 @@ export const allProducts = [
     colorCount: 30,
     tags: ["foil", "hot-stamping", "polyester", "knit", "stage-costume", "dancewear", "performance-wear", "party-wear"],
     availableColors: "30 colors available; custom colors on request",
-    sampleNote: "Free stock sample; preparation in 1-3 working days. Buyer covers international shipping.",
+    sampleNote: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping.",
     customizationNote: "Custom foil fabric development based on your sample or requirements",
     packaging: "Roll packing, export carton",
     tradeTerms: "FOB, CIF upon quotation",
@@ -2025,7 +2026,7 @@ export const allProducts = [
       baseMaterial: "Suede-look fabric",
       thickness: "",
       moq: "50m Stock / 200m Custom",
-      leadTime: "5-7",
+      leadTime: "7-15 days",
     },
     specTable: [
       { label: "Product Type", value: "Dense Dot Foil Suede-Look Fabric" },
@@ -2045,8 +2046,8 @@ export const allProducts = [
     b2bTable: [
       { label: "MOQ", value: "50m Stock / 200m Custom" },
       { label: "Supply type", value: "In-stock availability; custom development available" },
-      { label: "Sample", value: "Free stock sample; preparation in 1-3 working days. Buyer covers international shipping." },
-      { label: "Bulk Lead time", value: "5-7 working days for stock dispatch; custom production timing to be confirmed" },
+      { label: "Sample", value: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping." },
+      { label: "Bulk Lead time", value: "7-15 days production" },
       { label: "Port", value: "Ningbo / Shanghai" },
       { label: "OEM / ODM", value: "Custom color and fabric development based on customer requirements" },
       { label: "Testing & Compliance", value: "To be confirmed according to buyer requirements" },
@@ -2067,7 +2068,7 @@ export const allProducts = [
     colorCount: 16,
     tags: ["foil", "suede-look", "embossed", "stage-costume", "performance-props", "backdrops", "event-decoration"],
     availableColors: "16 colors available; custom colors on request",
-    sampleNote: "Free stock sample; preparation in 1-3 working days. Buyer covers international shipping.",
+    sampleNote: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping.",
     customizationNote: "Custom color and fabric development based on customer requirements",
     packaging: "Roll packing; export packing available upon quotation",
     tradeTerms: "FOB, CIF upon quotation",
@@ -2263,13 +2264,13 @@ export const allProducts = [
       { label: "Stretch", value: "4-Way Stretch" },
       { label: "MOQ", value: "50m Stock / 200m Custom" },
       { label: "Stock Status", value: "In-stock, ready to ship" },
-      { label: "Sampling", value: "Free stock sample; preparation in 1-3 working days. Buyer covers international shipping." },
+      { label: "Sampling", value: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping." },
       { label: "Customization", value: "Custom foil colors, width & backing on bulk orders" },
     ],
     b2bTable: [
       { label: "MOQ", value: "50m Stock / 200m Custom" },
       { label: "Supply type", value: "In-stock available" },
-      { label: "Sample", value: "Free stock sample; preparation in 1-3 working days. Buyer covers international shipping." },
+      { label: "Sample", value: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping." },
       { label: "Bulk Lead time", value: "7-15 days production" },
       { label: "Port", value: "Ningbo / Shanghai" },
       { label: "OEM / ODM", value: "Custom color, width, new fabric development & private label available" },
@@ -2313,7 +2314,7 @@ export const allProducts = [
     colorCount: 1,
     tags: ["iridescent", "laser-foil", "4-way-stretch", "spandex", "stage-costume", "performance-wear", "dancewear", "party-wear", "show-costume"],
     availableColors: "1 standard color",
-    sampleNote: "Free stock sample; preparation in 1-3 working days. Buyer covers international shipping.",
+    sampleNote: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping.",
     customizationNote: "Custom foil colors & custom width",
     packaging: "Roll packing, export carton",
     tradeTerms: "FOB, CIF upon quotation",
@@ -2325,11 +2326,11 @@ export const allProducts = [
       {
         question: "Can I get a sample before placing a bulk order?",
         answer:
-          "Yes. This is an in-stock product. The stock sample is free and prepared in 1-3 working days. The buyer covers international shipping.",
+          "Yes. This is an in-stock product. The standard stock swatch is free and prepared in 1-3 working days. The buyer covers international shipping.",
       },
       {
         question: "What is the lead time?",
-        answer: "7-15 days production.",
+        answer: "Stock orders dispatch in 3-5 days after order and stock confirmation. Made-to-order production takes 7-15 days. Transit time is quoted separately.",
       },
       {
         question: "What is the composition and stretch?",
@@ -2365,7 +2366,8 @@ export const allProducts = [
     metaDesc:
       "Gradient iridescent foil stretch fabric for dancewear and stage costumes. Ready stock, samples and 50m Stock / 200m Custom MOQ per colorway.",
     title: "Iridescent Gradient Foil Stretch Fabric for Dancewear & Costumes",
-    sku: "P0005",
+    sku: "H2013120106",
+    legacySkus: ["P0005"],
     mainImageUrl: "/images/products/H2013120106/main/iridescent-gradient-laser-ice-silk-main-1.webp",
     mainImageWebp: "/images/products/H2013120106/main/iridescent-gradient-laser-ice-silk-main-1.webp",
     mainImageAlt:
@@ -2411,7 +2413,7 @@ export const allProducts = [
       baseMaterial: "Stretch ice-silk",
       thickness: "0.3‑0.35mm",
       moq: "50m Stock / 200m Custom",
-      leadTime: "1-3",
+      leadTime: "7-15 days",
     },
     specTable: [
       { label: "Product Type", value: "Gradient laser hot-stamping foil fabric" },
@@ -2420,14 +2422,14 @@ export const allProducts = [
       { label: "Stretch", value: "Elastic with good recovery" },
       { label: "MOQ", value: "50m Stock / 200m Custom" },
       { label: "Stock Status", value: "In-stock, ready to ship" },
-      { label: "Sampling", value: "Free stock sample; preparation in 1-3 working days. Buyer covers international shipping." },
+      { label: "Sampling", value: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping." },
       { label: "Customization", value: "Custom gradient colors & direction on bulk orders" },
     ],
     b2bTable: [
       { label: "MOQ", value: "50m Stock / 200m Custom" },
       { label: "Supply type", value: "In-stock available" },
-      { label: "Sample", value: "Free stock sample; preparation in 1-3 working days. Buyer covers international shipping." },
-      { label: "Bulk Lead time", value: "1-3 working days after payment and stock confirmation for orders ≤ 500 m / 547 yd; 7-15 working days when production is required" },
+      { label: "Sample", value: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping." },
+      { label: "Bulk Lead time", value: "7-15 days production" },
       { label: "Port", value: "Ningbo / Shanghai" },
       { label: "OEM / ODM", value: "Custom color, width, new fabric development & private label available" },
       { label: "Testing & Compliance", value: "SGS / REACH testing can be arranged according to buyer requirements" },
@@ -2469,7 +2471,7 @@ export const allProducts = [
     colorCount: 19,
     tags: ["gradient", "metallic", "hot-stamping", "spandex", "stage-costume", "dancewear", "performance-wear", "party-wear"],
     availableColors: "19 colors available, color card available on request",
-    sampleNote: "Free stock sample; preparation in 1-3 working days. Buyer covers international shipping.",
+    sampleNote: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping.",
     customizationNote: "Custom gradient colors & direction",
     packaging: "Roll packing, export carton",
     tradeTerms: "FOB, CIF upon quotation",
@@ -2482,7 +2484,7 @@ export const allProducts = [
       {
         question: "Can I get a sample before placing a bulk order?",
         answer:
-          "Yes. This is an in-stock product. The stock sample is free and prepared in 1-3 working days. The buyer covers international shipping.",
+          "Yes. This is an in-stock product. The standard stock swatch is free and prepared in 1-3 working days. The buyer covers international shipping.",
       },
       {
         question: "Can the gradient direction or colors be customized?",
@@ -2554,7 +2556,7 @@ export const allProducts = [
       baseMaterial: "100% Polyester",
       thickness: "",
       moq: "50m Stock / 200m Custom",
-      leadTime: "5-7",
+      leadTime: "7-15 days",
     },
     specTable: [
       { label: "Product Type", value: "Rainbow Dot Laser Foil Knit Fabric" },
@@ -2574,8 +2576,8 @@ export const allProducts = [
     b2bTable: [
       { label: "MOQ", value: "50m Stock / 200m Custom" },
       { label: "Supply type", value: "28 colors available; custom colors on request" },
-      { label: "Sample", value: "Free stock sample; preparation in 1-3 working days. Buyer covers international shipping." },
-      { label: "Bulk Lead time", value: "5-7 working days after order confirmation" },
+      { label: "Sample", value: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping." },
+      { label: "Bulk Lead time", value: "7-15 days production" },
       { label: "Port", value: "Ningbo / Shanghai" },
       { label: "OEM / ODM", value: "Custom colors and OEM/ODM development available" },
       { label: "Testing & Compliance", value: "To be confirmed according to buyer requirements" },
@@ -2594,7 +2596,7 @@ export const allProducts = [
     colorCount: 28,
     tags: ["dot-foil", "laser-foil", "knit", "stage-costume", "performance-wear", "dancewear", "costume-panels"],
     availableColors: "28 colors available; custom colors on request",
-    sampleNote: "Free stock sample; preparation in 1-3 working days. Buyer covers international shipping.",
+    sampleNote: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping.",
     customizationNote: "Custom colors and OEM/ODM development available",
     packaging: "Roll packing; export packing available upon quotation",
     tradeTerms: "FOB, CIF upon quotation",
@@ -2799,7 +2801,7 @@ export const allProducts = [
       baseMaterial: "98% Polyester 2% Spandex",
       thickness: "",
       moq: "200m",
-      leadTime: "To be confirmed",
+      leadTime: "7-15 days",
     },
     specTable: [
       { label: "Product Type", value: "Blue-Purple Gradient Laser Foil 4-Way Stretch Fabric" },
@@ -2819,8 +2821,8 @@ export const allProducts = [
     b2bTable: [
       { label: "MOQ", value: "200m" },
       { label: "Supply type", value: "Foil fabric supply with custom development support" },
-      { label: "Sample", value: "Custom sample; customization fee applies; preparation in 3-5 days. Buyer covers international shipping." },
-      { label: "Bulk Lead time", value: "To be confirmed according to order quantity and production requirements" },
+      { label: "Sample", value: "Custom sample; customization fee applies; preparation in 3-5 calendar days. Buyer covers international shipping." },
+      { label: "Bulk Lead time", value: "7-15 days production" },
       { label: "Port", value: "Ningbo / Shanghai" },
       { label: "OEM / ODM", value: "Custom color development available" },
       { label: "Testing & Compliance", value: "To be confirmed according to buyer requirements" },
@@ -2840,7 +2842,7 @@ export const allProducts = [
     colorCount: 1,
     tags: ["gradient", "laser-foil", "spandex", "4-way-stretch", "stage-costume", "performance-wear", "dancewear", "party-wear"],
     availableColors: "1 standard color; custom color development available",
-    sampleNote: "Custom sample; customization fee applies; preparation in 3-5 days. Buyer covers international shipping.",
+    sampleNote: "Custom sample; customization fee applies; preparation in 3-5 calendar days. Buyer covers international shipping.",
     customizationNote: "Custom color development available",
     packaging: "Roll packing; export packing available upon quotation",
     tradeTerms: "FOB, CIF upon quotation",
@@ -3021,7 +3023,7 @@ export const allProducts = [
       baseMaterial: "92% Polyester 8% Spandex",
       thickness: "",
       moq: "200m",
-      leadTime: "To be confirmed",
+      leadTime: "7-15 days",
     },
     specTable: [
       { label: "Product Type", value: "Laser Foil Snakeskin Stretch Fabric" },
@@ -3040,7 +3042,7 @@ export const allProducts = [
       { label: "MOQ", value: "200m" },
       { label: "Supply type", value: "Factory wholesale supply with OEM/ODM support" },
       { label: "Sample", value: "Availability, preparation time and shipping to be confirmed by project" },
-      { label: "Bulk Lead time", value: "To be confirmed according to order quantity and production requirements" },
+      { label: "Bulk Lead time", value: "7-15 days production" },
       { label: "Available Colors", value: "70 colors available; custom colors on request" },
       { label: "OEM / ODM", value: "OEM/ODM support; custom color details to be confirmed" },
       { label: "Testing & Compliance", value: "To be confirmed according to buyer requirements" },
@@ -3060,7 +3062,7 @@ export const allProducts = [
     colorCount: 70,
     tags: ["holographic", "snakeskin", "laser-foil", "stretch", "swimwear", "leggings", "dancewear", "mermaid-costume"],
     availableColors: "70 colors available; custom colors on request",
-    sampleNote: "Custom sample; customization fee applies; preparation in 3-5 days. Buyer covers international shipping.",
+    sampleNote: "Custom sample; customization fee applies; preparation in 3-5 calendar days. Buyer covers international shipping.",
     customizationNote: "OEM/ODM support; custom color details to be confirmed",
     packaging: "Roll packing with paper tube inside, plastic bag outside; can follow customer requirement",
     tradeTerms: "To be confirmed in quotation",
@@ -3167,7 +3169,7 @@ export const allProducts = [
       {
         question: "Can I request a sample before a bulk order?",
         answer:
-          "Yes. This is a made-to-order product. A custom sample requires a customization fee and is prepared in 3-5 days. The buyer covers international shipping. We recommend checking the surface effect, color and sewing performance before bulk approval.",
+          "Yes. This is a made-to-order product. A custom sample requires a customization fee and is prepared in 3-5 calendar days. The buyer covers international shipping. We recommend checking the surface effect, color and sewing performance before bulk approval.",
       },
       {
         question: "Can the fabric be developed for a custom program?",
@@ -3249,7 +3251,7 @@ export const allProducts = [
       baseMaterial: "80% Nylon 20% Spandex",
       thickness: "",
       moq: "50m Stock / 200m Custom",
-      leadTime: "3-5",
+      leadTime: "7-15 days",
     },
     specTable: [
       { label: "Product Type", value: "Gold Rainbow Gradient Metallic Foil 4-Way Stretch Fabric" },
@@ -3268,8 +3270,8 @@ export const allProducts = [
     b2bTable: [
       { label: "MOQ", value: "50m Stock / 200m Custom" },
       { label: "Supply type", value: "41 stock colors or customized colors" },
-      { label: "Sample", value: "Free stock sample; preparation in 1-3 working days. Buyer covers international shipping." },
-      { label: "Bulk Lead time", value: "3-5 working days after order and stock confirmation" },
+      { label: "Sample", value: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping." },
+      { label: "Bulk Lead time", value: "7-15 days production" },
       { label: "Available Colors", value: "41 stock colors or customized colors" },
       { label: "OEM / ODM", value: "Custom colors available by project" },
       { label: "Testing & Compliance", value: "To be confirmed according to buyer requirements" },
@@ -3291,7 +3293,7 @@ export const allProducts = [
     colorCount: 41,
     tags: ["metallic-foil", "holographic", "nylon-spandex", "4-way-stretch", "swimwear", "dancewear", "lingerie", "dress"],
     availableColors: "41 stock colors or customized colors",
-    sampleNote: "Free stock sample; preparation in 1-3 working days. Buyer covers international shipping.",
+    sampleNote: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping.",
     customizationNote: "Custom colors available by project",
     packaging: "Roll packing with paper tube inside, plastic bag outside; can follow customer requirement",
     tradeTerms: "To be confirmed in quotation",
@@ -3422,7 +3424,7 @@ export const allProducts = [
     slug: "iridescent-mystic-metallic-foil-nylon-spandex-fabric",
     metaTitle: "Iridescent Mystic Metallic Foil Fabric | Nixia Fabric",
     metaDesc:
-      "Iridescent mystic metallic foil nylon spandex for swimwear, dancewear and apparel. 18 colors or custom options, 150 cm width, 200 GSM and a 200m MOQ.",
+      "Iridescent mystic metallic foil nylon spandex for swimwear, dancewear and apparel. 18 colors or custom options, 59-inch width, 200 GSM and a 200m MOQ.",
     title: "Iridescent Mystic Metallic Foil Nylon Spandex Fabric",
     sku: "H2015030101",
     mainImageUrl: "/images/products/H2015030101/main/iridescent-mystic-metallic-foil-nylon-spandex-fabric-main-1.webp",
@@ -3476,7 +3478,7 @@ export const allProducts = [
       baseMaterial: "80% Nylon 20% Spandex",
       thickness: "",
       moq: "200m",
-      leadTime: "To be confirmed",
+      leadTime: "7-15 days",
     },
     specTable: [
       { label: "Product Type", value: "Iridescent Mystic Metallic Foil Nylon Spandex Fabric" },
@@ -3495,8 +3497,8 @@ export const allProducts = [
     b2bTable: [
       { label: "MOQ", value: "200m" },
       { label: "Supply type", value: "18 colors or customization" },
-      { label: "Sample", value: "Custom sample; customization fee applies; preparation in 3-5 days. Buyer covers international shipping." },
-      { label: "Bulk Lead time", value: "7-15 working days" },
+      { label: "Sample", value: "Custom sample; customization fee applies; preparation in 3-5 calendar days. Buyer covers international shipping." },
+      { label: "Bulk Lead time", value: "7-15 days production" },
       { label: "Available Colors", value: "18 colors or customization" },
       { label: "OEM / ODM", value: "Custom colors available by project" },
       { label: "Testing & Compliance", value: "To be confirmed according to buyer requirements" },
@@ -3518,7 +3520,7 @@ export const allProducts = [
     colorCount: 18,
     tags: ["metallic-foil", "iridescent", "nylon-spandex", "4-way-stretch", "swimwear", "dancewear", "lingerie", "dress"],
     availableColors: "18 colors or customization",
-    sampleNote: "Custom sample; customization fee applies; preparation in 3-5 days. Buyer covers international shipping.",
+    sampleNote: "Custom sample; customization fee applies; preparation in 3-5 calendar days. Buyer covers international shipping.",
     customizationNote: "Custom colors available by project",
     packaging: "Roll packing with paper tube inside, plastic bag outside; can follow customer requirement",
     tradeTerms: "To be confirmed in quotation",
@@ -3651,7 +3653,7 @@ export const allProducts = [
     slug: "shattered-glass-metallic-foil-dot-4-way-stretch-nylon-spandex-fabric",
     metaTitle: "Shattered Glass Foil Dot Stretch Fabric | Nixia Fabric",
     metaDesc:
-      "Wholesale shattered glass foil dot nylon spandex for swimwear, lingerie and dancewear. 4-way stretch, 150 cm width, 200 GSM, 22 colors and 200m MOQ.",
+      "Wholesale shattered glass foil dot nylon spandex for swimwear, lingerie and dancewear. 4-way stretch, 59-inch width, 200 GSM, 22 colors and 200m MOQ.",
     title: "Shattered Glass Metallic Foil Dot 4-Way Stretch Nylon Spandex Fabric",
     sku: "H2015030103",
     mainImageUrl: "/images/products/H2015030103/main/shattered-glass-metallic-foil-dot-4-way-stretch-nylon-spandex-fabric-main-1.webp",
@@ -3691,14 +3693,14 @@ export const allProducts = [
     shortIntro:
       "Shattered glass metallic foil dot nylon spandex fabric with 4-way stretch, quick-dry and breathable features for swimwear, lingerie, dancewear, dresses and performance apparel.",
     fullDescription:
-      "Shattered glass metallic foil dot 4-way stretch fabric uses an 80% nylon and 20% spandex base with a reflective foil surface. The source data lists 22 stock colors or customized colors for swimwear, lingerie, dancewear, dresses, skirts, T-shirts and performance dress programs.",
+      "Shattered glass metallic foil dot 4-way stretch fabric uses an 80% nylon and 20% spandex base with a reflective foil surface. This made-to-order fabric offers 22 available colors or customized colors for swimwear, lingerie, dancewear, dresses, skirts, T-shirts and performance dress programs.",
     specs: {
       width: "59\"",
       weight: "200 GSM",
       baseMaterial: "80% Nylon 20% Spandex",
       thickness: "",
       moq: "200m",
-      leadTime: "To be confirmed",
+      leadTime: "7-15 days",
     },
     specTable: [
       { label: "Product Type", value: "Shattered Glass Metallic Foil Dot 4-Way Stretch Nylon Spandex Fabric" },
@@ -3707,7 +3709,7 @@ export const allProducts = [
       { label: "Stretch", value: "4-Way Stretch" },
       { label: "Width", value: "59\"" },
       { label: "Weight", value: "200 GSM" },
-      { label: "Color", value: "22 stock colors or customized colors" },
+      { label: "Color", value: "22 available colors or customized colors" },
       { label: "MOQ", value: "200m" },
       { label: "Yarn Count", value: "40D*40D" },
       { label: "Finishing", value: "Foil" },
@@ -3716,10 +3718,10 @@ export const allProducts = [
     ],
     b2bTable: [
       { label: "MOQ", value: "200m" },
-      { label: "Supply type", value: "22 stock colors or customized colors" },
-      { label: "Sample", value: "Custom sample; customization fee applies; preparation in 3-5 days. Buyer covers international shipping." },
-      { label: "Bulk Lead time", value: "7-15 working days" },
-      { label: "Available Colors", value: "22 stock colors or customized colors" },
+      { label: "Supply type", value: "Made to order; 22 available colors or customized colors" },
+      { label: "Sample", value: "Custom sample; customization fee applies; preparation in 3-5 calendar days. Buyer covers international shipping." },
+      { label: "Bulk Lead time", value: "7-15 days production" },
+      { label: "Available Colors", value: "22 available colors or customized colors" },
       { label: "OEM / ODM", value: "Custom colors available by project" },
       { label: "Testing & Compliance", value: "To be confirmed according to buyer requirements" },
       { label: "Package type", value: "Roll packing with paper tube inside, plastic bag outside; can follow customer requirement" },
@@ -3731,23 +3733,23 @@ export const allProducts = [
     badge: "22 colors",
     colorCount: 22,
     tags: ["metallic-foil", "shattered-glass", "nylon-spandex", "4-way-stretch", "swimwear", "dancewear", "lingerie", "dress"],
-    availableColors: "22 stock colors or customized colors",
-    sampleNote: "Custom sample; customization fee applies; preparation in 3-5 days. Buyer covers international shipping.",
+    availableColors: "22 available colors or customized colors",
+    sampleNote: "Custom sample; customization fee applies; preparation in 3-5 calendar days. Buyer covers international shipping.",
     customizationNote: "Custom colors available by project",
     packaging: "Roll packing with paper tube inside, plastic bag outside; can follow customer requirement",
     tradeTerms: "To be confirmed in quotation",
-    heroHighlights: ["Shattered Glass Foil Dot", "4-Way Stretch", "80% Nylon 20% Spandex", "59\" Width", "200 GSM", "22 Stock Colors"],
+    heroHighlights: ["Shattered Glass Foil Dot", "4-Way Stretch", "80% Nylon 20% Spandex", "59\" Width", "200 GSM", "22 Available Colors"],
     whyChooseHeading: "Key Features",
     whyChoose: [
       { title: "Shattered Glass Foil Dot Surface", desc: "A reflective shattered-glass dot effect creates a distinctive surface for swimwear, dancewear and performance apparel." },
       { title: "4-Way Stretch", desc: "The confirmed 4-way-stretch construction supports fitted garments that need flexibility and recovery." },
       { title: "Nylon-Spandex Base", desc: "The 80% nylon and 20% spandex base gives buyers a clear composition for swimwear and apparel development." },
       { title: "Quick-Dry and Breathable Features", desc: "The source data lists quick-dry, moisture-absorbent and breathable features for apparel programs." },
-      { title: "22 Stock Colors", desc: "The product offers 22 stock colors, with customized colors available for qualified projects." },
+      { title: "22 Available Colors", desc: "The product offers 22 available colors, with customized colors available for qualified projects." },
     ],
     valueStory: {
       title: "Why Choose This Shattered Glass Foil Stretch Fabric?",
-      body: "This nylon spandex foil dot fabric combines 4-way stretch, a reflective shattered-glass surface and a broad stock color range for swimwear, lingerie, dancewear, dresses and performance apparel programs.",
+      body: "This nylon spandex foil dot fabric combines 4-way stretch, a reflective shattered-glass surface and a broad made-to-order color range for swimwear, lingerie, dancewear, dresses and performance apparel programs.",
     },
     applicationsHeading: "Recommended Applications",
     buyerApplications: [
@@ -3758,7 +3760,7 @@ export const allProducts = [
       { title: "Performance Dress", desc: "The bright foil finish gives performance garments a bold visual effect for show and event styling." },
     ],
     stockDevelopment: [
-      { title: "22 Stock Colors", desc: "Stock color options support faster sample review and color matching before bulk quotation." },
+      { title: "22 Available Colors", desc: "Choose from 22 available colors for made-to-order production; confirm the color by sample before bulk quotation." },
       { title: "Custom Color Support", desc: "Customized colors can be discussed for qualified OEM/ODM projects." },
     ],
     sampleCta: { title: "Need Shattered Glass Metallic Foil Fabric?", body: "Request a sample to review the foil dot surface, color, stretch and hand feel before production.", buttonLabel: "Request a Sample" },
@@ -3766,7 +3768,7 @@ export const allProducts = [
     faqList: [
       { question: "What is this shattered glass foil fabric used for?", answer: "Recommended applications include swimwear, underwear, lingerie, dancewear, dresses, T-shirts, skirts and performance dress programs." },
       { question: "What is the composition?", answer: "The source data lists the base material as 80% nylon and 20% spandex." },
-      { question: "How many colors are available?", answer: "The source data lists 22 stock colors, with customized colors available by project." },
+      { question: "How many colors are available?", answer: "This made-to-order fabric offers 22 available colors, with customized colors available by project." },
       { question: "What is the MOQ?", answer: "The confirmed MOQ is 200m." },
       { question: "Is the fabric suitable for fitted garments?", answer: "Yes. The product is listed as a 4-way-stretch fabric, making it suitable for fitted swimwear, dancewear and apparel designs." },
     ],
@@ -3795,12 +3797,14 @@ const standardBuyerFaqs = (product) => {
     product.specs.moq;
   const isStock = product.inStock === true;
   const sampleAnswer = isStock
-    ? "Yes. This is an in-stock product. The stock sample is free and prepared in 1-3 working days. The buyer covers international shipping."
-    : "Yes. This is a made-to-order product. A custom sample requires a customization fee and is prepared in 3-5 days. The buyer covers international shipping.";
+    ? "Yes. This is an in-stock product. The standard stock swatch is free and prepared in 1-3 working days. The buyer covers international shipping."
+    : "Yes. This is a made-to-order product. A custom sample requires a customization fee and is prepared in 3-5 calendar days. The buyer covers international shipping.";
   const availabilityAnswer = isStock
     ? "This product is listed as in stock. Final color availability and stock quantity are confirmed before quotation."
     : "This product is made to order. Production timing and final availability are confirmed according to the quantity and customization requirements.";
-  const leadTimeAnswer = "Production lead time is 7-15 days.";
+  const leadTimeAnswer = isStock
+    ? "Stock orders dispatch in 3-5 days after order and stock confirmation. Made-to-order production takes 7-15 days. Transit time is quoted separately."
+    : "Made-to-order production takes 7-15 days after production details are confirmed. Transit time is quoted separately.";
   const customizationAnswer =
     product.customizationNote ||
     "Custom color, finish or development requirements can be reviewed according to the project.";

@@ -381,6 +381,7 @@ const allBlogArticles = [
     title: "How to Choose Hot-Stamping Spandex Fabric for Dancewear and Stage Costumes",
     slug: "how-to-choose-hot-stamping-spandex-fabric-for-dancewear-stage-costumes",
     date: "2026-09-13",
+    updatedDate: "2026-12-04",
     readTime: "8 min read",
     tags: ["Hot-Stamping Spandex", "Sourcing Guide"],
     category: "Sourcing Guide",
@@ -469,9 +470,9 @@ const allBlogArticles = [
             ["Width", "59\"", "Affects cutting layout and material usage."],
             ["Weight", "160 GSM", "Helps estimate garment feel and bulk handling."],
             ["Thickness", "0.35-0.40mm", "Helps buyers judge sewing, layering and drape."],
-            ["MOQ", "50m", "Useful for sample-to-bulk planning."],
-            ["Sample", "Free sample; buyer covers international freight", "Lets buyers approve color, stretch and surface effect first."],
-            ["Bulk Lead Time", "1-3 working days after payment and stock confirmation for orders <= 500 m / 547 yd; 7-15 working days when production is required", "Helps buyers plan launch dates and production windows."],
+            ["MOQ", "50m Stock / 200m Custom", "Useful for sample-to-bulk planning."],
+            ["Sample", "Free standard stock swatch; custom sampling charged; buyer covers international freight", "Lets buyers approve color, stretch and surface effect first."],
+            ["Bulk Lead Time", "Stock dispatch: 3-5 days after order and stock confirmation; made-to-order production: 7-15 days; transit quoted separately", "Helps buyers plan launch dates and production windows."],
           ],
         },
       },
@@ -2342,6 +2343,7 @@ const allBlogArticles = [
     title: "China Foil Fabric Supplier for US Buyers: RFQ and Sample Checklist",
     slug: "china-foil-fabric-supplier-us-buyers-rfq-checklist",
     date: "2026-09-30",
+    updatedDate: "2026-12-04",
     readTime: "6 min read",
     tags: ["US Buyers", "RFQ Checklist"],
     category: "Sourcing Guide",
@@ -2384,7 +2386,7 @@ const allBlogArticles = [
       {
         heading: "3. Clarify samples, freight and timing",
         body:
-          "For ready-stock products, the stock sample is free and normally prepared in 1–3 working days. For made-to-order products, a custom sample requires a customization fee and is normally prepared in 3–5 working days. The buyer covers international shipping. Ready-stock dispatch is typically 3–5 working days, while made-to-order production is typically 7–15 working days after details are confirmed.",
+          "For ready-stock products, the standard stock swatch is free and normally prepared in 1–3 working days. For made-to-order products, a custom sample requires a customization fee and is normally prepared in 3–5 calendar days. The buyer covers international shipping. Ready-stock dispatch is typically 3–5 days, while made-to-order production is typically 7–15 days after details are confirmed.",
       },
       {
         heading: "4. Use a simple RFQ structure",
@@ -2411,12 +2413,12 @@ const allBlogArticles = [
       {
         question: "Who pays for the fabric sample shipping?",
         answer:
-          "The buyer covers international shipping. Stock samples are free, while custom samples may require a customization fee.",
+          "The buyer covers international shipping. Standard stock swatches are free; custom samples require a customization fee.",
       },
       {
         question: "What is the typical lead time for foil fabric?",
         answer:
-          "Ready-stock dispatch is typically 3–5 working days after confirmation. Made-to-order production is typically 7–15 working days after production details are confirmed.",
+          "Ready-stock dispatch is typically 3–5 days after confirmation. Made-to-order production is typically 7–15 days after production details are confirmed.",
       },
     ],
   },
@@ -2843,6 +2845,7 @@ const allBlogArticles = [
     title: "Nylon Spandex vs Polyester Spandex for Foil Fabric: Which Base Should Buyers Choose?",
     slug: "nylon-spandex-vs-polyester-spandex-foil-fabric",
     date: "2026-10-11",
+    updatedDate: "2026-12-04",
     readTime: "10 min read",
     tags: ["Nylon Spandex", "Polyester Spandex", "Foil Fabric", "Buyer Guide"],
     category: "Fabric Selection",
@@ -2939,7 +2942,7 @@ const allBlogArticles = [
       {
         heading: "5. When nylon-spandex may be the better starting point",
         body:
-          "Nylon-spandex may be a useful starting point when the buyer prioritizes a smooth, flexible hand feel and a close-fitting garment construction. It can be shortlisted for bodysuits, leggings, fitted dancewear and some swimwear development programs. The final choice still depends on the exact product and the buyer's required testing.\n\nFor example, the current nylon-spandex product range includes an 80% nylon 20% spandex snakeskin foil fabric at 58\" and 160 GSM, as well as 80% nylon 20% spandex metallic foil fabrics at 59\" and 200 GSM. These differences in surface, width and weight are important when comparing garment use and cutting plans.",
+          "Nylon-spandex may be a useful starting point when the buyer prioritizes a smooth, flexible hand feel and a close-fitting garment construction. It can be shortlisted for bodysuits, leggings, fitted dancewear and some swimwear development programs. The final choice still depends on the exact product and the buyer's required testing.\n\nFor example, the current nylon-spandex product range includes 80% nylon 20% spandex metallic foil fabrics at 59\" and 200 GSM. The H2013090101 snakeskin foil fabric belongs to the polyester-spandex range: 92% polyester 8% spandex, 58\", 160 GSM and slight stretch. Compare the actual composition and stretch of each product when planning garment use and cutting.",
         bullets: [
           "Close-fitting dancewear and bodysuits",
           "Leggings and performance garments requiring body movement",
@@ -3390,6 +3393,7 @@ const allBlogArticles = [
     "title": "How to Choose Fabric for Swim Caps: A Sourcing Guide",
     "slug": "how-to-choose-fabric-for-swim-caps",
     "date": "2026-10-17",
+    "updatedDate": "2026-12-04",
     "readTime": "8 min read",
     "tags": [
       "Swim Cap Fabric",
@@ -3573,7 +3577,7 @@ const allBlogArticles = [
       },
       {
         "heading": "8. Confirm sample availability and order terms",
-        "body": "Nixia’s full-print foil stretch fabric is listed with a 95% polyester and 5% spandex base, a weight of 160 GSM, four-way stretch, and 22 stock colors. The product page includes swimwear and swim caps among its listed applications. Suitability for your cap still needs to be confirmed through sample evaluation and any required testing.\n\nThe listed minimum order quantity is 50m Stock / 200m Custom. Stock samples are listed as free, with preparation in 1–3 business days; the buyer pays international shipping. Confirm current color availability, sample dimensions, shipping charges, and order terms before proceeding. Sample preparation time does not include transit time.\n\nIf you plan to use the fabric for a matching swimsuit and cap, evaluate each item separately and compare the finished samples together. Base the fabric order on the approved cutting layout, size mix, and allowances for cutting waste, sampling, and testing.\n\nFor the swimsuit in a coordinated collection, you can also compare the gold rainbow gradient metallic foil fabric listed below. Its product specifications are 80% nylon and 20% spandex, 200 GSM, and a minimum order quantity of 50m Stock / 200m Custom. It is listed for swimwear; the listing does not confirm suitability for swim caps. Evaluate each fabric for its own intended application.",
+        "body": "Nixia’s full-print foil stretch fabric is listed with a 95% polyester and 5% spandex base, a weight of 160 GSM, four-way stretch, and 22 stock colors. The product page includes swimwear and swim caps among its listed applications. Suitability for your cap still needs to be confirmed through sample evaluation and any required testing.\n\nThe listed minimum order quantity is 50m Stock / 200m Custom. Standard stock swatches are free, with preparation in 1–3 working days; the buyer pays international shipping. Confirm current color availability, sample dimensions, shipping charges, and order terms before proceeding. Sample preparation time does not include transit time.\n\nIf you plan to use the fabric for a matching swimsuit and cap, evaluate each item separately and compare the finished samples together. Base the fabric order on the approved cutting layout, size mix, and allowances for cutting waste, sampling, and testing.\n\nFor the swimsuit in a coordinated collection, you can also compare the gold rainbow gradient metallic foil fabric listed below. Its product specifications are 80% nylon and 20% spandex, 200 GSM, and a minimum order quantity of 50m Stock / 200m Custom. It is listed for swimwear; the listing does not confirm suitability for swim caps. Evaluate each fabric for its own intended application.",
         "image": "/images/products/H2013060101/main/full-print-hot-stamping-spandex-milk-silk-main-3.webp",
         "imageWebp": "/images/products/H2013060101/main/full-print-hot-stamping-spandex-milk-silk-main-3.webp",
         "imageAlt": "Labeled color samples of full-print metallic foil stretch fabric",

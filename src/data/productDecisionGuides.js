@@ -9,7 +9,7 @@ export const productDecisionGuides = {
     { title: "Use one-color sampling to validate the effect", desc: "The standard-color route makes it easier to approve hand feel, recovery and lighting behavior before discussing a custom development." },
   ],
   "rainbow-iridescent-laser-foil-nylon-spandex-fabric": [
-    { title: "Choose the nylon-spandex route for fitted swimwear", desc: "The nylon-spandex base is the closer comparison when a buyer is developing bodysuits, swimwear or other close-fitting garments." },
+    { title: "Choose the polyester-spandex route for fitted swimwear", desc: "The 92% polyester and 8% spandex base is the closer comparison when a buyer is developing bodysuits, swimwear or other close-fitting garments." },
     { title: "Balance color range against MOQ", desc: "The 15-color range supports color selection, while the 50m Stock / 200m Custom MOQ should be checked against the planned size run." },
   ],
   "gradient-rainbow-dot-foil-knit-fabric": [

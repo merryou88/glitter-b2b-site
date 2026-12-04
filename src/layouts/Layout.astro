@@ -91,9 +91,12 @@ const ogImageType = getImageMimeType(ogImageUrl);
 const orgStructuredData = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Nixia Fabric",
-  alternateName: "Nixia Fabric Manufacturer",
-  description: "Specialist foil fabric supplier for stage costumes, performance wear, dancewear and party apparel, with ready-stock styles and custom development support.",
+  "@id": `${siteUrl}/#organization`,
+  name: "nixiafabric",
+  legalName: "Guangzhou Jiahong Fabric Co., Ltd.",
+  alternateName: ["Nixia Fabric", "广州家红布艺有限公司"],
+  brand: { "@type": "Brand", name: "nixiafabric" },
+  description: "Guangzhou Jiahong Fabric Co., Ltd. manufactures foil and performance fabrics under the nixiafabric brand, with its own production facility, ready-stock styles and custom development support.",
   url: siteUrl,
   logo: `${siteUrl}/logo.png`,
   address: {
@@ -124,7 +127,8 @@ const websiteStructuredData = {
   url: siteUrl,
   publisher: {
     "@type": "Organization",
-    name: "Nixia Fabric",
+    "@id": `${siteUrl}/#organization`,
+    name: "nixiafabric",
   },
 };
 

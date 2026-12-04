@@ -138,10 +138,11 @@ const articleSchema = {
   datePublished: article.date,
   dateModified: modifiedDate,
   mainEntityOfPage: articleUrl,
-  author: { "@type": "Organization", name: "Nixia Fabric" },
+  author: { "@type": "Organization", "@id": "https://nixiafabric.com/#organization", name: "nixiafabric" },
   publisher: {
     "@type": "Organization",
-    name: "Nixia Fabric",
+    "@id": "https://nixiafabric.com/#organization",
+    name: "nixiafabric",
     logo: { "@type": "ImageObject", url: "https://nixiafabric.com/logo.png" },
   },
 };

@@ -44,6 +44,7 @@ requirement_docs:
 ## 关键调用关系
 - 所有页面都通过 `Layout` 包装
 - 多数页面共用 `CTAButton`
+- `sample-policy.astro` 的可见 FAQ 与 FAQ JSON-LD 共用 faqData，样品政策和报告范围见 REQ-COMPANY-003；公司/品牌身份见 REQ-COMPANY-016
 - `thank-you` 是前端表单成功后的落地页；head 中注册 Google 转化事件，共享统计配置后立即发送，遵循统计 opt-out。
 
 ## 数据与状态

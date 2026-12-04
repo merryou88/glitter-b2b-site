@@ -25,12 +25,12 @@ status: current
 
 ### REQ-COMPANY-003：样品与认证文案必须贴合当前事实
 - 状态：active
-- 当前规则：`sample-policy` 说明样品免费但运费由客户承担；`certifications` 说明 SGS / REACH / buyer-specific testing 是可安排项。
-- 验收条件：文案与代码里的当前产品和服务事实一致。
+- 当前规则：`sample-policy` 明确现货标准布样免费、准备 1–3 个工作日；定制样收定制费、准备 3–5 个自然日；国际运费买家承担，运输时间另计，样品尺寸与可提供范围按所选产品确认。可见 FAQ 与 FAQ JSON-LD 从同一数组生成。`certifications` 明确已有适用报告可提供，按款号、检测项目和目的地确认覆盖范围；额外 SGS / REACH / buyer-specific testing 可另行安排。不得将已有报告扩张为全产品认证、每票成分/纯度必测或从原料到交付的完整追溯保证。
+- 验收条件：政策页、目录/应用页入口、产品页与文章无笼统全免费或 3–7 天承诺；不再统一承诺仅两种底布；报告说明区分已有适用资料与需新增检测。
 - 影响模块：`company-pages`
 - 代码路径：`src/pages/sample-policy.astro`、`src/pages/certifications.astro`
 - 测试路径：手动打开对应页面
-- 最后变更编号：待确认
+- 最后变更编号：CHG-20261204-003-p0-business-facts-alignment
 - 待确认事项：无
 
 ### REQ-COMPANY-004：隐私页记录当前代码里可见的处理事实
@@ -150,3 +150,12 @@ status: current
 - 代码路径：`src/pages/thank-you.astro`、`src/layouts/Layout.astro`
 - 测试路径：`npm run build`；产物检查；发布后通过 Tag Assistant 完成一次表单提交并刷新感谢页验证。
 - 最后变更编号：CHG-20261023-004-remove-page-load-conversion
+
+### REQ-COMPANY-016：统一工厂与品牌身份
+- 状态：active
+- 当前规则：工厂为广州家红布艺有限公司，英文为 Guangzhou Jiahong Fabric Co., Ltd.，面料品牌为 nixiafabric。首页、About、Factory、页脚和隐私页明确公司与品牌关系，以自有生产设施为主，不再用笼统 production partners 作为生产主体。
+- 验收条件：可见身份与 Organization JSON-LD 一致；不虚构产能、人数、设备和检测覆盖。
+- 代码路径：`src/pages/index.astro`、`src/pages/about.astro`、`src/pages/factory.astro`、`src/pages/privacy.astro`、`src/components/Footer.astro`、`src/layouts/Layout.astro`
+- 测试路径：`npm run build`，生成 HTML 正文与 JSON-LD 核对
+- 最后变更编号：CHG-20261204-003-p0-business-facts-alignment
+- 待确认事项：无；具体报告覆盖范围按款号与买家要求确认，不推断测试结果。

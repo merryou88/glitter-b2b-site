@@ -30,3 +30,7 @@
 ## 验证
 - 已运行：`npm run build`，通过；该命令包含 `validate:products` 和 `validate:seo`
 - 已检查：`dist/products` 中不再出现样品准备时间 `3-5 working days`
+
+## 后续替代（2026-12-04）
+- 状态：partially superseded by CHG-20261204-003-p0-business-facts-alignment。
+- 替代范围：3–5 days 明确为 3–5 calendar days，文章与政策页同步；历史 Bulk Lead time 已统一，不再保留为活跃数据。其余历史事实继续保留。
