@@ -1,6 +1,8 @@
 change_id: CHG-20261011-017-restore-home-mobile-hero-height
 date: 2026-10-11
-status: implemented
+status: superseded
+superseded_by: CHG-20261204-001-static-home-hero
+superseded_scope: 固定高度由正文自然撑开的静态首屏替代。
 requirements:
   - REQ-SHELL-025
   - REQ-SHELL-024

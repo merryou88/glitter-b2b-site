@@ -20,7 +20,6 @@ import RFQQuoteModal from "@components/RFQQuoteModal.astro";
 import "../styles/global.css";
 import { getImage } from "astro:assets";
 import logo from "../../public/logo.png";
-import firstSlide from "../../public/images/home/slide1.webp";
 const favicon = await getImage({ src: logo, width: 48, format: "png" });
 
 export interface Props {
@@ -63,9 +62,6 @@ const {
 const siteName = "Nixia Fabric";
 const siteUrl = "https://nixiafabric.com";
 const isHomePage = Astro.url.pathname === "/";
-const firstDesktopImage = isHomePage
-  ? await getImage({ src: firstSlide, widths: [960, 1280, firstSlide.width], width: 1280, format: "webp", quality: 80 })
-  : undefined;
 const pageTitle = title
   ? title.includes(siteName)
     ? title
@@ -189,32 +185,6 @@ const allStructuredData = structuredData
     <link rel="icon" type="image/png" sizes="48x48" href={favicon.src} />
     <link rel="manifest" href="/site.webmanifest" />
 
-    {isHomePage && (
-      <>
-        <!-- LCP: Preload hero image (desktop & mobile variants) -->
-        <link
-          rel="preload"
-          as="image"
-          href={firstDesktopImage!.src}
-          imagesrcset={firstDesktopImage!.srcSet.attribute}
-          imagesizes="(max-width: 1280px) calc(100vw - 48px), 1232px"
-          type="image/webp"
-          media="(min-width: 769px)"
-          fetchpriority="high"
-        />
-        <link
-          rel="preload"
-          as="image"
-          href="/images/home/slide1-mobile.webp"
-          imagesrcset="/images/home/slide1-mobile.webp 720w"
-          imagesizes="100vw"
-          type="image/webp"
-          media="(max-width: 768px)"
-          fetchpriority="high"
-        />
-      </>
-    )}
-
     {preloadImages.map((img) => (
       <link
         rel="preload"
@@ -297,6 +267,7 @@ const allStructuredData = structuredData
         function ctaPosition(element, location) {
           var allCtas = Array.prototype.slice.call(document.querySelectorAll([
             "a.btn",
+            "a.home-hero__button",
             "button.btn",
             "a.product-card__btn",
             "a.sample-button",
@@ -317,6 +288,7 @@ const allStructuredData = structuredData
           if (!(target instanceof Element)) return;
           var cta = target.closest([
             "a.btn",
+            "a.home-hero__button",
             "button.btn",
             "a.product-card__btn",
             "a.sample-button",

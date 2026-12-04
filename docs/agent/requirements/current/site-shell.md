@@ -35,12 +35,12 @@ status: current
 
 ### REQ-SHELL-004：首页首屏与推荐内容按当前市场重点展示
 - 状态：active
-- 当前规则：首页轮播移除第 3 张 slide；Popular Products 移除 Coarse Glitter PU Hot Stamping Fabric、Non-Woven Glitter Fabric 和 Sparkle Glitter Surface Solid Leather Fabric，并加入 Full-Print Hot-Stamping Spandex Milk-Silk Fabric；首页 Applications 区块整体移除；全站首页经验描述统一使用 `10+ Years` 和 “more than 10 years”。
-- 验收条件：首页不再显示上述轮播、产品卡片和 Applications 区块，同时显示 Full-Print Hot-Stamping Spandex Milk-Silk Fabric 卡片，且链接和主图正常；首页经验描述不再出现 `15+ Years`。
+- 当前规则：首页首屏使用静态面料背景、站点主题介绍和两个采购入口，按 REQ-SHELL-007 展示；Featured Foil Fabrics 展示当前六款 foil 产品，包括 Full-Print Hot-Stamping Spandex Milk-Silk Fabric；应用区以舞台服、表演服、舞蹈服等当前场景提供入口；首页经验描述统一使用 `10+ Years` 和 “more than 10 years”。首页 Full-Print 产品卡标题直接读取产品数据，描述使用已确认的 95% Polyester 5% Spandex、四面弹和 22 种现货色，不保留旧 Milk-Silk 底材定位。
+- 验收条件：首页无轮播，六款推荐产品及应用入口链接和图片正常，经验描述不出现 `15+ Years`。
 - 影响模块：`site-shell`
-- 代码路径：`src/components/HeroCarousel.astro`、`src/pages/index.astro`
+- 代码路径：`src/components/HomeHero.astro`、`src/pages/index.astro`
 - 测试路径：`npm run build`，手动检查首页
-- 最后变更编号：CHG-20261011-015-years-description-update
+- 最后变更编号：CHG-20261204-004-home-hero-release
 - 待确认事项：无
 
 ### REQ-SHELL-011：首页与应用页 SEO 内链覆盖
@@ -108,7 +108,7 @@ status: current
 - 当前规则：首页及其共享站点壳文案、SEO 元数据、替代文本、能力卡片与采购流程文案不使用 `glitter` 或 `sparkle` 表述；首页应用素材引用使用中性文件名。
 - 验收条件：首页源码与生成页面的可见内容不再出现 `glitter` 或 `sparkle` 相关表述，剩余 foil、iridescent 与 holographic 内容正常展示。
 - 影响模块：`site-shell`
-- 代码路径：`src/components/HeroCarousel.astro`、`src/pages/index.astro`、`public/shots/application-costume-foil.webp`
+- 代码路径：`src/components/HomeHero.astro`、`src/pages/index.astro`、`public/shots/application-costume-foil.webp`
 - 测试路径：`npm run build`，检查首页源码关键字
 - 最后变更编号：CHG-20260912-015-home-remove-glitter-content
 - 待确认事项：无
@@ -118,19 +118,19 @@ status: current
 - 当前规则：公开页面以舞台服装、舞蹈服、表演服、Cosplay 与 Carnival Costume 为主；泳装应用页退出公开路由，相关入口移除，旧地址返回404。
 - 验收条件：首页、应用索引及其他页面不链接泳装应用页；该页面不生成，旧地址返回404。已有泳装产品和文章不受本次变更影响。
 - 影响模块：`site-shell`、`product-catalog`、`company-pages`、`blog-knowledge`
-- 代码路径：`src/layouts/Layout.astro`、`src/components/HeroCarousel.astro`、`src/components/Footer.astro`、`src/pages/index.astro`、`src/pages/applications/**`
+- 代码路径：`src/layouts/Layout.astro`、`src/components/HomeHero.astro`、`src/components/Footer.astro`、`src/pages/index.astro`、`src/pages/applications/**`
 - 测试路径：`npm run build`；检查生成页面文本与内部链接
 - 最后变更编号：CHG-20261027-003-retire-swimwear-application
 - 待确认事项：无
 
-### REQ-SHELL-007：首页轮播素材与响应式变体同步
+### REQ-SHELL-007：首页静态背景与站点主题介绍
 - 状态：active
-- 当前规则：首页 `slide2` 使用最新上传的 `slide2_v2` 主图，并同步提供桌面与移动端 WebP 变体；轮播组件通过源文件路径自动解析对应 WebP。
-- 验收条件：首页第二张轮播显示最新素材，桌面和移动端均能加载对应图片，其他轮播内容不受影响。
+- 当前规则：首页使用单张真实 foil 面料近景作为静态背景，不提供自动播放、滑动切换、箭头、分页点、隐藏幻灯片或轮播脚本。H1 为 `Foil Fabrics for Stage & Dancewear`，介绍面向服装制造商的现货选款和来样定制；保留 Explore Foil Fabrics 目录入口及 Request Sample & Quote 询盘弹窗入口。从 H2013120107 主图裁切并轻度柔化生成专用 `public/images/home/foil-fabric-background.webp`（1440×720），构建时生成 480/768/1080/1440px、quality 72 的 WebP；首页通过 Layout 的 head 插槽预加载，与实际 img 的 srcset/sizes 一致；其他页面不预加载首页背景。背景必须清楚展示面料颜色、褶皱和反光；桌面遮罩集中于左侧文字区，右侧逐渐完全透明；移动端仅文字区适度压暗，上下边缘提亮，不使用整图高不透明度深色覆盖。首屏内容不依赖 JavaScript。首屏眉题使用 nixiafabric · FACTORY DIRECT，介绍明确自有工厂生产；两个按钮以 home_hero 标识纳入既有 cta_click，分别记录位置 1/2。
+- 验收条件：首页仅有一个 H1 和一张首屏图片；不请求旧 slide 图片和轮播脚本；375px、390px、768px、1440px 下介绍及按钮完整可见，无水平溢出；目录链接和询盘弹窗正常；预加载只请求当前选中的一张背景图。
 - 影响模块：`site-shell`
-- 代码路径：`src/components/HeroCarousel.astro`、`public/images/home/slide2_v2.webp`、`public/images/home/slide2_v2-mobile.webp`
-- 测试路径：`npm run build`，检查生成首页中的 `slide2` 素材引用
-- 最后变更编号：CHG-20260912-020-home-slide2-v2-image
+- 代码路径：`src/components/HomeHero.astro`、`src/pages/index.astro`、`src/layouts/Layout.astro`
+- 测试路径：`npm run build`；本地浏览器检查显示、请求与 CTA
+- 最后变更编号：CHG-20261204-004-home-hero-release
 - 待确认事项：无
 
 ### REQ-SHELL-008：全站统一加载 Google Analytics
@@ -155,22 +155,22 @@ status: current
 
 ### REQ-SHELL-010：移动端优先加载与渲染
 - 状态：active
-- 当前规则：全站 Analytics 在页面底部初始化，并在用户首次交互或页面加载后的浏览器空闲期加载第三方脚本；移动端关闭导航和首页轮播的高成本模糊/图片滤镜；移动端首页轮播不自动播放，避免首屏检测窗口内加载后续轮播图片；首屏以下区块允许浏览器延迟渲染；首页首屏 hero 使用移动端图片预加载和响应式图片候选，首页热门产品卡片使用专用小尺寸 WebP。
-- 验收条件：移动端首屏不等待 Analytics；轮播、导航和页面滚动交互正常；桌面端既有视觉效果保留。
+- 当前规则：全站 Analytics 在页面底部初始化，并按 REQ-SHELL-029 延迟加载；移动端关闭导航的高成本模糊效果；首页静态首屏按 REQ-SHELL-007 展示，不包含轮播计时器或后续幻灯片图片加载；首屏以下区块允许浏览器延迟渲染；首页首屏预加载响应式 WebP，热门产品卡片使用专用小尺寸 WebP。
+- 验收条件：移动端首屏不等待 Analytics；首页静态图、导航、询盘入口和滚动正常。
 - 影响模块：`site-shell`
-- 代码路径：`src/layouts/Layout.astro`、`src/components/Header.astro`、`src/components/HeroCarousel.astro`、`src/pages/index.astro`、`src/styles/global.css`、`public/_headers`
-- 测试路径：`npm run build`，移动端手动检查首页首屏、导航、轮播和滚动
-- 最后变更编号：CHG-20261003-001-mobile-pagespeed-followup
+- 代码路径：`src/layouts/Layout.astro`、`src/components/Header.astro`、`src/components/HomeHero.astro`、`src/pages/index.astro`、`src/styles/global.css`、`public/_headers`
+- 测试路径：`npm run build`，移动端检查首页首屏、导航和滚动
+- 最后变更编号：CHG-20261204-001-static-home-hero
 - 待确认事项：需用真实手机网络和 Lighthouse/Chrome DevTools 采集优化前后指标
 
 ### REQ-SHELL-031：全站行动按钮点击事件
 - 状态：active
-- 当前规则：Layout 统一监听可见行动按钮的点击，包括通用 CTA、产品卡片行动按钮、样品入口、浮动询盘与联系入口、表单提交按钮及感谢页行动按钮。每次有效点击发送 GA4 `cta_click`，包含稳定定位用的 `cta_id`、按钮文案、目标链接、页面路径、模块位置及该模块内序号；不替代既有 `rfq_open`、`whatsapp_click`、`product_cta_click` 或 `generate_lead` 等细分事件。
+- 当前规则：Layout 统一监听可见行动按钮的点击，包括通用 CTA、产品卡片行动按钮、样品入口、浮动询盘与联系入口、表单提交按钮及感谢页行动按钮。每次有效点击发送 GA4 `cta_click`，包含稳定定位用的 `cta_id`、按钮文案、目标链接、页面路径、模块位置及该模块内序号；不替代既有 `rfq_open`、`whatsapp_click`、`product_cta_click` 或 `generate_lead` 等细分事件。静态首页 HomeHero 的两个按钮纳入统一选择器，data-cta-location 为 home_hero，点击各产生一条 cta_click，RFQ 继续使用现有弹窗打开与关闭流程。
 - 验收条件：在 Tag Assistant/GA4 DebugView 点击任一覆盖范围内的行动按钮时，可看到一条带 `cta_id`、`cta_location`、`cta_position` 的 `cta_click`；已禁用按钮不发送；同一次点击仍保留适用的细分事件。
 - 影响模块：`site-shell`、`inquiry-forms`、`product-catalog`、`company-pages`
 - 代码路径：`src/layouts/Layout.astro`
 - 测试路径：`npm run build`；使用 Tag Assistant 点击通用 CTA、产品询盘按钮、WhatsApp 和表单提交按钮。
-- 最后变更编号：CHG-20261023-003-global-cta-tracking
+- 最后变更编号：CHG-20261204-004-home-hero-release
 - 待确认事项：发布后在 GA4 将 `cta_click` 注册为自定义事件维度时，可按 `cta_id`、`cta_location`、`cta_position`、`cta_label` 和 `cta_destination` 做探索报告。
 
 ### REQ-SHELL-017：Products 页目录首屏与产品卡片局部优化
@@ -206,9 +206,9 @@ status: current
 ### REQ-SHELL-020：首页 Hero CTA 移动端自适应
 - 状态：active
 - 当前规则：仅首页 Hero 在移动端 `max-width: 768px` 下，CTA 按钮按内容自适应宽度并居中显示，不强制铺满整行；按钮允许长文案换行，保留不低于 44px 的触控高度。
-- 验收条件：移动端 Hero CTA 不再被拉伸为整行宽度，按钮在 Hero 内容区域内完整显示且不会溢出；桌面端按钮尺寸和布局保持不变。
+- 验收条件：移动端 Hero CTA 不再被拉伸为整行宽度，按钮在 Hero 内容区域内完整显示且不会溢出；桌面端按静态首屏布局展示。
 - 影响模块：`site-shell`
-- 代码路径：`src/components/HeroCarousel.astro`
+- 代码路径：`src/components/HomeHero.astro`
 - 测试路径：`npm run build`；手动检查 375px、390px 和 768px 首页 Hero
 - 最后变更编号：CHG-20261011-005-home-mobile-hero-cta
 - 待确认事项：无
@@ -235,12 +235,12 @@ status: current
 
 ### REQ-SHELL-023：首页 Hero 与特点区移动端高度优化
 - 状态：active
-- 当前规则：首页 Hero 在移动端略微增加高度；Hero 下方四个特点仍按两列展示，同时缩小区块上下内边距、列间距、特点数值和说明文字字号，降低整体高度占比。
-- 验收条件：移动端 Hero 比原来略高，四个特点区域更紧凑且文字不溢出；桌面端 Hero 和特点布局保持不变。
+- 当前规则：首页 Hero 下方四个特点按移动端两列展示，使用紧凑的上下内边距、列间距、数值和说明字号；Hero 高度按 REQ-SHELL-025 随内容自适应。
+- 验收条件：特点区域紧凑且文字不溢出；Hero 介绍和按钮完整显示。
 - 影响模块：`site-shell`
-- 代码路径：`src/components/HeroCarousel.astro`、`src/pages/index.astro`
+- 代码路径：`src/components/HomeHero.astro`、`src/pages/index.astro`
 - 测试路径：`npm run build`；手动检查 375px、390px 和 768px 首页
-- 最后变更编号：CHG-20261011-014-home-mobile-hero-trust-height
+- 最后变更编号：CHG-20261204-001-static-home-hero
 - 待确认事项：无
 
 ### REQ-SHELL-024：首页移动端 Hero 与特点区高度比例
@@ -248,29 +248,29 @@ status: current
 - 当前规则：由 `REQ-SHELL-025` 替代。
 - 验收条件：由 `REQ-SHELL-025` 替代。
 - 影响模块：`site-shell`
-- 代码路径：`src/components/HeroCarousel.astro`、`src/pages/index.astro`
+- 代码路径：`src/components/HomeHero.astro`、`src/pages/index.astro`
 - 测试路径：`npm run build`；手动检查 375px、390px 和 768px 首页
 - 最后变更编号：CHG-20261011-016-home-mobile-hero-trust-ratio
 - 待确认事项：已被用户后续要求替代。
 
-### REQ-SHELL-025：首页移动端 Hero 恢复适中高度
+### REQ-SHELL-025：首页 Hero 随内容自适应高度
 - 状态：active
-- 当前规则：首页移动端 Hero 高度恢复为 `clamp(300px, 68vw, 460px)`，避免过高导致图片构图显示变形；Hero 下方特点区继续保持两列和紧凑字号。
-- 验收条件：移动端 Hero 图片构图恢复正常，375px、390px 和 768px 视口下不出现明显拉伸或异常裁切；桌面端布局保持不变。
+- 当前规则：首页静态 Hero 不再固定高度或绝对定位正文。桌面正文上下内边距 4rem，移动端为 2.5rem；高度由标题、介绍和按钮自然撑开，允许文字放大或按钮换行；背景图 object-fit: cover，不拉伸。Hero 下方特点区继续保持两列和紧凑字号。
+- 验收条件：375px、390px、768px 和桌面视口下内容不重叠、截断或溢出；文字放大后内容仍可访问。
 - 影响模块：`site-shell`
-- 代码路径：`src/components/HeroCarousel.astro`
+- 代码路径：`src/components/HomeHero.astro`
 - 测试路径：`npm run build`；手动检查首页移动端 Hero
-- 最后变更编号：CHG-20261011-017-restore-home-mobile-hero-height
+- 最后变更编号：CHG-20261204-001-static-home-hero
 - 待确认事项：无
 
 ### REQ-SHELL-026：首页移动端 Hero 铺满屏幕宽度
 - 状态：active
-- 当前规则：首页 Hero 在移动端 `max-width: 768px` 下取消组件左右内边距，使用完整视口宽度展示；移动端 Hero 高度和图片比例保持现有规则，桌面端容器宽度与圆角不变。
+- 当前规则：首页 Hero 在移动端 `max-width: 768px` 下取消组件左右内边距与圆角，使用完整视口宽度展示；高度按 REQ-SHELL-025 自适应，桌面端保持 1280px 最大容器、左右 24px 内边距和 8px 圆角。
 - 验收条件：手机端 Hero 左右边缘与视口对齐，不再出现两侧留白；Hero 图片正常覆盖，桌面端布局不受影响。
 - 影响模块：`site-shell`
-- 代码路径：`src/components/HeroCarousel.astro`
+- 代码路径：`src/components/HomeHero.astro`
 - 测试路径：`npm run build`；手动检查 375px、390px 和 768px 首页 Hero
-- 最后变更编号：CHG-20261011-018-home-mobile-hero-full-width
+- 最后变更编号：CHG-20261204-001-static-home-hero
 - 待确认事项：无
 
 ### REQ-SHELL-027：首页 Hero 特点说明移动端单行显示
@@ -306,7 +306,7 @@ status: current
 ### REQ-SHELL-029：全站加载关键路径
 - 状态：active
 - 当前规则：生产构建将全部静态 HTML 引用的本地 Astro CSS 内联，消除首次访问的样式阻塞往返，包括 noindex 页面。共享导航和页脚 Logo 使用适配 2 倍像素密度的构建期 WebP，favicon 使用 48px PNG；Organization schema 保留原 Logo。首页桌面首图、应用页及文章页首图生成不超过源尺寸的响应式 WebP，预加载候选和实际图片一致。Analytics 默认在首次交互时加载（感谢页按 REQ-SHELL-030 立即加载），或在 load 事件后至少等待 10 秒再进入空闲调度，保留原有事件队列和归因。
-- 验收条件：全部生产 HTML 不含本地外部 stylesheet 请求；首屏预加载匹配 srcset/sizes；图片、轮播、菜单和询盘交互正常；无交互时 Analytics 不得在 10 秒延迟前加载；构建及产品/SEO 校验通过。
+- 验收条件：全部生产 HTML 不含本地外部 stylesheet 请求；首屏预加载匹配 srcset/sizes；图片、静态首页首屏、菜单和询盘交互正常；无交互时 Analytics 不得在 10 秒延迟前加载；构建及产品/SEO 校验通过。
 - 代码路径：`scripts/inline-home-styles.mjs`、`package.json`、`src/layouts/Layout.astro`
 - 测试路径：`npm run build`；构建产物检查和统计脚本调度检查
 - 最后变更编号：CHG-20261023-009-site-performance-audit

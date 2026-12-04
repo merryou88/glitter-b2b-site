@@ -1,6 +1,8 @@
 change_id: CHG-20261011-014-home-mobile-hero-trust-height
 date: 2026-10-11
-status: implemented
+status: superseded
+superseded_by: CHG-20261204-001-static-home-hero
+superseded_scope: 仅 Hero 固定高度规则被替代；特点区紧凑两列规则继续有效。
 requirements:
   - REQ-SHELL-023
 modules:

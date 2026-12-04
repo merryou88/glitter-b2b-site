@@ -7,7 +7,7 @@
 1. 页面先准备 `title`、`description`、`canonical`、`image`、`robots` 和 `structuredData`。
 2. `Layout` 补齐 Organization / WebSite JSON-LD。
 3. 页面级 JSON-LD 再追加到 `<head>`。
-4. 首页额外预加载 hero 图片。
+4. 首页在 `index.astro` 生成静态面料背景的响应式 WebP，并通过 `Layout` 的 head 插槽预加载；srcset/sizes 与 `HomeHero` 内的图片一致。
 5. `astro.config.mjs` 生成站点级 sitemap。
 
 ## 涉及模块

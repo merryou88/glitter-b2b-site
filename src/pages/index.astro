@@ -7,9 +7,22 @@
  *               Our Factory → Factory Trust → Final CTA
  */
 import Layout from "@layouts/Layout.astro";
-import HeroCarousel from "@components/HeroCarousel.astro";
+import HomeHero from "@components/HomeHero.astro";
+import { getImage } from "astro:assets";
+import heroFabric from "../../public/images/home/foil-fabric-background.webp";
 import CTAButton from "@components/CTAButton.astro";
 import { performanceProducts } from "@data/allProducts";
+
+const heroImage = await getImage({
+  src: heroFabric,
+  width: 1440,
+  height: 720,
+  widths: [480, 768, 1080, 1440],
+  format: "webp",
+  quality: 72,
+  fit: "cover",
+});
+const heroSizes = "(max-width: 768px) 100vw, (max-width: 1280px) calc(100vw - 48px), 1232px";
 
 // WebPage structured data for SEO
 const webPageData = {
@@ -57,8 +70,8 @@ const popularProducts = [
   },
   {
     slug: "full-print-hot-stamping-spandex-milk-silk",
-    title: "Patterned Foil Spandex Milk-Silk Fabric",
-    description: "Soft stretch milk-silk fabric with an all-over foil print for stage costumes, dancewear and performance outfits.",
+    title: productMap.get("full-print-hot-stamping-spandex-milk-silk")!.title,
+    description: "95% polyester 5% spandex fabric with an all-over metallic foil finish, 4-way stretch and 22 stock colors for swimwear, dancewear and stage costumes.",
     href: "/products/full-print-hot-stamping-spandex-milk-silk/",
     badge: "Patterned Foil",
   },
@@ -181,8 +194,9 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixia-fabri
   structuredData={[webPageData]}
   footerFocus="foil"
 >
-  <!-- ==================== HERO CAROUSEL ==================== -->
-  <HeroCarousel />
+  <link slot="head" rel="preload" as="image" href={heroImage.src} imagesrcset={heroImage.srcSet.attribute} imagesizes={heroSizes} type="image/webp" fetchpriority="high" />
+  <!-- ==================== STATIC HERO ==================== -->
+  <HomeHero image={heroImage} sizes={heroSizes} />
 
   <!-- ==================== HERO TRUST BAR ==================== -->
   <section class="hero-trust" aria-label="Business advantages">

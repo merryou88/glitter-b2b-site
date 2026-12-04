@@ -14,7 +14,7 @@ Nixia Fabric 是一个面向 B2B 的静态站点，主站是 Astro，内容围�
 
 ## 目录职责
 - `src/pages/`：站点路由。首页、产品、博客、关于、工厂、认证、样品政策、隐私、感谢页和 404
-- `src/components/`：可复用 UI。`Header`、`Footer`、`HeroCarousel`、`ContactForm`、`RfqQuoteForm`、`RFQQuoteModal`、`ProductDetail`、`FloatingContact`、`CTAButton`
+- `src/components/`：可复用 UI。`Header`、`Footer`、`HomeHero`、`ContactForm`、`RfqQuoteForm`、`RFQQuoteModal`、`ProductDetail`、`FloatingContact`、`CTAButton`
 - `src/layouts/`：全站壳与 SEO 入口，当前只有 `Layout.astro`
 - `src/data/`：静态业务数据。`allProducts.js`、`blogArticles.js`、`products.json`
 - `src/styles/`：全局样式与设计 token。当前只有 `global.css`
@@ -33,13 +33,13 @@ Nixia Fabric 是一个面向 B2B 的静态站点，主站是 Astro，内容围�
 
 ## 构建与部署入口
 - 开发：`npm run dev`
-- 构建：`npm run build` = `astro build` + `npm run validate:products`
+- 构建：`npm run build` = `astro build` + CSS 内联 + `npm run validate:products` + `npm run validate:seo`
 - 预览：`npm run preview`
 - Worker 开发：`cd rfq-worker && npm run dev`
 - Worker 部署：`cd rfq-worker && npm run deploy`
 
 ## 主要依赖关系
-- `src/pages/index.astro` → `HeroCarousel`、`CTAButton`、`allProducts`
+- `src/pages/index.astro` → `HomeHero`、`CTAButton`、`allProducts`
 - `src/pages/products.astro` / `src/pages/products/[slug].astro` → `allProducts`、`ProductDetail`
 - `src/pages/blog/**` → `blogArticles`、`allProducts`
 - `src/pages/contact.astro` → `ContactForm`

@@ -1,6 +1,8 @@
 ---
 module: site-shell
 paths:
+  - src/components/HomeHero.astro
+  - src/pages/index.astro
   - src/layouts/Layout.astro
   - src/components/Header.astro
   - src/components/Footer.astro
@@ -41,14 +43,15 @@ requirement_docs:
 
 ## 关键调用关系
 - `Layout` 包住所有页面
-- `Layout` 注入站点级 JSON-LD、canonical、robots 和预加载图片
+- `Layout` 注入站点级 JSON-LD、canonical、robots，并提供 head 插槽
+- 首页生成响应式面料背景，通过 head 插槽输出匹配的预加载，传给无客户端脚本的 `HomeHero` 展示主题介绍与目录/RFQ 入口
 - `Header` 依据 `Astro.url.pathname` 标记当前导航
 - `RFQQuoteModal` 在全站挂载，内部再用 `RfqQuoteForm`
 
 ## 数据与状态
 - `siteUrl` 固定为 `https://nixiafabric.com`
 - 默认 `description`、`keywords`、`og:image`、`robots`
-- 首页会预加载首屏 hero 图；生产构建通过 `scripts/inline-home-styles.mjs` 内联全部静态 HTML 本地样式。页头/页脚 Logo 和 favicon 由 Astro 生成适配尺寸。首页、应用/文章页和指定产品画廊使用匹配的响应式首图预加载；scripts/audit-performance.mjs 记录全站桌面分数，并严格区分线上站点与本地构建。Analytics 无交互时在 load 后等待至少 10 秒再调度。Layout 还通过事件委托为全站行动按钮发送 `cta_click`，并保留已有业务细分事件。
+- 首页通过 head 插槽预加载静态面料背景图；生产构建通过 `scripts/inline-home-styles.mjs` 内联全部静态 HTML 本地样式。页头/页脚 Logo 和 favicon 由 Astro 生成适配尺寸。首页、应用/文章页和指定产品画廊使用匹配的响应式首图预加载；scripts/audit-performance.mjs 记录全站桌面分数，并严格区分线上站点与本地构建。Analytics 无交互时在 load 后等待至少 10 秒再调度。Layout 还通过事件委托为全站行动按钮发送 `cta_click`，并保留已有业务细分事件。静态首屏的 `.home-hero__button` 也纳入统计，使用 `home_hero` 模块标识区分目录与询盘点击。
 - 移动菜单和桌面菜单共享同一组路由语义
 
 ## 外部依赖
