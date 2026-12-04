@@ -153,9 +153,9 @@ status: current
 
 ### REQ-COMPANY-016：统一工厂与品牌身份
 - 状态：active
-- 当前规则：工厂为广州家红布艺有限公司，英文为 Guangzhou Jiahong Fabric Co., Ltd.，面料品牌为 nixiafabric。首页、About、Factory、页脚和隐私页明确公司与品牌关系，以自有生产设施为主，不再用笼统 production partners 作为生产主体。
-- 验收条件：可见身份与 Organization JSON-LD 一致；不虚构产能、人数、设备和检测覆盖。
+- 当前规则：工厂为广州家红布艺有限公司，英文为 Guangzhou Jiahong Fabric Co., Ltd.，面料品牌为 nixiafabric。首页、About、Factory、页脚和隐私页明确公司与品牌关系，以自有生产设施为主，不再用笼统 production partners 作为生产主体。英文站公开正文、元数据与结构化数据仅使用英文公司名 Guangzhou Jiahong Fabric Co., Ltd. 和品牌 nixiafabric（展示别名 Nixia Fabric）；不得输出中文公司名。中文名称仅用于内部业务与需求记录。
+- 验收条件：可见身份与 Organization JSON-LD 一致；所有生成 HTML（含 About、Factory、Privacy 与 Organization alternateName）无中文公司名；不虚构产能、人数、设备和检测覆盖。
 - 代码路径：`src/pages/index.astro`、`src/pages/about.astro`、`src/pages/factory.astro`、`src/pages/privacy.astro`、`src/components/Footer.astro`、`src/layouts/Layout.astro`
 - 测试路径：`npm run build`，生成 HTML 正文与 JSON-LD 核对
-- 最后变更编号：CHG-20261204-003-p0-business-facts-alignment
+- 最后变更编号：CHG-20261204-005-public-company-name-english-only
 - 待确认事项：无；具体报告覆盖范围按款号与买家要求确认，不推断测试结果。

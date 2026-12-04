@@ -76,3 +76,6 @@ modules:
 - 用户对主要差异 1–7、9–12 的逐项确认，以及“定制样是自然日；现货3–5天，按需生产交期7–15天”的补充，覆盖原核对第8项。
 - `docs/agent/audits/2026-12-04-p0-business-facts-review.md`。
 - 只读核对父目录 `products-data/面料独立站产品数据.xlsx`，sheet `Independent Site Product Data`：第2/8/12/17/21行。最新用户确认覆盖旧表的库存色及商业政策，不修改工作簿。
+
+## 后续替代（2026-12-04）
+- 中文公司名公开展示及 Organization alternateName 中的中文值由 CHG-20261204-005-public-company-name-english-only 部分替代。英文站仅输出英文公司名及品牌；其余 P0 事实统一规则保持。
