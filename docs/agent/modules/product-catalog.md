@@ -84,3 +84,8 @@ requirement_docs:
 
 ## 全息应用页效果对比
 `HolographicBuyerGuide.astro` 仅在全息应用页挂载，以四款实际目录照片和规格替代通用 shortlist，分离视觉效果与底布参数；响应式图片复用 `responsiveImage`，按款 sample 复用既有 RFQ。见 REQ-PRODUCT-059。
+
+## 舞蹈服选样路径
+- `/applications/dancewear-fabric-supplier/` 首屏 CTA 定位 `#dancewear-samples`，`DancewearSampleGuide.astro` 从目录读取 H2013060101、H2013120101、H2013060102，展示三款比较和选样清单。
+- 选择由页面复选框持有，按钮 `data-rfq-sample-codes` 将型号交给共享 RFQ；不增加路由、产品数据副本或 Worker API。
+- 舞蹈页不再显示旧推荐网格/通用比较表；保留样品检验建议、指南和 FAQ。见 REQ-PRODUCT-049/062、REQ-FORM-011。

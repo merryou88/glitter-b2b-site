@@ -4,6 +4,7 @@
  * Each page has one clear buying use case and links to relevant products.
  */
 import Layout from "@layouts/Layout.astro";
+import DancewearSampleGuide from "@components/DancewearSampleGuide.astro";
 import HolographicBuyerGuide from "@components/HolographicBuyerGuide.astro";
 import CheerleadingBuyerGuide from "@components/CheerleadingBuyerGuide.astro";
 import { performanceProducts } from "@data/allProducts";
@@ -254,27 +255,17 @@ const applicationPages = [
     description:
       "Source 4-way stretch foil, iridescent spandex and holographic fabrics for dancewear, bodysuits and competition costumes. Samples and custom development.",
     intro:
-      "Source foil, iridescent and holographic stretch fabrics for dancewear, stage costumes and performance apparel. Compare the surface effect, stretch, recovery and production details, then request samples before approving a bulk order.",
+      "Compare three foil stretch fabrics for dancewear, bodysuits and competition costumes. Choose metallic shine, rainbow iridescence or rainbow stripes, then request the samples you want to test before bulk production.",
     image: "/images/products/H2013120101/main/rainbow-iridescent-laser-foil-nylon-spandex-fabric-main-1.webp",
     imageAlt: "Rainbow iridescent stretch fabric shown in a dancewear application",
     productSlugs: [
-      "plain-iridescent-laser-spandex-4-way-stretch",
       "full-print-hot-stamping-spandex-milk-silk",
-      "shiny-foil-4-way-stretch-knit-fabric",
-      "iridescent-gradient-laser-ice-silk",
-      "holographic-snakeskin-stretch-fabric",
-      "rainbow-stripe-foil-4-way-stretch-fabric",
       "rainbow-iridescent-laser-foil-nylon-spandex-fabric",
-      "gradient-rainbow-dot-foil-knit-fabric",
-      "rainbow-fingerprint-dot-foil-ice-silk-fabric",
-      "holographic-mermaid-scale-milk-silk-stretch-fabric",
-      "double-layer-pleated-foil-knit-fabric",
-      "rainbow-dot-laser-foil-knit-fabric",
-      "blue-purple-gradient-laser-foil-spandex-fabric",
+      "rainbow-stripe-foil-4-way-stretch-fabric",
     ],
     tags: [],
     applications: ["Dancewear", "Stage costumes", "Bodysuits", "Competition costumes"],
-    heroFacts: ["Foil & iridescent stretch", "Samples before bulk", "Wholesale & custom options"],
+    heroFacts: ["3 fabrics to compare", "Stock & made-to-order options", "Select 1–3 samples"],
     benefits: [
       "4-way stretch and recovery options for fitted garments",
       "Foil, iridescent and holographic surface choices",
@@ -287,12 +278,7 @@ const applicationPages = [
       { title: "Weight and hand feel", desc: "Balance support, comfort and drape against the garment pattern. The best weight for a fitted bodysuit may not be the best choice for a flowing dance panel." },
       { title: "Surface under stretch", desc: "Foil coverage can look different as the base opens. Sew and stretch a sample to confirm the intended visual effect at performance tension." },
     ],
-    shortlist: [
-      { slug: "plain-iridescent-laser-spandex-4-way-stretch", fit: "A 4-way stretch choice for fitted pieces needing a smooth iridescent effect." },
-      { slug: "full-print-hot-stamping-spandex-milk-silk", fit: "An all-over foil surface on a 4-way stretch base for high-impact costumes." },
-      { slug: "shiny-foil-4-way-stretch-knit-fabric", fit: "A lighter shiny option to compare where movement and drape matter." },
-      { slug: "iridescent-gradient-laser-ice-silk", fit: "A gradient stretch option for color-led dance and competition designs." },
-    ],
+    shortlist: [], // The dedicated DancewearSampleGuide owns the three comparison routes.
     sampleChecks: [
       "Test stretch and recovery at the garment's intended pattern tension.",
       "Check opacity in both relaxed and stretched states, with the planned lining.",
@@ -321,9 +307,14 @@ const applicationPages = [
           "A 4-way stretch fabric with reliable recovery is usually the practical starting point. The final choice should also match the garment pattern, opacity, hand feel and required shine.",
       },
       {
+        question: "Are dancewear fabric samples free, and how long do they take?",
+        answer:
+          "Standard stock swatches are free, with 1–3 working days for preparation. Custom samples carry a fee and take 3–5 calendar days to prepare; H2013060102 follows this made-to-order sample route. International shipping is paid by the buyer and transit is additional. We confirm the selected colors, sample dimensions and charges before proceeding.",
+      },
+      {
         question: "Can I test dancewear fabric before placing a bulk order?",
         answer:
-          "Yes. Request samples to test stretch, recovery, sewing, comfort and the foil effect under the lighting used by the final performance.",
+          "Yes. Select 1–3 fabrics above and request your samples. Their fabric codes and names are included automatically. Test stretch, recovery, opacity, sewing and the foil effect under your performance lighting before approving production.",
       },
     ],
   },
@@ -504,7 +495,8 @@ const relatedProducts = page.productSlugs?.length
   : page.tags.length === 0
     ? performanceProducts
     : performanceProducts.filter((product) => page.tags.some((tag) => product.tags.includes(tag)));
-const displayProducts = page.slug === "dancewear-fabric-supplier" ? relatedProducts.slice(0, 8) : relatedProducts;
+const isDancewear = page.slug === "dancewear-fabric-supplier";
+const displayProducts = relatedProducts;
 const shortlistProducts = page.shortlist.map((item) => ({
   ...item,
   product: performanceProducts.find((product) => product.slug === item.slug),
@@ -575,8 +567,8 @@ const faqSchema = {
           </ul>
         )}
         <div class="application-hero__actions">
-          <a href="/contact/" data-rfq-open class="btn btn--primary btn--lg">Request Samples & Quote</a>
-          <a href={page.slug === "cheerleading-performance-costume-fabric" ? "#cheerleading-shortlist" : page.slug === "holographic-fabric-wholesale" ? "#holographic-effects" : page.slug === "foil-fabric-for-stage-costumes" ? "#stage-costume-fabric-comparison" : "#recommended-materials"} class="btn btn--outline btn--lg">Compare Fabrics</a>
+          <a href={isDancewear ? "#dancewear-samples" : "/contact/"} data-rfq-open={isDancewear ? undefined : true} class="btn btn--primary btn--lg">{isDancewear ? "Choose Your Samples" : "Request Samples & Quote"}</a>
+          <a href={isDancewear ? "#dancewear-samples" : page.slug === "cheerleading-performance-costume-fabric" ? "#cheerleading-shortlist" : page.slug === "holographic-fabric-wholesale" ? "#holographic-effects" : page.slug === "foil-fabric-for-stage-costumes" ? "#stage-costume-fabric-comparison" : "#recommended-materials"} class="btn btn--outline btn--lg">Compare Fabrics</a>
         </div>
       </div>
       <picture class="application-hero__image">
@@ -585,6 +577,7 @@ const faqSchema = {
     </div>
   </section>
 
+  {isDancewear && <DancewearSampleGuide />}
   {page.slug === "cheerleading-performance-costume-fabric" && <CheerleadingBuyerGuide />}
   {page.slug === "holographic-fabric-wholesale" && <HolographicBuyerGuide />}
 
@@ -674,40 +667,8 @@ const faqSchema = {
     </section>
   )}
 
-  {page.slug === "dancewear-fabric-supplier" && (
-    <section class="section section--alt application-featured-products" id="dancewear-fabrics">
-      <div class="container">
-        <div class="section-header section-header--left">
-          <span class="eyebrow">DANCEWEAR FABRIC OPTIONS</span>
-          <h2>Foil and iridescent fabrics for dance costumes</h2>
-          <p>Start with these suitable fabric directions for bodysuits, leotards, stage costumes and competition outfits. Open a product to review the actual composition, width, weight, stretch and MOQ.</p>
-        </div>
-        <div class="application-products application-products--featured">
-          {displayProducts.slice(0, 4).map((product) => (
-            <article class="application-product">
-              <a href={`/products/${product.slug}/`} class="application-product__image">
-                <img src={product.mainImageUrl} alt={product.mainImageAlt} width="800" height="800" loading="lazy" />
-              </a>
-              <div class="application-product__body">
-                <h3><a href={`/products/${product.slug}/`}>{product.title}</a></h3>
-                <p>{product.shortIntro}</p>
-                <div class="application-product__meta">
-                  <span>MOQ {productMoq(product)}</span>
-                  <span>{product.specs.width}</span>
-                  <span>{product.stockStatus}</span>
-                </div>
-                <a href={`/products/${product.slug}/`} class="application-product__link">View fabric details</a>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div class="application-featured-products__cta">
-          <a href="#recommended-materials" class="text-link">See all recommended dancewear fabrics ↓</a>
-        </div>
-      </div>
-    </section>
-  )}
 
+  {!isDancewear && (<>
   <section class="section">
     <div class="container application-content">
       <div>
@@ -775,7 +736,9 @@ const faqSchema = {
     </div>
   </section>
 
-  {!["cheerleading-performance-costume-fabric", "holographic-fabric-wholesale", "foil-fabric-for-stage-costumes"].includes(page.slug) && (
+  </>)}
+
+  {!["dancewear-fabric-supplier", "cheerleading-performance-costume-fabric", "holographic-fabric-wholesale", "foil-fabric-for-stage-costumes"].includes(page.slug) && (
   <section class="section" >
     <div class="container">
       <div class="section-header section-header--left">
@@ -815,7 +778,7 @@ const faqSchema = {
   </section>
   )}
 
-  {page.slug !== "cheerleading-performance-costume-fabric" && (
+  {!isDancewear && page.slug !== "cheerleading-performance-costume-fabric" && (
   <section class="section section--alt">
     <div class="container">
       <div class="section-header section-header--left">
@@ -859,9 +822,9 @@ const faqSchema = {
       <aside class="commercial-path">
         <span class="eyebrow">PROJECT RFQ</span>
         <h2>Move from shortlist to quotation</h2>
-        <p>Send the product links you are comparing together with your application, quantity, target color, destination and required test standards. We will confirm the relevant sample and quotation route.</p>
+        <p>{isDancewear ? "Select your samples above. Your fabric codes and names will be included automatically; add colors, quantity and delivery details if you have them." : "Send the product links you are comparing together with your application, quantity, target color, destination and required test standards. We will confirm the relevant sample and quotation route."}</p>
         <div class="commercial-path__actions">
-          <a href="/contact/" data-rfq-open class="btn btn--primary">Request Samples & Quote</a>
+          <a href={isDancewear ? "#dancewear-samples" : "/contact/"} data-rfq-open={isDancewear ? undefined : true} class="btn btn--primary">{isDancewear ? "Choose Your Samples" : "Request Samples & Quote"}</a>
           <a href="/sample-policy/" class="text-link">Review sample policy</a>
         </div>
       </aside>

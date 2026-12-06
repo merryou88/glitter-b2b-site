@@ -15,6 +15,8 @@ const { floatingOnly = false } = Astro.props;
 
 const productLookup = performanceProducts.map((p) => ({
   name: p.title,
+  sku: p.sku,
+  sampleNote: p.sampleNote,
   weight: p.specs.weight,
   width: p.specs.width,
 }));
@@ -325,6 +327,46 @@ const productLookup = performanceProducts.map((p) => ({
   const findProduct = (name) =>
     productLookup.find((p) => p.name.toLowerCase() === String(name || "").trim().toLowerCase());
 
+  function setSampleSelection(rawCodes) {
+    let codes = [];
+    try { codes = JSON.parse(rawCodes || "[]"); } catch {}
+    const allowed = ["H2013060101", "H2013120101", "H2013060102"];
+    const selected = Array.isArray(codes)
+      ? [...new Set(codes)].filter(code => allowed.includes(code)).map(code => productLookup.find(p => p.sku === code)).filter(Boolean)
+      : [];
+    document.getElementById("rfq-selected-products").value = JSON.stringify(selected);
+    const panel = document.getElementById("rfq-sample-selection");
+    panel.hidden = selected.length === 0;
+    document.getElementById("rfq-sample-list").replaceChildren(...selected.map(product => {
+      const item = document.createElement("li");
+      const title = document.createElement("strong");
+      title.textContent = `${product.sku} — ${product.name}`;
+      const terms = document.createElement("p");
+      terms.textContent = product.sampleNote;
+      item.append(title, terms);
+      return item;
+    }));
+    const application = document.getElementById("rfq-application");
+    if (selected.length && !application.value) {
+      application.value = "Dancewear / stage costumes";
+      application.dataset.sampleDefault = "true";
+    } else if (!selected.length && application.dataset.sampleDefault === "true") {
+      application.value = "";
+      delete application.dataset.sampleDefault;
+    }
+    if (selected.length) {
+      setSelectedProduct(selected.map(product => product.sku).join(", "));
+      document.getElementById("rfq-selected-name").textContent = `${selected.length} dancewear fabric${selected.length === 1 ? "" : "s"} selected`;
+      document.getElementById("rfq-selected-weight").textContent = [...new Set(selected.map(p => p.weight))].join(" / ");
+      document.getElementById("rfq-selected-width").textContent = [...new Set(selected.map(p => p.width))].join(" / ");
+    }
+    return selected;
+  }
+
+  document.getElementById("rfq-application")?.addEventListener("input", event => {
+    delete event.target.dataset.sampleDefault;
+  });
+
   function setSelectedProduct(skuValue) {
     const name = String(skuValue || "").trim();
     const skuInput = document.getElementById("rfq-sku");
@@ -377,7 +419,7 @@ const productLookup = performanceProducts.map((p) => ({
     if (floatingTrigger) floatingTrigger.hidden = true;
     document.body.style.overflow = "hidden";
     const urlSku = new URLSearchParams(window.location.search).get("sku") || "";
-    if (urlSku) setSelectedProduct(urlSku);
+    if (urlSku && document.getElementById("rfq-selected-products").value === "[]") setSelectedProduct(urlSku);
     requestAnimationFrame(() => {
       const firstFocusable = getFocusableElements()[0];
       if (firstFocusable) firstFocusable.focus();
@@ -407,11 +449,24 @@ const productLookup = performanceProducts.map((p) => ({
         });
       }
       setSelectedProduct(element.getAttribute("data-rfq-sku") || "");
+      const selected = setSampleSelection(element.getAttribute("data-rfq-sample-codes"));
+      if (element.hasAttribute("data-rfq-sample-codes") && !selected.length) return;
+      if (selected.length) window.__nixiaTrack?.("sample_request_open", {
+        sample_path: "dancewear", product_codes: selected.map(p => p.sku).join(","), selected_count: selected.length,
+      });
       setInquiryType(element.getAttribute("data-rfq-intent") || "sample-and-quote");
       openModal(element);
     })
   );
   closers.forEach((button) => button.addEventListener("click", closeModal));
+  document.getElementById("rfq-edit-samples")?.addEventListener("click", () => {
+    closeModal();
+    requestAnimationFrame(() => {
+      const target = document.getElementById("dance-sample-heading");
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView({ block: "start" });
+    });
+  });
   document.getElementById("rfq-inquiry-select")?.addEventListener("change", (event) => {
     setInquiryType(event.target?.value || "sample-and-quote");
   });

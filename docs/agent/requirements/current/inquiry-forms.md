@@ -15,12 +15,12 @@ status: current
 
 ### REQ-FORM-002：RFQ 表单必须携带产品上下文
 - 状态：active
-- 当前规则：RFQ 表单要求 `fullName`、`email`、`message`，并附带产品名、SKU、重量、宽度、数量和 honeypot。
+- 当前规则：RFQ 表单要求 `fullName`、`email`；`message` 为选填，无留言时由询盘类型与采购字段生成说明。附带产品上下文、重量、宽度、数量和 honeypot；舞蹈服多选清单遵循 REQ-FORM-011。
 - 验收条件：从产品页或首页打开 RFQ 后，提交能把上下文送到 Worker。
 - 影响模块：`inquiry-forms`、`product-catalog`
 - 代码路径：`src/components/RfqQuoteForm.astro`、`src/components/RFQQuoteModal.astro`
 - 测试路径：从产品页打开弹窗并提交
-- 最后变更编号：待确认
+- 最后变更编号：CHG-20261205-001-dancewear-sample-path（按现有代码纠正文档，留言早已选填）
 - 待确认事项：无
 
 ### REQ-FORM-003：前端只负责转发，不直接发邮件
@@ -65,7 +65,7 @@ status: current
 
 ### REQ-FORM-007：RFQ 前四项展开，后续选填项折叠
 - 状态：active
-- 当前规则：姓名、公司、询盘类型、邮箱默认显示；从电话开始至附加留言默认折叠，通过居中的加号与选填说明展开，再次点击减号收起。提交按钮独立于折叠区域。折叠不禁用或清空输入，保留现有字段、验证和提交逻辑；桌面与移动端一致。
+- 当前规则：姓名、公司、询盘类型、邮箱默认显示；从电话开始至附加留言默认折叠，通过居中的加号与选填说明展开，再次点击减号收起。提交按钮独立于折叠区域。折叠不禁用或清空输入，保留现有字段、验证和提交逻辑；桌面与移动端一致。舞蹈服多选路径另在前方展示 REQ-FORM-011 的清单及选填颜色参考。
 - 验收条件：默认仅前四项显示，后六项可展开收起；折叠后保留已填值，提交按钮始终不被折叠。
 - 影响模块：`inquiry-forms`
 - 代码路径：`src/components/RfqQuoteForm.astro`
@@ -102,3 +102,15 @@ status: current
 - 测试路径：提交三个入口各一次并在 GA4 DebugView 验证；刷新感谢页验证不重复计数。
 - 最后变更编号：CHG-20261023-002-reliable-lead-tracking
 - 待确认事项：发布后需在正式站点验证 Google Ads 从同一 GA4 资源导入的 `generate_lead` 状态。
+
+### REQ-FORM-011：舞蹈服多选样品清单接入现有 RFQ
+- 状态：active
+- 当前规则：选样入口通过 `data-rfq-sample-codes` 传正式型号 JSON，弹窗只从现有目录解析三款白名单并去重。展示每款型号、名称和样品政策，可填颜色/参考，可返回页面修改选择。同页关闭、重开、修改和提交失败均保留已填联系方式及留言；用途为空时预填 Dancewear / stage costumes，买家手动更改后不再覆盖。普通入口清除多选上下文及未手动修改的自动用途，保持原单品提交兼容。
+- 提交规则：复用 Worker 现有接口；多选时 `productSku` 为正式型号列表，`productName` 为名称列表，`message` 无论买家是否填留言都包含每款型号、名称、重量、幅宽、样品政策、运费说明、颜色参考、采购字段及买家留言，确保现有邮件模板可读取。页面上的 sku 查询参数不得覆盖明确选择的多款清单。普通询盘不带隐藏的选样颜色。
+- 统计规则：选项变化记录 `sample_selection_change`，选样弹窗打开记录 `sample_request_open`；表单事件和成功后的 `generate_lead` 携带 sample_path、product_codes、selected_count，不包含联系方式/留言。成功仍以 Worker success 为准，不能据此声称邮箱已送达。
+- 验收条件：1–3 款可提交，混合政策明确；修改清单不丢输入；失败可重试；成功只产生一次 lead；泛询盘和单品入口不串入旧清单；模拟请求与离线邮件模板均保留代码/名称及留言。
+- 影响模块：`inquiry-forms`、`product-catalog`
+- 代码路径：`src/components/RFQQuoteModal.astro`、`src/components/RfqQuoteForm.astro`、`src/components/DancewearSampleGuide.astro`
+- 测试路径：本地浏览器拦截提交并模拟成功/失败，离线调用现有 Worker 邮件模板；不发送真实询盘。
+- 最后变更编号：CHG-20261205-001-dancewear-sample-path
+- 待确认事项：真实邮箱送达待独立验证；本变更不调整 Worker 异步发信机制。

@@ -16,3 +16,4 @@
 | 构建 / 部署 | `architecture.md` | `workflows/build-deploy.md` | `requirements/current/content-data.md`、`requirements/current/cloudflare-worker.md` | `package.json`、`rfq-worker/package.json` |
 | 测试 / 线上故障 | `conventions.md` | 相关 workflow 与模块文档 | 相关 current 需求 | 根目录脚本与目标代码 |
 | 需求新增 / 需求变更 | `requirements/INDEX.md`、`requirements/CHANGE_TEMPLATE.md` | 对应模块文档 | 对应 current 需求 | 相关代码路径 |
+| 舞蹈服 / dancewear / 选样路径 | `modules/product-catalog.md`、`modules/inquiry-forms.md` | `workflows/worker-request-flow.md` | `requirements/current/product-catalog.md`、`requirements/current/inquiry-forms.md` | `src/components/DancewearSampleGuide.astro`、`src/pages/applications/[slug].astro`、`src/components/RFQQuoteModal.astro`、`src/components/RfqQuoteForm.astro` |

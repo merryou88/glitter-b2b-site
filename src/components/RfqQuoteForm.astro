@@ -25,6 +25,17 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixia-fabri
 
   <form class="rfq-form__inner" id="rfq-form" novalidate>
     <input type="hidden" id="rfq-sku" name="productSku" />
+    <input type="hidden" id="rfq-selected-products" value="[]" />
+    <section id="rfq-sample-selection" class="rfq-sample-selection" aria-label="Your selected samples" hidden>
+      <h3>Your selected samples</h3>
+      <ul id="rfq-sample-list"></ul>
+      <p>International shipping is paid by the buyer; transit time is additional. We will confirm colors, sample dimensions and any charges before proceeding.</p>
+      <button type="button" id="rfq-edit-samples">Change selected fabrics</button>
+      <div class="rfq-field">
+        <label for="rfq-sample-colors" class="rfq-field__label">Colors / reference (optional)</label>
+        <input type="text" id="rfq-sample-colors" name="sampleColors" class="rfq-field__input" placeholder="Fabric code + color or Pantone reference" />
+      </div>
+    </section>
 
     <div class="rfq-field">
       <label for="rfq-full-name" class="rfq-field__label">Full Name <span class="rfq-field__req">*</span></label>
@@ -143,10 +154,20 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixia-fabri
     }
   }
 
+  function selectedProducts() {
+    try { return JSON.parse(document.getElementById("rfq-selected-products")?.value || "[]"); }
+    catch { return []; }
+  }
+
+  function sampleTracking(products = selectedProducts()) {
+    return products.length ? { sample_path: "dancewear", product_codes: products.map(p => p.sku).join(","), selected_count: products.length } : {};
+  }
+
   function track(eventName, params) {
     window.__nixiaTrack?.(eventName, {
       product: document.getElementById("rfq-sku")?.value || "",
       product_path: window.location.pathname,
+      ...sampleTracking(),
       ...params,
     });
   }
@@ -288,14 +309,25 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixia-fabri
       targetTimeline ? `Target delivery date: ${targetTimeline}` : "",
     ].filter(Boolean).join("\n");
 
+    const samples = selectedProducts();
+    const sampleColors = String(formData.get("sampleColors") || "").trim();
+    const sampleMessage = samples.length ? [
+      "Dancewear sample selection:",
+      ...samples.map(product => `${product.sku} — ${product.name} | ${product.weight} | ${product.width}\nSample terms: ${product.sampleNote}`),
+      "International shipping paid by buyer; transit is additional. Colors, sample dimensions and charges to be confirmed.",
+      sampleColors ? `Colors / reference: ${sampleColors}` : "",
+      generatedMessage,
+      enteredMessage ? `Buyer message: ${enteredMessage}` : "",
+    ].filter(Boolean).join("\n") : "";
+
     const payload = {
       name: String(formData.get("fullName") || "").trim(),
       company: String(formData.get("company") || "").trim(),
       email: String(formData.get("email") || "").trim(),
       phone,
-      message: enteredMessage || generatedMessage,
-      productSku: selectedName,
-      productName: selectedName,
+      message: sampleMessage || enteredMessage || generatedMessage,
+      productSku: samples.length ? samples.map(p => p.sku).join(", ") : selectedName,
+      productName: samples.length ? samples.map(p => p.name).join("; ") : selectedName,
       productWeight: weight,
       productWidth: width,
       inquiryType,
@@ -340,6 +372,7 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixia-fabri
           product_path: window.location.pathname,
           inquiry_type: payload.inquiryType,
           lead_method: "rfq",
+          ...sampleTracking(samples),
         });
       } else {
         track("rfq_submit_error", {
@@ -362,6 +395,14 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixia-fabri
 </script>
 
 <style>
+  .rfq-sample-selection[hidden] { display: none; }
+  .rfq-sample-selection { margin-bottom: 1.5rem; padding: 1rem; border: 1px solid #d8dce4; border-radius: 8px; background: #f5f7fa; font-size: 13px; line-height: 1.5; }
+  .rfq-sample-selection h3 { font-size: 16px; margin-bottom: .75rem; }
+  .rfq-sample-selection :global(li) { margin-bottom: .75rem; overflow-wrap: anywhere; }
+  .rfq-sample-selection :global(p) { margin-top: .4rem; }
+  .rfq-sample-selection button { display: block; background: none; border: 0; color: var(--color-primary); text-decoration: underline; cursor: pointer; min-height: 44px; margin: .5rem 0; }
+  .rfq-sample-selection .rfq-field { margin-bottom: 0; }
+
   /* Honeypot — visually and accessibly hidden */
   .hp-field {
     position: absolute;

@@ -1,6 +1,7 @@
 # CHG-20261013-001：优化 Dancewear 广告应用落地页采购承接
 
-- 状态：active
+- 状态：superseded
+- 替代记录：CHG-20261205-001-dancewear-sample-path；保留本文件作为历史，当前三款选择路径见 REQ-PRODUCT-049/062。
 - 关联需求：REQ-PRODUCT-049
 
 ## 变更前

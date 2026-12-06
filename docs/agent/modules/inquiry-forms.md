@@ -47,6 +47,8 @@ requirement_docs:
 - `TURNSTILE_SITE_KEY` 在当前前端代码里没有被读取
 - 隐藏字段 `website` 是 honeypot
 - `RfqQuoteForm` 还会带上产品名、重量、宽度等上下文
+- 舞蹈服 `DancewearSampleGuide` 通过 `data-rfq-sample-codes` 传正式型号清单；弹窗按目录白名单解析到隐藏状态 `rfq-selected-products`，展示样品政策，支持返回改选及保留同页表单草稿。多款正式型号写入 productSku，名称与规格、样品条款及留言写入 message，以兼容现有 Worker 邮件模板。普通入口清除多选上下文。
+- 多选路径记录选样变化/打开事件，并为成功 lead 附加 sample_path、product_codes、selected_count；实际邮箱送达不是前端成功事件的验证范围。
 
 ## 外部依赖
 - 浏览器 `fetch`

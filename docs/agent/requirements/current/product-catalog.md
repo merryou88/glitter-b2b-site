@@ -485,15 +485,15 @@ status: current
 - 最后变更编号：CHG-20261011-035-mobile-products-hero-facts-grid
 - 待确认事项：无
 
-### REQ-PRODUCT-049：广告应用落地页突出采购意图并收敛推荐产品
+### REQ-PRODUCT-049：舞蹈服落地页收敛到三款选样路径
 - 状态：active
-- 当前规则：`dancewear-fabric-supplier` 应用落地页首屏明确覆盖 foil、iridescent、holographic stretch fabrics 及 stage costumes 等广告相关采购意图，隐藏重复菜单作用的可视 Breadcrumb，首屏之后优先展示适合舞蹈服饰的面料产品，展示样品/批量采购/custom 选项，并提供直接的 `Request Samples & Quote` 入口；移动端推荐产品首批最多展示 8 个，避免将主要询盘入口推离首屏路径。
-- 验收条件：页面首屏可见采购范围、至少三个采购事实标签和询盘 CTA；首屏之后可直接看到至少 4 个舞蹈服饰面料产品及其详情入口；CTA 可打开现有 RFQ；推荐产品区在该页面最多展示 8 个；其他应用页现有内容结构保持可用。
-- 影响模块：`product-catalog`、`site-shell`
-- 代码路径：`src/pages/applications/[slug].astro`
-- 测试路径：`npm run build`、`git diff --check`；移动端检查首屏 CTA、采购标签和推荐产品数量。
-- 最后变更编号：CHG-20261013-001-dancewear-landing-conversion
-- 待确认事项：广告账户中的关键词、地区和预算仍需在 Google Ads 后台单独调整。
+- 当前规则：`/applications/dancewear-fabric-supplier/` 保留 URL、标题、canonical 和 BreadcrumbList，不展示可视 Breadcrumb。首屏说明三种效果及采购范围，主 CTA 定位到选样区；首屏之后只展示 REQ-PRODUCT-062 的三款，不再重复旧四款推荐、八款产品网格、通用场景及采购比较表。保留样品检验建议、相关指南和 FAQ。
+- 验收条件：首屏有三个采购标签；选样区三款可比较、查看详情并选择；其他应用页结构和单品询盘可用。
+- 影响模块：`product-catalog`、`inquiry-forms`
+- 代码路径：`src/pages/applications/[slug].astro`、`src/components/DancewearSampleGuide.astro`
+- 测试路径：构建、手机及桌面浏览检查
+- 最后变更编号：CHG-20261205-001-dancewear-sample-path
+- 待确认事项：无
 
 ### REQ-PRODUCT-050：Full-Print 产品采购详情样板
 - 状态：active
@@ -605,3 +605,13 @@ status: current
 - 测试路径：`npm run build`，生成 HTML 正文与 JSON-LD 核对
 - 最后变更编号：CHG-20261204-003-p0-business-facts-alignment
 - 待确认事项：无；具体报告覆盖范围按款号与买家要求确认，不推断测试结果。
+
+### REQ-PRODUCT-062：舞蹈服三款对比与样品选择
+- 状态：active
+- 当前规则：第一版以 H2013060101（金属亮面）、H2013120101（彩虹幻彩）、H2013060102（彩虹条纹）构成三种外观路径，不表示销售排名。图片、名称、正式型号、成分、克重、幅宽、弹性、颜色、MOQ 和样品说明来自当前产品目录。支持选 1–3 款、取消和清空；未选时禁用提交入口。现货标准布样免费、准备 1–3 工作日；定制样收费、准备 3–5 自然日，H2013060102 按定制样路线；国际运费由买家支付，运输时间另计。现货订单确认后 3–5 天发货，按需生产 7–15 天。不得把可选色写成全部现货，不得增加未验证性能。无 JavaScript 时显示单款联系页链接及型号提示，不承诺自动填充或多选提交。
+- 验收条件：各款有可见实图和真实参数、样品费用/准备时间及针对性的检验建议；混合清单分别说明现货与定制政策；选样按钮把清单交给 REQ-FORM-011；FAQ 可见内容与结构化数据一致；手机无横向溢出。
+- 影响模块：`product-catalog`、`inquiry-forms`
+- 代码路径：`src/components/DancewearSampleGuide.astro`、`src/pages/applications/[slug].astro`
+- 测试路径：`npm run build`；375/390/768/1440 视口的选样与表单交互检查
+- 最后变更编号：CHG-20261205-001-dancewear-sample-path
+- 待确认事项：后续补充三款的背面、透光/拉伸和缝制实拍素材；当前不新增性能结论。

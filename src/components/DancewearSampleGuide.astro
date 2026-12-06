@@ -1,0 +1,145 @@
+---
+import { performanceProducts } from "@data/allProducts";
+import { responsiveImage } from "../lib/responsive-image";
+
+const routes = [
+  { sku: "H2013060101", effect: "Metallic shine", description: "Compare an all-over metallic foil finish for reflective dance costumes and fitted panels.", check: "Check opacity with your lining and inspect the foil after stretching and sewing." },
+  { sku: "H2013120101", effect: "Rainbow iridescence", description: "Compare a color-shifting foil surface when the lighting effect is part of your costume design.", check: "Approve the color under your performance lighting; check recovery at the intended garment tension." },
+  { sku: "H2013060102", effect: "Rainbow stripes", description: "Compare a directional stripe pattern when the fabric itself carries the costume design.", check: "Check stripe direction and matching across seams, then review cutting yield and sewn stretch." },
+];
+const choices = await Promise.all(routes.map(async (route) => {
+  const product = performanceProducts.find((item) => item.sku === route.sku);
+  if (!product) throw new Error(`Missing dancewear sample product: ${route.sku}`);
+  return { ...route, product, image: await responsiveImage(product.mainImageWebp || product.mainImageUrl) };
+}));
+const field = (product, label) => product.specTable.find((row) => row.label.toLowerCase() === label.toLowerCase())?.value;
+---
+
+<section class="section dance-samples" id="dancewear-samples" aria-labelledby="dance-sample-heading">
+  <div class="container">
+    <div class="section-header section-header--left">
+      <span class="eyebrow">1. COMPARE THE FINISH · 2. SELECT SAMPLES · 3. SEND YOUR REQUEST</span>
+      <h2 id="dance-sample-heading" tabindex="-1">Choose your dancewear fabric samples</h2>
+      <p>Start with the look you need for a bodysuit, leotard or dance costume. Compare these three fabrics, then select one or more to review in your own garment construction.</p>
+    </div>
+    <p class="dance-intro-note">All three list 4-way stretch. Recovery, opacity and wash performance still need sample testing. These are catalog fabric photos, not finished-garment test results.</p>
+    <div class="dance-grid">
+      {choices.map(({ sku, effect, description, check, product, image }) => (
+        <article class="dance-card" data-dance-card={sku}>
+          <a href={`/products/${product.slug}/`} class="dance-image" aria-label={`View ${sku} fabric details`}>
+            <img src={image.src} srcset={image.srcSet.attribute} sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 900px) calc(50vw - 36px), (max-width: 1280px) calc(33vw - 32px), 395px" width="800" height="800" loading="lazy" decoding="async" alt={`${sku}: ${effect} — catalog fabric photo`} />
+          </a>
+          <div class="dance-card-body">
+            <p class="dance-availability">{product.inStock ? "Stock fabric · confirm your color" : "Made to order"}</p>
+            <h3>{effect}</h3>
+            <p class="dance-code">{sku}</p>
+            <p>{description}</p>
+            <dl>
+              <div><dt>Composition</dt><dd>{product.specs.baseMaterial}</dd></div>
+              <div><dt>Weight / width</dt><dd>{product.specs.weight} / {product.specs.width}</dd></div>
+              <div><dt>Stretch</dt><dd>{field(product, "Stretch")}</dd></div>
+              <div><dt>Colors</dt><dd>{product.availableColors}</dd></div>
+              <div><dt>Bulk MOQ</dt><dd>{product.specs.moq}</dd></div>
+            </dl>
+            <p class="dance-check"><strong>Check on your sample:</strong> {check}</p>
+            <p class="dance-policy">{product.sampleNote}</p>
+            <label class="dance-select" data-dance-enhanced hidden>
+              <input type="checkbox" value={sku} data-dance-choice aria-label={`Select ${sku} — ${effect}`} />
+              <span>Add to my sample request</span>
+            </label>
+            <a class="dance-detail-link" href={`/products/${product.slug}/`}>View full specifications →</a>
+            <noscript><p>Include {sku} in your message on the contact page.</p><a class="btn btn--primary" href={`/contact/?sku=${encodeURIComponent(`${sku} — ${product.title}`)}&subject=${encodeURIComponent("Dancewear fabric sample request")}`}>Request this sample</a></noscript>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="dance-request" data-dance-enhanced hidden>
+      <div>
+        <span class="eyebrow">YOUR SAMPLE REQUEST</span>
+        <h3 id="dance-selection-count" aria-live="polite" aria-atomic="true">Select 1–3 fabrics above</h3>
+        <ul id="dance-selection-list" aria-label="Selected fabric codes"></ul>
+        <p id="dance-selection-policy">Select a fabric to review its sample terms.</p>
+        <p>International shipping is paid by the buyer. Transit time is separate. We will confirm sample dimensions, the selected colors and any charges before proceeding.</p>
+      </div>
+      <div class="dance-request-actions">
+        <button type="button" class="btn btn--primary" id="dance-sample-request" data-rfq-open data-rfq-intent="sample" data-rfq-sample-codes="[]" data-cta-location="dancewear_sample_selection" aria-haspopup="dialog" aria-controls="rfq-quote-modal" disabled>Request selected samples</button>
+        <button type="button" class="dance-clear" id="dance-sample-clear" disabled>Clear selection</button>
+        <a href="/sample-policy/">Read sample policy</a>
+      </div>
+    </div>
+    <div class="dance-next">
+      <div><h3>What happens after your request?</h3><p>We confirm your selected fabrics, colors, sample charges and shipping. Review the samples before approving bulk production. Stock orders dispatch in 3–5 days after order and stock confirmation; made-to-order production takes 7–15 days. Transit is additional.</p></div>
+      <div><h3>Need a different effect?</h3><p>These three are a starting point. <a href="/products/">Browse all fabrics</a> or <a href="/applications/custom-foil-fabric-development/">explore custom development</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const guide = document.querySelector<HTMLElement>("#dancewear-samples");
+  if (guide) {
+    const inputs = [...guide.querySelectorAll<HTMLInputElement>("[data-dance-choice]")];
+    const request = guide.querySelector<HTMLButtonElement>("#dance-sample-request")!;
+    const clear = guide.querySelector<HTMLButtonElement>("#dance-sample-clear")!;
+    const count = guide.querySelector<HTMLElement>("#dance-selection-count")!;
+    const list = guide.querySelector<HTMLElement>("#dance-selection-list")!;
+    const policy = guide.querySelector<HTMLElement>("#dance-selection-policy")!;
+    function update(trackChange = false) {
+      const selected = inputs.filter(input => input.checked).map(input => input.value);
+      request.dataset.rfqSampleCodes = JSON.stringify(selected);
+      request.disabled = clear.disabled = selected.length === 0;
+      count.textContent = selected.length ? `${selected.length} fabric${selected.length === 1 ? "" : "s"} selected` : "Select 1–3 fabrics above";
+      list.replaceChildren(...selected.map(sku => { const li = document.createElement("li"); li.textContent = sku; return li; }));
+      const custom = selected.includes("H2013060102");
+      const stock = selected.some(sku => sku !== "H2013060102");
+      policy.textContent = selected.length ? [
+        stock ? "Selected stock fabrics: standard swatches are free; preparation takes 1–3 working days. Custom sampling is charged." : "",
+        custom ? "H2013060102: a customization fee applies; custom sample preparation takes 3–5 calendar days." : "",
+      ].filter(Boolean).join(" ") : "Select a fabric to review its sample terms.";
+      inputs.forEach(input => input.closest("[data-dance-card]")?.classList.toggle("is-selected", input.checked));
+      if (trackChange) (window as any).__nixiaTrack?.("sample_selection_change", { sample_path: "dancewear", product_codes: selected.join(","), selected_count: selected.length });
+    }
+    guide.querySelectorAll<HTMLElement>("[data-dance-enhanced]").forEach(el => el.hidden = false);
+    inputs.forEach(input => input.addEventListener("change", () => update(true)));
+    clear.addEventListener("click", () => { inputs.forEach(input => input.checked = false); update(true); inputs[0]?.focus(); });
+    window.addEventListener("pageshow", () => update());
+    update();
+  }
+</script>
+
+<style>
+  [hidden] { display: none !important; }
+  .dance-samples, #dance-sample-heading { scroll-margin-top: 90px; }
+  .dance-intro-note { max-width: 85ch; margin: -1rem 0 2rem; color: var(--color-text-secondary); }
+  .dance-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .dance-card { min-width: 0; border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; background: #fff; }
+  .dance-card.is-selected { border-color: var(--color-primary); box-shadow: 0 0 0 2px var(--color-primary); }
+  .dance-image { display: block; background: #f5f6f8; }
+  .dance-image img { width: 100%; aspect-ratio: 4/3; object-fit: contain; }
+  .dance-card-body { padding: 1.25rem; }
+  h3 { font-size: 1.3rem; color: var(--color-primary); margin-block: .5rem; }
+  p { line-height: 1.65; }
+  .dance-availability { font-size: .8rem; font-weight: 700; color: var(--color-primary); }
+  .dance-code { font-weight: 600; margin-bottom: .75rem; font-size: .9rem; }
+  dl { margin-block: 1rem; font-size: .875rem; }
+  dl div { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: .6rem; padding-block: .55rem; border-bottom: 1px solid var(--color-border); }
+  dt { color: var(--color-text-secondary); } dd { margin: 0; overflow-wrap: anywhere; }
+  .dance-check, .dance-policy { font-size: .875rem; margin-block: 1rem; }
+  .dance-policy { padding: .75rem; background: var(--color-bg-alt); border-radius: 6px; }
+  .dance-select { display: flex; align-items: center; gap: .7rem; padding: .8rem; min-height: 48px; border: 1px solid var(--color-primary); border-radius: 6px; font-weight: 600; cursor: pointer; font-size: .9rem; }
+  .dance-select input { width: 20px; height: 20px; flex-shrink: 0; accent-color: var(--color-primary); }
+  .dance-detail-link { display: inline-block; padding-block: .8rem; text-decoration: underline; font-size: .9rem; }
+  .dance-request { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; margin-top: 2rem; padding: 1.5rem; border: 1px solid var(--color-border); background: var(--color-bg-alt); border-radius: 12px; }
+  .dance-request p { margin-top: .65rem; font-size: .9rem; }
+  #dance-selection-list { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: .75rem; }
+  #dance-selection-list li { padding: .3rem .6rem; border-radius: 4px; background: #e6ebf3; font-size: .8rem; }
+  .dance-request-actions { display: flex; flex-direction: column; gap: .8rem; align-items: center; justify-content: center; }
+  .dance-request-actions a, .dance-next a { text-decoration: underline; }
+  .dance-request .btn { white-space: normal; text-align: center; }
+  .dance-clear { background: none; border: 0; text-decoration: underline; min-height: 44px; cursor: pointer; }
+  button:disabled { opacity: .55; cursor: not-allowed; }
+  .dance-next { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-top: 2rem; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
+  @media(max-width:900px) { .dance-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .dance-request { grid-template-columns: 1fr; } }
+  @media(max-width:640px) { .dance-grid, .dance-next { grid-template-columns: 1fr; } .dance-card-body, .dance-request { padding: 1rem; } .dance-request-actions { align-items: stretch; text-align: center; } }
+</style>
