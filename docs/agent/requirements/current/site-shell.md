@@ -55,12 +55,12 @@ status: current
 
 ### REQ-SHELL-012：美国自然搜索聚焦当前 performance fabric 方向
 - 状态：active
-- 当前规则：公开 SEO 标题、描述、H1 和核心内链需要优先承接当前美国采购方向：`foil fabric supplier`、`holographic fabric wholesale`、`iridescent spandex fabric`、`dancewear fabric supplier` 和 `performance costume fabric`。`/products/` 作为当前产品总入口，必须强调 foil、holographic、iridescent、dancewear、performance costumes、samples、MOQ 和 custom support；`/applications/` 作为应用入口，必须强调 performance costume 与 dancewear fabric 应用。历史 glitter/leather 查询只做观察，不作为当前主推 SEO 方向。
-- 验收条件：`/products/`、`/applications/` 和重点应用页的 title、description、H1 与内部链接聚焦当前采购词；首页和公开入口不重新主推 glitter/leather。
+- 当前规则：公开 SEO 标题、描述、H1 和核心内链需要优先承接当前美国采购方向：`foil fabric supplier`、`holographic fabric wholesale`、`iridescent spandex fabric`、`dancewear fabric supplier` 和 `performance costume fabric`。`/products/` 作为当前产品总入口，必须强调 foil、holographic、iridescent、dancewear、performance costumes、samples、MOQ 和 custom support；`/applications/` 作为应用入口，必须强调 performance costume 与 dancewear fabric 应用。全息面料、舞台服面料和舞蹈服面料重点页应使用各自独立、自然且体现采购意图的 title、description、H1 与首屏介绍，并引导买家比较现有规格和申请样品。历史 glitter/leather 查询只做观察，不作为当前主推 SEO 方向。
+- 验收条件：`/products/`、`/applications/` 和重点应用页的 title、description、H1 与内部链接聚焦当前采购词；上述三个重点应用页的首屏分别说明 holographic fabric wholesale、stage costume fabric sourcing、dancewear fabric wholesale/supplier 的适用方向及规格比较/索样路径；摘要需满足 REQ-SHELL-013 的长度门槛；首页和公开入口不重新主推 glitter/leather。
 - 影响模块：`site-shell`、`product-catalog`
 - 代码路径：`src/pages/products.astro`、`src/pages/applications/index.astro`、`src/pages/applications/[slug].astro`
 - 测试路径：`npm run build`
-- 最后变更编号：CHG-20260920-001-us-search-baseline-seo-focus
+- 最后变更编号：CHG-20261210-002-core-application-page-search-intent
 - 待确认事项：上线后需在 Google Search Console 观察美国查询、页面展示和“已发现 - 尚未编入索引”变化。
 
 ### REQ-SHELL-013：全站 SEO 构建门禁
