@@ -32,7 +32,7 @@ const choices = await Promise.all(options.map(async option => {
           <p>{note}</p>
           <dl>
             <div><dt>Visual finish</dt><dd>{field(product, ["Surface Effect", "Surface"])}</dd></div>
-            <div><dt>Base / composition</dt><dd>{field(product, ["Base Fabric", "Material"], product.specs.baseMaterial)}{product.sku === "H2013090102" && " — exact fiber percentages to be confirmed"}</dd></div>
+            <div><dt>Base / composition</dt><dd>{field(product, ["Base Fabric", "Material"], product.specs.baseMaterial)}</dd></div>
             <div><dt>Stretch</dt><dd>{field(product, ["Stretch"])}</dd></div>
             <div><dt>Weight / width</dt><dd>{product.specs.weight} / {product.specs.width}</dd></div>
             <div><dt>MOQ</dt><dd>{product.specs.moq}</dd></div>

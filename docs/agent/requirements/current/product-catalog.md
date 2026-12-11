@@ -599,11 +599,11 @@ status: current
 
 ### REQ-PRODUCT-061：经确认的跨页产品事实与正式型号
 - 状态：active
-- 当前规则：H2013120101 在规格及选材建议统一为 92% Polyester 8% Spandex，旧 slug 与素材路径保留；H2013090101 为 92% Polyester 8% Spandex、Slight stretch、58 英寸、160 GSM，文章不得写成 nylon。H2015030103 为 22 种可选色、按需生产，不能承诺现货色。按需生产页标题使用 Made-to-Order & Custom Development。P0002 对应 H2013060101、P0005 对应 H2013120106；公开 sku 使用正式型号，legacySkus 只保留内部对应关系，不新增 URL/表单别名解析。样品和交期按 REQ-PRODUCT-029，幅宽正文/Meta/FAQ 也遵守 inch-only。
+- 当前规则：用户最新确认 H2013090102 为 `92% Polyester, 8% Spandex`；H2013060106 和 H2013120106 均为 `95% Polyester, 5% Spandex`。三款的 specs.baseMaterial 与规格表统一使用上述英文成分；全息及啦啦队应用页不再显示 H2013090102 成分比例待确认。此确认优先于原始产品表的旧比例或缺失信息，不改变面料外观、弹力、库存与其他性能描述。H2013120101 在规格及选材建议统一为 92% Polyester 8% Spandex，旧 slug 与素材路径保留；H2013090101 为 92% Polyester 8% Spandex、Slight stretch、58 英寸、160 GSM，文章不得写成 nylon。H2015030103 为 22 种可选色、按需生产，不能承诺现货色。按需生产页标题使用 Made-to-Order & Custom Development。P0002 对应 H2013060101、P0005 对应 H2013120106；公开 sku 使用正式型号，legacySkus 只保留内部对应关系，不新增 URL/表单别名解析。样品和交期按 REQ-PRODUCT-029，幅宽正文/Meta/FAQ 也遵守 inch-only。
 - 验收条件：18 款、9 现货/9 按需生产不变；无错成分、颜色库存、旧码公开展示和厘米残留；FAQ 与正文、应用对比同源。
-- 代码路径：`src/data/allProducts.js`、`src/data/productDecisionGuides.js`、`src/components/ProductDetail.astro`、`src/components/FullPrintBuyingDetails.astro`、`src/components/CheerleadingBuyerGuide.astro`、`src/pages/products.astro`、`src/data/products.json`
+- 代码路径：`src/data/allProducts.js`、`src/data/productDecisionGuides.js`、`src/components/ProductDetail.astro`、`src/components/FullPrintBuyingDetails.astro`、`src/components/CheerleadingBuyerGuide.astro`、`src/pages/products.astro`、`src/data/products.json`、`src/components/HolographicBuyerGuide.astro`
 - 测试路径：`npm run build`，生成 HTML 正文与 JSON-LD 核对
-- 最后变更编号：CHG-20261204-003-p0-business-facts-alignment
+- 最后变更编号：CHG-20261211-001-confirm-three-fabric-compositions
 - 待确认事项：无；具体报告覆盖范围按款号与买家要求确认，不推断测试结果。
 
 ### REQ-PRODUCT-062：舞蹈服三款对比与样品选择
