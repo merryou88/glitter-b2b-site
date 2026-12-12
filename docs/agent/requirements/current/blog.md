@@ -135,12 +135,12 @@ status: current
 
 ### REQ-BLOG-014：下一批 Blog 真实内容缺口选题
 - 状态：active
-- 当前规则：下一批优先 Blog 选题必须填补真实 B2B 面料采购缺口，每篇只服务一个搜索意图，并且每篇文章只链接一个语义匹配的应用页和 2–4 个真实相关产品。剩余优先选题为：`Dot vs Scale vs Snakeskin vs Gradient Foil Finish`、`How to Test Foil Fabric After Sewing and Stretching`、`How Much Fabric Is Needed for Dancewear or Costume Production`。GSM 选料主题已由 REQ-BLOG-020 覆盖；Nylon Spandex vs Polyester Spandex 已有公开文章。
+- 当前规则：下一批优先 Blog 选题必须填补真实 B2B 面料采购缺口，每篇只服务一个搜索意图，并且每篇文章只链接一个语义匹配的应用页和 2–4 个真实相关产品。剩余优先选题为：`How to Test Foil Fabric After Sewing and Stretching`、`How Much Fabric Is Needed for Dancewear or Costume Production`。图案对比主题已由 REQ-BLOG-022 覆盖，GSM 选料主题已由 REQ-BLOG-020 覆盖；Nylon Spandex vs Polyester Spandex 已有公开文章。
 - 验收条件：新增上述文章时不得把多个搜索意图混写在一篇文章中；正文需围绕实际采购判断、样品测试、规格选择或用量估算展开；每篇推荐产品必须来自真实公开产品 slug，并避免所有文章链接同一批产品。
 - 影响模块：`blog-knowledge`、`content-data`、`product-catalog`
 - 代码路径：`src/data/blogArticles.js`、`src/pages/blog/index.astro`、`src/pages/blog/[slug].astro`
 - 测试路径：`npm run build`、公开 Blog 数据检查
-- 最后变更编号：CHG-20261008-005-blog-content-gap-backlog
+- 最后变更编号：CHG-20261212-001-foil-pattern-comparison-guide
 - 待确认事项：其余选题的具体写作顺序、对应应用页和产品清单可在实际写作前逐篇确认
 
 ### REQ-BLOG-020：舞蹈服与舞台服装面料 GSM 选料指南
@@ -208,3 +208,14 @@ status: current
 - 测试路径：`npm run build`，生成 HTML 正文与 JSON-LD 核对
 - 最后变更编号：CHG-20261204-003-p0-business-facts-alignment
 - 待确认事项：无；具体报告覆盖范围按款号与买家要求确认，不推断测试结果。
+
+### REQ-BLOG-022：圆点、鳞片、蛇纹与渐变烫金面料采购对比
+- 状态：active
+- 当前规则：公开博客包含 `Dot vs Scale vs Snakeskin vs Gradient Foil Fabric: A Buyer's Guide`，服务于舞台服与舞蹈服采购中的图案选料意图。区分 motif、gradient 与随角度变化的光学效果，按真实产品规格说明图案名称不能代表成分、弹力或耐用性；包含裁剪方向、拼缝、灯光与试缝判断。
+- 验收条件：生成 `/blog/dot-scale-snakeskin-gradient-foil-fabric/`；发布日期为 2026-12-12；包含采购摘要、三张对比/检查表、六条 FAQ、真实产品配图及来源链接；只推荐 H2013090104、H2013120105、H2013090101、H2013120102 四款产品；主应用入口为舞台服面料；博客 Fabric Selection 分组可找到文章；title、description、canonical、Article/FAQ Schema、内链与 sitemap 有效。
+- 内容表达：使用自然美式商务英语；产品表注明核对日期及产品来源；建议检查不描述为实测结果，不承诺搜索排名或生成式搜索引用，不编造性能、认证或客户案例。
+- 影响模块：`blog-knowledge`、`content-data`、`product-catalog`
+- 代码路径：`src/data/blogArticles.js`、`src/pages/blog/index.astro`、`src/pages/blog/[slug].astro`
+- 测试路径：`npm run build`；生成 HTML/JSON-LD、日期、产品规格及推荐入口核对
+- 最后变更编号：CHG-20261212-001-foil-pattern-comparison-guide
+- 待确认事项：上线后的搜索展示与引用表现需要真实数据复核。

@@ -1,7 +1,8 @@
 ---
 change_id: CHG-20261008-005-blog-content-gap-backlog
 date: 2026-10-08
-status: implemented
+status: superseded
+superseded_by: CHG-20261212-001-foil-pattern-comparison-guide
 requirements:
   - REQ-BLOG-014
 modules:
@@ -11,6 +12,8 @@ modules:
 ---
 
 # Blog Content Gap Backlog
+
+本记录保留原始选题历史；最新剩余选题以 `current/blog.md` 的 REQ-BLOG-014 为准。2026-12-12 已完成图案对比指南，GSM 与 nylon/polyester 对比亦已有公开文章。
 
 ## 变更原因
 用户要求下一批 Blog 不再泛写主题，而是优先填补真实采购缺口。每篇文章只服务一个搜索意图，并建立清晰的应用页和产品导流关系。

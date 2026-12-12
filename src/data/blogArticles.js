@@ -1,5 +1,151 @@
 const allBlogArticles = [
   {
+    title: "Dot vs Scale vs Snakeskin vs Gradient Foil Fabric: A Buyer's Guide",
+    slug: "dot-scale-snakeskin-gradient-foil-fabric",
+    date: "2026-12-12",
+    readTime: "9 min read",
+    tags: ["Foil Fabric Patterns", "Stage Costume Fabric", "Fabric Selection"],
+    category: "Material Guide",
+    image: "/images/products/H2013120102/main/blue-purple-gradient-laser-foil-spandex-fabric-main-1.webp",
+    imageWebp: "/images/products/H2013120102/main/blue-purple-gradient-laser-foil-spandex-fabric-main-1.webp",
+    imageAlt: "Blue-purple foil stretch fabric with a reflective color-shifting surface",
+    excerpt: "Compare dot, mermaid-scale, snakeskin and gradient foil fabrics by motif, base construction and cutting direction before choosing costume samples.",
+    metaTitle: "Dot, Scale, Snakeskin or Gradient Foil? | Nixia Fabric",
+    metaDesc: "Compare dot, scale, snakeskin and gradient foil fabric for stage costumes: actual product specs, pattern placement, sample checks and buyer FAQs.",
+    focusProducts: [
+      "rainbow-dot-laser-foil-knit-fabric",
+      "holographic-mermaid-scale-milk-silk-stretch-fabric",
+      "holographic-snakeskin-stretch-fabric",
+      "blue-purple-gradient-laser-foil-spandex-fabric",
+    ],
+    relatedGuideSlugs: [
+      "metallic-vs-iridescent-vs-holographic-fabric",
+      "how-to-test-stage-costume-fabric-samples",
+      "how-to-choose-gsm-dancewear-stage-costume-fabric",
+    ],
+    productNotes: {
+      "rainbow-dot-laser-foil-knit-fabric": "Dot-pattern comparison: 90 GSM polyester knit with slight stretch. Evaluate the planned costume panel rather than assuming bodysuit-level stretch.",
+      "holographic-mermaid-scale-milk-silk-stretch-fabric": "Scale-pattern comparison: 180 GSM polyester/spandex with listed four-way stretch. Check scale direction and motif shape on a sewn sample.",
+      "holographic-snakeskin-stretch-fabric": "Snakeskin-pattern comparison: 160 GSM polyester/spandex with slight stretch. Confirm movement requirements and seam placement before approval.",
+      "blue-purple-gradient-laser-foil-spandex-fabric": "Gradient comparison: 180 GSM polyester/spandex with listed four-way stretch. Request a larger sample to judge color placement and angle-dependent shine.",
+    },
+    quoteAngle: "Send the garment sketch, preferred foil pattern, panel dimensions and stretch requirement so we can discuss suitable samples.",
+    intro: "Choose dot foil for a repeated spot effect, mermaid-scale foil for a recognizable scale motif, snakeskin foil for a reptile-inspired pattern, and gradient foil when color transition is the main design feature. These names describe appearance, not stretch or durability. For stage costumes and dancewear, shortlist the look first, then confirm the exact base fabric and evaluate a sewn sample before bulk ordering.",
+    takeaways: [
+      "Dot, scale and snakeskin describe motifs; gradient describes color distribution and can overlap with a motif.",
+      "A foil pattern does not determine fiber content, stretch direction, recovery or care performance.",
+      "Choose using a sample large enough to show the repeat, color transition and planned seam placement.",
+      "Record the approved product code, color, orientation and garment construction before placing the fabric order.",
+    ],
+    buyerSummary: {
+      heading: "Which foil finish should you sample?",
+      items: [
+        { label: "Dot", value: "Repeated reflective spots; compare dot size, spacing and contrast" },
+        { label: "Mermaid scale", value: "Distinct scale rows; check motif direction and distortion at working stretch" },
+        { label: "Snakeskin", value: "Reptile-inspired repeat; review motif size and placement across seams" },
+        { label: "Gradient", value: "Color-transition effect; confirm physical color placement and viewing-angle changes" },
+      ],
+    },
+    sections: [
+      {
+        heading: "1. Separate the foil motif from the color effect",
+        body: "Dot, scale and snakeskin describe the shapes visible on the fabric. Gradient describes a transition between colors. A fabric can therefore combine a dot or scale motif with a gradient effect. Metallic, iridescent and holographic describe other aspects of the surface appearance; they do not identify the underlying fiber blend.\n\nA product photograph can also show different colors because the fabric is folded and reflects light at different angles. That does not establish a fixed blue-to-purple band, a repeat length or a controllable color position on the roll. Ask whether the effect is a physical color transition, an angle-dependent shift, or a combination. A flat full-width reference and a physical sample help resolve that question.\n\nUse separate fields for motif, color, optical effect and base fabric in your sourcing brief. This makes a request such as a blue-purple gradient on a four-way stretch base more precise than asking for shiny costume fabric.",
+        links: [
+          { href: "/blog/metallic-vs-iridescent-vs-holographic-fabric/", label: "Compare metallic, iridescent and holographic effects", description: "Use this companion guide when the question is shine or color shift rather than motif selection." },
+        ],
+      },
+      {
+        heading: "2. Compare the four looks against the garment design",
+        body: "Start with the design feature that needs to remain visible on the finished garment. Small dots may read differently at audience distance than in a close-up photo. Scale rows can make the direction of a mermaid-inspired panel more obvious. A snakeskin repeat needs to be judged at the scale of the actual pattern piece, while a gradient requires a decision about where each color should fall.\n\nThe table is a sampling guide, not a ranking of quality or durability. There is no universally best foil pattern for dancewear. The choice depends on the garment silhouette, movement, lighting and construction.",
+        table: {
+          headers: ["Foil look", "Design reason to shortlist it", "Main sample decision"],
+          rows: [
+            ["Dot", "A repeated spot effect on a costume panel, sleeve or overlay", "Do dot size, spacing and base-color contrast still work at performance distance?"],
+            ["Mermaid scale", "A recognizable scale motif for a themed costume or mermaid skirt", "Do scale rows face the intended direction and keep an acceptable shape during movement?"],
+            ["Snakeskin", "A reptile-inspired repeat for a costume panel or fitted design", "Does the motif remain balanced across seams, and does the actual base meet the fit requirement?"],
+            ["Gradient", "Color transition as the main feature of a performance garment", "Where does each color fall on the panel, and can that placement be repeated across the order?"],
+          ],
+        },
+      },
+      {
+        heading: "3. Compare actual base fabrics, not pattern names",
+        body: "The following specifications come from Nixia Fabric's product listings as reviewed on December 12, 2026. They illustrate four specific products, not universal specifications for these finish categories. The links below the table are the source listings; confirm the selected color, usable width and current order terms before approval.\n\nThe mermaid-scale and snakeskin examples both list 92% polyester and 8% spandex, yet their listed stretch descriptions differ. Fiber percentages alone do not establish stretch direction or usable extension. Likewise, a 90 GSM dot knit is not automatically a substitute for a 180 GSM four-way stretch fabric in the same fitted pattern.\n\nTreat a four-way stretch label as a starting point for sampling. It does not state a measured stretch percentage, recovery result or recommended garment ease. Ask for the sample and any relevant measurements, then evaluate it using the intended pattern and construction.",
+        table: {
+          headers: ["Listed product / code", "Fiber content", "Weight / listed width", "Listed stretch", "Listed MOQ"],
+          rows: [
+            ["Rainbow Dot Laser Foil Knit / H2013090104", "100% polyester", "90 GSM / 59 in", "Slight stretch", "50 m stock / 200 m custom"],
+            ["Holographic Mermaid Scale / H2013120105", "92% polyester, 8% spandex", "180 GSM / 59 in", "High stretch / four-way stretch", "200 m"],
+            ["Laser Foil Snakeskin / H2013090101", "92% polyester, 8% spandex", "160 GSM / 58 in", "Slight stretch", "200 m"],
+            ["Blue-Purple Gradient Laser Foil / H2013120102", "98% polyester, 2% spandex", "180 GSM / 59 in", "Four-way stretch", "200 m"],
+          ],
+        },
+        callout: "Listed width is not a guarantee of usable cutting width. Confirm edge allowances and the area with an acceptable foil finish before planning the cutting layout.",
+        links: [
+          { href: "/products/rainbow-dot-laser-foil-knit-fabric/", label: "Source: Rainbow Dot Laser Foil Knit specifications" },
+          { href: "/products/holographic-mermaid-scale-milk-silk-stretch-fabric/", label: "Source: Holographic Mermaid Scale specifications" },
+          { href: "/products/holographic-snakeskin-stretch-fabric/", label: "Source: Laser Foil Snakeskin specifications" },
+          { href: "/products/blue-purple-gradient-laser-foil-spandex-fabric/", label: "Source: Blue-Purple Gradient Laser Foil specifications" },
+        ],
+      },
+      {
+        heading: "4. Check motif direction before approving the cutting layout",
+        body: "Lay the main garment pattern pieces over a sample that includes a complete repeat where one exists. Mark the roll direction, intended stretch direction and garment top. Compare the appearance of pieces placed in the same direction with pieces rotated to save fabric. Only use the rotated layout if its finished appearance and movement remain acceptable.\n\nFor scale fabric, inspect the direction of the scale rows and how they meet at the center front, center back and side seams. For snakeskin, compare the larger and smaller parts of the repeat across adjoining panels. Even dots can create an obvious mismatch when rows stop at different positions along a seam.\n\nPattern matching can restrict how pieces nest within a cutting layout. Work out consumption from a layout made at the confirmed usable width; do not apply a universal waste percentage. Keep the approved layout with the sample so the sewing and cutting teams use the same orientation.",
+        image: "/images/products/H2013120105/main/holographic-mermaid-scale-milk-silk-stretch-fabric-main-1.webp",
+        imageWebp: "/images/products/H2013120105/main/holographic-mermaid-scale-milk-silk-stretch-fabric-main-1.webp",
+        imageAlt: "Product image of colorful mermaid-scale foil fabric with repeated curved scale rows",
+        caption: "Mermaid-scale product image, H2013120105. Use a physical sample to confirm motif dimensions and orientation; this image is not a measured cutting reference.",
+        imageFit: "contain",
+      },
+      {
+        heading: "5. Confirm gradient placement and appearance under lighting",
+        body: "For a gradient design, ask which direction the color transition follows and whether it repeats along the roll. Request a sample large enough to show the transition relevant to your garment. If the design requires a specific color at the neckline or hem, show that placement on the pattern drawing and ask whether the supplier can support it.\n\nPlace front and back panels together, then view them under the intended stage lighting and at a useful audience distance. Include a relaxed view and a view at normal garment tension. Keep lighting and camera settings consistent when recording samples, because exposure and white balance can change their apparent color.\n\nFor a team order, compare more than one garment layout. A small attractive swatch does not show whether all costumes can have the same color placement. If that placement cannot be reproduced reliably, revise the design or discuss a controlled custom development before confirming quantity.",
+      },
+      {
+        heading: "6. Use the same sewn-sample checks for every shortlisted finish",
+        body: "Make representative panels with the intended seam, thread, lining and construction. Compare the motif at rest, at working tension and after release. Record any unacceptable change in shape, surface appearance, seam condition or dimensions against a retained reference swatch. These are buyer screening checks; they are not reported performance results for the products in this guide.\n\nFor example, a scale motif that looks right on a flat swatch may look too elongated on a fitted panel. A snakeskin fabric with only slight stretch may need a different pattern or panel position from a four-way stretch option. Change one factor at a time and retain the corrected sample for comparison.\n\nIf washing, perspiration exposure or another use condition matters to the garment, agree the relevant evaluation method and acceptance criteria before bulk approval. A motif name does not prove foil adhesion, wash durability, breathability or colorfastness.",
+        table: {
+          headers: ["Sample check", "Record before deciding"],
+          rows: [
+            ["Identity", "Product code, color, sample date and supplier reference"],
+            ["Orientation", "Roll direction, motif direction and stretch direction on each panel"],
+            ["Appearance", "Lighting, viewing distance and photos at rest and working tension"],
+            ["Construction", "Pattern version, seam, thread, lining and observed issues"],
+            ["Approval", "Acceptance criteria, results, corrections and retained sample reference"],
+          ],
+        },
+        links: [
+          { href: "/blog/how-to-test-stage-costume-fabric-samples/", label: "Follow the stage costume sample checklist", description: "Use the broader testing guide once the motif shortlist is ready." },
+        ],
+      },
+      {
+        heading: "7. Turn the selected look into a precise sample request",
+        body: "Send the preferred product codes, garment sketch, panel dimensions, target color and expected movement. Ask for sufficient sample length and width to see the motif or color transition and sew the planned panel. Include estimated order quantity, destination and required delivery date so the supplier can check availability and quote the correct route.\n\nA practical request could read: We are comparing scale and gradient foil fabrics for stage costume panels. Please confirm the base composition, usable width, stretch direction, motif repeat or color-transition direction, and sample dimensions for H2013120105 and H2013120102. We will approve a sewn panel before the bulk order. Please confirm the current MOQ, sample charges, production timing and shipping options for our selected colors.\n\nChoose the finish whose approved sample meets both the visual brief and the garment requirements. Record that exact product, color and layout in the order. A similar-looking substitute needs a fresh comparison because the base, repeat or surface response may differ.",
+        links: [
+          { href: "/sample-policy/", label: "Review sample options and preparation terms" },
+          { href: "/blog/what-to-include-in-a-custom-fabric-rfq/", label: "Prepare the full fabric RFQ" },
+        ],
+      },
+    ],
+    decisionChecklist: [
+      "Specify motif, color effect and base fabric separately.",
+      "Confirm fiber content, weight, usable width and stretch direction for the exact product.",
+      "Review a sample large enough to show the repeat or relevant color transition.",
+      "Approve panel orientation, seam matching and appearance under the intended lighting.",
+      "Retain the sewn sample and cutting layout with the agreed acceptance criteria.",
+      "Confirm the chosen color, quantity, MOQ, timing and shipping terms before ordering.",
+    ],
+    ctaHeading: "Compare foil patterns for your next costume collection",
+    ctaText: "Share your garment sketch, preferred dot, scale, snakeskin or gradient effect, and estimated quantity. We can confirm product specifications and discuss samples for your evaluation.",
+    faqs: [
+      { question: "What is the difference between dot, scale, snakeskin and gradient foil fabric?", answer: "Dot, scale and snakeskin describe surface motifs. Gradient describes a color transition and can be combined with a motif. None of these names specifies fiber composition, stretch or durability; check the exact product listing and sample." },
+      { question: "Which foil pattern is best for dancewear?", answer: "There is no single best pattern. Choose the appearance that fits the design, then evaluate the base fabric, movement, seam construction and finish on a sewn sample. A slight-stretch dot or snakeskin fabric is not automatically interchangeable with a four-way stretch option." },
+      { question: "Is mermaid-scale fabric always four-way stretch?", answer: "No. Scale describes a motif, not a stretch specification. Nixia Fabric's H2013120105 is listed as four-way stretch, but other scale fabrics may use different bases. Confirm the exact product and test it at the intended garment tension." },
+      { question: "Does snakeskin foil fabric contain real snakeskin?", answer: "The snakeskin fabric discussed here is a patterned textile. Nixia Fabric lists H2013090101 as 92% polyester and 8% spandex. Its snakeskin name describes the surface appearance, not an animal-hide material." },
+      { question: "Will a gradient foil fabric look identical on every costume?", answer: "Do not assume identical placement from a small swatch. Confirm the color-transition direction, any repeat, usable width and cutting layout. Approve representative garment panels and agree how placement will be controlled across the order." },
+      { question: "Does a dot foil finish stretch or last longer than a full surface finish?", answer: "The pattern alone does not establish either property. Compare the exact base, finish and construction using agreed stretch, recovery and use-and-care checks. Request relevant test evidence when a performance claim is required." },
+    ],
+  },
+  {
     title: "How to Test Stage Costume Fabric Samples Before Bulk Ordering",
     slug: "how-to-test-stage-costume-fabric-samples",
     date: "2026-10-27",
