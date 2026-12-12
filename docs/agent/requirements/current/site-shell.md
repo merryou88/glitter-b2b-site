@@ -329,6 +329,16 @@ status: current
 - 代码路径：`src/layouts/Layout.astro`、`src/pages/thank-you.astro`
 - 测试路径：`npm run build`；产物检查及脚本模拟
 - 最后变更编号：CHG-20261020-001-thank-you-google-conversion
+
+### REQ-SHELL-034：首页推荐产品图清晰度与响应式加载
+- 状态：active
+- 当前规则：首页 Featured Foil Fabrics 六张推荐卡片使用对应产品的完整主图作为图片源，不再直接使用固定 640×360 的 `-card.webp` 缩略图。构建时保留主图比例生成 WebP 响应式候选图，由现有卡片 CSS 的 `object-fit: cover` 完成显示裁切；候选宽度按源图尺寸限制在 480、720、1080px 内，图片质量为 82。`srcset` 与 `sizes` 必须覆盖移动端整宽、平板双列和桌面卡片宽度，让浏览器按视口宽度和 DPR 选择资源；图片仍使用 lazy loading，源图不足时不通过放大文件伪造清晰度。
+- 验收条件：首页六张推荐产品图均输出与主图对应的响应式 WebP 和 `srcset`；桌面、平板、移动端卡片不再请求旧 `-card.webp` 资源；img 声明宽高与实际产物比例一致，现有卡片布局不变且图片不拉伸，主图尺寸不足时不超过源图尺寸；产品页图片与首页图片的清晰度差异不再由首页固定缩略图造成。
+- 影响模块：`site-shell`、`content-data`
+- 代码路径：`src/pages/index.astro`、`src/data/allProducts.js`、`public/images/products/**/main/*-main-1.webp`
+- 测试路径：`npm run build`；检查 `dist/index.html` 的六组 `srcset`、旧 `-card.webp` 请求为零，并在桌面与移动视口检查卡片裁切和清晰度
+- 最后变更编号：CHG-20261210-001-home-product-image-sharpness
+- 待确认事项：线上 CDN 缓存刷新和正式域名下的真实网络清晰度需在部署后复核。
 # REQ-SHELL-033：页脚社交入口
 
 - 当前规则：共享页脚在 Facebook 旁提供 Nixia Fabric 公开 LinkedIn 公司主页入口。

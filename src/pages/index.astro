@@ -9,6 +9,7 @@
 import Layout from "@layouts/Layout.astro";
 import HomeHero from "@components/HomeHero.astro";
 import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import heroFabric from "../../public/images/home/foil-fabric-background.webp";
 import CTAButton from "@components/CTAButton.astro";
 import { performanceProducts } from "@data/allProducts";
@@ -34,10 +35,16 @@ const webPageData = {
   url: "https://nixiafabric.com",
 };
 
-const toWebp = (src: string) => src.replace(/\.(png|jpe?g)$/i, ".webp");
-const toCardWebp = (src: string) => src.replace(/\.webp$/i, "-card.webp");
-
 const productMap = new Map(performanceProducts.map((product) => [product.slug, product]));
+
+// Generate homepage cards from the full product master image at build time.
+// The old `-card.webp` assets were fixed at 640×360 and became visibly soft
+// on wide/DPR2 screens. Astro now emits candidates sized to the real card.
+const homeProductImages = import.meta.glob<{ default: ImageMetadata }>(
+  "/public/images/products/**/main/*-main-1.webp",
+  { eager: true },
+);
+const homeImageSizes = "(max-width: 768px) 100vw, (max-width: 1280px) 45vw, 560px";
 
 const popularProducts = [
   {
@@ -83,6 +90,29 @@ const popularProducts = [
     badge: "Specialty Textured Foil",
   },
 ];
+
+const popularProductImages = new Map(
+  await Promise.all(
+    popularProducts.map(async (item) => {
+      const product = productMap.get(item.slug);
+      const source = product
+        ? homeProductImages[`/public${product.mainImageWebp ?? product.mainImageUrl}`]?.default
+        : undefined;
+      if (!source) return [item.slug, null] as const;
+
+      // Astro 4's default image service preserves the source aspect ratio.
+      // Keep intrinsic dimensions accurate; the existing card CSS crops to fit.
+      const image = await getImage({
+        src: source,
+        widths: [...new Set([480, 720, 1080].map((candidate) => Math.min(candidate, source.width)))],
+        width: Math.min(1080, source.width),
+        format: "webp",
+        quality: 82,
+      });
+      return [item.slug, image] as const;
+    }),
+  ),
+);
 
 const whyNixiaBenefits = [
   {
@@ -308,19 +338,21 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixia-fabri
       <div class="grid fabric-series-grid">
           {popularProducts.map((item, index) => {
             const product = productMap.get(item.slug);
+            const image = popularProductImages.get(item.slug);
             return (
             <a href={item.href} class="fabric-card fabric-card--split">
               <div class="fabric-card__visual">
-                {product && (
+                {product && image && (
                   <picture>
                     <img
-                      src={toCardWebp(product.mainImageWebp ?? product.mainImageUrl)}
+                      src={image.src}
+                      srcset={image.srcSet.attribute}
                       alt={product.mainImageAlt}
-                      width="640"
-                      height="360"
+                      width={image.attributes.width}
+                      height={image.attributes.height}
                       loading="lazy"
                       decoding="async"
-                      sizes="(max-width: 768px) 100vw, 560px"
+                      sizes={homeImageSizes}
                     />
                   </picture>
                 )}

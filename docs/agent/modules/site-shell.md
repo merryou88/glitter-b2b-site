@@ -45,6 +45,7 @@ requirement_docs:
 - `Layout` 包住所有页面
 - `Layout` 注入站点级 JSON-LD、canonical、robots，并提供 head 插槽
 - 首页生成响应式面料背景，通过 head 插槽输出匹配的预加载，传给无客户端脚本的 `HomeHero` 展示主题介绍与目录/RFQ 入口
+- 首页六张推荐产品图从完整主图生成保留源图比例的 WebP 响应式候选，源图宽度限制最大输出尺寸；img 的宽高与产物匹配，既有卡片 CSS 使用 `object-fit: cover` 完成显示裁切。
 - `Header` 依据 `Astro.url.pathname` 标记当前导航
 - `RFQQuoteModal` 在全站挂载，内部再用 `RfqQuoteForm`
 
