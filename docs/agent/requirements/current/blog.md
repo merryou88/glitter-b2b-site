@@ -135,13 +135,23 @@ status: current
 
 ### REQ-BLOG-014：下一批 Blog 真实内容缺口选题
 - 状态：active
-- 当前规则：下一批优先 Blog 选题必须填补真实 B2B 面料采购缺口，每篇只服务一个搜索意图，并且每篇文章只链接一个语义匹配的应用页和 2–4 个真实相关产品。剩余优先选题为：`How to Test Foil Fabric After Sewing and Stretching`、`How Much Fabric Is Needed for Dancewear or Costume Production`。图案对比主题已由 REQ-BLOG-022 覆盖，GSM 选料主题已由 REQ-BLOG-020 覆盖；Nylon Spandex vs Polyester Spandex 已有公开文章。
-- 验收条件：新增上述文章时不得把多个搜索意图混写在一篇文章中；正文需围绕实际采购判断、样品测试、规格选择或用量估算展开；每篇推荐产品必须来自真实公开产品 slug，并避免所有文章链接同一批产品。
+- 当前规则：下一批优先 Blog 选题必须填补真实 B2B 面料采购缺口，每篇只服务一个搜索意图，并且每篇文章只链接一个语义匹配的应用页和 2–4 个真实相关产品。剩余优先选题为：`How to Test Foil Fabric After Sewing and Stretching`。舞蹈服与服装生产用量估算主题已由 REQ-BLOG-023 覆盖；图案对比主题已由 REQ-BLOG-022 覆盖，GSM 选料主题已由 REQ-BLOG-020 覆盖；Nylon Spandex vs Polyester Spandex 已有公开文章。
+- 验收条件：新增上述文章时不得把多个搜索意图混写在一篇文章中；正文需围绕实际采购判断、样品测试或规格选择展开；每篇推荐产品必须来自真实公开产品 slug，并避免所有文章链接同一批产品。
 - 影响模块：`blog-knowledge`、`content-data`、`product-catalog`
 - 代码路径：`src/data/blogArticles.js`、`src/pages/blog/index.astro`、`src/pages/blog/[slug].astro`
 - 测试路径：`npm run build`、公开 Blog 数据检查
-- 最后变更编号：CHG-20261212-001-foil-pattern-comparison-guide
-- 待确认事项：其余选题的具体写作顺序、对应应用页和产品清单可在实际写作前逐篇确认
+- 最后变更编号：CHG-20261213-001-dancewear-fabric-consumption-guide
+- 待确认事项：剩余选题的对应应用页和产品清单可在实际写作前逐篇确认
+
+### REQ-BLOG-023：舞蹈服与服装生产面料用量估算指南
+- 状态：active
+- 当前规则：公开博客包含 `How Much Fabric Is Needed for Dancewear or Costume Production?`，服务于采购方估算舞蹈服或演出服生产用量的搜索意图。正文以经确认可用幅宽下的排料图长度和排料重复次数计算净用量；尺码配比、面料弹力方向、图案方向、里布及样衣/测试余量需分别说明。产品标注幅宽不得直接等同可用裁剪幅宽；不得把示例平均数写成行业用量标准，也不得把 MOQ 混作服装实际消耗量。
+- 验收条件：文章生成 `/blog/how-much-fabric-needed-dancewear-costumes/`；包含采购速答、排料公式、清楚标为假设的数字示例、真实产品规格与来源链接、询价字段、决策清单和 FAQ；仅关联舞蹈服应用页及 2–4 个真实相关产品；产品数据、内链及结构化 FAQ 有效；不虚构统一用布量或排料损耗比例。
+- 影响模块：`blog-knowledge`、`content-data`、`product-catalog`
+- 代码路径：`src/data/blogArticles.js`、`src/pages/blog/index.astro`、`src/pages/blog/[slug].astro`、`src/pages/applications/[slug].astro`
+- 测试路径：`npm run build`、`npm run validate:products`；检查生成页的 title/description、FAQ Schema、示例公式、应用页和产品链接
+- 最后变更编号：CHG-20261213-001-dancewear-fabric-consumption-guide
+- 待确认事项：实际生产用量仍须按买方最终版型、尺码配比和工厂确认的可用幅宽制作排料图
 
 ### REQ-BLOG-020：舞蹈服与舞台服装面料 GSM 选料指南
 - 状态：active
