@@ -125,12 +125,12 @@ status: current
 
 ### REQ-SHELL-007：首页静态背景与站点主题介绍
 - 状态：active
-- 当前规则：首页使用单张真实 foil 面料近景作为静态背景，不提供自动播放、滑动切换、箭头、分页点、隐藏幻灯片或轮播脚本。H1 为 `Foil Fabrics for Stage & Dancewear`，介绍面向服装制造商的现货选款和来样定制；保留 Explore Foil Fabrics 目录入口及 Request Sample & Quote 询盘弹窗入口。从 H2013120107 主图裁切并轻度柔化生成专用 `public/images/home/foil-fabric-background.webp`（1440×720），构建时生成 480/768/1080/1440px、quality 72 的 WebP；首页通过 Layout 的 head 插槽预加载，与实际 img 的 srcset/sizes 一致；其他页面不预加载首页背景。背景必须清楚展示面料颜色、褶皱和反光；桌面遮罩集中于左侧文字区，右侧逐渐完全透明；移动端仅文字区适度压暗，上下边缘提亮，不使用整图高不透明度深色覆盖。首屏内容不依赖 JavaScript。首屏眉题使用 nixiafabric · FACTORY DIRECT，介绍明确自有工厂生产；两个按钮以 home_hero 标识纳入既有 cta_click，分别记录位置 1/2。
+- 当前规则：首页使用用户提供的蓝紫色 foil 面料主题图作为静态背景，不提供自动播放、滑动切换、箭头、分页点、隐藏幻灯片或轮播脚本。H1 为 `Foil Fabrics for Stage & Dancewear`，介绍面向服装制造商的现货选款和来样定制；保留 Explore Foil Fabrics 目录入口及 Request Sample & Quote 询盘弹窗入口。当前专用背景为从 1672×941 用户提供主图居中裁切并压缩的 `public/images/home/foil-fabric-background.webp`（1440×720，quality 92），原始 PNG 归档在站点目录之外的 `../products-data/original-images/images/home/home.png`；构建时生成 480/768/1080/1440px、quality 72 的 WebP；首页通过 Layout 的 head 插槽预加载，与实际 img 的 srcset/sizes 一致；其他页面不预加载首页背景。背景必须清楚展示面料颜色、褶皱和反光；桌面遮罩集中于左侧文字区，右侧逐渐完全透明；移动端仅文字区适度压暗，上下边缘提亮，不使用整图高不透明度深色覆盖。首屏内容不依赖 JavaScript。首屏眉题使用 nixiafabric · FACTORY DIRECT，介绍明确自有工厂生产；两个按钮以 home_hero 标识纳入既有 cta_click，分别记录位置 1/2。
 - 验收条件：首页仅有一个 H1 和一张首屏图片；不请求旧 slide 图片和轮播脚本；375px、390px、768px、1440px 下介绍及按钮完整可见，无水平溢出；目录链接和询盘弹窗正常；预加载只请求当前选中的一张背景图。
 - 影响模块：`site-shell`
 - 代码路径：`src/components/HomeHero.astro`、`src/pages/index.astro`、`src/layouts/Layout.astro`
 - 测试路径：`npm run build`；本地浏览器检查显示、请求与 CTA
-- 最后变更编号：CHG-20261204-004-home-hero-release
+- 最后变更编号：CHG-20261213-002-home-hero-image-refresh
 - 待确认事项：无
 
 ### REQ-SHELL-008：全站统一加载 Google Analytics
