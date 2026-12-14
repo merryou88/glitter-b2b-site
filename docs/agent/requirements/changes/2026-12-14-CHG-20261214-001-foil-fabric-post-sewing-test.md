@@ -39,7 +39,10 @@ REQ-BLOG-014 将 `How to Test Foil Fabric After Sewing and Stretching` 列为下
 `src/data/blogArticles.js`、`src/pages/blog/index.astro`、`src/pages/blog/[slug].astro`、`src/pages/applications/[slug].astro`、`docs/agent/requirements/current/blog.md`、`docs/agent/modules/blog-knowledge.md`
 
 ## 验证结果
-待本次构建与正式部署完成后补充；部署结果记录在站外每日发布状态文件中。
+- `npm run build` 通过：18 个公开产品、63 个 HTML 页面、60 个 sitemap URL 及全部内部链接通过校验。
+- 新文章生成页 title（51 字符）、canonical、2026-12-14 发布日期、Article 与 5 项 FAQ Schema、2 张采购表格、3 个产品链接和 3 条 Related Buyer Guides 内链通过检查。
+- 博客首页、舞台服应用页和舞蹈服应用页均能发现文章；`git diff --check` 通过。
+- Cloudflare Pages check for commit `c6cc157` completed successfully; formal article, blog index and homepage each returned HTTP 200. The deployed article title, canonical, date and structured data match the local build. Homepage latest Hero image is present.
 
 ## 来源
 2026-12-14 每日 Blog 发布任务；REQ-BLOG-014 的真实采购内容缺口。
