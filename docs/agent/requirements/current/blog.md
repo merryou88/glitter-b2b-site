@@ -135,8 +135,8 @@ status: current
 
 ### REQ-BLOG-014：下一批 Blog 真实内容缺口选题
 - 状态：active
-- 当前规则：下一批优先 Blog 选题必须填补真实 B2B 面料采购缺口，每篇只服务一个搜索意图，并且每篇文章只链接一个语义匹配的应用页和 2–4 个真实相关产品。剩余优先选题为：`How to Test Foil Fabric After Sewing and Stretching`。舞蹈服与服装生产用量估算主题已由 REQ-BLOG-023 覆盖；图案对比主题已由 REQ-BLOG-022 覆盖，GSM 选料主题已由 REQ-BLOG-020 覆盖；Nylon Spandex vs Polyester Spandex 已有公开文章。
-- 验收条件：新增上述文章时不得把多个搜索意图混写在一篇文章中；正文需围绕实际采购判断、样品测试或规格选择展开；每篇推荐产品必须来自真实公开产品 slug，并避免所有文章链接同一批产品。
+- 当前规则：下一批优先 Blog 选题必须填补真实 B2B 面料采购缺口，每篇只服务一个搜索意图，并且每篇文章只链接一个语义匹配的应用页和 2–4 个真实相关产品。`How to Test Foil Fabric After Sewing and Stretching` 已由 REQ-BLOG-024 覆盖；舞蹈服与服装生产用量估算主题已由 REQ-BLOG-023 覆盖；图案对比主题已由 REQ-BLOG-022 覆盖，GSM 选料主题已由 REQ-BLOG-020 覆盖；Nylon Spandex vs Polyester Spandex 已有公开文章。
+- 验收条件：新增文章时不得把多个搜索意图混写在一篇文章中；正文需围绕实际采购判断、样品测试或规格选择展开；每篇推荐产品必须来自真实公开产品 slug，并避免所有文章链接同一批产品。
 - 影响模块：`blog-knowledge`、`content-data`、`product-catalog`
 - 代码路径：`src/data/blogArticles.js`、`src/pages/blog/index.astro`、`src/pages/blog/[slug].astro`
 - 测试路径：`npm run build`、公开 Blog 数据检查
@@ -152,6 +152,17 @@ status: current
 - 测试路径：`npm run build`、`npm run validate:products`；检查生成页的 title/description、FAQ Schema、示例公式、应用页和产品链接
 - 最后变更编号：CHG-20261213-001-dancewear-fabric-consumption-guide
 - 待确认事项：实际生产用量仍须按买方最终版型、尺码配比和工厂确认的可用幅宽制作排料图
+
+### REQ-BLOG-024：缝制与拉伸后烫金面料测试指南
+- 状态：active
+- 当前规则：公开博客包含 `How to Test Foil Fabric After Sewing and Stretching`，服务于采购方在批量生产前评估烫金、镭射或虹彩弹力面料的缝制后表面变化、接缝表现、工作张力和释放后状态。文章必须区分平面布样、代表性缝制片、工作拉伸和释放后观察；检查建议不得写成产品实测结果、认证耐久性或统一拉伸/回复比例。
+- 验收条件：文章生成 `/blog/how-to-test-foil-fabric-after-sewing-stretching/`；包含代表性试片步骤、至少两张采购检查表、真实产品规格与来源链接、询价字段、保留样与验收记录建议、五项 FAQ；只关联舞台服面料应用页和 2–4 个真实相关产品；博客 Testing & Compliance 分组、舞台服应用页、舞蹈服应用页和 Related Buyer Guides 可发现文章；title、description、canonical、Article/FAQ Schema、内链及 sitemap 有效。
+- 影响模块：`blog-knowledge`、`content-data`、`product-catalog`
+- 代码路径：`src/data/blogArticles.js`、`src/pages/blog/index.astro`、`src/pages/blog/[slug].astro`、`src/pages/applications/[slug].astro`
+- 测试路径：`npm run build`、`npm run validate:products`；检查生成页的 title/description、发布日期、Article 与 FAQ Schema、试片表格、产品规格和应用入口
+- 内容表达：使用自然美式商务英语；产品事实只依据当前产品资料，测试步骤仅作为买家筛选方法；不声称已验证的 foil adhesion、洗涤耐久性、回复率、认证或批量性能保证。
+- 最后变更编号：CHG-20261214-001-foil-fabric-post-sewing-test
+- 待确认事项：实际验收阈值、正式测试方法及批次放行标准由买方与供应商按项目确认。
 
 ### REQ-BLOG-020：舞蹈服与舞台服装面料 GSM 选料指南
 - 状态：active
