@@ -1,4 +1,6 @@
-const allBlogArticles = [
+import { day2Articles } from "./day2Articles";
+
+const allBlogArticles = [...day2Articles,
   {
     title: "Recycled Polyester Foil Fabric: A Buyer's Evidence Checklist",
     slug: "recycled-polyester-foil-fabric-sourcing-checklist",
@@ -4243,6 +4245,8 @@ export const blogArticles = allBlogArticles.filter(({ slug }) => !excludedBlogSl
 
 export const blogCategories = [
   "All",
+  "Fabric Selection",
+  "Applications",
   "Manufacturing Guide",
   "Sourcing Guide",
   "Compliance Guide",

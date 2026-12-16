@@ -260,3 +260,13 @@ status: current
 - 测试路径：`npm run build`；扫描博客正文、SEO 元数据和生成页中的旧 MOQ。
 - 最后变更编号：CHG-20261213-001-sitewide-moq-availability
 - 待确认事项：无
+
+### REQ-BLOG-027：第二批十篇采购决策文章
+- 状态：active
+- 当前规则：公开博客新增十篇针对颜色匹配、裁片图案定位、制服条纹、舞台裙动态、里布遮盖、报价比较、渐变定位、补单批次、色牢度问题调查和护理试样的采购决策指南。文章由 `src/content/blog/` 的 Markdown 源生成，需进入博客列表/主题分组、静态详情路由和 sitemap；正文保留可用的应用页、真实产品、既有指南和询盘链接。产品事实只来自 `allProducts.js`；建议测试不代表实测或认证结论。
+- 验收条件：新增十篇唯一 slug，关联至少两款在册产品并链接相关应用页和询盘入口；所有 Markdown 链接有效；标题、摘要、Article Schema、博客索引和 sitemap 均通过站点 SEO 检查。
+- 影响模块：`blog-knowledge`、`content-data`
+- 代码路径：`src/content/blog/**`、`src/data/day2Articles.js`、`src/data/blogArticles.js`、`src/pages/blog/index.astro`、`src/pages/blog/[slug].astro`
+- 测试路径：`npm run build`；抽查十篇生成 HTML、产品、应用/询盘链接与 sitemap。
+- 最后变更编号：CHG-20261217-001-ten-buyer-guides
+- 待确认事项：上线后的搜索索引与流量表现需用 GSC 后续核验。

@@ -93,6 +93,7 @@ const applicationLinks = [
   },
 ];
 const primaryApplicationByArticle = {
+  ...Object.fromEntries(blogArticles.filter((item) => item.primaryApplication).map((item) => [item.slug, item.primaryApplication])),
   "recycled-polyester-foil-fabric-sourcing-checklist": "foil-fabric-for-stage-costumes",
   "dot-scale-snakeskin-gradient-foil-fabric": "foil-fabric-for-stage-costumes",
   "how-much-fabric-needed-dancewear-costumes": "dancewear-fabric-supplier",
@@ -107,7 +108,7 @@ const primaryApplicationByArticle = {
   "how-to-choose-gsm-dancewear-stage-costume-fabric": "foil-fabric-for-stage-costumes",
   "how-to-test-foil-fabric-after-sewing-stretching": "foil-fabric-for-stage-costumes",
 };
-const prioritizedApplicationLinks = applicationLinks.sort((a, b) => {
+const prioritizedApplicationLinks = [...applicationLinks].sort((a, b) => {
   const primary = primaryApplicationByArticle[article.slug];
   return Number(b.href.includes(primary ?? "")) - Number(a.href.includes(primary ?? ""));
 });
@@ -271,7 +272,7 @@ const faqSchema = {
                 {section.caption && <figcaption>{section.caption}</figcaption>}
               </figure>
             )}
-            {toParagraphs(section.body).map((paragraph) => <p>{paragraph}</p>)}
+            {section.bodyHtml ? <div set:html={section.bodyHtml} /> : toParagraphs(section.body).map((paragraph) => <p>{paragraph}</p>)}
             {section.bullets && (
               <ul class="article-section__bullets">
                 {section.bullets.map((item) => <li>{item}</li>)}
