@@ -5,10 +5,10 @@
  */
 import { getImage } from 'astro:assets';
 import logo from '../../public/logo.png';
+import SocialLinks from './SocialLinks.astro';
 const headerLogo = await getImage({ src: logo, width: 104, format: 'webp', quality: 85 });
 
 const navItems = [
-  { label: "Home", href: "/" },
   { label: "Products", href: "/products/" },
   { label: "Applications", href: "/applications/" },
   { label: "Factory", href: "/factory/" },
@@ -55,6 +55,7 @@ const isProductSectionActive = currentPath.startsWith("/products");
 
     <!-- Desktop CTA -->
     <div class="header__actions">
+      <SocialLinks variant="header" />
       <a href="/contact/" data-rfq-open class="btn btn--dark header__btn">
         Request Sample &amp; Quote →
       </a>
@@ -78,11 +79,6 @@ const isProductSectionActive = currentPath.startsWith("/products");
   <div class="header__mobile" id="mobile-nav" aria-hidden="true">
     <nav aria-label="Mobile navigation">
       <ul class="header__mobile-list">
-        <li>
-          <a href="/" class:list={["header__mobile-link", { "is-active": currentPath === "/" }]}>
-            Home
-          </a>
-        </li>
         <li>
           <a href="/products/" class:list={["header__mobile-link", { "is-active": isActive("/products/") }]}>
             Products
@@ -116,6 +112,7 @@ const isProductSectionActive = currentPath.startsWith("/products");
       </ul>
     </nav>
     <div class="header__mobile-actions">
+      <SocialLinks variant="header" />
       <a href="/contact/" data-rfq-open class="btn btn--dark btn--block">
         Request Sample &amp; Quote →
       </a>
@@ -178,7 +175,7 @@ const isProductSectionActive = currentPath.startsWith("/products");
 
   .header__nav-list {
     display: flex;
-    gap: var(--space-xl);
+    gap: var(--space-lg);
     white-space: nowrap;
   }
 
@@ -228,6 +225,7 @@ const isProductSectionActive = currentPath.startsWith("/products");
   /* Desktop CTA */
   .header__actions {
     display: flex;
+    align-items: center;
     gap: var(--space-sm);
     flex-shrink: 0;
   }

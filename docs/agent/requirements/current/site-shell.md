@@ -25,12 +25,12 @@ status: current
 
 ### REQ-SHELL-003：导航与浮窗一致
 - 状态：active
-- 当前规则：桌面和移动导航链接必须一致；移动导航收起时必须完全隐藏菜单内容，不得在 Header 下方残留任何菜单项；Footer 与浮动联系入口的外部社媒/联系链接只展示当前真实可访问的通道；浮动联系入口保留 WhatsApp / WeChat 两条主要通道，当前 WeChat ID 为 `merryou`。Footer 的 Facebook 图标使用当前可访问的 Facebook 公共主页 ID 链接；已确认的页脚社媒入口与地址统一见 REQ-SHELL-033。
-- 验收条件：桌面、移动、Footer 和浮窗的可点击入口都能到达当前真实页面或真实联系通道；移动菜单展开和收起正常，收起后不显示 Products 等菜单项；浮窗 WeChat 展示和复制值为 `merryou`；Footer Facebook 图标指向当前可访问的公共主页；Footer 不出现失效的 LinkedIn 公司页链接。
+- 当前规则：桌面和移动主导航保持相同页面入口，Home 不作为独立菜单项；品牌 Logo 始终链接首页。移动导航收起时必须完全隐藏菜单内容，不得在 Header 下方残留菜单项。Footer 与桌面导航展示 REQ-SHELL-033 中确认的四个社媒入口；移动展开菜单中在询盘 CTA 前展示同一组社媒入口。浮动联系入口保留 WhatsApp / WeChat 两条主要通道，当前 WeChat ID 为 `merryou`。
+- 验收条件：桌面导航不显示 Home；品牌 Logo 可回首页。桌面 CTA 左侧展示 Facebook、LinkedIn、Instagram、YouTube；移动导航展开后 CTA 上方展示同一组入口，收起状态无残留。主导航路由一致，浮窗 WeChat 展示和复制值为 `merryou`。
 - 影响模块：`site-shell`
 - 代码路径：`src/components/Header.astro`、`src/components/FloatingContact.astro`、`src/components/Footer.astro`
 - 测试路径：手动检查首页、联系页、产品页
-- 最后变更编号：CHG-20261011-010-mobile-nav-collapse
+- 最后变更编号：CHG-20261216-003-header-social-navigation
 - 待确认事项：无
 
 ### REQ-SHELL-004：首页首屏与推荐内容按当前市场重点展示
@@ -342,10 +342,10 @@ status: current
 # REQ-SHELL-033：页脚社交入口
 
 - 状态：active
-- 当前规则：共享页脚依次展示 Facebook、LinkedIn、Instagram 和 YouTube 图标入口。LinkedIn 指向 `https://www.linkedin.com/company/nixia-fabric/`，Instagram 指向用户指定的 `https://www.instagram.com/ali20260603merry/`，YouTube 使用用户指定的频道 `https://www.youtube.com/channel/UC4QJQjpX5iBIM8AilP6Dq-Q`；入口沿用圆形图标样式，新标签打开并包含 `noopener noreferrer`、可访问名称和标题。社媒行允许窄屏换行。
-- 验收条件：全站共享页脚的 Instagram 和 YouTube 链接与用户提供的主页和频道地址完全一致，现有 Facebook / LinkedIn 链接保持可用；图标有可访问名称，SVG 对辅助技术隐藏。
+- 当前规则：共享页脚及全站桌面 Header 右侧操作区依次展示 Facebook、LinkedIn、Instagram 和 YouTube 图标入口。移动菜单展开后在询盘 CTA 上方展示同一组入口。LinkedIn 指向 `https://www.linkedin.com/company/nixia-fabric/`，Instagram 指向用户指定的 `https://www.instagram.com/ali20260603merry/`，YouTube 使用用户指定的频道 `https://www.youtube.com/channel/UC4QJQjpX5iBIM8AilP6Dq-Q`；入口沿用圆形图标样式，新标签打开并包含 `noopener noreferrer`、可访问名称和标题。社媒行允许窄屏换行。
+- 验收条件：全站 Footer、桌面 Header 和移动展开菜单均呈现四个一致的社媒入口；链接与 REQ-SHELL-033 中记录的真实主页地址一致；图标有可访问名称，SVG 对辅助技术隐藏，外链新标签安全打开。
 - 代码路径：`src/components/Footer.astro`
 - 测试路径：`npm run build`；解析生成 HTML 的页脚链接与属性。
-- 最后变更编号：CHG-20261216-002-footer-social-links
+- 最后变更编号：CHG-20261216-003-header-social-navigation
 - 待确认事项：无；两个新增链接均由用户明确提供。
 

@@ -5,6 +5,7 @@ paths:
   - src/pages/index.astro
   - src/layouts/Layout.astro
   - src/components/Header.astro
+  - src/components/SocialLinks.astro
   - src/components/Footer.astro
   - src/components/FloatingContact.astro
   - src/components/RFQQuoteModal.astro
@@ -36,6 +37,7 @@ requirement_docs:
 ## 代码入口
 - `src/layouts/Layout.astro`
 - `src/components/Header.astro`
+- `src/components/SocialLinks.astro` (shared four-platform social links in header and footer)
 - `src/components/Footer.astro`
 - `src/components/FloatingContact.astro`
 - `src/components/RFQQuoteModal.astro`
@@ -46,7 +48,7 @@ requirement_docs:
 - `Layout` 注入站点级 JSON-LD、canonical、robots，并提供 head 插槽
 - 首页生成响应式面料背景，通过 head 插槽输出匹配的预加载，传给无客户端脚本的 `HomeHero` 展示主题介绍与目录/RFQ 入口
 - 首页六张推荐产品图从完整主图生成保留源图比例的 WebP 响应式候选，源图宽度限制最大输出尺寸；img 的宽高与产物匹配，既有卡片 CSS 使用 `object-fit: cover` 完成显示裁切。
-- `Header` 依据 `Astro.url.pathname` 标记当前导航
+- `Header` 依据 `Astro.url.pathname` 标记当前导航；Home 单独菜单项已移除，品牌 Logo 回首页，桌面 CTA 左侧和移动展开菜单 CTA 上方共享 `SocialLinks`
 - `RFQQuoteModal` 在全站挂载，内部再用 `RfqQuoteForm`
 
 ## 数据与状态

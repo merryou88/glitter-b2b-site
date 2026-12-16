@@ -1,0 +1,116 @@
+---
+interface Props {
+  variant?: "header" | "footer";
+}
+const { variant = "footer" } = Astro.props;
+---
+
+<div class:list={["social-links", `social-links--${variant}`, { "footer__social": variant === "footer" }]} aria-label="Social media" role="group">
+  <a
+    href="https://www.facebook.com/people/Nixia-Textiles/61591112512342/"
+    class:list={["social-links__link", { "footer__social-link": variant === "footer" }]}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Facebook"
+    title="Facebook"
+  >
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+    </svg>
+  </a>
+  <a
+    href="https://www.linkedin.com/company/nixia-fabric/"
+    class:list={["social-links__link", { "footer__social-link": variant === "footer" }]}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="LinkedIn"
+    title="LinkedIn"
+  >
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.45 2H3.55A1.55 1.55 0 0 0 2 3.55v16.9C2 21.31 2.69 22 3.55 22h16.9c.86 0 1.55-.69 1.55-1.55V3.55c0-.86-.69-1.55-1.55-1.55ZM8.08 19H5.12V9.46h2.96V19ZM6.6 8.16a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44ZM19 19h-2.96v-4.64c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46V19H9.74V9.46h2.84v1.3h.04c.4-.75 1.36-1.54 2.8-1.54 3 0 3.58 1.97 3.58 4.53V19Z" />
+    </svg>
+  </a>
+  <a
+    href="https://www.instagram.com/ali20260603merry/"
+    class:list={["social-links__link", { "footer__social-link": variant === "footer" }]}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Instagram"
+    title="Instagram"
+  >
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  </a>
+  <a
+    href="https://www.youtube.com/channel/UC4QJQjpX5iBIM8AilP6Dq-Q"
+    class:list={["social-links__link", { "footer__social-link": variant === "footer" }]}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="YouTube"
+    title="YouTube"
+  >
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
+    </svg>
+  </a>
+</div>
+
+<style>
+  .social-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .social-links__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.6);
+    transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .social-links__link:hover {
+    background: var(--color-accent);
+    color: var(--color-white);
+    transform: translateY(-2px);
+  }
+
+  .social-links__link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .social-links--header {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .social-links--header .social-links__link {
+    width: 32px;
+    height: 32px;
+    color: var(--color-primary);
+    background: transparent;
+  }
+
+  .social-links--header .social-links__link:hover {
+    background: var(--color-accent);
+    color: var(--color-white);
+  }
+
+  @media (max-width: 1100px) {
+    .social-links--header .social-links__link {
+      width: 44px;
+      height: 44px;
+    }
+  }
+</style>
