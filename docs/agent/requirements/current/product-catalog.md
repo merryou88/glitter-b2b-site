@@ -619,9 +619,9 @@ status: current
 ### REQ-PRODUCT-063：统一说明特殊定制项目的 MOQ 条件
 - 状态：active
 - 当前规则：询盘入口共用 `MOQ & Availability` 说明：`In-stock products: MOQ 50m.`、`Custom development: MOQ 200m, subject to fabric base, foil effect, color and design requirements.`、`Final stock availability and color options are confirmed before quotation.` 说明只通过共享组件维护；产品自身 MOQ 仍由 `inStock` 和产品数据驱动。
-- 验收条件：联系表单与 RFQ 表单均显示同一说明；任何说明不暗示颜色/图案维度的额外起订；产品详情与目录继续按产品库存状态显示对应 MOQ。
+- 验收条件：联系表单与 RFQ 表单均显示同一说明；首页、产品目录、详情页、应用页与文章推荐卡从产品数据展示 MOQ；现货产品显示 50m 现货 / 200m 定制，按需生产产品显示 200m；任何说明不暗示颜色/图案维度的额外起订。
 - 影响模块：`product-catalog`、`inquiry-forms`
-- 代码路径：`src/components/MoqAvailability.astro`、`src/components/ContactForm.astro`、`src/components/RfqQuoteForm.astro`、`src/data/allProducts.js`、`src/pages/factory.astro`
+- 代码路径：`src/components/MoqAvailability.astro`、`src/components/ContactForm.astro`、`src/components/RfqQuoteForm.astro`、`src/data/allProducts.js`、`src/data/products.json`、`src/pages/index.astro`、`src/pages/products.astro`、`src/pages/factory.astro`
 - 测试路径：`npm run build`、`npm run validate:products`；核对 18 个产品与生成的 SEO/结构化数据。
 - 最后变更编号：CHG-20261213-001-sitewide-moq-availability
 - 待确认事项：无

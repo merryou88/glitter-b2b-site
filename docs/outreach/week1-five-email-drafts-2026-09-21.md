@@ -47,7 +47,7 @@ Nixia Fabric supplies an iridescent laser foil fabric on a 4-way stretch base fo
 Iridescent Laser Foil 4-Way Stretch Fabric
 https://nixiafabric.com/products/plain-iridescent-laser-spandex-4-way-stretch/?utm_source=outbound_email&utm_medium=email&utm_campaign=us_buyer_outreach&utm_content=plain_iridescent_stretch_stage_dance
 
-The fabric is 150 cm / 59 in wide, 180 GSM and available from a 100 m / 109 yd MOQ. A physical sample can be reviewed for stretch, surface effect and sewing behavior before a larger order.
+The fabric is 150 cm / 59 in wide and 180 GSM. The MOQ is 50m for in-stock fabric and 200m for custom development. A physical sample can be reviewed for stretch, surface effect and sewing behavior before a larger order.
 
 Would this be relevant for a future dance, cheer or team-performance development project?
 
@@ -127,7 +127,7 @@ Nixia Fabric supplies a rainbow dot laser foil knit fabric for stage costumes an
 Rainbow Dot Laser Foil Knit Fabric
 https://nixiafabric.com/products/rainbow-dot-laser-foil-knit-fabric/?utm_source=outbound_email&utm_medium=email&utm_campaign=us_buyer_outreach&utm_content=rainbow_dot_laser_knit
 
-The confirmed specification is 150 cm / 59 in wide, 90 GSM, 28 colors and a 200 m / 219 yd MOQ. A sample can be reviewed for the foil effect, color direction and garment handling before a bulk project.
+The confirmed specification is 150 cm / 59 in wide, 90 GSM and 28 color options. The MOQ is 50m for in-stock fabric and 200m for custom development. A sample can be reviewed for the foil effect, color direction and garment handling before a bulk project.
 
 Would your product or development team be open to reviewing a sample for a future costume style?
 
@@ -167,7 +167,7 @@ Nixia Fabric supplies a shiny foil 4-way stretch knit fabric for stage costumes,
 Shiny Foil 4-Way Stretch Knit Fabric
 https://nixiafabric.com/products/shiny-foil-4-way-stretch-knit-fabric/?utm_source=outbound_email&utm_medium=email&utm_campaign=us_buyer_outreach&utm_content=shiny_foil_4way_knit
 
-The fabric is 145 cm / 57 in wide, 150 GSM, available in 30 colors, with a 100 m / 109 yd MOQ. We can provide a sample so your team can check stretch, foil appearance and sewing performance before considering a larger development.
+The fabric is 145 cm / 57 in wide, 150 GSM and available in 30 color options. The MOQ is 50m for in-stock fabric and 200m for custom development. We can provide a sample so your team can check stretch, foil appearance and sewing performance before considering a larger development.
 
 Would this be relevant for a future recital, competition or performance costume project?
 
@@ -207,7 +207,7 @@ Nixia Fabric supplies a rainbow dot laser foil knit fabric that may fit performa
 Rainbow Dot Laser Foil Knit Fabric
 https://nixiafabric.com/products/rainbow-dot-laser-foil-knit-fabric/?utm_source=outbound_email&utm_medium=email&utm_campaign=us_buyer_outreach&utm_content=rainbow_dot_laser_knit
 
-The fabric is 150 cm / 59 in wide, 90 GSM, available in 28 colors, with a 200 m / 219 yd MOQ. We can provide a physical sample for checking color, foil effect, stretch and handling before a project is considered.
+The fabric is 150 cm / 59 in wide, 90 GSM and available in 28 color options. The MOQ is 50m for in-stock fabric and 200m for custom development. We can provide a physical sample for checking color, foil effect, stretch and handling before a project is considered.
 
 Would your design or sales team be open to reviewing this as an additional fabric option?
 

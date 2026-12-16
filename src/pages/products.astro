@@ -60,7 +60,7 @@ const firstImage = firstImageSource
 const findRowValue = (rows, labels) =>
   rows?.find((row) => labels.includes(row.label))?.value;
 
-const productMoqDisplay = (product) => product.inStock ? "50m" : "200m";
+const productMoqDisplay = (product) => product.specs?.moq || "To be confirmed";
 
 const effectOptions = [
   { value: "all", label: "All Fabrics" },

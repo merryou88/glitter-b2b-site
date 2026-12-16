@@ -362,7 +362,7 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixia-fabri
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
                 <div class="fabric-card__meta">
-                  <span>{`MOQ ${productMap.get(item.slug)?.inStock ? "50m" : "200m"}`}</span>
+                  <span>{`MOQ ${product?.specs.moq || "To be confirmed"}`}</span>
                   <span>View Details</span>
                 </div>
                 {index < 3 && (

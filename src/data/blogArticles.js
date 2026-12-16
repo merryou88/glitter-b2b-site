@@ -478,7 +478,7 @@ const allBlogArticles = [
         heading: "5. Keep cutting yield and minimum order quantity separate",
         body: "The marker estimates the fabric needed for the planned garments. The minimum order quantity (MOQ) is a supplier's order threshold for a product or supply route. A costume program can calculate to less fabric than the listed MOQ; the buyer must then ask whether stock can be supplied at a lower quantity, whether another stock option fits, or whether a custom order is required. Do not treat the MOQ as the amount each garment consumes.",
         bullets: [
-          "Request the MOQ for the selected color and stock or custom route.",
+          "Request the applicable product MOQ and confirm whether the in-stock or custom-development route applies.",
           "Confirm the applicable MOQ and whether the in-stock or custom-development route fits the project.",
           "Compare the marker total with the confirmed supply terms before approving a purchase order.",
         ],
@@ -1769,7 +1769,7 @@ const allBlogArticles = [
       {
         heading: "3. Review specifications before quotation",
         body:
-          "Key confirmed details include 59\" width, 180 GSM weight and 200m MOQ. If the project needs custom color development, confirm timing and minimums before sampling.",
+          "Key confirmed details include 59\" width, 180 GSM weight and a 200m made-to-order MOQ. Custom development is subject to the fabric base, foil effect, color and design requirements; confirm timing and project details before sampling.",
       },
       {
         heading: "4. Use samples for final approval",
@@ -3052,7 +3052,7 @@ const allBlogArticles = [
         table: {
           headers: ["Commercial point", "Question to ask", "Why it matters"],
           rows: [
-            ["MOQ", "Is the MOQ for stock, custom color or custom development?", "Changes trial-order risk and total cash commitment."],
+            ["MOQ", "What MOQ applies to in-stock products, and what MOQ applies to custom development?", "Changes trial-order risk and total cash commitment."],
             ["Sample", "Is the sample from stock or a new development?", "A development sample may not represent a repeatable stock route."],
             ["Lead time", "What is the timing for sample and bulk separately?", "Avoids confusing sample preparation with production scheduling."],
             ["Customization", "What can be changed and what quantity is required?", "Clarifies whether the target can be achieved without overpromising."],

@@ -42,12 +42,12 @@ Pinterest 比 Instagram 和 YouTube 更适合当前素材与本次目标：
 | SKU | 产品 slug | 主图 | 细节图 | 应用图 | 视频 | 当前适合内容 |
 |---|---|---:|---:|---:|---:|---|
 | P0001 | `plain-iridescent-laser-spandex-4-way-stretch` | 4 | 4 | 2 | 0 | 表面近景、4-way stretch 规格、舞台与舞蹈服应用 |
-| P0002 | `full-print-hot-stamping-spandex-milk-silk` | 7 | 6 | 3 | 0 | 全印花效果、图案选择、22 个现货颜色、每款图案 MOQ |
+| P0002 | `full-print-hot-stamping-spandex-milk-silk` | 7 | 6 | 3 | 0 | 全印花效果、图案选择、22 个现货颜色、现货/定制 MOQ |
 | H2013060105 | `shiny-foil-4-way-stretch-knit-fabric` | 5 | 14 | 1 | 0 | 亮面 foil、145 cm / 57 in、4-way stretch、performance/party wear |
 | H2013060106 | `dense-dot-foil-suede-look-fabric` | 5 | 12 | 1 | 0 | suede-look 近景、轻微弹力、舞台道具与背景布选择 |
 | P0003 | `iridescent-laser-hot-stamping-stretch-ice-silk` | 5 | 6 | 1 | 1 | 光线变化视频、iridescent 效果、样品确认 |
 | P0005 | `iridescent-gradient-laser-ice-silk` | 5 | 2 | 2 | 1 | 渐变方向、光线变化视频、舞蹈服与 costume 应用 |
-| H2013090104 | `rainbow-dot-laser-foil-knit-fabric` | 5 | 23 | 0 | 0 | 圆点 foil 近景、90 GSM、28 色、200 m / 219 yd MOQ |
+| H2013090104 | `rainbow-dot-laser-foil-knit-fabric` | 5 | 23 | 0 | 0 | 圆点 foil 近景、90 GSM、28 色、50m 现货 / 200m 定制 MOQ |
 | H2013120102 | `blue-purple-gradient-laser-foil-spandex-fabric` | 5 | 9 | 1 | 0 | 蓝紫渐变、4-way stretch、单一标准色、应用选择 |
 
 补充公共素材：
@@ -78,13 +78,13 @@ Pinterest 比 Instagram 和 YouTube 更适合当前素材与本次目标：
 
 | ID | 日期 | 产品 | 主题与采购问题 | LinkedIn 形式 | Pinterest 形式 | 核心事实 | CTA |
 |---|---|---|---|---|---|---|---|
-| `w1_p1_effect` | 2026-09-21 | P0001 | Iridescent 表面在采购时除了“亮”还要看什么？ | 4 图轮播：整体、近景、纹理、应用 | 2:3 近景 Pin | 4-way stretch；150 cm / 59 in；180 GSM；MOQ 100 m / 109 yd | View product specifications |
-| `w1_p2_specs` | 2026-09-24 | P0002 | Full-print foil 的 MOQ 为什么按 design 计算？ | 规格拆解轮播 | 图案近景 Pin | 4-way stretch；160 g/m²；22 stock colors；MOQ 100 m / 109 yd per design | Check pattern and MOQ details |
-| `w2_p3_sample` | 2026-09-28 | P0003 | 光线变化明显的面料，为什么批量前要看实物样？ | 10-25 秒产品视频，可加样品确认静帧 | 视频封面或近景 Pin | 150 cm / 59 in；160 g/m²；1 standard color；MOQ 100 m / 109 yd per color | Review the fabric and sample option |
-| `w2_p4_application` | 2026-10-01 | H2013060105 | Performance wear 选 foil knit 时，弹力和克重如何一起看？ | 4 图轮播：表面、拉伸待确认、规格、应用 | 应用或表面 Pin | 4-way stretch；145 cm / 57 in；150 GSM；30 colors；MOQ 100 m / 109 yd | View performance-wear specifications |
-| `w3_p5_gradient` | 2026-10-05 | P0005 | Gradient foil 应先确认颜色，还是渐变方向？ | 产品视频加 3 点检查清单 | 渐变主图 Pin | 150 cm / 59 in；160 g/m²；19 colors；MOQ 100 m / 109 yd per colorway | Compare gradient fabric details |
-| `w3_p6_use_case` | 2026-10-08 | H2013060106 | Slight stretch 面料何时更适合 props/backdrops，而非贴身服装？ | 应用选择轮播 | suede-look 纹理 Pin | Slight stretch；150 cm / 59 in；130 GSM；16 colors；MOQ 100 m / 109 yd | See stage-prop and backdrop material |
-| `w4_p7_moq` | 2026-10-12 | H2013090104 | 询价前先确认：这款 rainbow dot knit 的 MOQ 是多少？ | FAQ 单图或 3 图轮播 | 圆点 foil 近景 Pin | Slight stretch；90 GSM；28 colors；MOQ 200 m / 219 yd | Check MOQ and color options |
+| `w1_p1_effect` | 2026-09-21 | P0001 | Iridescent 表面在采购时除了“亮”还要看什么？ | 4 图轮播：整体、近景、纹理、应用 | 2:3 近景 Pin | 4-way stretch；150 cm / 59 in；180 GSM；MOQ 50m 现货 / 200m 定制 | View product specifications |
+| `w1_p2_specs` | 2026-09-24 | P0002 | Full-print foil 的现货和定制 MOQ 有什么区别？ | 规格拆解轮播 | 图案近景 Pin | 4-way stretch；160 g/m²；22 stock colors；MOQ 50m 现货 / 200m 定制 | Check pattern and MOQ details |
+| `w2_p3_sample` | 2026-09-28 | P0003 | 光线变化明显的面料，为什么批量前要看实物样？ | 10-25 秒产品视频，可加样品确认静帧 | 视频封面或近景 Pin | 150 cm / 59 in；160 g/m²；1 standard color；MOQ 50m 现货 / 200m 定制 | Review the fabric and sample option |
+| `w2_p4_application` | 2026-10-01 | H2013060105 | Performance wear 选 foil knit 时，弹力和克重如何一起看？ | 4 图轮播：表面、拉伸待确认、规格、应用 | 应用或表面 Pin | 4-way stretch；145 cm / 57 in；150 GSM；30 colors；MOQ 50m 现货 / 200m 定制 | View performance-wear specifications |
+| `w3_p5_gradient` | 2026-10-05 | P0005 | Gradient foil 应先确认颜色，还是渐变方向？ | 产品视频加 3 点检查清单 | 渐变主图 Pin | 150 cm / 59 in；160 g/m²；19 colors；MOQ 50m 现货 / 200m 定制 | Compare gradient fabric details |
+| `w3_p6_use_case` | 2026-10-08 | H2013060106 | Slight stretch 面料何时更适合 props/backdrops，而非贴身服装？ | 应用选择轮播 | suede-look 纹理 Pin | Slight stretch；150 cm / 59 in；130 GSM；16 colors；MOQ 50m 现货 / 200m 定制 | See stage-prop and backdrop material |
+| `w4_p7_moq` | 2026-10-12 | H2013090104 | 询价前先确认：这款 rainbow dot knit 的现货与定制 MOQ 是多少？ | FAQ 单图或 3 图轮播 | 圆点 foil 近景 Pin | Slight stretch；90 GSM；28 colors；MOQ 50m 现货 / 200m 定制 | Check MOQ and color options |
 | `w4_p8_selection` | 2026-10-15 | H2013120102 | 蓝紫渐变 4-way stretch 更适合哪些 performance 应用？ | 应用选择轮播 | 蓝紫渐变 Pin | 4-way stretch；150 cm / 59 in；180 GSM；1 standard color；availability to be confirmed | Review the product before sampling |
 
 ### 2026-10-16 至 2026-10-19：月末复盘
@@ -144,7 +144,7 @@ For this style, the confirmed specifications are:
 • 4-way stretch
 • 150 cm / 59 in width
 • 180 GSM
-• MOQ: 100 m / 109 yd
+• MOQ: 50m for in-stock fabric / 200m for custom development
 
 Before confirming bulk production, we would recommend checking a physical sample under the lighting used for the final costume. Stretch recovery, color shift and sewing performance should also be reviewed with the buyer's own process.
 

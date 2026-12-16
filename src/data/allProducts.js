@@ -2479,7 +2479,7 @@ export const allProducts = [
       {
         question: "What is the MOQ for this fabric?",
         answer:
-          "The MOQ is 50m Stock / 200m Custom. Custom gradient color schemes have a 200m MOQ.",
+          "The MOQ is 50m for in-stock products and 200m for custom development. Custom gradient projects are reviewed according to the fabric base, foil effect, color and design requirements.",
       },
       {
         question: "Can I get a sample before placing a bulk order?",
