@@ -1,5 +1,127 @@
 const allBlogArticles = [
   {
+    title: "Recycled Polyester Foil Fabric: A Buyer's Evidence Checklist",
+    slug: "recycled-polyester-foil-fabric-sourcing-checklist",
+    date: "2026-12-16",
+    readTime: "8 min read",
+    tags: ["Recycled Polyester", "Foil Fabric Sourcing", "Traceability"],
+    category: "Sourcing Guide",
+    image: "/images/products/H2013090104/main/rainbow-dot-laser-foil-knit-fabric-main-1.webp",
+    imageWebp: "/images/products/H2013090104/main/rainbow-dot-laser-foil-knit-fabric-main-1.webp",
+    imageAlt: "Rainbow dot foil polyester knit shown as a construction reference, not a certified recycled fabric",
+    excerpt: "Verify the claimed recycled content, calculation basis and order documents before sourcing polyester foil fabric for dancewear or stage costumes.",
+    metaTitle: "Recycled Polyester Foil Fabric Guide | Nixia Fabric",
+    metaDesc: "Source recycled polyester foil fabric with a clear evidence checklist. Check fiber content, certification scope and order records before bulk approval.",
+    focusProducts: ["rainbow-dot-laser-foil-knit-fabric", "full-print-hot-stamping-spandex-milk-silk"],
+    quoteAngle: "Send the garment brief, target recycled content, required evidence, quantity and timing. Ask about availability and documentation before selecting a certified recycled route.",
+    intro: "To source recycled polyester foil fabric, first define exactly what must be recycled, then verify the material claim and the records for the finished fabric you will buy. A polyester percentage describes fiber composition; it does not establish recycled origin. Approve the evidence and the garment sample as separate decisions before placing a bulk order.",
+    takeaways: [
+      "Separate polyester fiber content from the proportion with documented recycled origin.",
+      "State whether the claim refers to the polyester portion, the textile base or the finished coated fabric.",
+      "Match the supplier's evidence to the selected material, processing route and purchase order.",
+      "Treat listed Nixia products as construction references unless recycled content and certification are separately confirmed.",
+    ],
+    buyerSummary: {
+      heading: "What should a buyer verify first?",
+      items: [
+        { label: "Material", value: "Fiber blend plus the claimed recycled portion" },
+        { label: "Basis", value: "The component or mass used to calculate the claim" },
+        { label: "Evidence", value: "Relevant certification scope and order traceability records" },
+        { label: "Approval", value: "Document review plus a finished-fabric garment sample" },
+      ],
+    },
+    sections: [
+      {
+        heading: "1. Write a precise recycled-content requirement",
+        body: "Replace a broad request for sustainable foil fabric with a measurable brief. Name the garment, desired fiber blend, target recycled content, foil effect, quantity and evidence your customer requires. Ask the supplier to identify the claimed material and its origin, including any pre-consumer or post-consumer distinction needed by your program. Record unresolved fields as unconfirmed rather than filling them from a photograph or a product name.\n\nFor a stretch fabric, keep the polyester and spandex portions separate. A request that all polyester be recycled does not mean every component of the finished material must be recycled. Similarly, a request for recycled polyester does not specify the origin or composition of the foil finish. Have the supplier identify which part of the proposed construction each statement covers.",
+        table: {
+          headers: ["RFQ field", "What to specify", "Question to resolve"],
+          rows: [
+            ["Fiber blend", "Polyester, spandex and any other fibers", "Which percentages describe the textile base?"],
+            ["Recycled content", "Target percentage and claimed material", "Is the percentage of polyester alone or of a larger component?"],
+            ["Surface finish", "Foil effect and intended finishing route", "Does the evidence follow the material through finishing?"],
+            ["Documentation", "Customer-required scheme and order records", "Who verifies the evidence, and when will it be available?"],
+            ["Garment use", "Dancewear, stage panel, lining and expected movement", "What sample approval is required independently of the material claim?"],
+          ],
+        },
+      },
+      {
+        heading: "2. Keep the percentage and its calculation basis together",
+        body: "Always ask what the denominator is. A percentage of the polyester portion is different from a percentage of the whole textile base. A finished fabric may also include a surface treatment that the fiber composition field does not describe. Do not silently convert one basis into another in a purchase specification or customer statement.\n\nHypothetical example: a textile base contains 95% polyester and 5% spandex by fiber mass, and 60% of that polyester portion has documented recycled origin. On that stated fiber-mass basis, recycled polyester accounts for 0.95 × 0.60 = 0.57, or 57% of the base's fiber mass. It is not 60% of the whole base. This example excludes any foil or other non-fiber material and does not calculate a finished-fabric or garment claim.\n\nKeep the calculation, underlying composition and supporting records together. Ask the certification body or customer program to confirm the permitted calculation and wording for the actual product before using a percentage publicly. The example explains arithmetic only; it is not a composition statement about a Nixia product or a certification labeling rule.",
+      },
+      {
+        heading: "3. Understand what RCS and GRS are intended to address",
+        body: "SGS's Textile Exchange Standards Certification overview describes the Recycled Claim Standard (RCS) as covering recycled input verification and chain-of-custody tracking. In the same overview, the Global Recycled Standard (GRS) includes additional chemical, environmental and social requirements. These are different scopes, so a supplier's reference to one should not be treated as evidence of the other.\n\nUse that distinction to ask better questions, not to approve an order from an acronym. Confirm the applicable standard version, the buyer's required claim and the relevant certification body's current rules. The linked SGS leaflet is dated 2023; it is a background source, not a substitute for current certification, transition or labeling instructions for your order.\n\nFor procurement, request both the evidence that identifies what the supplier is certified to supply and the records connecting the proposed fabric to the order. Also keep your end-use tests separate: a recycled-content statement does not tell the sewing team whether the selected finish meets the garment's movement, appearance or care requirements.",
+        links: [
+          { href: "https://www.sgs.com/-/media/sgscorp/documents/corporate/flyers-and-leaflets/leaflet-textile-exchange-standards-certification-3.cdn.en.pdf", label: "Source: SGS Textile Exchange Standards Certification overview (PDF)", description: "The 2023 leaflet compares RCS and GRS scope. Consult the certification body for the rules applicable to your purchase." },
+        ],
+      },
+      {
+        heading: "4. Review the document trail for the finished foil fabric",
+        body: "Ask for the supplier's scope certificate and relevant product or process details, then have the issuer or its official verification service confirm authenticity and applicability. Match the legal entity, facility, material description, certification reference and validity information to the proposed supply route. A certificate from a different company or an upstream material source should trigger a follow-up question.\n\nAsk how the textile moves from the documented input through knitting or weaving, dyeing, foil finishing and sale. Identify any outsourced operations. The key purchasing question is whether the evidence supports the finished fabric being offered, including the relevant processing chain, rather than a different uncoated base. Have the certification body resolve gaps instead of assuming every operation is included.\n\nFor the shipment, agree which transaction certificate or equivalent order-level records the applicable program requires, who will obtain them and when you can review them. Cross-check the material description, parties, quantities and invoice or shipment references that the documents provide. A sample document can help plan the process; it should not be filed as proof for a later bulk shipment.",
+        table: {
+          headers: ["Evidence to request", "Buyer's review question", "Action if unclear"],
+          rows: [
+            ["Scope certificate and product details", "Do the named entity, material and processes match the proposed route?", "Ask the issuer to confirm scope and validity."],
+            ["Material specification and content declaration", "Is the recycled percentage stated on the agreed basis?", "Request a clarified specification before comparing quotes."],
+            ["Processing and subcontractor information", "How is the claimed material followed through foil finishing?", "Resolve the missing operation with the supplier and certification body."],
+            ["Transaction certificate or required order records", "Can the supplied material be linked to this purchase and shipment?", "Agree the required records and delivery timing in the order."],
+            ["Approved sample and test record", "Does this exact finished construction meet the garment brief?", "Keep technical approval open until the relevant sample checks pass."],
+          ],
+        },
+        callout: "This is a buyer's review checklist, not a certification audit or a complete statement of scheme rules. Resolve document requirements with the relevant certification body before claiming compliance.",
+      },
+      {
+        heading: "5. Use current product specifications as construction references",
+        body: "Nixia's Rainbow Dot Laser Foil Knit listing gives a 100% polyester base, 90 GSM, a listed width of 59 inches and slight stretch. The Full-Print Metallic Foil listing gives 95% polyester and 5% spandex, 160 GSM, a listed width of 59 inches and four-way stretch. These are two different construction references for a sourcing brief, based on the linked product pages reviewed on December 16, 2026.\n\nNeither fiber description establishes recycled content. This guide does not present these listings as recycled-certified products, and it does not confirm availability of a recycled version. If recycled content is mandatory, first ask whether a matching construction can be offered with the required evidence. Do not assume a custom color or finish option includes a certified recycled base.\n\nUse the references to communicate the desired weight, stretch and visual effect. Confirm the exact offered specification and request its own sample: a different base or finishing route should receive a separate approval record.",
+        links: [
+          { href: "/products/rainbow-dot-laser-foil-knit-fabric/", label: "Source: Rainbow Dot Laser Foil Knit specifications", description: "A polyester knit construction reference; no recycled claim is made here." },
+          { href: "/products/full-print-hot-stamping-spandex-milk-silk/", label: "Source: Full-Print Metallic Foil specifications", description: "A polyester/spandex construction reference; recycled availability requires separate confirmation." },
+        ],
+      },
+      {
+        heading: "6. Approve the sample independently of the sustainability claim",
+        body: "Keep two approval records: one for the material evidence and one for the garment sample. For the technical review, assess the exact finished foil fabric with the planned pattern, lining, seam and working stretch. Record the color and finish under the intended lighting, and request the use-and-care tests your customer requires.\n\nDo not release the order only because the documents look complete, or describe the material as certified only because the sewn sample performs well. Both decisions must refer to the same offered construction. If the supplier changes the base, finishing location or material description, review what needs to be reconfirmed before production.",
+        links: [
+          { href: "/blog/how-to-test-foil-fabric-after-sewing-stretching/", label: "Plan the separate sewing and stretch review" },
+        ],
+      },
+      {
+        heading: "7. Put evidence delivery into the purchase agreement",
+        body: "A useful RFQ can say: We are sourcing foil fabric for a stage costume collection. Please confirm whether you can offer the specified base construction with our target recycled content. State the fiber blend, the recycled percentage and calculation basis, the relevant certification scope, and the order documents available for the finished foil fabric. Quote sample quantity, MOQ, lead time and documentation timing separately. We will review the evidence and a sewn garment sample before bulk approval.\n\nAttach your customer's required scheme and claim wording if already defined. Agree who reviews the documents, how discrepancies are corrected and which records are required at each approval stage. If the requested evidence cannot be supplied, record the offer as not meeting that requirement; do not replace the missing evidence with a general eco-friendly description.",
+        links: [
+          { href: "/blog/what-to-include-in-a-custom-fabric-rfq/", label: "Build the complete fabric RFQ" },
+        ],
+      },
+      {
+        heading: "8. Conclude with a claim you can support",
+        body: "The practical buying decision is to select a fabric whose stated recycled content is supported on the agreed basis, whose documents match the order, and whose finished sample meets the garment brief. Keep any public statement within that verified scope.\n\nA recycled-content record alone is not a calculation of the finished fabric's carbon footprint, proof of recyclability or a biodegradability assessment. Request separate evidence if those are project requirements. Clear limits make the sourcing decision easier to explain to purchasing, production and the customer without extending a narrow material claim into a broader environmental promise.",
+      },
+    ],
+    decisionChecklist: [
+      "Define the fiber blend, recycled material, target percentage and calculation basis.",
+      "Confirm the required scheme and current rules with the customer and certification body.",
+      "Match the supplier, material and finishing route to the supporting evidence.",
+      "Agree order-document responsibility and timing before placing the purchase order.",
+      "Approve the exact finished sample separately from the documentation review.",
+      "Keep customer-facing claims within the verified scope.",
+    ],
+    ctaHeading: "Prepare a documented foil fabric sourcing brief",
+    ctaText: "Share your garment use, reference construction, target recycled content and evidence requirements. We can discuss the listed foil fabrics; any recycled or certified option needs separate availability and documentation confirmation.",
+    faqs: [
+      { question: "Does 100% polyester mean 100% recycled polyester?", answer: "No. Polyester identifies the fiber type. Recycled origin needs separate supporting evidence, with a clear percentage and calculation basis for the material being purchased." },
+      { question: "What is the difference between RCS and GRS?", answer: "SGS's Textile Exchange certification overview describes RCS as covering recycled input verification and chain-of-custody tracking; GRS also includes chemical, environmental and social requirements. Confirm the applicable version and current claim rules with the certification body." },
+      { question: "What documents should I request for recycled polyester foil fabric?", answer: "Request the precise material specification, recycled-content declaration and calculation basis, relevant scope certificate, information covering the finishing route, and the transaction certificate or other order records required by your program. Confirm applicability with the issuer." },
+      { question: "Are the Nixia products linked in this guide certified recycled fabrics?", answer: "This guide does not establish recycled content or certification for those products. They are construction references based on the listed specifications. A recycled or certified offer requires separate confirmation and supporting documents." },
+      { question: "Does recycled content prove foil fabric is recyclable?", answer: "No. A statement about material origin does not establish that the finished fabric can be collected and recycled through an available process. Assess the complete construction and the intended recovery route separately." },
+    ],
+    relatedGuideSlugs: ["what-to-include-in-a-custom-fabric-rfq", "how-to-test-foil-fabric-after-sewing-stretching", "custom-foil-fabric-development-stock-vs-custom"],
+    productNotes: {
+      "rainbow-dot-laser-foil-knit-fabric": "Construction reference only: 100% polyester, 90 GSM, 59 in listed width and slight stretch. This is not a recycled-content or certification claim.",
+      "full-print-hot-stamping-spandex-milk-silk": "Construction reference only: 95% polyester / 5% spandex, 160 GSM, 59 in listed width and four-way stretch. Any recycled option requires separate confirmation.",
+    },
+  },
+  {
     title: "How to Test Foil Fabric After Sewing and Stretching",
     slug: "how-to-test-foil-fabric-after-sewing-stretching",
     date: "2026-12-14",

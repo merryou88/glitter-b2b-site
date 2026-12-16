@@ -3,6 +3,16 @@ module: blog-knowledge
 status: current
 ---
 
+### REQ-BLOG-025：再生聚酯烫金面料采购证据指南
+- 状态：active
+- 当前规则：公开博客包含 `Recycled Polyester Foil Fabric: A Buyer's Evidence Checklist`，单独服务再生聚酯烫金面料采购证据核对意图，区分纤维组成、再生比例分母、认证范围、加工链与订单文件。RCS/GRS 基础区别须附可核查来源及其年份；实际版本、声明和文件要求由认证机构确认，不引用未核实的新规或统一阈值。
+- 验收条件：生成 `/blog/recycled-polyester-foil-fabric-sourcing-checklist/`，发布日期 2026-12-16；包含速答、明确标为假设且仅限底布纤维质量的 95% × 60% = 57% 示例、两张采购表、RFQ、结论和五项 FAQ；只推荐两款真实产品作为结构对照，不暗示其再生成分、认证或再生版本可供货；关联舞台服应用页，并从博客 Testing & Compliance 分组和舞台服应用页导入；元数据、Article/FAQ、sitemap 与内链有效。
+- 影响模块：`blog-knowledge`、`content-data`、`product-catalog`
+- 代码路径：`src/data/blogArticles.js`、`src/pages/blog/index.astro`、`src/pages/blog/[slug].astro`、`src/pages/applications/[slug].astro`
+- 测试路径：`npm run build`；检查生成 HTML、真实产品规格、证据链接、部署状态和正式域名
+- 最后变更编号：CHG-20261216-001-recycled-polyester-foil-sourcing
+- 待确认事项：具体采购项目的再生供货能力、认证范围和文件由供应方及认证机构另行确认；本文不构成产品认证声明。
+
 ### REQ-BLOG-001：博客文章由静态数据生成
 - 状态：active
 - 当前规则：博客列表页和文章页都由 `src/data/blogArticles.js` 生成；公开文章集合排除 glitter-focused 文章，列表数量与公开数据集合一致。
