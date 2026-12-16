@@ -93,15 +93,15 @@ status: current
 - 最后变更编号：CHG-20260918-005-factory-map-loading
 - 待确认事项：中国大陆网络可能无法访问 Google Maps，此限制不由页面代码控制
 
-### REQ-COMPANY-010：Factory 页面展示品牌化工厂实拍视频
+### REQ-COMPANY-010：Factory 页面嵌入 YouTube 工厂视频
 - 状态：active
-- 当前规则：`/factory/` 嵌入品牌化工厂实拍视频，视频校正画面方向并使用 Nixia Fabric 片头、固定品牌水印、网站地址和片尾；页面播放器不自动播放，使用 poster、`preload="metadata"` 和 `playsinline`，兼顾移动端性能与内联播放。
-- 验收条件：Factory 页面可播放 `/images/factory/nixia-factory-branded.mp4`；成片为网页兼容的 H.264/AAC MP4，画面方向正确，片头、主画面水印和片尾可见；播放器保持 16:9 且移动端不发生布局位移；页面仍提供联系入口以安排项目相关的视频验厂。
+- 当前规则：`/factory/` 使用 YouTube 隐私增强域名 `https://www.youtube-nocookie.com/embed/O6iGHwBm80g?playsinline=1` 嵌入用户指定的工厂视频，不再引用站内 MP4 或本地 poster。播放器原生懒加载，不自动播放，保留内联播放、全屏与画中画权限；显式发送来源域 referrer 以满足嵌入播放器要求。视频下方始终提供 “Watch on YouTube” 外链，并保留安排视频验厂的联系入口。移除旧视频的固定时长，避免与新视频不符。
+- 验收条件：生成页面包含指定视频 ID 的 iframe、可访问标题、`loading="lazy"`、`referrerpolicy="strict-origin-when-cross-origin"` 与 YouTube 外链，不再引用旧 MP4/poster；播放器保持 16:9，桌面和移动端宽度自适应；无自动播放参数。
 - 影响模块：`company-pages`、`content-data`
-- 代码路径：`src/pages/factory.astro`、`public/images/factory/nixia-factory-branded.mp4`、`public/images/factory/nixia-factory-poster.jpg`
-- 测试路径：`npm run build`；检查视频编码、时长、画面方向和 Factory 页面生成 HTML
-- 最后变更编号：CHG-20260919-001-factory-branded-video
-- 待确认事项：无
+- 代码路径：`src/pages/factory.astro`
+- 测试路径：`npm run build`；检查 Factory 页面生成 HTML；部署后通过可访问 YouTube 的网络复核实际播放、全屏和移动端布局
+- 最后变更编号：CHG-20261216-001-factory-youtube-video
+- 待确认事项：视频所有者需允许外部嵌入；实际播放受 YouTube 可用性和访客网络影响。本地原视频保留备份，页面不再使用。
 
 ### REQ-COMPANY-011：Factory 页面说明标准化质量控制与订单执行边界
 - 状态：active

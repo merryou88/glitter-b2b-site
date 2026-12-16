@@ -55,10 +55,10 @@ status: current
 
 ### REQ-DATA-006：工厂原始视频不得随站点公开部署
 - 状态：active
-- 当前规则：Factory 页面使用的原始视频归档在 `products-data/original-videos/`，不得保留在 `public/`；线上只部署经过方向校正、品牌片头、固定水印、网站地址和片尾处理的展示版本。
-- 验收条件：`public/images/factory/` 只包含页面实际使用的品牌版视频和 poster；未品牌化源视频保留在非公开归档目录，并可用于后续重新编码。
+- 当前规则：工厂未品牌化原始视频归档在 `products-data/original-videos/`，不得保留在 `public/`。Factory 页面当前使用 YouTube 视频 `O6iGHwBm80g`（见 REQ-COMPANY-010），不再引用本地 MP4/poster；既有品牌化 MP4 和 poster 暂保留供回退使用，仍属于公开静态资源。
+- 验收条件：未品牌化源视频保留在非公开归档目录；Factory 页面无旧 MP4/poster 引用，既有品牌版备份文件不在本次切换中删除。
 - 影响模块：`content-data`、`company-pages`
 - 代码路径：`products-data/original-videos/images/factory/factory.mp4`、`public/images/factory/nixia-factory-branded.mp4`、`public/images/factory/nixia-factory-poster.jpg`
 - 测试路径：检查 `public/images/factory/` 文件清单；运行 `npm run build`
-- 最后变更编号：CHG-20260919-001-factory-branded-video
+- 最后变更编号：CHG-20261216-001-factory-youtube-video
 - 待确认事项：无

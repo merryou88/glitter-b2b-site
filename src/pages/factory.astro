@@ -418,22 +418,19 @@ const factorySnapshot = [
           <CTAButton href="/contact/" variant="primary" size="lg">Arrange a Video Factory Tour</CTAButton>
         </div>
         <div class="factory-video__media">
-          <video
-            controls
-            playsinline
-            preload="metadata"
-            poster="/images/factory/nixia-factory-poster.jpg"
-            aria-label="Nixia Fabric Guangzhou production facility video"
-          >
-            <source src="/images/factory/nixia-factory-branded.mp4" type="video/mp4" />
-            <p>
-              Your browser cannot play this video.
-              <a href="/images/factory/nixia-factory-branded.mp4">Open the factory video</a>.
-            </p>
-          </video>
-          <div class="factory-video__meta" aria-hidden="true">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/O6iGHwBm80g?playsinline=1"
+            title="Nixia Fabric Guangzhou production facility video"
+            width="1280"
+            height="720"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+            allowfullscreen
+          ></iframe>
+          <div class="factory-video__meta">
             <span>Guangzhou production facility</span>
-            <span>00:59</span>
+            <a href="https://youtu.be/O6iGHwBm80g" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
           </div>
         </div>
       </div>
@@ -983,12 +980,13 @@ const factorySnapshot = [
     box-shadow: var(--shadow-lg);
   }
 
-  .factory-video__media video {
+  .factory-video__media iframe {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
     background-color: var(--color-primary-dark);
-    object-fit: contain;
+    height: auto;
+    border: 0;
   }
 
   .factory-video__meta {
@@ -1001,6 +999,12 @@ const factorySnapshot = [
     border-top: 1px solid rgba(255, 255, 255, 0.12);
     font-size: var(--text-xs);
     font-weight: 600;
+  }
+
+  .factory-video__meta a {
+    color: var(--color-white);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   /* Capabilities Grid */

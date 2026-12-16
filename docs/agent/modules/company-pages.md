@@ -51,11 +51,12 @@ requirement_docs:
 - `privacy.astro` 有固定的 `lastUpdated = "August 2026"`
 - `thank-you.astro` 使用 `robots="noindex, follow"`
 - `404.astro` 使用 `robots="noindex"`
-- `factory.astro` 使用 `public/images/factory/nixia-factory-branded.mp4` 和对应 poster 展示品牌化工厂实拍视频
+- `factory.astro` 通过 `youtube-nocookie.com` iframe 懒加载 YouTube 视频 `O6iGHwBm80g`，保持 16:9、不自动播放，并提供常驻 YouTube 外链；旧 MP4/poster 保留但页面不再引用
 - `factory.astro` 负责说明通用生产、质量控制、定制订单、测试和包装流程；具体产品规格、MOQ 和交期继续由产品详情页及正式报价承载
 
 ## 外部依赖
-- 仅依赖现有静态页面和局部组件
+- 现有静态页面和局部组件
+- Factory 视频依赖 YouTube 嵌入播放器；播放需要视频允许嵌入且访客网络可访问 YouTube
 
 ## 修改约束
 - 不要在这些页面里硬塞与当前事实无关的证书、政策或统计数值

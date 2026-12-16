@@ -1,6 +1,6 @@
 ---
 change_id: CHG-20260919-001
-status: implemented
+status: superseded
 date: 2026-09-19
 requirements:
   - REQ-COMPANY-008
@@ -12,6 +12,8 @@ modules:
 ---
 
 # Factory 品牌化实拍视频
+
+> 页面播放器和视频来源已由 CHG-20261216-001-factory-youtube-video 替代；原始视频归档与既有品牌化成片保留。
 
 ## 变更前
 - Factory 页面只说明买家可以申请工厂视频，没有直接展示已经提供的实拍素材。
