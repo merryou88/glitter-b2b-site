@@ -250,3 +250,13 @@ status: current
 - 测试路径：`npm run build`；生成 HTML/JSON-LD、日期、产品规格及推荐入口核对
 - 最后变更编号：CHG-20261212-001-foil-pattern-comparison-guide
 - 待确认事项：上线后的搜索展示与引用表现需要真实数据复核。
+
+### REQ-BLOG-026：博客 MOQ 示例遵守库存与定制规则
+- 状态：active
+- 当前规则：博客提到具体产品时，现货 MOQ 为 50m，按需生产/定制 MOQ 为 200m；特殊定制根据底布、烫印效果、颜色和图案开发要求单独确认。不得使用旧 yd 起订量或未经确认的颜色/图案维度起订条件。
+- 验收条件：已发布文章数据和相关博客草稿中的 MOQ 事实与当前产品状态一致；通用单位换算示例不得伪装成产品 MOQ。
+- 影响模块：`blog-knowledge`、`content-data`
+- 代码路径：`src/data/blogArticles.js`、`docs/content/fabric-swim-cap-sourcing-guide.md`
+- 测试路径：`npm run build`；扫描博客正文、SEO 元数据和生成页中的旧 MOQ。
+- 最后变更编号：CHG-20261213-001-sitewide-moq-availability
+- 待确认事项：无

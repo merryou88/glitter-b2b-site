@@ -41,6 +41,7 @@ requirement_docs:
 
 ## 数据与状态
 - 当前公开文章数：29
+- 具体产品 MOQ 按 `allProducts.js` 的库存状态核对：现货 50m、按需生产/定制 200m；特殊定制项目需按底布、烫印效果、颜色和图案要求单独确认
 - 当前公开分类数：4
 - `buyerSummary` 只有部分文章有
 - `sectionNav` 由文章 headings 派生，不是手写目录

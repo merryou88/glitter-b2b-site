@@ -479,7 +479,7 @@ const allBlogArticles = [
         body: "The marker estimates the fabric needed for the planned garments. The minimum order quantity (MOQ) is a supplier's order threshold for a product or supply route. A costume program can calculate to less fabric than the listed MOQ; the buyer must then ask whether stock can be supplied at a lower quantity, whether another stock option fits, or whether a custom order is required. Do not treat the MOQ as the amount each garment consumes.",
         bullets: [
           "Request the MOQ for the selected color and stock or custom route.",
-          "Confirm whether MOQ applies per color, design, order or production run.",
+          "Confirm the applicable MOQ and whether the in-stock or custom-development route fits the project.",
           "Compare the marker total with the confirmed supply terms before approving a purchase order.",
         ],
         links: [
@@ -1647,7 +1647,7 @@ const allBlogArticles = [
       "Learn how to calculate fabric MOQ in yards and meters, convert common quantities and plan trial orders for wholesale fabric sourcing.",
     metaTitle: "Fabric MOQ: Yards and Meters | Nixia Fabric",
     metaDesc:
-      "Calculate fabric MOQ in yards and meters for wholesale sourcing. Includes 50m and 500 m / 547 yd planning examples.",
+      "In-stock MOQ: 50m; custom development MOQ: 200m. Special projects depend on fabric base, foil effect, color and design requirements.",
     focusProducts: [
       "full-print-hot-stamping-spandex-milk-silk",
       "iridescent-laser-hot-stamping-stretch-ice-silk",
@@ -1660,7 +1660,7 @@ const allBlogArticles = [
     takeaways: [
       "Send the best available reference: Pantone number, photo, artwork or physical swatch.",
       "Approve a physical sample because foil color changes with light and angle.",
-      "Confirm custom MOQ, sample timing and bulk approval process before production.",
+      "Confirm whether the 50m in-stock or 200m custom MOQ applies, along with sample timing and bulk approval steps.",
     ],
     buyerSummary: {
       heading: "Custom color basics",
@@ -1685,7 +1685,7 @@ const allBlogArticles = [
       {
         heading: "3. Confirm sample and MOQ details",
         body:
-          "Custom color matching may require a different MOQ from stock fabric. Ask about sample timing, approval steps, color tolerance, bulk lead time and whether the base fabric or width will also change.",
+          "In-stock products have a 50m MOQ, and custom development has a 200m MOQ. Special projects are reviewed according to the fabric base, foil effect, color and design requirements. Final stock availability and color options are confirmed before quotation. Ask about sample timing, approval steps, color tolerance, bulk lead time and whether the base fabric or width will also change.",
       },
       {
         heading: "4. Keep an approved sample for QC",
@@ -1696,7 +1696,7 @@ const allBlogArticles = [
     decisionChecklist: [
       "Send Pantone, photo, artwork or physical swatch",
       "Explain final lighting and end product",
-      "Confirm custom MOQ and sample timing",
+      "Confirm whether the 50m in-stock or 200m custom MOQ applies, along with sample timing",
       "Keep approved sample for bulk comparison",
     ],
     ctaHeading: "Need MOQ guidance in yards and meters?",

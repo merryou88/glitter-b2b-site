@@ -417,7 +417,7 @@ status: current
 
 ### REQ-PRODUCT-042：全站 MOQ 按库存状态使用米数
 - 状态：active
-- 当前规则：以现有 inStock 状态为准：有现货产品起订量为 `50m`，详情页参数、描述、FAQ 与 SEO 中统一为 `50m Stock / 200m Custom`；无现货产品统一为 `200m`。首页、列表和相关产品卡显示现货 `50m`、无现货 `200m`。博客产品引用、旧版摘要与询盘示例同步；不改变库存状态，不再自动换算为 yd。最新用户指令覆盖原始产品表的旧 MOQ，原始表不修改。
+- 当前规则：以现有 `inStock` 状态为准：有现货且支持定制的产品详情参数、描述、FAQ 与 SEO 使用 `50m Stock / 200m Custom`；无现货/按需生产产品使用 `200m`。首页、列表和相关产品卡显示现货 `50m`、无现货 `200m`。特殊定制项目根据底布、烫印效果、颜色和图案开发要求单独确认；不得增加未经确认的颜色或图案维度起订门槛。博客产品引用、旧版摘要与询盘示例同步；不改变库存状态，不再自动换算为 yd。最新用户指令覆盖原始产品表的旧 MOQ，原始表不修改。
 - 验收条件：18 款产品中 9 款现货、9 款无现货；参数、描述、B2B 表、FAQ、元数据及推荐内容无旧 MOQ 冲突；非 MOQ 的宽度、卷长和数量换算不受影响。
 - 影响模块：`product-catalog`、`content-data`
 - 代码路径：`src/data/allProducts.js`、`src/data/products.json`、`src/data/productDecisionGuides.js`、`src/data/blogArticles.js`、`src/pages/index.astro`、`src/pages/products.astro`、`src/components/ProductDetail.astro`、`src/components/ContactForm.astro`、`src/components/RfqQuoteForm.astro`
@@ -497,7 +497,7 @@ status: current
 
 ### REQ-PRODUCT-050：Full-Print 产品采购详情样板
 - 状态：active
-- 当前规则：仅 `full-print-hot-stamping-spandex-milk-silk` 使用精简采购详情；产品显示标题为 `Metallic Foil 4-Way Stretch Fabric for Swimwear`，保留原slug；主图库仅保留图1至图5，已删除的图6、图7不再配置；详情图保持原配置。首屏介绍按面料与工艺、160 GSM及59英寸规格、四面弹与光泽特点、客户应用、22种现货色与定制颜色的顺序描述；规格摘要不显示SKU。首屏展示用途、幅宽、克重、颜色、MOQ与生产交期，分别提供带产品上下文的 quote/sample RFQ 入口。该产品首屏 MOQ 卡片仅显示 `MOQ` 和 `50m Stock / 200m Custom`，不显示 `per design` 或 `Minimum`。该产品交期卡片仅展示 `LEAD TIME` 和 `7-15 days`，不显示 `production`。下方以原创 SVG 线条图标展示四面弹、烫金光泽、柔软手感、定制颜色，以及泳衣、泳帽、舞蹈服、舞台服和表演服饰紧身裤（Costume leggings）、派对吊带裙（Party slip dresses）用途；首屏介绍也补充Costume leggings和Party slip dresses作为可选用途，不表述为已有客户使用事实或运动健身性能承诺；用途图标区标题为 `Recommended Uses`；FAQ保留4条：抗氯/UV性能是否验证、烫金反复拉伸洗涤表现、定制样品确认、如何报价；未确认的性能明确无已验证测试结果，建议按实际成衣与护理流程测试样品；用户确认定制订单须客户确认样品后才开始大货；用途、MOQ、现货样品政策、通用定制范围、检测服务、库存和交期不重复为FAQ；该产品跳过通用FAQ自动补充，页面和FAQ结构化数据保持一致；用途图标按Swimwear、Swim caps、Dancewear、Stage costumes、Costume leggings、Party slip dresses排序，应用数据同步优先顺序，以已确认的泳装客户用途优先，不作为市场规模排名；护理采用用户确认的40°C机洗、低温滚筒烘干、低温熨烫、可干洗、不可漂白。合并重复规格和采购说明，保留详情图片、样品入口和FAQ。该产品成分由用户确认为95%涤纶、5%氨纶，首屏介绍、Fabric features及规格表的Composition和Base Material均展示此成分，Base Material不再显示Milk-silk；不得增加未确认的耐氯、UV等性能承诺。
+- 当前规则：仅 `full-print-hot-stamping-spandex-milk-silk` 使用精简采购详情；产品显示标题为 `Metallic Foil 4-Way Stretch Fabric for Swimwear`，保留原slug；主图库仅保留图1至图5，已删除的图6、图7不再配置；详情图保持原配置。首屏介绍按面料与工艺、160 GSM及59英寸规格、四面弹与光泽特点、客户应用、22种现货色与定制颜色的顺序描述；规格摘要不显示SKU。首屏展示用途、幅宽、克重、颜色、MOQ与生产交期，分别提供带产品上下文的 quote/sample RFQ 入口。该产品首屏 MOQ 卡片仅显示 `MOQ` 和 `50m Stock / 200m Custom`，不显示设计维度的额外起订条件或 `Minimum`。该产品交期卡片仅展示 `LEAD TIME` 和 `7-15 days`，不显示 `production`。下方以原创 SVG 线条图标展示四面弹、烫金光泽、柔软手感、定制颜色，以及泳衣、泳帽、舞蹈服、舞台服和表演服饰紧身裤（Costume leggings）、派对吊带裙（Party slip dresses）用途；首屏介绍也补充Costume leggings和Party slip dresses作为可选用途，不表述为已有客户使用事实或运动健身性能承诺；用途图标区标题为 `Recommended Uses`；FAQ保留4条：抗氯/UV性能是否验证、烫金反复拉伸洗涤表现、定制样品确认、如何报价；未确认的性能明确无已验证测试结果，建议按实际成衣与护理流程测试样品；用户确认定制订单须客户确认样品后才开始大货；用途、MOQ、现货样品政策、通用定制范围、检测服务、库存和交期不重复为FAQ；该产品跳过通用FAQ自动补充，页面和FAQ结构化数据保持一致；用途图标按Swimwear、Swim caps、Dancewear、Stage costumes、Costume leggings、Party slip dresses排序，应用数据同步优先顺序，以已确认的泳装客户用途优先，不作为市场规模排名；护理采用用户确认的40°C机洗、低温滚筒烘干、低温熨烫、可干洗、不可漂白。合并重复规格和采购说明，保留详情图片、样品入口和FAQ。该产品成分由用户确认为95%涤纶、5%氨纶，首屏介绍、Fabric features及规格表的Composition和Base Material均展示此成分，Base Material不再显示Milk-silk；不得增加未确认的耐氯、UV等性能承诺。
 - 验收条件：该产品出现三个图标分区和单一规格采购表；quote/sample 分别打开现有 RFQ 并带产品名；护理描述不再与旧版冷洗/自然晾干说明混用；移动端分区堆叠；其他产品继续原布局。
 - 影响模块：`product-catalog`
 - 代码路径：`src/components/ProductDetail.astro`、`src/components/FullPrintBuyingDetails.astro`、`src/data/allProducts.js`
@@ -615,3 +615,13 @@ status: current
 - 测试路径：`npm run build`；375/390/768/1440 视口的选样与表单交互检查
 - 最后变更编号：CHG-20261205-001-dancewear-sample-path
 - 待确认事项：后续补充三款的背面、透光/拉伸和缝制实拍素材；当前不新增性能结论。
+
+### REQ-PRODUCT-063：统一说明特殊定制项目的 MOQ 条件
+- 状态：active
+- 当前规则：询盘入口共用 `MOQ & Availability` 说明：`In-stock products: MOQ 50m.`、`Custom development: MOQ 200m, subject to fabric base, foil effect, color and design requirements.`、`Final stock availability and color options are confirmed before quotation.` 说明只通过共享组件维护；产品自身 MOQ 仍由 `inStock` 和产品数据驱动。
+- 验收条件：联系表单与 RFQ 表单均显示同一说明；任何说明不暗示颜色/图案维度的额外起订；产品详情与目录继续按产品库存状态显示对应 MOQ。
+- 影响模块：`product-catalog`、`inquiry-forms`
+- 代码路径：`src/components/MoqAvailability.astro`、`src/components/ContactForm.astro`、`src/components/RfqQuoteForm.astro`、`src/data/allProducts.js`、`src/pages/factory.astro`
+- 测试路径：`npm run build`、`npm run validate:products`；核对 18 个产品与生成的 SEO/结构化数据。
+- 最后变更编号：CHG-20261213-001-sitewide-moq-availability
+- 待确认事项：无

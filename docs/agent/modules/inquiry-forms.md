@@ -1,6 +1,7 @@
 ---
 module: inquiry-forms
 paths:
+  - src/components/MoqAvailability.astro
   - src/components/ContactForm.astro
   - src/components/RfqQuoteForm.astro
   - src/components/RFQQuoteModal.astro
@@ -30,6 +31,7 @@ requirement_docs:
 不负责邮件送达本身，也不负责 Resend 旧端点。
 
 ## 代码入口
+- `src/components/MoqAvailability.astro` 为联系表单和 RFQ 表单共享 MOQ/可售状态说明；提示内容在此统一维护
 - `src/components/ContactForm.astro`
 - `src/components/RfqQuoteForm.astro`
 - `src/components/RFQQuoteModal.astro`

@@ -7,6 +7,7 @@
  * Success → /thank-you; failure → inline error message.
  */
 
+import MoqAvailability from "@components/MoqAvailability.astro";
 // Backend endpoint comes from environment — NEVER hard-code the domain.
 // Set WORKER_URL in .env (dev) / .env.production (prod) or as a build var.
 const WORKER_URL = (import.meta.env.WORKER_URL ?? "").replace(/\/$/, "");
@@ -24,6 +25,7 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixia-fabri
   </div>
 
   <form class="rfq-form__inner" id="rfq-form" novalidate>
+    <MoqAvailability />
     <input type="hidden" id="rfq-sku" name="productSku" />
     <input type="hidden" id="rfq-selected-products" value="[]" />
     <section id="rfq-sample-selection" class="rfq-sample-selection" aria-label="Your selected samples" hidden>
@@ -77,7 +79,8 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixia-fabri
 
     <div class="rfq-field">
       <label for="rfq-quantity" class="rfq-field__label">Estimated Quantity</label>
-      <input type="text" id="rfq-quantity" name="estimatedQuantity" class="rfq-field__input" placeholder="e.g. 200m (optional)" />
+      <input type="text" id="rfq-quantity" name="estimatedQuantity" class="rfq-field__input" placeholder="50m or 200m (optional)" aria-describedby="rfq-quantity-hint" />
+      <span class="rfq-field__hint" id="rfq-quantity-hint">Example: 50m (in-stock) / 200m (custom)</span>
     </div>
 
     <div class="rfq-field">
@@ -529,6 +532,10 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixia-fabri
     font-size: 12px;
     line-height: 1.5;
     color: #98a2b3;
+  }
+
+  #rfq-quantity-hint {
+    color: #475569;
   }
 
   .rfq-field__textarea {

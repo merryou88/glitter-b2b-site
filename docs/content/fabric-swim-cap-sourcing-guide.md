@@ -100,11 +100,11 @@ If a sample does not meet a requirement, document the issue and the proposed cor
 
 Nixia’s full-print foil stretch fabric is listed with a 95% polyester and 5% spandex base, a weight of 160 GSM, four-way stretch, and 22 stock colors. The product page includes swimwear and swim caps among its listed applications. Suitability for your cap still needs to be confirmed through sample evaluation and any required testing.
 
-The listed minimum order quantity is 109 yards per design. Stock samples are listed as free, with preparation in 1–3 business days; the buyer pays international shipping. Confirm current color availability, sample dimensions, shipping charges, and order terms before proceeding. Sample preparation time does not include transit time.
+The listed minimum order quantity is 50m for in-stock fabric and 200m for custom development. Custom projects are reviewed according to the fabric base, foil effect, color and design requirements. Stock samples are listed as free, with preparation in 1–3 business days; the buyer pays international shipping. Confirm current stock availability, color options, sample dimensions, shipping charges, and order terms before proceeding. Sample preparation time does not include transit time.
 
 If you plan to use the fabric for a matching swimsuit and cap, evaluate each item separately and compare the finished samples together. Base the fabric order on the approved cutting layout, size mix, and allowances for cutting waste, sampling, and testing.
 
-For the swimsuit in a coordinated collection, you can also compare the gold rainbow gradient metallic foil fabric listed below. Its product specifications are 80% nylon and 20% spandex, 200 GSM, and a 219-yard minimum order quantity. It is listed for swimwear; the listing does not confirm suitability for swim caps. Evaluate each fabric for its own intended application.
+For the swimsuit in a coordinated collection, you can also compare the gold rainbow gradient metallic foil fabric listed below. Its product specifications are 80% nylon and 20% spandex and 200 GSM. The MOQ is 50m for in-stock fabric and 200m for custom development. It is listed for swimwear; the listing does not confirm suitability for swim caps. Evaluate each fabric for its own intended application.
 
 | Listed specification | Full-print foil stretch fabric | Gold rainbow gradient foil fabric |
 | --- | --- | --- |
@@ -112,7 +112,7 @@ For the swimsuit in a coordinated collection, you can also compare the gold rain
 | Fiber content | 95% polyester, 5% spandex | 80% nylon, 20% spandex |
 | Weight | 160 GSM | 200 GSM |
 | Stretch description | 4-way stretch | 4-way stretch |
-| Minimum order quantity | 109 yd per design | 219 yd |
+| Minimum order quantity | 50m in-stock / 200m custom | 50m in-stock / 200m custom |
 | Approval required | Cap fit, seams, recovery, and required performance tests | Swimsuit construction and required performance tests |
 
 - [View full-print foil stretch fabric](https://nixiafabric.com/products/full-print-hot-stamping-spandex-milk-silk/) — Check the listed specifications and current sample terms.

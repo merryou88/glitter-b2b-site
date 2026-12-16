@@ -2364,7 +2364,7 @@ export const allProducts = [
     slug: "iridescent-gradient-laser-ice-silk",
     metaTitle: "Gradient Iridescent Stretch Fabric | Nixia Fabric",
     metaDesc:
-      "Gradient iridescent foil stretch fabric for dancewear and stage costumes. Ready stock, samples and 50m Stock / 200m Custom MOQ per colorway.",
+      "Gradient iridescent foil stretch fabric for dancewear and stage costumes. In stock with a 50m MOQ; custom development MOQ is 200m. Samples available.",
     title: "Iridescent Gradient Foil Stretch Fabric for Dancewear & Costumes",
     sku: "H2013120106",
     legacySkus: ["P0005"],

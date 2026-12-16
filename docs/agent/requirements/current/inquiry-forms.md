@@ -114,3 +114,13 @@ status: current
 - 测试路径：本地浏览器拦截提交并模拟成功/失败，离线调用现有 Worker 邮件模板；不发送真实询盘。
 - 最后变更编号：CHG-20261205-001-dancewear-sample-path
 - 待确认事项：真实邮箱送达待独立验证；本变更不调整 Worker 异步发信机制。
+
+### REQ-FORM-012：询盘表单说明库存与定制 MOQ
+- 状态：active
+- 当前规则：联系表单与 RFQ 表单复用 `MoqAvailability.astro` 的 `MOQ & Availability` 说明。`Estimated Quantity` 示例统一为 `Example: 50m (in-stock) / 200m (custom)`。仅修改提示文案和展示说明，不改变字段、校验、提交逻辑、Worker payload 或邮件接收逻辑。
+- 验收条件：两种表单入口均显示统一英文 MOQ 说明和数量示例；原有 `estimatedQuantity` 字段及提交行为保持不变；移动端内容不横向溢出。
+- 影响模块：`inquiry-forms`、`product-catalog`
+- 代码路径：`src/components/MoqAvailability.astro`、`src/components/ContactForm.astro`、`src/components/RfqQuoteForm.astro`
+- 测试路径：`npm run build`；检查两个静态表单入口及移动/桌面布局。
+- 最后变更编号：CHG-20261213-001-sitewide-moq-availability
+- 待确认事项：无
