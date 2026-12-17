@@ -1,0 +1,33 @@
+# Manage Fabric Shade Continuity Across Rolls and Lots
+
+To control shade continuity, compare rolls under the same viewing conditions, group them by an approved reference and plan garment cutting so visible panels do not unintentionally combine unlike shades. Agree the comparison method and release decision for the order because no single visual tolerance applies to every color or costume.
+
+## Set up a comparable shade review
+
+Use the approved color sample as the reference and identify its version. Compare roll cuttings under consistent lighting, orientation and viewing distance. Allow the fabric to rest or relax when required by the agreed process. Record roll IDs, lot references, date, reviewer and the reference used. Keep photos as supporting records, while recognizing that screens and camera settings can alter perceived color.
+
+For a [purple foil color approval](https://nixiafabric.com/blog/purple-foil-color-matching/), labeled cuttings and repeatable lighting notes provide a useful workflow. A [rainbow iridescent foil stretch fabric](https://nixiafabric.com/products/rainbow-iridescent-laser-foil-nylon-spandex-fabric/) may change appearance with angle, so compare samples in matching orientation and inspect the finished panel under the intended viewing conditions.
+
+If the design uses a stripe, compare the [rainbow stripe foil stretch fabric](https://nixiafabric.com/products/rainbow-stripe-foil-4-way-stretch-fabric/) by roll and color with the stripe alignment visible. Ask the cutting team whether paired panels must come from the same shade group.
+
+## Group rolls before cutting
+
+Create shade groups only after the responsible reviewer compares the material against the approved reference and applicable order criteria. Mark roll identity and group clearly. Where the garment has large adjacent panels, ask whether pieces should be cut from the same roll or shade group. Keep paired left and right pieces together when appearance requires it.
+
+The cutting plan should state:
+
+- Which rolls are approved and which remain on hold
+- Whether different lots may be used within one garment
+- How panels and paired pieces are allocated
+- Which sample or cutting represents the approved shade
+- Who can release a roll after a question is raised
+
+## Document hold and release decisions
+
+When a roll appears outside the agreed visual range, isolate it and share labeled cuttings or a controlled comparison with the supplier. Record whether the material is accepted, conditionally allocated, reworked or replaced. Avoid blending the roll into production before the decision is documented.
+
+Use the [dancewear supplier application page](https://nixiafabric.com/applications/dancewear-fabric-supplier/) and [fabric reorder review](https://nixiafabric.com/blog/dancewear-fabric-reorder/). Submit target colors, reference sample, roll count and inspection plan through the [inquiry form](https://nixiafabric.com/contact/#inquiry).
+
+**Can photos determine whether two fabric rolls match?** Photos can support a record, but display and lighting differences make direct physical comparison more reliable.
+
+**Should all rolls from one order be mixed during cutting?** Only if the shade review and garment allocation plan support it. Keep roll identities and approved groups traceable.

@@ -81,6 +81,76 @@ const articleSettings = {
     metaTitle: "Foil Stage Costume Care Trial | Nixia Fabric",
     metaDesc: "Evaluate a proposed foil costume care routine against garment appearance and the wardrobe team's actual turnaround time.",
   },
+  "11-fabric-usable-width-marker-yield.md": {
+    category: "Sourcing Guide",
+    tags: ["Fabric Usable Width", "Marker Yield", "Cost per Garment"],
+    application: "dancewear-fabric-supplier",
+    metaTitle: "Usable Fabric Width & Marker Yield | Nixia",
+    metaDesc: "Compare listed and usable fabric width with a production marker before estimating dancewear yield or cost per garment.",
+  },
+  "12-directional-foil-pattern-cutting.md": {
+    category: "Fabric Selection",
+    tags: ["Directional Fabric", "Foil Pattern Layout", "Cutting Plan"],
+    application: "foil-fabric-for-stage-costumes",
+    metaTitle: "Directional Foil Cutting Plan | Nixia Fabric",
+    metaDesc: "Plan one-way foil and motif direction across garment panels, sizes and marker layouts before bulk fabric approval.",
+  },
+  "13-match-fabric-to-costume-panels.md": {
+    category: "Applications",
+    tags: ["Costume Panels", "Fabric Selection", "Performance Wear"],
+    application: "cheerleading-performance-costume-fabric",
+    metaTitle: "Match Fabric to Costume Panels | Nixia",
+    metaDesc: "Map stretch, opacity, shine and structure requirements by costume panel before choosing a wholesale performance fabric.",
+  },
+  "14-overlay-vs-fitted-costume-fabric.md": {
+    category: "Applications",
+    tags: ["Stage Costume Fabric", "Overlay Fabric", "Fitted Panels"],
+    application: "foil-fabric-for-stage-costumes",
+    metaTitle: "Stage Costume Overlay vs Fitted Fabric",
+    metaDesc: "Compare stage costume overlay and fitted-panel requirements through drape, stretch, seams and sewn sample review.",
+  },
+  "15-fabric-moq-stock-custom-order-planning.md": {
+    category: "Sourcing Guide",
+    tags: ["Fabric MOQ", "Stock vs Custom", "Order Planning"],
+    application: "custom-foil-fabric-development",
+    metaTitle: "Fabric MOQ Stock vs Custom | Nixia Fabric",
+    metaDesc: "Plan wholesale fabric quantities around listed stock and custom routes, color allocation, samples and written confirmation.",
+  },
+  "16-landed-cost-fabric-quote-comparison.md": {
+    category: "Sourcing Guide",
+    tags: ["Fabric Landed Cost", "Quote Comparison", "Freight Scope"],
+    application: "dancewear-fabric-supplier",
+    metaTitle: "Compare Fabric Quotes by Landed Cost | Nixia",
+    metaDesc: "Compare fabric quotations using matching quantity, freight scope, charges and usable output with responsibilities documented.",
+  },
+  "17-fabric-purchase-order-spec-revision-control.md": {
+    category: "Sourcing Guide",
+    tags: ["Fabric Purchase Order", "Specification Control", "Revision Management"],
+    application: "custom-foil-fabric-development",
+    metaTitle: "Fabric Purchase Order Revision Control",
+    metaDesc: "Keep fabric purchase orders aligned with the approved sample, specification revision, color reference and inspection plan.",
+  },
+  "18-incoming-fabric-roll-inspection-before-cutting.md": {
+    category: "Quality Guide",
+    tags: ["Incoming Fabric Inspection", "Roll Inspection", "Before Cutting"],
+    application: "cheerleading-performance-costume-fabric",
+    metaTitle: "Incoming Fabric Roll Inspection | Nixia",
+    metaDesc: "Set a practical incoming roll check for labels, usable width, visible defects, shade and hold decisions before cutting.",
+  },
+  "19-fabric-shade-continuity-roll-lots.md": {
+    category: "Quality Guide",
+    tags: ["Fabric Shade Continuity", "Roll Lots", "Color Approval"],
+    application: "dancewear-fabric-supplier",
+    metaTitle: "Shade Continuity Across Fabric Rolls | Nixia",
+    metaDesc: "Compare fabric rolls under controlled light, map shade groups and agree a hold or release decision before garment cutting.",
+  },
+  "20-fabric-compliance-document-scope.md": {
+    category: "Compliance Guide",
+    tags: ["Fabric Compliance Documents", "Report Scope", "Order Verification"],
+    application: "custom-foil-fabric-development",
+    metaTitle: "Fabric Compliance Document Scope",
+    metaDesc: "Match a fabric test report or certificate to the named material, supplier, process, requirement and purchase batch.",
+  },
 };
 
 const stripMarkdown = (value) => value
@@ -145,4 +215,4 @@ const makeArticle = async (filename) => {
 };
 
 const filenames = Object.keys(articleSettings);
-export const day2Articles = await Promise.all(filenames.map(makeArticle));
+export const editorialArticles = await Promise.all(filenames.map(makeArticle));

@@ -1,6 +1,6 @@
-import { day2Articles } from "./day2Articles";
+import { editorialArticles } from "./editorialArticles";
 
-const allBlogArticles = [...day2Articles,
+const allBlogArticles = [...editorialArticles,
   {
     title: "Recycled Polyester Foil Fabric: A Buyer's Evidence Checklist",
     slug: "recycled-polyester-foil-fabric-sourcing-checklist",
