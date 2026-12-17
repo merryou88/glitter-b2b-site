@@ -85,7 +85,7 @@ const articleSettings = {
     category: "Sourcing Guide",
     tags: ["Fabric Usable Width", "Marker Yield", "Cost per Garment"],
     application: "dancewear-fabric-supplier",
-    metaTitle: "Usable Fabric Width & Marker Yield | Nixia",
+    metaTitle: "Usable Fabric Width & Marker Yield | Nixia Fabric",
     metaDesc: "Compare listed and usable fabric width with a production marker before estimating dancewear yield or cost per garment.",
   },
   "12-directional-foil-pattern-cutting.md": {
@@ -99,7 +99,7 @@ const articleSettings = {
     category: "Applications",
     tags: ["Costume Panels", "Fabric Selection", "Performance Wear"],
     application: "cheerleading-performance-costume-fabric",
-    metaTitle: "Match Fabric to Costume Panels | Nixia",
+    metaTitle: "Match Fabric to Costume Panels | Nixia Fabric",
     metaDesc: "Map stretch, opacity, shine and structure requirements by costume panel before choosing a wholesale performance fabric.",
   },
   "14-overlay-vs-fitted-costume-fabric.md": {
@@ -120,7 +120,7 @@ const articleSettings = {
     category: "Sourcing Guide",
     tags: ["Fabric Landed Cost", "Quote Comparison", "Freight Scope"],
     application: "dancewear-fabric-supplier",
-    metaTitle: "Compare Fabric Quotes by Landed Cost | Nixia",
+    metaTitle: "Compare Fabric Quotes by Landed Cost | Nixia Fabric",
     metaDesc: "Compare fabric quotations using matching quantity, freight scope, charges and usable output with responsibilities documented.",
   },
   "17-fabric-purchase-order-spec-revision-control.md": {
@@ -134,22 +134,22 @@ const articleSettings = {
     category: "Quality Guide",
     tags: ["Incoming Fabric Inspection", "Roll Inspection", "Before Cutting"],
     application: "cheerleading-performance-costume-fabric",
-    metaTitle: "Incoming Fabric Roll Inspection | Nixia",
+    metaTitle: "Incoming Fabric Roll Inspection | Nixia Fabric",
     metaDesc: "Set a practical incoming roll check for labels, usable width, visible defects, shade and hold decisions before cutting.",
   },
   "19-fabric-shade-continuity-roll-lots.md": {
     category: "Quality Guide",
     tags: ["Fabric Shade Continuity", "Roll Lots", "Color Approval"],
     application: "dancewear-fabric-supplier",
-    metaTitle: "Shade Continuity Across Fabric Rolls | Nixia",
+    metaTitle: "Shade Continuity Across Fabric Rolls | Nixia Fabric",
     metaDesc: "Compare fabric rolls under controlled light, map shade groups and agree a hold or release decision before garment cutting.",
   },
   "20-fabric-compliance-document-scope.md": {
     category: "Compliance Guide",
-    tags: ["Fabric Compliance Documents", "Report Scope", "Order Verification"],
+    tags: ["Fabric Test Reports", "Report Scope", "Batch Traceability"],
     application: "custom-foil-fabric-development",
-    metaTitle: "Fabric Compliance Document Scope",
-    metaDesc: "Match a fabric test report or certificate to the named material, supplier, process, requirement and purchase batch.",
+    metaTitle: "Fabric Test Report Scope | Nixia Fabric",
+    metaDesc: "Check whether a fabric test report covers the ordered product, color, finish and production lot before bulk approval.",
   },
 };
 

@@ -20,11 +20,15 @@ Use the same approved marker and usable-width assumptions for every offer. Show 
 | Destination charges | Which items are excluded and who verifies them? |
 | Expected usable output | Does the same marker and size mix apply? |
 
+For a hypothetical comparison, assume the quoted fabric total is $640 and the separately quoted freight is $120. The comparable fabric-plus-freight subtotal is $760. If the approved marker and planned order yield 50 complete garments, that subtotal is $15.20 per garment before any excluded destination charges. These figures are illustrative only and are not a Nixia quotation. If an offer excludes a charge, keep it as an unpriced item until the responsible party confirms it.
+
 Landed cost per garment can be estimated as the comparable order and delivery total divided by the expected complete garments from that quantity. Keep duties, taxes, brokerage and other destination costs as buyer-verified items unless the written quote explicitly includes them. This comparison is a purchasing worksheet, not tax or customs advice.
 
 ## Record assumptions before approval
 
 Attach the quotation version, specification, quantity, delivery scope, marker basis, exchange-rate date if relevant and the person responsible for open charges. If an item is unknown, show it as pending rather than assigning a guessed value.
+
+Ask the supplier to name the delivery term and named place on the quote, list included and excluded transport charges, and state which party arranges freight and insurance. The buyer should verify destination-side charges with the relevant logistics or customs adviser. Do not compare one offer's factory price with another offer's delivered subtotal as if their scopes matched.
 
 Use the [fabric quote comparison guide](https://nixiafabric.com/blog/compare-fabric-quotes/) and explore [dancewear fabric supply](https://nixiafabric.com/applications/dancewear-fabric-supplier/). Send the destination, target quantity, product options and required delivery window through the [inquiry form](https://nixiafabric.com/contact/#inquiry) for a quote with clear scope.
 

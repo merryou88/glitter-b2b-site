@@ -14,6 +14,8 @@ If the design uses a stripe, compare the [rainbow stripe foil stretch fabric](ht
 
 Create shade groups only after the responsible reviewer compares the material against the approved reference and applicable order criteria. Mark roll identity and group clearly. Where the garment has large adjacent panels, ask whether pieces should be cut from the same roll or shade group. Keep paired left and right pieces together when appearance requires it.
 
+For each group, record the roll IDs, reference cutting, viewing conditions, comparison decision and reviewer. The cutting plan should show which garment bundles draw from each group. If the order's visual acceptance range or instrumental method is not defined, request agreement before assigning a pass/fail result. This guide does not set a universal shade tolerance.
+
 The cutting plan should state:
 
 - Which rolls are approved and which remain on hold
@@ -25,6 +27,8 @@ The cutting plan should state:
 ## Document hold and release decisions
 
 When a roll appears outside the agreed visual range, isolate it and share labeled cuttings or a controlled comparison with the supplier. Record whether the material is accepted, conditionally allocated, reworked or replaced. Avoid blending the roll into production before the decision is documented.
+
+The supplier can identify the supplied lot and provide a comparison cutting when available. The buyer or designated quality reviewer determines whether the shade is acceptable for the garment program. Record conditional acceptance by roll and intended use so a later reorder does not treat it as an unrestricted approval.
 
 Use the [dancewear supplier application page](https://nixiafabric.com/applications/dancewear-fabric-supplier/) and [fabric reorder review](https://nixiafabric.com/blog/dancewear-fabric-reorder/). Submit target colors, reference sample, roll count and inspection plan through the [inquiry form](https://nixiafabric.com/contact/#inquiry).
 

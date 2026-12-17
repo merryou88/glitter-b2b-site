@@ -1,6 +1,6 @@
 # How to Plan Fabric MOQ for Stock and Custom Orders
 
-Plan fabric quantity after confirming whether the selected product is available through a stock or custom route. Nixia's current general policy lists a 50-meter minimum for in-stock products and 200 meters for made-to-order or custom products, while some special developments depend on the base, effect, color and pattern and must be confirmed for the project.
+Plan fabric quantity after confirming whether the selected product and color are available through a stock or custom route. Nixia's current general policy lists a 50-meter minimum for in-stock products and 200 meters for made-to-order or custom products, while some special developments depend on the base, effect, color and pattern and must be confirmed for the project. Treat the figures as a starting policy, then use the written quotation to confirm the exact SKU, color allocation and order route.
 
 ## Confirm the route for the exact product and color
 
@@ -9,6 +9,8 @@ Do not treat a product-page color count as proof that the required shade is avai
 ## Allocate the order by color and approved use
 
 Build a quantity plan that covers the marker estimate, sample and setup needs, agreed quality allowance and any future reorder requirement. Keep colors, product codes and approved samples on separate lines. Combining multiple colors toward a minimum should only be assumed when the supplier confirms how the order will be produced and allocated.
+
+Separate three numbers in the request: the estimated consumption from the approved marker, the quantity you intend to buy, and the supplier's minimum for the confirmed supply route. They answer different questions. Ask whether minimums apply per product, color or custom development, and request written confirmation before consolidating colors or styles to meet a threshold.
 
 | Order field | Confirm in writing |
 |---|---|

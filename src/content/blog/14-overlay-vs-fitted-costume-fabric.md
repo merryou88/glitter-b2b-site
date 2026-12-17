@@ -12,6 +12,8 @@ For a flowing or pleated layer, the [double-layer pleated foil knit](https://nix
 
 For an overlay, make a full-width or representative-length hanging sample with the planned hem, gathers, pleats or attachment. Observe it while walking, turning and settling. For a fitted area, sew a panel with the intended seam, lining, elastic and edge finish. Compare the surface at rest and in the garment's working movement.
 
+Use the same base garment and lighting when comparing overlay options. For a fitted panel, record the pattern size, direction of extension and construction used. A small flat cutting can shortlist color or surface, but it cannot establish how a full overlay hangs or how a fitted seam behaves. Ask the supplier to confirm the offered sample matches the product and finish being quoted.
+
 Keep these decisions separate in the approval record:
 
 - Visual appearance under agreed stage and workroom lighting

@@ -1,6 +1,6 @@
 # How to Cut Directional Foil and Patterned Fabric
 
-When a foil effect or motif has a clear top and bottom, cutting every garment piece in the same visual direction can increase fabric consumption. Before ordering, mark the direction on the approved sample, test the full-size marker and confirm whether any pieces may be rotated or paired in opposite directions.
+When a foil effect or motif has a clear top and bottom, cutting every garment piece in the same visual direction can increase fabric consumption. Before ordering, mark the direction on the approved sample, test the full-size marker and confirm whether any pieces may be rotated or paired in opposite directions. Treat the textile's grain/stretch direction and the surface's visual direction as separate constraints. A piece can align with the knit while showing the foil or motif upside down.
 
 ## Identify the direction on the actual fabric
 
@@ -11,6 +11,8 @@ For a [gradient rainbow dot foil knit](https://nixiafabric.com/products/gradient
 ## Make a marker with rotation rules
 
 Lay out the largest and smallest sizes, left and right pieces, sleeves, gussets and any mirrored panels. Test two versions when appropriate: all pieces aligned in one direction, and selected pieces rotated 180 degrees. Inspect the sewn samples under consistent lighting. A mathematically efficient marker may create a visibly inconsistent costume if shine or motif direction reverses.
+
+Ask the supplier or cutting room to mark the roll direction on a continuous sample, then compare the face from both ends under the same light. Record whether the restriction comes from a printed repeat, gradient, nap-like surface direction, stretch direction, or a combination. Do not infer a rotation rule from a product photograph. The approved physical cutting and the marker should carry the same top-of-roll arrow.
 
 Document the marker assumptions:
 

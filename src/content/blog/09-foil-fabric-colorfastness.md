@@ -1,10 +1,10 @@
 # Foil Fabric Colorfastness: Investigating Marks on White Uniform Panels
 
-A white insert comes out of the sample bag with a faint blue line. Before rejecting the whole roll, identify what touched the insert and when. A mark that follows a folded edge needs a different investigation from a mark along a stitched seam.
-
-First photograph the garment as received. Mark the contact points on a sketch and save an untouched piece of the white material. Keep the affected sample separate. Cleaning the mark immediately may remove the clue you need to locate its source.
+To investigate a mark on a white uniform panel, preserve the garment as received and compare the materials that touched at the marked spot. Record the contact conditions before choosing a formal colorfastness test.
 
 ## Reconstruct the contact path
+
+First photograph the garment as received. Mark the contact points on a sketch and save an untouched piece of the white material. Keep the affected sample separate. Cleaning the mark immediately may remove the clue you need to locate its source.
 
 |Where the mark appears|Comparison to prepare|Question it addresses|
 |---|---|---|

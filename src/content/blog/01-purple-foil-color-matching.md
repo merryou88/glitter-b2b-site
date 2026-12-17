@@ -1,10 +1,10 @@
 # Ordering Purple Foil Knit for Dancewear: Which Purple Should Match?
 
-Suppose a studio sends a photo of a violet costume and asks for the same purple in a stretch knit. The sleeves look blue in the rehearsal video. The bodice looks almost black in the group portrait. Which view should the mill try to reproduce?
-
-Start with the part the buyer cannot compromise on. If the costume has to sit beside an existing team uniform, send a physical piece of that uniform. If the brief calls for a blue flash as the dancer turns, send a short clip as well. Give the two references different jobs: the piece sets the color target and the clip describes the movement.
+Match purple foil dancewear to a labeled physical cutting in agreed lighting. Approve the resting shade and the flash during movement separately, especially when the new piece will be worn beside an existing uniform.
 
 ## Write a color brief in three lines
+
+Start with the part the buyer cannot compromise on. If the costume has to sit beside an existing team uniform, send a physical piece of that uniform. If the brief calls for a blue flash as the dancer turns, send a short clip as well. Give the two references different jobs: the piece sets the color target and the clip describes the movement.
 
 |Decision|Example instruction|What to send back|
 |---|---|---|
