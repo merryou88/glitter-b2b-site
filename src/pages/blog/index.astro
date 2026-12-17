@@ -55,7 +55,6 @@ const latestArticles = [...blogArticles]
           <button type="button" class="category-filter" data-category={category} aria-pressed="false">{category}</button>
         ))}
       </nav>
-      <p class="results-count" aria-live="polite">Showing <span id="visible-count">{blogArticles.length}</span> guides</p>
       <div class="article-grid" id="article-grid">
         {latestArticles.map((article) => (
           <article class="article-card" data-category={article.category}>
@@ -84,7 +83,6 @@ const latestArticles = [...blogArticles]
   <script>
     const filters = [...document.querySelectorAll<HTMLButtonElement>(".category-filter")];
     const cards = [...document.querySelectorAll<HTMLElement>(".article-card")];
-    const count = document.querySelector<HTMLElement>("#visible-count");
     filters.forEach((filter) => filter.addEventListener("click", () => {
       const category = filter.dataset.category;
       filters.forEach((item) => {
@@ -92,20 +90,17 @@ const latestArticles = [...blogArticles]
         item.classList.toggle("is-active", active);
         item.setAttribute("aria-pressed", String(active));
       });
-      let visible = 0;
       cards.forEach((card) => {
         const show = category === "All" || card.dataset.category === category;
         card.hidden = !show;
-        if (show) visible += 1;
       });
-      if (count) count.textContent = String(visible);
     }));
   </script>
 </Layout>
 
 <style>
   .blog-hero {
-    padding: 64px 24px 68px;
+    padding: 24px 24px 38px;
     background: #16294d;
     color: #fff;
     text-align: center;
@@ -143,7 +138,7 @@ const latestArticles = [...blogArticles]
   }
 
   .blog-library {
-    padding: 40px 0 72px;
+    padding: 24px 0 72px;
     background: #f7f8fa;
   }
 
@@ -188,12 +183,6 @@ const latestArticles = [...blogArticles]
     color: inherit;
     font-size: var(--text-xs);
     opacity: 0.72;
-  }
-
-  .results-count {
-    margin: 14px 0 18px;
-    color: var(--color-text-muted);
-    font-size: var(--text-sm);
   }
 
   .article-grid {
@@ -332,7 +321,7 @@ const latestArticles = [...blogArticles]
 
   @media (max-width: 640px) {
     .blog-hero {
-      padding: 48px 16px 52px;
+      padding: 24px 16px 32px;
     }
 
     .blog-hero h1 {
@@ -344,7 +333,7 @@ const latestArticles = [...blogArticles]
     }
 
     .blog-library {
-      padding-top: 24px;
+      padding-top: 16px;
     }
 
     .article-grid {
