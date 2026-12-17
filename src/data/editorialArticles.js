@@ -7,6 +7,76 @@ const contentDirectory = path.resolve(process.cwd(), "src/content/blog");
 const markdown = await createMarkdownProcessor({ gfm: true });
 
 const articleSettings = {
+  "21-foil-fabric-camera-test.md": {
+    category: "Fabric Selection",
+    tags: ["Foil Fabric on Camera", "Stage Lighting"],
+    application: "holographic-fabric-wholesale",
+    metaTitle: "Foil Fabric on Camera | Nixia Fabric",
+    metaDesc: "Compare a dot or all-over foil finish on video under the intended lighting. Use a repeatable camera cue to choose a fabric for a filmed performance.",
+  },
+  "22-foil-knit-edge-curl-binding.md": {
+    category: "Fabric Selection",
+    tags: ["Foil Knit Edge Curl", "Binding Allowance"],
+    application: "dancewear-fabric-supplier",
+    metaTitle: "Foil Knit Edge Curl Before Binding | Nixia Fabric",
+    metaDesc: "Evaluate edge curl on a foil knit with the intended binding and seam allowance before approving narrow costume straps or necklines.",
+  },
+  "23-foil-costume-zipper-opening.md": {
+    category: "Applications",
+    tags: ["Costume Zipper Opening", "Dancewear Construction"],
+    application: "dancewear-fabric-supplier",
+    metaTitle: "Sewing a Zipper in Foil Costume Fabric | Nixia Fabric",
+    metaDesc: "Sample a zipper opening in stretch foil fabric and check rippling, clearance and fit before approving a dancewear back panel.",
+  },
+  "24-cheer-uniform-applique-backing.md": {
+    category: "Applications",
+    tags: ["Cheer Uniform Appliqué", "Embroidery Backing"],
+    application: "cheerleading-performance-costume-fabric",
+    metaTitle: "Appliqué Backing for Foil Cheer Uniforms | Nixia Fabric",
+    metaDesc: "Compare appliqué backing on a fitted foil cheer panel. Check lettering, puckering and movement before approving the decorated uniform.",
+  },
+  "25-stage-costume-quick-change-fasteners.md": {
+    category: "Applications",
+    tags: ["Quick-Change Costumes", "Fastener Reinforcement"],
+    application: "foil-fabric-for-stage-costumes",
+    metaTitle: "Fasteners for Quick-Change Foil Costumes | Nixia Fabric",
+    metaDesc: "Review the fabric around a quick-change closure using a reinforced sample, an actual dressing cue and a repairable construction.",
+  },
+  "26-custom-foil-strike-off-approval.md": {
+    category: "Sourcing Guide",
+    tags: ["Foil Strike-Off Approval", "Custom Sampling"],
+    application: "custom-foil-fabric-development",
+    metaTitle: "Foil Strike-Off Approval | Nixia Fabric",
+    metaDesc: "Review a custom foil strike-off against artwork, base fabric and color references, then record exactly what the supplier can release.",
+  },
+  "27-continuous-roll-length-fabric-orders.md": {
+    category: "Sourcing Guide",
+    tags: ["Continuous Roll Length", "Fabric Roll Allocation"],
+    application: "dancewear-fabric-supplier",
+    metaTitle: "Continuous Roll Length for Costume Fabric | Nixia Fabric",
+    metaDesc: "Calculate the shortest usable piece for a cutting lay and ask for a roll-by-roll length breakdown before accepting a fabric allocation.",
+  },
+  "28-fabric-split-delivery-schedule.md": {
+    category: "Sourcing Guide",
+    tags: ["Split Fabric Delivery", "Team Uniform Orders"],
+    application: "cheerleading-performance-costume-fabric",
+    metaTitle: "Split Fabric Delivery | Nixia Fabric",
+    metaDesc: "Size the first fabric delivery for complete garment sets and confirm lot allocation, dispatch dates and the balance with the supplier.",
+  },
+  "29-foil-knit-dimensional-change.md": {
+    category: "Compliance Guide",
+    tags: ["Fabric Dimensional Change", "Sample Measurement"],
+    application: "dancewear-fabric-supplier",
+    metaTitle: "Measuring Dimensional Change in Foil Knit | Nixia Fabric",
+    metaDesc: "Use marked distances and a signed percentage to distinguish length change from width change in a buyer's foil knit care trial.",
+  },
+  "30-foil-fabric-packing-crease-trial.md": {
+    category: "Compliance Guide",
+    tags: ["Foil Fabric Packing", "Crease Inspection"],
+    application: "foil-fabric-for-stage-costumes",
+    metaTitle: "Packing Foil Fabric Without Visible Creases | Nixia Fabric",
+    metaDesc: "Trial a proposed fold or interleaf on a finished foil panel and distinguish temporary compression from a visible mark at the dressing deadline.",
+  },
   "01-purple-foil-color-matching.md": {
     category: "Sourcing Guide",
     tags: ["Purple Foil Fabric", "Dancewear Sourcing", "Color Approval"],
