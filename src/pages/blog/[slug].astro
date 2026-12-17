@@ -227,12 +227,12 @@ const faqSchema = {
             ))}
           </nav>
         </div>
-        <div class="article-aside__block">
+        {article.takeaways?.length > 0 && <div class="article-aside__block">
           <span class="eyebrow">Key Takeaways</span>
           <ul>
             {article.takeaways.map((item) => <li>{item}</li>)}
           </ul>
-        </div>
+        </div>}
         <div class="article-aside__block article-aside__block--cta">
           <span class="eyebrow">Next Step</span>
           <h2>Ready to compare materials?</h2>
@@ -272,7 +272,7 @@ const faqSchema = {
                 {section.caption && <figcaption>{section.caption}</figcaption>}
               </figure>
             )}
-            {section.bodyHtml ? <div set:html={section.bodyHtml} /> : toParagraphs(section.body).map((paragraph) => <p>{paragraph}</p>)}
+            {section.bodyHtml ? <div class="article-prose" set:html={section.bodyHtml} /> : toParagraphs(section.body).map((paragraph) => <p>{paragraph}</p>)}
             {section.bullets && (
               <ul class="article-section__bullets">
                 {section.bullets.map((item) => <li>{item}</li>)}
@@ -306,7 +306,7 @@ const faqSchema = {
           </section>
         ))}
 
-        <section class="decision-section">
+        {article.decisionChecklist?.length > 0 && <section class="decision-section">
           <span class="eyebrow">Buyer Decision Checklist</span>
           <h2>Confirm these points before you order</h2>
           <ul class="decision-list">
@@ -317,7 +317,7 @@ const faqSchema = {
               </li>
             ))}
           </ul>
-        </section>
+        </section>}
 
         <section class="sourcing-next">
           <span class="eyebrow">Sample &amp; RFQ Next Steps</span>
@@ -712,7 +712,34 @@ const faqSchema = {
     color: var(--color-primary);
   }
 
-  .article-section p {
+  .article-prose {
+    overflow-wrap: anywhere;
+    overflow-x: auto;
+  }
+
+  .article-prose :global(ul),
+  .article-prose :global(ol) {
+    padding-inline-start: 1.6em;
+    margin-block: var(--space-md);
+    line-height: 1.75;
+  }
+
+  .article-prose :global(ul) { list-style: disc; }
+  .article-prose :global(ol) { list-style: decimal; }
+  .article-prose :global(li + li) { margin-top: var(--space-xs); }
+
+  .article-prose :global(a) {
+    text-decoration: underline;
+    text-underline-offset: .15em;
+  }
+
+  .article-prose :global(table) {
+    margin-block: var(--space-lg);
+    border: 1px solid var(--color-border);
+  }
+
+  .article-section p,
+  .article-prose :global(p) {
     margin-bottom: var(--space-md);
     font-size: var(--text-lg);
     line-height: 1.75;
@@ -801,27 +828,32 @@ const faqSchema = {
     background: var(--color-white);
   }
 
-  .article-table {
+  .article-table,
+  .article-prose :global(table) {
     width: 100%;
     border-collapse: collapse;
     font-size: var(--text-sm);
   }
 
   .article-table th,
-  .article-table td {
+  .article-prose :global(th),
+  .article-table td,
+  .article-prose :global(td) {
     padding: var(--space-sm) var(--space-md);
     border-bottom: 1px solid var(--color-border);
     text-align: left;
     vertical-align: top;
   }
 
-  .article-table th {
+  .article-table th,
+  .article-prose :global(th) {
     background: var(--color-bg-alt);
     color: var(--color-primary);
     font-weight: 800;
   }
 
-  .article-table tr:last-child td {
+  .article-table tr:last-child td,
+  .article-prose :global(tr:last-child td) {
     border-bottom: 0;
   }
 

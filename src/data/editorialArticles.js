@@ -167,7 +167,9 @@ const makeArticle = async (filename) => {
   const slug = filename.replace(/^\d+-/, "").replace(/\.md$/, "");
   const settings = articleSettings[filename];
   if (!settings) throw new Error(`Missing article settings for ${filename}`);
-  const blocks = raw.split(/(?=^##\s)/m).filter((block) => block.startsWith("## "));
+  const faqPattern = /^\*\*([^*?]+\?)\*\*\s*(.+)$/gm;
+  const faqMatches = [...raw.matchAll(faqPattern)];
+  const blocks = raw.replace(faqPattern, "").split(/(?=^##\s)/m).filter((block) => block.startsWith("## "));
   const sections = await Promise.all(blocks.map(async (block) => {
     const heading = block.match(/^##\s+(.+)$/m)?.[1];
     const body = block.replace(/^##\s+.+\n?/, "").trim();
@@ -183,7 +185,6 @@ const makeArticle = async (filename) => {
   if (focusProducts.length < 2) throw new Error(`Expected two real product links in ${filename}`);
 
   const imageProduct = performanceProducts.find((product) => product.slug === focusProducts[0]);
-  const faqMatches = [...raw.matchAll(/^\*\*([^*?]+\?)\*\*\s*(.+)$/gm)];
   const excerpt = intro.length > 220 ? `${intro.slice(0, 217).replace(/\s+\S*$/, "")}...` : intro;
 
   return {
@@ -202,9 +203,7 @@ const makeArticle = async (filename) => {
     focusProducts,
     quoteAngle: `Share your application, selected fabric references, quantity, destination and approval requirements for ${title.toLowerCase()}.`,
     intro,
-    takeaways: sections.slice(0, 4).map(({ heading }) => heading),
     sections,
-    decisionChecklist: sections.map(({ heading }) => heading),
     faqs: faqMatches.length
       ? faqMatches.map(([, question, answer]) => ({ question, answer: stripMarkdown(answer) }))
       : (settings.faqs ?? []),
