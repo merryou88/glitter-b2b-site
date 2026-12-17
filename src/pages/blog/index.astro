@@ -5,7 +5,7 @@
  */
 import Layout from "@layouts/Layout.astro";
 import CTAButton from "@components/CTAButton.astro";
-import { blogArticles } from "@data/blogArticles";
+import { blogArticles, blogCategories } from "@data/blogArticles";
 
 const formatDate = (value: string) =>
   new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(
@@ -29,108 +29,8 @@ const blogData = {
   url: "https://nixiafabric.com/blog/",
 };
 
-const featuredArticle =
-  blogArticles.find(
-    (article) => article.slug === "how-to-choose-hot-stamping-spandex-fabric-for-dancewear-stage-costumes",
-  ) ?? blogArticles[0];
-const latestArticles = blogArticles
-  .filter((article) => article.slug !== featuredArticle.slug)
+const latestArticles = [...blogArticles]
   .sort((a, b) => new Date(`${b.date}T00:00:00`).getTime() - new Date(`${a.date}T00:00:00`).getTime());
-const getArticlesBySlug = (slugs: string[]) =>
-  slugs
-    .map((slug) => blogArticles.find((article) => article.slug === slug))
-    .filter(Boolean);
-
-const guideGroups = [
-  {
-    label: "Fabric Selection",
-    title: "Choose the right fabric route",
-    copy: "Compare foil, holographic, iridescent and 4-way stretch options before sampling.",
-    articles: getArticlesBySlug([
-      "dot-scale-snakeskin-gradient-foil-fabric",
-      "what-is-foil-fabric-wholesale-buyer-guide",
-      "hot-stamping-foil-finish-guide",
-      "holographic-fabric-for-dancewear-what-buyers-should-check",
-      "iridescent-vs-metallic-fabric-for-stage-costumes",
-      "how-to-choose-4-way-stretch-fabric-for-bodysuits",
-      "stretch-recovery-vs-stretch-amount-fabric-buyers",
-      "nylon-spandex-vs-polyester-spandex-foil-fabric",
-      "metallic-vs-iridescent-vs-holographic-fabric",
-      "how-to-choose-gsm-dancewear-stage-costume-fabric",
-      "purple-foil-color-matching",
-      "holographic-clothing-panel-scale",
-      "gradient-foil-placement",
-    ]),
-  },
-  {
-    label: "Applications",
-    title: "Match fabric to performance garments",
-    copy: "Use application guides for swimwear, fabric swim caps, dancewear and stage costumes.",
-    articles: getArticlesBySlug([
-      "how-to-choose-hot-stamping-spandex-fabric-for-dancewear-stage-costumes",
-      "how-much-fabric-needed-dancewear-costumes",
-      "best-fabric-for-cheerleading-and-performance-costumes",
-      "holographic-fabric-for-dancewear-what-buyers-should-check",
-      "best-foil-fabric-for-swimwear-and-bikinis",
-      "how-to-choose-fabric-for-swim-caps",
-      "cheer-uniform-stripe-placement",
-      "stage-skirt-drape",
-      "dancewear-lining-opacity",
-    ]),
-  },
-  {
-    label: "Sample & RFQ",
-    title: "Prepare a clearer sample request or quote",
-    copy: "Reduce back-and-forth with sample, MOQ, unit conversion and RFQ templates.",
-    articles: getArticlesBySlug([
-      "how-to-request-fabric-sample-from-china-supplier",
-      "what-to-include-in-a-custom-fabric-rfq",
-      "how-to-calculate-fabric-moq-yards-meters",
-      "fabric-gsm-vs-ounces-buyer-conversion-guide",
-      "how-to-choose-gsm-dancewear-stage-costume-fabric",
-      "compare-foil-fabric-samples-from-different-suppliers",
-      "compare-fabric-quotes",
-      "dancewear-fabric-reorder",
-    ]),
-  },
-  {
-    label: "Testing & Compliance",
-    title: "Control risk before bulk production",
-    copy: "Confirm testing support, approved samples, inspection points and shipment readiness.",
-    articles: getArticlesBySlug([
-      "recycled-polyester-foil-fabric-sourcing-checklist",
-      "sgs-reach-compliance-guide",
-      "pre-shipment-quality-control-checklist-foil-stretch-fabric",
-      "evaluate-foil-adhesion-before-bulk-production",
-      "how-to-test-foil-fabric-after-sewing-stretching",
-      "foil-fabric-colorfastness",
-      "foil-fabric-care-trial",
-    ]),
-  },
-];
-
-const buyerQuestions = [
-  {
-    label: "Choose Fabric",
-    title: "Which foil or stretch fabric fits my costume project?",
-    copy: "Compare base fabric, surface effect, stretch and application before requesting samples.",
-  },
-  {
-    label: "Test Before Bulk",
-    title: "What should I check before production?",
-    copy: "Review stretch recovery, sewing behavior, color approval and surface appearance under real lighting.",
-  },
-  {
-    label: "Compliance",
-    title: "What documents should I discuss with the factory?",
-    copy: "Use compliance guides to prepare SGS, REACH or buyer-specific testing questions early.",
-  },
-  {
-    label: "RFQ Prep",
-    title: "What details make a fabric quote faster?",
-    copy: "Send application, target color, quantity, sample needs, destination and timeline.",
-  },
-];
 ---
 
 <Layout
@@ -139,152 +39,331 @@ const buyerQuestions = [
   keywords="foil fabric guide, iridescent stretch fabric guide, SGS REACH fabric testing, fabric buyer guide, fabric manufacturer"
   structuredData={[breadcrumbData, blogData]}
 >
-  <section class="resource-hero">
-    <div class="container resource-hero__inner">
-      <div class="resource-hero__copy">
-        <span class="eyebrow">Knowledge Center</span>
-        <h1>Fabric Buyer Guides</h1>
-        <p>
-          Practical sourcing guidance for stage costume, dancewear and performance outfit buyers.
-          Use each guide to narrow your material choice before requesting samples.
-        </p>
-      </div>
-      <div class="resource-hero__actions">
-        <span>{blogArticles.length} buyer guides</span>
-        <CTAButton href="/sample-policy/" variant="primary" rfq>Get Sample</CTAButton>
-      </div>
+  <section class="blog-hero">
+    <div class="container blog-hero__inner">
+      <span class="blog-hero__eyebrow">Nixia Fabric Knowledge Center</span>
+      <h1>Performance Fabric Buyer Guides</h1>
+      <p>Factory guidance for buyers sourcing foil, holographic and stretch fabrics for dancewear, stage costumes and performance apparel.</p>
     </div>
   </section>
 
-  <section class="section resource-main">
+  <main class="blog-library">
     <div class="container">
-      <div class="resource-layout">
-        <article class="featured-guide">
-          <a href={`/blog/${featuredArticle.slug}/`} class="featured-guide__image" aria-label={`Read ${featuredArticle.title}`}>
-            <picture>
-              <source srcset={featuredArticle.imageWebp} type="image/webp" />
-              <img src={featuredArticle.image} alt={featuredArticle.imageAlt} width="1600" height="900" />
-            </picture>
-          </a>
-          <div class="featured-guide__body">
-            <span class="eyebrow">Featured Buying Guide</span>
-            <h2><a href={`/blog/${featuredArticle.slug}/`}>{featuredArticle.title}</a></h2>
-            <p>{featuredArticle.excerpt}</p>
-            <div class="guide-meta">
-              <span>{featuredArticle.category}</span>
-              <span aria-hidden="true">·</span>
-              <span>{featuredArticle.readTime}</span>
-              <span aria-hidden="true">·</span>
-              <span>{featuredArticle.focusProducts.length} related products</span>
+      <nav class="category-nav" aria-label="Filter buyer guides">
+        <button type="button" class="category-filter is-active" data-category="All" aria-pressed="true">All Guides <span>{blogArticles.length}</span></button>
+        {blogCategories.filter((category) => category !== "All").map((category) => (
+          <button type="button" class="category-filter" data-category={category} aria-pressed="false">{category}</button>
+        ))}
+      </nav>
+      <p class="results-count" aria-live="polite">Showing <span id="visible-count">{blogArticles.length}</span> guides</p>
+      <div class="article-grid" id="article-grid">
+        {latestArticles.map((article) => (
+          <article class="article-card" data-category={article.category}>
+            <a href={`/blog/${article.slug}/`} class="article-card__image" aria-label={`Read ${article.title}`}>
+              <picture>
+                <source srcset={article.imageWebp} type="image/webp" />
+                <img src={article.image} alt={article.imageAlt} loading="lazy" width="720" height="405" />
+              </picture>
+              <span class="article-card__category">{article.category}</span>
+            </a>
+            <div class="article-card__body">
+              <p class="article-card__meta">{formatDate(article.date)} <span aria-hidden="true">·</span> {article.readTime}</p>
+              <h2><a href={`/blog/${article.slug}/`}>{article.title}</a></h2>
+              <p class="article-card__excerpt">{article.excerpt}</p>
+              <a href={`/blog/${article.slug}/`} class="article-card__read">Read Guide <span aria-hidden="true">→</span></a>
             </div>
-            <CTAButton href={`/blog/${featuredArticle.slug}/`} variant="primary">Read Guide</CTAButton>
-          </div>
-        </article>
-
-        <aside class="resource-panel">
-          <span class="eyebrow">Need a Fast Recommendation?</span>
-          <h2>Send your project details to the factory</h2>
-          <p>
-            Share your end product, target look, quantity and delivery date. We can recommend a
-            practical material route before you commit to a bulk order.
-          </p>
-          <div class="resource-panel__actions">
-            <CTAButton href="/contact/" variant="primary" rfq>Get a Quote</CTAButton>
-            <CTAButton href="/products/" variant="outline">Compare Products</CTAButton>
-          </div>
-        </aside>
+          </article>
+        ))}
       </div>
-
-      <section class="guide-groups" aria-labelledby="guide-groups-heading">
-        <div class="section-heading">
-          <span class="eyebrow">Resource Topics</span>
-          <h2 id="guide-groups-heading">Browse guides by sourcing task</h2>
-        </div>
-        <div class="guide-group-grid">
-          {guideGroups.map((group) => (
-            <section class="guide-group">
-              <span>{group.label}</span>
-              <h3>{group.title}</h3>
-              <p>{group.copy}</p>
-              <ul>
-                {group.articles.map((article) => (
-                  <li>
-                    <a href={`/blog/${article.slug}/`}>{article.title}</a>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
+      <section class="blog-contact">
+        <div><span class="eyebrow">Factory Support</span><h2>Need help choosing a fabric?</h2><p>Share your application, target look, quantity and timing with our team.</p></div>
+        <CTAButton href="/contact/#inquiry" variant="primary" rfq>Get a Quote</CTAButton>
       </section>
-
-      {latestArticles.length > 0 && (
-        <section class="latest-guides">
-          <div class="section-heading">
-            <span class="eyebrow">Latest Buyer Guides</span>
-            <h2>Find the answer closest to your sourcing question</h2>
-          </div>
-
-          <div class="guide-list">
-            {latestArticles.map((article) => (
-              <article class="guide-row">
-                <a href={`/blog/${article.slug}/`} class="guide-row__image" aria-label={`Read ${article.title}`}>
-                  <picture>
-                    <source srcset={article.imageWebp} type="image/webp" />
-                    <img src={article.image} alt={article.imageAlt} loading="lazy" width="520" height="360" />
-                  </picture>
-                </a>
-                <div class="guide-row__body">
-                  <div class="guide-row__tags">
-                    <span>{article.category}</span>
-                    <span>{formatDate(article.date)}</span>
-                    <span>{article.readTime}</span>
-                  </div>
-                  <h3><a href={`/blog/${article.slug}/`}>{article.title}</a></h3>
-                  <p>{article.excerpt}</p>
-                  <a href={`/blog/${article.slug}/`} class="text-link">Read buyer guide →</a>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <section class="buyer-questions" aria-labelledby="buyer-questions-heading">
-        <div class="section-heading">
-          <span class="eyebrow">Browse by Buyer Question</span>
-          <h2 id="buyer-questions-heading">Use the guides like a sourcing checklist</h2>
-        </div>
-        <div class="question-grid">
-          {buyerQuestions.map((item) => (
-            <div class="question-item">
-              <span>{item.label}</span>
-              <h3>{item.title}</h3>
-              <p>{item.copy}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section class="resource-cta">
-        <div>
-          <span class="eyebrow">Factory Support</span>
-          <h2>Need help choosing the right fabric?</h2>
-          <p>
-            Send your application, target color and estimated quantity. We will help you compare
-            stock options, samples and custom development routes.
-          </p>
-        </div>
-        <div class="resource-cta__actions">
-          <CTAButton href="/sample-policy/" variant="primary" size="lg" rfq>Get Sample</CTAButton>
-          <CTAButton href="/contact/" variant="secondary" size="lg" rfq>Get a Quote</CTAButton>
-        </div>
-      </section>
-      </div>
-  </section>
+    </div>
+  </main>
+  <script>
+    const filters = [...document.querySelectorAll<HTMLButtonElement>(".category-filter")];
+    const cards = [...document.querySelectorAll<HTMLElement>(".article-card")];
+    const count = document.querySelector<HTMLElement>("#visible-count");
+    filters.forEach((filter) => filter.addEventListener("click", () => {
+      const category = filter.dataset.category;
+      filters.forEach((item) => {
+        const active = item === filter;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+      let visible = 0;
+      cards.forEach((card) => {
+        const show = category === "All" || card.dataset.category === category;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (count) count.textContent = String(visible);
+    }));
+  </script>
 </Layout>
 
 <style>
+  .blog-hero {
+    padding: 64px 24px 68px;
+    background: #16294d;
+    color: #fff;
+    text-align: center;
+  }
+
+  .blog-hero__inner {
+    max-width: 900px;
+  }
+
+  .blog-hero__eyebrow {
+    display: inline-flex;
+    margin-bottom: var(--space-md);
+    padding: 8px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    color: #e6c96e;
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+
+  .blog-hero h1 {
+    max-width: 820px;
+    margin: 0 auto var(--space-md);
+    color: #fff;
+    font-size: 44px;
+    line-height: 1.12;
+  }
+
+  .blog-hero p {
+    max-width: 760px;
+    margin: 0 auto;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: var(--text-lg);
+    line-height: 1.65;
+  }
+
+  .blog-library {
+    padding: 40px 0 72px;
+    background: #f7f8fa;
+  }
+
+  .category-nav {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 4px 0 10px;
+    scrollbar-width: thin;
+  }
+
+  .category-filter {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid #d9dee7;
+    border-radius: 999px;
+    background: #fff;
+    color: #4d5968;
+    cursor: pointer;
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+
+  .category-filter:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  .category-filter.is-active {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: #fff;
+  }
+
+  .category-filter span {
+    color: inherit;
+    font-size: var(--text-xs);
+    opacity: 0.72;
+  }
+
+  .results-count {
+    margin: 14px 0 18px;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .article-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .article-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #e6e9ef;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(20, 36, 60, 0.06);
+  }
+
+  .article-card[hidden] {
+    display: none;
+  }
+
+  .article-card__image,
+  .article-card__image picture {
+    position: relative;
+    display: block;
+  }
+
+  .article-card__image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.55;
+    object-fit: cover;
+    background: #edf0f4;
+  }
+
+  .article-card__category {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    max-width: calc(100% - 28px);
+    overflow: hidden;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: #c4a035;
+    color: #14233d;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .article-card__body {
+    display: flex;
+    min-height: 266px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 22px 22px;
+  }
+
+  .article-card__meta {
+    margin: 0 0 10px;
+    color: #7b8490;
+    font-size: var(--text-xs);
+  }
+
+  .article-card__body h2 {
+    margin: 0 0 10px;
+    font-size: var(--text-lg);
+    line-height: 1.35;
+  }
+
+  .article-card__body h2 a {
+    color: #182c4d;
+    text-decoration: none;
+  }
+
+  .article-card__body h2 a:hover {
+    color: var(--color-accent-dark);
+  }
+
+  .article-card__excerpt {
+    margin: 0 0 18px;
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+  }
+
+  .article-card__read {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    margin-top: auto;
+    color: var(--color-accent-dark);
+    font-size: var(--text-sm);
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .article-card__read:hover {
+    color: var(--color-primary);
+  }
+
+  .blog-contact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 48px;
+    padding: 28px 32px;
+    border-radius: 8px;
+    background: var(--color-primary);
+    color: #fff;
+  }
+
+  .blog-contact .eyebrow {
+    color: #e6c96e;
+  }
+
+  .blog-contact h2 {
+    margin: 5px 0;
+    color: #fff;
+    font-size: var(--text-2xl);
+  }
+
+  .blog-contact p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  @media (max-width: 900px) {
+    .article-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .blog-hero {
+      padding: 48px 16px 52px;
+    }
+
+    .blog-hero h1 {
+      font-size: 34px;
+    }
+
+    .blog-hero p {
+      font-size: var(--text-base);
+    }
+
+    .blog-library {
+      padding-top: 24px;
+    }
+
+    .article-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .article-card__body {
+      min-height: 230px;
+      padding: 18px;
+    }
+
+    .blog-contact {
+      align-items: flex-start;
+      flex-direction: column;
+      padding: 22px;
+    }
+  }
+
   .resource-hero {
     padding-block: var(--space-2xl);
     border-bottom: 1px solid var(--color-border);
