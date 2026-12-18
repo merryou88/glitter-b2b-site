@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -118,6 +119,28 @@ const pages = htmlFiles.map((filePath) => {
   const isInSitemap = sitemapPaths.has(route);
   return { filePath, route, html, title, description, robots, canonical, h1Count, isInSitemap };
 });
+
+const blogCoverOwners = new Map();
+for (const { route, html } of pages) {
+  if (!/^\/blog\/[^/]+\/$/.test(route)) continue;
+  const tag = [...html.matchAll(/<meta\b[^>]*>/gi)]
+    .map(([tag]) => tag)
+    .find((tag) => getAttribute(tag, "property") === "og:image");
+  const cover = getAttribute(tag ?? "", "content") ?? "";
+  if (!cover.startsWith(siteOrigin + "/images/")) {
+    errors.push(`${route}: missing local blog cover`);
+    continue;
+  }
+  const file = path.join(distDir, new URL(cover).pathname);
+  if (!fs.existsSync(file)) {
+    errors.push(`${route}: missing cover file ${cover}`);
+    continue;
+  }
+  const hash = createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+  const owner = blogCoverOwners.get(hash);
+  if (owner) errors.push(`${route}: blog cover already used by ${owner}`);
+  blogCoverOwners.set(hash, route);
+}
 
 const pageByRoute = new Map(pages.map((page) => [page.route, page]));
 const indexablePages = pages.filter((page) => !page.robots.split(/\s*,\s*/).includes("noindex"));
