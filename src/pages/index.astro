@@ -163,13 +163,15 @@ const applications = [
   },
   {
     title: "Party Wear",
-    desc: "Eye-catching foil fabrics for party dresses, themed outfits and statement apparel.",
-    href: "/products/",
+    desc: "For a party dress with a blue-purple gradient, sample this 180 GSM stretch knit under the lighting planned for the event.",
+    href: "/products/blue-purple-gradient-laser-foil-spandex-fabric/",
+    linkLabel: "View blue-purple gradient knit",
   },
   {
     title: "Festival & Carnival Costumes",
-    desc: "Reflective and colorful fabrics for festival, carnival and themed costume designs.",
-    href: "/products/",
+    desc: "For festival costumes with a shifting surface color, compare the iridescent gradient swatch in daylight and under stage lighting.",
+    href: "/products/iridescent-gradient-laser-ice-silk/",
+    linkLabel: "View iridescent gradient fabric",
   },
 ];
 
@@ -390,7 +392,7 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixia-fabri
           <article class:list={["application-card", { "application-card--featured": item.featured }]}>
             <h3>{item.title}</h3>
             <p>{item.desc}</p>
-            <a href={item.href}>View sourcing options</a>
+            <a href={item.href}>{item.linkLabel || "View sourcing options"}</a>
           </article>
         ))}
       </div>

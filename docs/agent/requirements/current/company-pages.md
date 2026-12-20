@@ -159,3 +159,9 @@ status: current
 - 测试路径：`npm run build`，生成 HTML 正文与 JSON-LD 核对
 - 最后变更编号：CHG-20261204-005-public-company-name-english-only
 - 待确认事项：无；具体报告覆盖范围按款号与买家要求确认，不推断测试结果。
+
+### REQ-COMPANY-017：采购证据说明
+
+检测文件按型号、颜色、市场和测试项目索取，核对日期、样品说明和检测结果。
+
+变更编号：CHG-20261220-002-product-evidence

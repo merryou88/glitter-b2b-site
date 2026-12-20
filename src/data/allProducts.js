@@ -962,7 +962,7 @@ export const allProducts = [
     ],
     inStock: false,
     stockStatus: "Made to Order",
-    badge: "Color TBC",
+    badge: "Custom colors on request",
     colorCount: 0,
     tags: ["rainbow-fingerprint-dot", "dot-foil", "ice-silk-knit", "stretch-knit", "dresses", "tops", "formalwear", "stage-costume", "dancewear"],
     availableColors: "To be confirmed; custom colors on request",

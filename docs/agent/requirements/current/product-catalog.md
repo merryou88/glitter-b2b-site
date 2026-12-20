@@ -625,3 +625,9 @@ status: current
 - 测试路径：`npm run build`、`npm run validate:products`；核对 18 个产品与生成的 SEO/结构化数据。
 - 最后变更编号：CHG-20261213-001-sitewide-moq-availability
 - 待确认事项：无
+
+### REQ-PRODUCT-065：采购证据说明
+
+目录图片回退与颜色说明使用实际产品信息。首页派对和节庆入口指向适用款式。详情页按款说明定制范围，并说明如何用样布比较回弹。
+
+变更编号：CHG-20261220-002-product-evidence

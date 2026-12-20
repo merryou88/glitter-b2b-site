@@ -329,7 +329,8 @@ const batchColorInfo =
 const buyerConfirmationItems = [
   { title: "Fabric Build", value: productMaterial },
   { title: "Surface Effect", value: productSurface },
-  { title: "Stretch / Recovery", value: productStretch },
+  { title: "Stretch", value: productStretch },
+  { title: "Recovery check", value: "Mark a length on the swatch in each direction. Stretch it to the extension your garment needs, release it and compare the relaxed lengths with the original marks. Use the same load and rest time when comparing fabrics." },
   { title: "Hand-feel", value: productHandFeel },
   { title: "Width & Weight", value: `${productWidth}, ${productWeight}` },
   { title: "Color Options", value: availableColors },
@@ -1225,7 +1226,7 @@ const heroVideo = product.video
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
             </div>
             <h3>Custom Development</h3>
-            <p>Custom logo, pattern, color, width, thickness, backing and packaging development. From your design or reference sample to bulk production with physical approval samples at every stage.</p>
+            <p>{productCustomizationInfo.replace(/[.;]$/, "")}. For changes to the base fabric, width or finish, send the target specification so we can assess feasibility for this style.</p>
           </div>
           <div class="oem-card">
             <div class="oem-card__icon" aria-hidden="true">
