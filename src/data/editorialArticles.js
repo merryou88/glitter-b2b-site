@@ -7,6 +7,26 @@ const contentDirectory = path.resolve(process.cwd(), "src/content/blog");
 const markdown = await createMarkdownProcessor({ gfm: true });
 
 const articleSettings = {
+  "51-retained-fabric-swatch-set.md": {
+    image: "/images/products/H2013120104/detail/rainbow-fingerprint-dot-foil-ice-silk-fabric-detail-4.webp",
+    imageAlt: "Lengths of metallic knit in several colors hanging side by side",
+    category: "Sourcing Guide",
+    tags: ["Retained Fabric Swatch Set","Buyer and Factory Approval References"],
+    application: "custom-foil-fabric-development",
+    metaTitle: "Retained Fabric Swatches for Garment Orders | Nixia Fabric",
+    metaDesc: "Give buyers, mills and sewing factories matching physical approval references. Decide what each cutting represents and how to replace a superseded swatch.",
+    date: "2026-12-20",
+  },
+  "52-stage-skirt-hanger-loop-placement.md": {
+    image: "/images/products/H2013060104/detail/double-layer-pleated-foil-knit-fabric-detail-5.webp",
+    imageAlt: "Bronze metallic pleated knit gathered into folds",
+    category: "Applications",
+    tags: ["Skirt Hanger Loop Placement","Hanging a Metallic Costume Skirt"],
+    application: "foil-fabric-for-stage-costumes",
+    metaTitle: "Hanger Loop Placement for Stage Skirts | Nixia Fabric",
+    metaDesc: "Sample hanger loop position and length on a finished costume skirt. Check waistband shape, pleat alignment and visible marks before releasing the trim.",
+    date: "2026-12-20",
+  },
   "41-pattern-repeat-measurement-foil-fabric.md": {
     image: "/images/products/H2013120105/detail/holographic-mermaid-scale-milk-silk-stretch-fabric-detail-1.webp",
     imageAlt: "Close view of purple scale motifs repeating across a metallic knit",
