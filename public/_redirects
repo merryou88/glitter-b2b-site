@@ -20,6 +20,9 @@
 /applications/custom-performance-fabric /applications/custom-foil-fabric-development/ 301
 /applications/foil-fabric-for-stage-costumes /applications/foil-fabric-for-stage-costumes/ 301
 /applications/custom-foil-fabric-development /applications/custom-foil-fabric-development/ 301
-/applications/foil-fabric-for-swimwear /applications/foil-fabric-for-stage-costumes/ 301
-/applications/glitter-fabric-for-decoration /applications/ 301
+/applications/custom-glitter-fabric/ /applications/custom-foil-fabric-development/ 301
 /applications/custom-glitter-fabric /applications/custom-foil-fabric-development/ 301
+
+# Renamed US buyer RFQ template
+/blog/foil-fabric-rfq-template-us-buyers/ /blog/what-to-include-in-a-custom-fabric-rfq/ 301
+/blog/foil-fabric-rfq-template-us-buyers /blog/what-to-include-in-a-custom-fabric-rfq/ 301

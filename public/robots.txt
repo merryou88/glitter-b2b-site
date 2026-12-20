@@ -3,8 +3,7 @@
 
 User-agent: *
 Allow: /
-
-# Block nothing - all pages are public and SEO-friendly
+Disallow: /cdn-cgi/l/email-protection
 
 # Sitemap
 Sitemap: https://nixiafabric.com/sitemap-index.xml
