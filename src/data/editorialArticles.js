@@ -7,6 +7,26 @@ const contentDirectory = path.resolve(process.cwd(), "src/content/blog");
 const markdown = await createMarkdownProcessor({ gfm: true });
 
 const articleSettings = {
+  "53-fabric-price-kg-to-meter.md": {
+    image: "/images/products/H2013090104/main/rainbow-dot-laser-foil-knit-fabric-main-2.webp",
+    imageAlt: "Several rolls of colored dot foil fabric standing together",
+    category: "Sourcing Guide",
+    tags: ["Fabric Price per Kg to per Meter","Meters per Kilogram"],
+    application: "dancewear-fabric-supplier",
+    metaTitle: "Convert Fabric Price per Kg to per Meter",
+    metaDesc: "Convert a finished fabric quote from kilograms to linear meters using full width and GSM. Check the estimate against net roll weight before comparing offers.",
+    date: "2026-12-21",
+  },
+  "54-seam-allowance-show-through-foil.md": {
+    image: "/images/products/H2013060105/detail/shiny-foil-4-way-stretch-knit-fabric-detail-8.webp",
+    imageAlt: "Blue reflective stretch knit gathered into folds",
+    category: "Applications",
+    tags: ["Seam Allowance Show-Through","Seam Ridge on Metallic Fabric"],
+    application: "foil-fabric-for-stage-costumes",
+    metaTitle: "Diagnose Seam Ridges on Metallic Skirts",
+    metaDesc: "Check whether a visible line follows the seam allowance, lining or stitching. Compare sewn panels before changing the construction of a metallic skirt.",
+    date: "2026-12-21",
+  },
   "51-retained-fabric-swatch-set.md": {
     image: "/images/products/H2013120104/detail/rainbow-fingerprint-dot-foil-ice-silk-fabric-detail-4.webp",
     imageAlt: "Lengths of metallic knit in several colors hanging side by side",
