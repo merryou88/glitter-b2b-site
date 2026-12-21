@@ -14,13 +14,14 @@ import { responsiveImage } from "../../lib/responsive-image";
 const applicationPages = [
   {
     slug: "foil-fabric-for-stage-costumes",
-    title: "Stage Costume Fabric Supplier for Performance Wear",
-    metaTitle: "Stage Costume Fabric Supplier | Nixia Fabric",
+    title: "Stage Costume Foil Fabric Supplier",
+    metaTitle: "Stage Costume Foil Fabric Supplier | Nixia Fabric",
     keywords: "stage costume fabric supplier, foil fabric for stage costumes, dancewear fabric wholesale, performance costume fabric",
     description:
-      "Wholesale foil and iridescent stretch fabrics for stage costumes. Compare base, stretch, weight and MOQ, then request physical samples.",
+      "Wholesale foil and iridescent stretch fabrics for stage costumes. Compare surface effect, base, width, GSM, stretch, MOQ and samples before production.",
     intro:
-      "Compare foil, metallic and iridescent stretch fabrics for stage costumes by surface, base, stretch and weight. Request physical samples to check lighting, sewing and pattern fit before ordering.",
+      "Compare foil, metallic and iridescent stretch fabrics for stage costumes by surface effect, base, stretch and weight. Review MOQ and physical samples for lighting, sewing and pattern fit before production.",
+    heroFacts: ["Surface, base, stretch & weight comparison", "Physical sample review before production", "MOQ and lead time confirmed by product"],
     image: "/shots/application-costume-foil.webp",
     imageAlt: "Foil fabric for stage costumes and performance outfits",
     tags: ["stage-costume"],
@@ -151,6 +152,7 @@ const applicationPages = [
       "custom-foil-fabric-development-stock-vs-custom",
       "what-to-include-in-a-custom-fabric-rfq",
       "compare-foil-fabric-samples-from-different-suppliers",
+      "china-foil-fabric-supplier-us-buyers-rfq-checklist",
     ],
     sourcingScenario: {
       buyer: "Apparel product developer",
@@ -178,12 +180,13 @@ const applicationPages = [
   {
     slug: "holographic-fabric-wholesale",
     title: "Holographic Fabric Wholesale for Dancewear & Stage Costumes",
-    metaTitle: "Holographic Fabric Wholesale | Nixia Fabric",
+    metaTitle: "Holographic Fabric Wholesale Supplier | Nixia Fabric",
     keywords: "holographic fabric wholesale, holographic fabric supplier, holographic spandex fabric, holographic stretch fabric supplier, holographic costume fabric",
     description:
-      "Wholesale holographic stretch and foil fabrics for dancewear and stage costumes. Compare surface effects, base specs and MOQ, then request samples.",
+      "Wholesale holographic stretch fabrics for dancewear and stage costumes. Compare laser, gradient, snakeskin and scale effects by base, width, GSM and MOQ.",
     intro:
-      "Compare smooth iridescent, gradient and patterned holographic stretch fabrics for dancewear and stage costumes. Review base, stretch, width and weight, then request samples before bulk production.",
+      "Compare smooth iridescent, gradient and patterned holographic stretch fabrics for dancewear and stage costumes. Review base, stretch, width, weight and MOQ, then request samples before bulk production.",
+    heroFacts: ["Smooth, gradient & patterned effects", "4-way stretch options for fitted garments", "Width, GSM, MOQ and samples by fabric code"],
     image: "/images/products/H2013090102/application/plain-iridescent-laser-spandex-4-way-stretch-application-2.webp",
     imageAlt: "Holographic stretch fabric for dancewear and stage costumes",
     productSlugs: [
@@ -251,13 +254,13 @@ const applicationPages = [
   },
   {
     slug: "dancewear-fabric-supplier",
-    title: "Dancewear Fabric Supplier for Stretch Foil",
+    title: "Wholesale Dancewear Fabric Supplier for Stretch Foil",
     metaTitle: "Wholesale Dancewear Fabric Supplier | Nixia Fabric",
     keywords: "dancewear fabric supplier, dancewear fabric wholesale, 4-way stretch fabric for dancewear, foil spandex fabric, iridescent spandex fabric",
     description:
-      "Wholesale dancewear fabrics in foil and iridescent stretch options. Compare product specs and MOQ, then request 1–3 samples for testing.",
+      "Wholesale foil and iridescent stretch fabrics for dancewear, bodysuits and competition costumes. Compare recovery, opacity, width, GSM, samples and MOQ.",
     intro:
-      "Compare three foil stretch options for dancewear, bodysuits and competition costumes. Review composition, weight, width and stretch recovery, then choose 1–3 samples to test.",
+      "Compare three wholesale foil stretch options for dancewear, bodysuits and competition costumes. Review composition, weight, width and stretch recovery, then choose 1–3 samples to test.",
     image: "/images/products/H2013120101/main/rainbow-iridescent-laser-foil-nylon-spandex-fabric-main-1.webp",
     imageAlt: "Rainbow iridescent stretch fabric shown in a dancewear application",
     productSlugs: [
@@ -267,7 +270,7 @@ const applicationPages = [
     ],
     tags: [],
     applications: ["Dancewear", "Stage costumes", "Bodysuits", "Competition costumes"],
-    heroFacts: ["3 fabrics to compare", "Stock & made-to-order options", "Select 1–3 samples"],
+    heroFacts: ["3 fabrics to compare", "Stock & made-to-order options", "Select 1–3 samples for testing"],
     benefits: [
       "4-way stretch and recovery options for fitted garments",
       "Foil, iridescent and holographic surface choices",
@@ -452,6 +455,7 @@ const applicationPages = [
       "best-fabric-for-cheerleading-and-performance-costumes",
       "stretch-recovery-vs-stretch-amount-fabric-buyers",
       "pre-shipment-quality-control-checklist-foil-stretch-fabric",
+      "foil-fabric-colorfastness",
     ],
     sourcingScenario: {
       buyer: "Team uniform supplier",
@@ -500,6 +504,20 @@ const relatedProducts = page.productSlugs?.length
     ? performanceProducts
     : performanceProducts.filter((product) => page.tags.some((tag) => product.tags.includes(tag)));
 const isDancewear = page.slug === "dancewear-fabric-supplier";
+const heroPrimaryCta = isDancewear
+  ? "Choose Your Samples"
+  : page.slug === "foil-fabric-for-stage-costumes"
+    ? "Request Stage Fabric Samples"
+    : page.slug === "holographic-fabric-wholesale"
+      ? "Request Holographic Samples"
+      : "Request Samples & Quote";
+const heroComparisonCta = isDancewear
+  ? "Choose Your Samples"
+  : page.slug === "foil-fabric-for-stage-costumes"
+    ? "Compare Stage Fabrics"
+    : page.slug === "holographic-fabric-wholesale"
+      ? "Compare Holographic Fabrics"
+      : "Compare Fabrics";
 const displayProducts = relatedProducts;
 const shortlistProducts = page.shortlist.map((item) => ({
   ...item,
@@ -571,8 +589,8 @@ const faqSchema = {
           </ul>
         )}
         <div class="application-hero__actions">
-          <a href={isDancewear ? "#dancewear-samples" : "/contact/"} data-rfq-open={isDancewear ? undefined : true} class="btn btn--primary btn--lg">{isDancewear ? "Choose Your Samples" : "Request Samples & Quote"}</a>
-          <a href={isDancewear ? "#dancewear-samples" : page.slug === "cheerleading-performance-costume-fabric" ? "#cheerleading-shortlist" : page.slug === "holographic-fabric-wholesale" ? "#holographic-effects" : page.slug === "foil-fabric-for-stage-costumes" ? "#stage-costume-fabric-comparison" : "#recommended-materials"} class="btn btn--outline btn--lg">Compare Fabrics</a>
+          <a href={isDancewear ? "#dancewear-samples" : "/contact/"} data-rfq-open={isDancewear ? undefined : true} class="btn btn--primary btn--lg">{heroPrimaryCta}</a>
+          <a href={isDancewear ? "#dancewear-samples" : page.slug === "cheerleading-performance-costume-fabric" ? "#cheerleading-shortlist" : page.slug === "holographic-fabric-wholesale" ? "#holographic-effects" : page.slug === "foil-fabric-for-stage-costumes" ? "#stage-costume-fabric-comparison" : "#recommended-materials"} class="btn btn--outline btn--lg">{heroComparisonCta}</a>
         </div>
       </div>
       <picture class="application-hero__image">

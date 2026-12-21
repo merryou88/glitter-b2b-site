@@ -354,3 +354,13 @@ status: current
 - 已迁移的美国买家 RFQ 模板和定制开发应用入口，两种尾斜杠写法均永久跳转到对应新页。退出的泳装及装饰应用路径保留 404。
 - robots.txt 限制抓取 Cloudflare 邮箱保护入口。公开产品、文章和联系页继续允许抓取。
 - 验收检查覆盖公开地图、生成的跳转配置和 robots.txt。生产边缘响应需在发布后核验。
+
+### REQ-SHELL-036：第一周应用页搜索意图优化
+- 状态：active
+- 当前规则：舞台服、全息面料和舞蹈服三个应用页的公开标题、H1、首屏介绍、采购事实和主 CTA 需要分别承接 stage costume foil fabric、holographic fabric wholesale 和 wholesale dancewear fabric supplier 的采购意图。保留现有 URL、结构化数据、产品比较组件、样品路径和已确认产品事实。
+- 验收条件：三个页面均有唯一 title、description 和 H1；首屏能看到应用、材质效果、关键规格或采购条件以及样品/比较入口；CTA 文字明确对应页面用途；页面不新增未经确认的性能、库存或认证声明。
+- 影响模块：`site-shell`、`product-catalog`
+- 代码路径：`src/pages/applications/[slug].astro`
+- 测试路径：`npm run build`、`npm run validate:seo`；检查三个生成 HTML 的 title、description、H1、首屏事实和 CTA
+- 最后变更编号：CHG-20261221-001-week1-search-intent
+- 待确认事项：上线后的 GSC 抓取、排名和 CTR 需要在新的 28 天窗口中复核。

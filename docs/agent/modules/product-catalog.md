@@ -6,6 +6,7 @@ paths:
   - src/components/ProductDetail.astro
   - src/data/allProducts.js
   - src/data/applicationClusters.js
+  - src/data/productRecommendations.js
   - src/data/productDecisionGuides.js
   - docs/agent/workflows/next-product-candidate-plan.md
 triggers:
@@ -45,7 +46,7 @@ requirement_docs:
 - 全端默认展示全部产品；仅保留同一行搜索、产品特性快捷入口及清除；标签区域可横向滚动；不再显示下拉筛选、更多筛选和排序，默认推荐顺序不变。卡片图片桌面16:10、移动16:9，宽屏≥1280px每行5张、969–1279px每行3张、769–968px每行2张、≤768px每行1张；标题宽屏13px、其他14px，单行省略并提供完整title提示；材料和实际弹力提前展示，缺失弹力显示 Check sample。
 - 详情页用 `getStaticPaths()` 为每个产品生成静态页面
 - H2013120107、H2013120101 以及 REQ-PRODUCT-057 指定的七个低分详情页在动态路由内使用 `astro:assets` 生成 480/720/1080/1440px 响应式画廊主图（不超过源图尺寸，800px 源图使用 480/720/800px）和 160px 缩略图，通过可选 `optimizedGallery` 传给 `ProductDetail`；首图预加载与画廊候选匹配。缩略图和隐藏视频 poster 不再请求完整原图，视频仍保持 `preload="none"`；其他产品保留原图路径。图库切换更新响应式 source，不再调用图片元素不存在的 `load()` 方法。
-- `ProductDetail` 统一承载产品正文、图库、FAQ 和 CTA；Full-Print 样板正文由 `FullPrintBuyingDetails.astro` 渲染，其他产品保留原布局
+- `ProductDetail` 统一承载产品正文、图库、FAQ 和 CTA；Full-Print 样板正文由 `FullPrintBuyingDetails.astro` 渲染，也接收统一的应用页入口。`productRecommendations.js` 按正式 SKU 提供人工审核的三款比较对象，过滤退出目录和自身/重复产品；推荐不依赖目录顺序。
 
 ## 数据与状态
 - 当前产品数据数：18；`/products/` 当前展示 `performanceProducts` 中的 18 个产品

@@ -1,6 +1,6 @@
 ---
 // Single-product pilot; existing product images remain supplied by ProductDetail.
-const { product, images, specs, buyingRows, sampleNote } = Astro.props;
+const { product, images, specs, buyingRows, sampleNote, applicationClusters = [] } = Astro.props;
 const features = [
   { label: 'Four-way stretch', path: 'M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3' },
   { label: 'Metallic foil finish', path: 'm12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5ZM19 3v4M17 5h4' },
@@ -40,6 +40,11 @@ const faqs = product.faqList;
       <div class="icon-grid">
         {uses.map(item => <div class="icon-item"><span class="icon-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={item.path} /></svg></span><span>{item.label}</span></div>)}
       </div>
+      <p>Explore buying guides for these applications:</p>
+      <ul class="application-guides">
+        {applicationClusters.map((cluster) => <li><a href={`/applications/${cluster.slug}/`}>{cluster.title}</a></li>)}
+      </ul>
+      <p>For sewn swim caps, review the <a href="/blog/how-to-choose-fabric-for-swim-caps/">fabric swim-cap construction and sample guide</a>.</p>
     </section>
     <section aria-labelledby="care-instructions">
       <h2 id="care-instructions">Care instructions</h2>
@@ -64,5 +69,8 @@ const faqs = product.faqList;
   <p class="color-note">Lighting and screens can affect the appearance of color and metallic shine. Please approve a physical sample before bulk production.</p>
 </section>
 <style>
+  .application-guides { padding-left: 1.25rem; margin-top: 0.5rem; }
+  .application-guides a { text-decoration: underline; text-underline-offset: 3px; }
+  .application-guides li + li { margin-top: 0.5rem; }
 .buying-details{padding-block:40px 64px;color:#475569;line-height:1.7}.overview{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;border-block:1px solid #e2e8f0;padding-block:32px}h2{font-size:1.35rem;color:var(--color-primary,#0a2040);margin:0 0 24px;font-weight:700}.icon-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.icon-item{display:flex;align-items:center;flex-direction:column;gap:12px;text-align:center;font-size:.9rem;color:var(--color-primary,#0a2040)}.icon-circle{display:grid;place-items:center;border:1px solid #94a3b8;border-radius:50%;width:72px;height:72px}svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}.care-item{border:1px solid #e2e8f0;padding:16px 8px;justify-content:flex-start}.block{margin-top:48px}table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left;padding:14px 18px;border-bottom:1px solid #e2e8f0;overflow-wrap:anywhere}th{width:30%;font-weight:600;color:#0a2040}tr:nth-child(odd){background:#f8fafc}.detail-images{display:grid;grid-template-columns:1fr 1fr;gap:20px}.detail-images .wide{grid-column:1/-1}.detail-images img{width:100%;height:auto;display:block}.sample-section{background:#f8fafc;padding:28px;border-radius:12px}.sample-button{display:inline-block;background:var(--color-accent,#d4af37);color:#0a2040;padding:13px 26px;border-radius:6px;font-weight:700;text-decoration:none}details{border-bottom:1px solid #e2e8f0;padding:18px 0}summary{cursor:pointer;font-weight:600;color:#0a2040}.color-note{font-size:.9rem;margin-top:32px}a:focus-visible,summary:focus-visible{outline:3px solid #b78d22;outline-offset:4px}@media(max-width:900px){.overview{gap:28px;grid-template-columns:1fr 1fr}.overview>section:last-child{grid-column:1/-1}.care-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.overview{grid-template-columns:1fr;gap:32px}.overview>section:last-child{grid-column:auto}.care-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.buying-details{padding-block:24px 40px}.block{margin-top:32px}th,td{padding:12px 8px}th{width:36%}.sample-section{padding:20px}.detail-images{gap:12px}}
 </style>

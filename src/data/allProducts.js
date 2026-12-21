@@ -1735,9 +1735,9 @@ export const allProducts = [
   },
   {
     slug: "shiny-foil-4-way-stretch-knit-fabric",
-    metaTitle: "Shiny Foil Stretch Knit Fabric | Nixia Fabric",
+    metaTitle: "Shiny Foil 4-Way Stretch Knit Fabric | Nixia Fabric",
     metaDesc:
-      "Shiny foil 4-way stretch knit for stage costumes, dancewear and party apparel. Ready stock, samples and 50m Stock / 200m Custom MOQ. Custom options.",
+      "Shiny foil 4-way stretch knit for performance wear, stage costumes and party apparel. 100% polyester, 57 in, 150 GSM, 30 colors, samples and custom development.",
     title: "Shiny Foil 4-Way Stretch Knit Fabric for Performance & Party Wear",
     sku: "H2013060105",
     mainImageUrl: "/images/products/H2013060105/main/shiny-foil-4-way-stretch-knit-fabric-main-1.webp",
@@ -2202,9 +2202,9 @@ export const allProducts = [
 
   {
     slug: "iridescent-laser-hot-stamping-stretch-ice-silk",
-    metaTitle: "Iridescent Laser Foil Stretch Fabric | Nixia Fabric",
+    metaTitle: "Iridescent Laser Foil 4-Way Stretch Fabric | Nixia Fabric",
     metaDesc:
-      "Iridescent laser foil 4-way stretch fabric for stage costumes and dancewear. Samples, 50m Stock / 200m Custom MOQ and 7-15 days production lead time.",
+      "Iridescent laser foil 4-way stretch fabric for stage costumes and dancewear. 95% polyester/5% spandex, 59 in, 160 GSM, in stock, samples and custom colors.",
     title: "Iridescent Laser Foil 4-Way Stretch Fabric",
     sku: "H2013120107",
     mainImageUrl: "/images/products/H2013120107/main/iridescent-laser-hot-stamping-stretch-ice-silk-main-1.webp",
@@ -2318,6 +2318,52 @@ export const allProducts = [
     customizationNote: "Custom foil colors & custom width",
     packaging: "Roll packing, export carton",
     tradeTerms: "FOB, CIF upon quotation",
+    heroHighlights: [
+      "Iridescent Laser Foil",
+      "95% Polyester 5% Spandex",
+      "4-Way Stretch",
+      "59\" Width",
+      "160 GSM Weight",
+      "MOQ 50m Stock / 200m Custom",
+    ],
+    applicationsHeading: "Recommended Applications",
+    buyerApplications: [
+      {
+        title: "Stage Costumes",
+        desc: "Color-shifting foil creates a strong visual effect under stage lighting.",
+      },
+      {
+        title: "Dancewear",
+        desc: "4-way stretch supports fitted dancewear and movement-focused designs.",
+      },
+      {
+        title: "Performance Wear",
+        desc: "Reflective surface effect for performance garments that need visual impact.",
+      },
+      {
+        title: "Party Wear",
+        desc: "Iridescent foil adds a statement finish to event and party apparel.",
+      },
+      {
+        title: "Show Costumes",
+        desc: "A lightweight stretch base for show costumes and coordinated looks.",
+      },
+    ],
+    stockDevelopment: [
+      {
+        title: "In-Stock Sampling",
+        desc: "The standard color is in stock. Request a free stock swatch prepared in 1-3 working days before bulk approval.",
+      },
+      {
+        title: "Custom Foil Development",
+        desc: "Custom foil colors, width and backing can be discussed for bulk orders against your requirements.",
+      },
+    ],
+    sampleCta: {
+      title: "Review the Foil Effect Before Production",
+      body: "Request a physical stock swatch to check color shift, hand feel, stretch and sewing performance for your costume or apparel project.",
+      buttonLabel: "Request a Stock Swatch",
+    },
     faqList: [
       {
         question: "What is the MOQ for this fabric?",
@@ -2362,9 +2408,9 @@ export const allProducts = [
 
   {
     slug: "iridescent-gradient-laser-ice-silk",
-    metaTitle: "Gradient Iridescent Stretch Fabric | Nixia Fabric",
+    metaTitle: "Gradient Iridescent Foil Stretch Fabric | Nixia Fabric",
     metaDesc:
-      "Gradient iridescent foil stretch fabric for dancewear and stage costumes. In stock with a 50m MOQ; custom development MOQ is 200m. Samples available.",
+      "Gradient iridescent foil stretch fabric for dancewear, stage costumes and festival outfits. 19 colors, 59 in, 160 GSM, 50m stock / 200m custom MOQ and samples.",
     title: "Iridescent Gradient Foil Stretch Fabric for Dancewear & Costumes",
     sku: "H2013120106",
     legacySkus: ["P0005"],
@@ -2475,6 +2521,48 @@ export const allProducts = [
     customizationNote: "Custom gradient colors & direction",
     packaging: "Roll packing, export carton",
     tradeTerms: "FOB, CIF upon quotation",
+    heroHighlights: [
+      "Gradient Across the Width",
+      "95% Polyester 5% Spandex",
+      "Elastic with Good Recovery",
+      "59\" Width",
+      "160 GSM Weight",
+      "19 Colors",
+    ],
+    applicationsHeading: "Recommended Applications",
+    buyerApplications: [
+      {
+        title: "Dancewear",
+        desc: "A flowing gradient direction for fitted dancewear and coordinated panels.",
+      },
+      {
+        title: "Stage Costumes",
+        desc: "Multi-color iridescent foil creates movement under stage and event lighting.",
+      },
+      {
+        title: "Performance Outfits",
+        desc: "Stretch construction supports performance garments that need a distinctive surface.",
+      },
+      {
+        title: "Festival & Carnival Costumes",
+        desc: "Gradient color flow gives expressive costume collections a clear visual identity.",
+      },
+    ],
+    stockDevelopment: [
+      {
+        title: "In-Stock Color Review",
+        desc: "Nineteen colors are available for review. Request a standard stock swatch before approving the bulk color direction.",
+      },
+      {
+        title: "Custom Gradient Direction",
+        desc: "Custom gradient colors and direction can be discussed for bulk development projects.",
+      },
+    ],
+    sampleCta: {
+      title: "Choose the Right Gradient Direction",
+      body: "Request a physical swatch to review the color flow, surface effect, hand feel and recovery before production.",
+      buttonLabel: "Request a Gradient Swatch",
+    },
     faqList: [
       {
         question: "What is the MOQ for this fabric?",

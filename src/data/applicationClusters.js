@@ -8,6 +8,9 @@ const applicationTitles = {
 
 // Product-to-application links make the product and application pages a reciprocal topic cluster.
 const productApplicationSlugs = {
+  "gold-rainbow-gradient-metallic-foil-4-way-stretch-fabric": ["dancewear-fabric-supplier"],
+  "iridescent-mystic-metallic-foil-nylon-spandex-fabric": ["dancewear-fabric-supplier"],
+  "shattered-glass-metallic-foil-dot-4-way-stretch-nylon-spandex-fabric": ["dancewear-fabric-supplier"],
   "rainbow-stripe-foil-4-way-stretch-fabric": [
     "foil-fabric-for-stage-costumes",
     "dancewear-fabric-supplier",

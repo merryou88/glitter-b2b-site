@@ -25,3 +25,5 @@ An example decision is “Lot B approved for complete replacement garments only.
 **What if neither lot matches the worn sleeve?** Price a complete pair of sleeves or a full garment before accepting a visible mismatch. Get approval for that change separately.
 
 Review [dancewear sourcing options](https://nixiafabric.com/applications/dancewear-fabric-supplier/) and the [pre-shipment checklist](https://nixiafabric.com/blog/pre-shipment-quality-control-checklist-foil-stretch-fabric/). [Ask about a repeat order](https://nixiafabric.com/contact/#inquiry) with the prior order reference, quantity, needed date and whether the job is a repair or a new set.
+
+For the next delivery, use the [roll-lot shade continuity guide](/blog/fabric-shade-continuity-roll-lots/) to compare batch references before allocating material to a costume set.

@@ -3,6 +3,28 @@ module: blog-knowledge
 status: current
 ---
 
+### REQ-BLOG-028：博客矩阵内容编写与发布标准
+- 状态：active
+- 当前规则：公开博客选题、关键词归属、内容写作、专业事实核验、SEO/GEO、内链、阅读验收和发布后复盘统一遵循 `docs/agent/workflows/blog-editorial-standard.md`。每篇文章立项时须明确读者、采购决策阶段、矩阵集群、主搜索意图、唯一优先主题 URL、现有内容差异、事实来源和商业下一步；无独立读者任务或新增信息价值时更新/合并已有页面，不为发布数量重复建文。
+- 验收条件：新稿有可追溯的关键词数据来源与日期，区分 GSC、Keyword Planner、第三方数据和编辑假设；开篇直接回答主要问题；正文提供准确、可执行且适合制造商和采购商的专业信息；真实产品、政策、来源、测试与认证表述均可核验；关键词自然覆盖、不堆砌；内链与页面职责匹配；FAQ 不重复正文；桌面和移动端实读通过；构建、产品、SEO/内链校验和正式 URL 验收通过；发布后有复盘记录。
+- 影响模块：`blog-knowledge`、`content-data`、`product-catalog`、`inquiry-forms`
+- 代码路径：`src/content/blog/**`、`src/data/editorialArticles.js`、`src/data/blogArticles.js`、`src/pages/blog/index.astro`、`src/pages/blog/[slug].astro`
+- 规范路径：`docs/agent/workflows/blog-editorial-standard.md`
+- 测试路径：`npm run build`、`npm run validate:products`、`npm run validate:seo`；逐篇核实生成页、桌面/移动排版与正式 URL
+- 最后变更编号：CHG-20261217-002-blog-editorial-standard
+- 待确认事项：搜索表现、索引、有效询盘及 AI 搜索展示需使用实际数据按发布后复盘周期评估；规范不保证排名、流量或 AI 引用。
+
+### REQ-BLOG-029：近期博客按编辑标准完成复核与优化
+- 状态：active
+- 当前规则：2026-12-15 至 2026-12-17 发布的公开博客按 `docs/agent/workflows/blog-editorial-standard.md` 审核。审核需记录日期范围、文章职责、事实/证据边界、现有页面重叠、关键词来源及数据日期；无直接查询到页面映射时不得宣称关键词已有排名或归属。正文修订聚焦可执行采购方法、双方交接和边界，不以固定字数或词频扩写。
+- 验收条件：范围内全部文章均有审稿结论；需修改项在正文或元数据中落实；假设数字明确标识且不冒充产品实绩；产品与 MOQ 事实符合当前数据；更新后构建、产品验证、SEO/内链、生成页及正式 URL 检查通过；内部审计记录不进入公开站点。
+- 影响模块：`blog-knowledge`、`content-data`、`product-catalog`
+- 代码路径：`src/content/blog/**`、`src/data/editorialArticles.js`、`src/data/blogArticles.js`
+- 审计记录：`docs/agent/audits/2026-12-17-recent-three-day-blog-review.md`
+- 测试路径：`npm run build`、`npm run validate:products`、`npm run validate:seo`；检查 21 个生成页面和正式 URL
+- 最后变更编号：CHG-20261217-003-recent-blog-editorial-review
+- 待确认事项：搜索表现待新页面积累有效时间窗后使用 GSC 复核；该审稿不构成搜索排名、流量或 AI 引用承诺。
+
 ### REQ-BLOG-025：再生聚酯烫金面料采购证据指南
 - 状态：active
 - 当前规则：公开博客包含 `Recycled Polyester Foil Fabric: A Buyer's Evidence Checklist`，单独服务再生聚酯烫金面料采购证据核对意图，区分纤维组成、再生比例分母、认证范围、加工链与订单文件。RCS/GRS 基础区别须附可核查来源及其年份；实际版本、声明和文件要求由认证机构确认，不引用未核实的新规或统一阈值。
@@ -75,12 +97,12 @@ status: current
 
 ### REQ-BLOG-007：博客内容集群、内链与采购模板
 - 状态：active
-- 当前规则：公开博客需要按 `Fabric Selection`、`Applications`、`Sample & RFQ`、`Testing & Compliance` 四类采购任务组织入口；文章详情页必须包含统一的采购动作模块、推荐产品和 Related Buyer Guides 内链。公开集合继续排除 glitter、鞋包配件等不符合当前定位的内容，并保留 RFQ、样品、MOQ、GSM、合规和质检类高意图文章。
-- 验收条件：`/blog/` 展示四个资源主题分组；公开文章详情页展示 Sample & RFQ Next Steps、Recommended Products 和 Related Buyer Guides；公开 Blog 路由不生成 glitter/shoes/bags 主题文章；构建成功。
+- 当前规则：公开博客需要按 `Fabric Selection`、`Applications`、`Sample & RFQ`、`Testing & Compliance` 四类采购任务组织入口；文章详情页必须包含统一的采购动作模块、推荐产品和 Related Buyer Guides 内链。重要文章除博客目录外应有主题相关的内容区入链；美国买家 RFQ 清单与色牢度指南分别从定制/啦啦队应用页及相关采购/测试文章获得入口。段落资源链接使用能说明目标内容的锚文本，普通内链调整不刷新文章日期。公开集合继续排除 glitter、鞋包配件等不符合当前定位的内容，并保留 RFQ、样品、MOQ、GSM、合规和质检类高意图文章。
+- 验收条件：`/blog/` 展示四个资源主题分组；公开文章详情页展示 Sample & RFQ Next Steps、Recommended Products 和 Related Buyer Guides；公开 Blog 路由不生成 glitter/shoes/bags 主题文章；美国买家 RFQ 清单、色牢度指南均至少有两个非目录内容页入口；其他弱文章通过相关质检、批次、订单和泳帽用料上下文补链；构建成功。
 - 影响模块：`blog-knowledge`、`content-data`、`product-catalog`
-- 代码路径：`src/data/blogArticles.js`、`src/pages/blog/index.astro`、`src/pages/blog/[slug].astro`
+- 代码路径：`src/data/blogArticles.js`、`src/content/blog/08-dancewear-fabric-reorder.md`、`src/pages/applications/[slug].astro`、`src/components/FullPrintBuyingDetails.astro`、`src/pages/blog/index.astro`、`src/pages/blog/[slug].astro`
 - 测试路径：`npm run build`
-- 最后变更编号：CHG-20260918-003-blog-content-seo-internal-links
+- 最后变更编号：CHG-20261217-003-internal-link-coverage
 - 待确认事项：无
 
 ### REQ-BLOG-008：Custom Foil Fabric Development 决策文章

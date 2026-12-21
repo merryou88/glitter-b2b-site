@@ -165,3 +165,13 @@ status: current
 检测文件按型号、颜色、市场和测试项目索取，核对日期、样品说明和检测结果。
 
 变更编号：CHG-20261220-002-product-evidence
+
+### REQ-COMPANY-018：检测合规页搜索意图与采购资料说明
+- 状态：active
+- 当前规则：`/certifications/` 使用 `Fabric Testing`、`SGS`、`REACH` 和 `buyer-specific documentation` 说明当前服务范围。页面首屏要求买家按 SKU、颜色、目的市场、检测项目、报告日期、受测样品和结果核对文件覆盖范围。已有适用报告与额外可安排的检测继续分开表述。
+- 验收条件：页面 title、description 和 H1 清楚包含面料检测与合规主题；正文不把按款确认的资料扩张成全产品认证；CTA 指向检测文件申请和样品申请。
+- 影响模块：`company-pages`、`site-shell`
+- 代码路径：`src/pages/certifications.astro`
+- 测试路径：`npm run build`、`npm run validate:seo`；检查生成 HTML 的 title、description、H1、报告范围和 CTA
+- 最后变更编号：CHG-20261221-001-week1-search-intent
+- 待确认事项：具体报告编号、日期和覆盖产品仍按实际文件确认后公开。

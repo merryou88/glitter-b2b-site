@@ -12,6 +12,7 @@
  * those are emitted by the dynamic route page pages/products/[slug].astro.
  */
 import FullPrintBuyingDetails from "./FullPrintBuyingDetails.astro";
+import { getRelatedProducts } from "../data/productRecommendations";
 import { existsSync, readdirSync } from "node:fs";
 import { performanceProducts } from "../data/allProducts";
 import { blogArticles } from "../data/blogArticles";
@@ -176,15 +177,8 @@ const applicationImages = (() => {
     }));
 })();
 
-// Related products: up to 3 other items sharing at least one application tag
-const relatedProducts = performanceProducts
-  .filter((p) => p.slug !== product.slug)
-  .filter((p) =>
-    p.applications.some((app) =>
-      product.applications.some((a) => a.trim().toLowerCase() === app.trim().toLowerCase()),
-    )
-  )
-  .slice(0, 3);
+// Reviewed comparisons use current SKUs rather than catalog position.
+const relatedProducts = getRelatedProducts(product, performanceProducts);
 const relatedBlogGuides = blogArticles
   .filter((article) => article.focusProducts.includes(product.slug))
   .slice(0, 2);
@@ -697,7 +691,7 @@ const heroVideo = product.video
 </div>
 
 {isFullPrintHotStampingMilkSilk ? (
-  <FullPrintBuyingDetails product={product} images={productDetailImages} specs={productSpecRows} buyingRows={b2bRows} sampleNote={displaySampleNote} />
+  <FullPrintBuyingDetails applicationClusters={applicationClusters} product={product} images={productDetailImages} specs={productSpecRows} buyingRows={b2bRows} sampleNote={displaySampleNote} />
 ) : (<>
 <!-- Detail Body -->
 <section class="section detail-content-section--compact">
@@ -1428,9 +1422,9 @@ const heroVideo = product.video
               <path d="m16 16 3 3 4-4" />
             </svg>
           </span>
-          <span>You May Also Like</span>
+          <span>Compare Related Fabrics</span>
         </h2>
-        <p>Other foil and stretch fabrics frequently ordered together with this item.</p>
+        <p>Compare surface effect, base fabric and stretch for your project. Review physical samples before choosing a material.</p>
       </div>
       <div class="related-grid">
         {relatedProducts.map((rel) => (

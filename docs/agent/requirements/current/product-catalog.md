@@ -626,8 +626,28 @@ status: current
 - 最后变更编号：CHG-20261213-001-sitewide-moq-availability
 - 待确认事项：无
 
+### REQ-PRODUCT-064：产品关联推荐与应用页入口
+- 状态：active
+- 当前规则：产品详情的 Compare Related Fabrics 从 `productRecommendations.js` 的正式 SKU 配置读取最多三款相关比较对象，按真实用途、底布和表面效果人工选择；不按目录顺序截取，不以热卖或共同购买记录宣传推荐。仅渲染当前公开产品，排除自身和重复目标；新产品需审核推荐配置，未配置时不自动塞入不相关产品。`applicationClusters.js` 统一维护产品到应用页的链接；Full-Print 独立版式也展示对应入口，三款 H2015030101/02/03 按已确认用途链接舞蹈服应用页。
+- 验收条件：当前 18 款产品均有三款有效比较对象，18 款均被其他产品至少推荐一次；目录重排不影响推荐。18 个产品详情均有具体应用页入口，Full-Print 有泳帽采购指南链接。删除/退出公开产品不生成悬空推荐。不改变 SKU、URL、产品规格或采购条件。
+- 影响模块：`product-catalog`、`blog-knowledge`
+- 代码路径：`src/data/productRecommendations.js`、`src/data/applicationClusters.js`、`src/components/ProductDetail.astro`、`src/components/FullPrintBuyingDetails.astro`
+- 测试路径：`npm run build`；推荐映射有效性/顺序独立性检查；生成 HTML 的应用页链接与产品推荐入链覆盖统计
+- 最后变更编号：CHG-20261217-003-internal-link-coverage
+- 待确认事项：上线后的抓取与流量效果需另行观察，覆盖率不等于排名保证。
+
 ### REQ-PRODUCT-065：采购证据说明
 
 目录图片回退与颜色说明使用实际产品信息。首页派对和节庆入口指向适用款式。详情页按款说明定制范围，并说明如何用样布比较回弹。
 
 变更编号：CHG-20261220-002-product-evidence
+
+### REQ-PRODUCT-066：第一周三个产品页搜索意图优化
+- 状态：active
+- 当前规则：第一周产品详情页范围包含 H2013120107、H2013120106 和 H2013060105。三个页面保留现有 URL、SKU、询盘流程、FAQ、canonical 和应用页内链。页面首屏使用海外采购商易懂的产品名，并将已确认的成分、幅宽、克重、颜色、库存、MOQ、样品和定制范围放在可见采购上下文中。
+- 验收条件：H2013120107 页面使用 `Iridescent Laser Foil 4-Way Stretch Fabric`，展示 95% Polyester 5% Spandex、4-Way Stretch、59 in、160 GSM、1 standard color、In-Stock 和 50m Stock / 200m Custom；H2013120106 页面使用 `Iridescent Gradient Foil Stretch Fabric for Dancewear & Costumes`，展示 95% Polyester 5% Spandex、19 colors、59 in、160 GSM、In-Stock 和 50m Stock / 200m Custom；H2013060105 页面使用 `Shiny Foil 4-Way Stretch Knit Fabric for Performance & Party Wear`，展示 100% Polyester、4-Way Stretch、57 in、150 GSM、30 colors、In-Stock 和 50m Stock / 200m Custom。三个页面均包含按款样品 CTA、应用说明和现有应用页内链，不新增未经确认的测试或性能结论。
+- 影响模块：`product-catalog`、`site-shell`、`inquiry-forms`
+- 代码路径：`src/data/allProducts.js`、`src/components/ProductDetail.astro`、`src/pages/products/[slug].astro`、`src/data/applicationClusters.js`
+- 测试路径：`npm run build`、`npm run validate:products`、`npm run validate:seo`；检查三个生成 HTML 的 title、description、H1、首屏采购要点、样品 CTA 和应用页链接
+- 最后变更编号：CHG-20261221-001-week1-search-intent
+- 待确认事项：上线后的 GSC 抓取、排名和 CTR 需要在新的 28 天窗口中复核。

@@ -5,6 +5,8 @@ paths:
   - src/pages/blog/[slug].astro
   - src/data/blogArticles.js
   - src/data/allProducts.js
+  - src/content/blog/**
+  - src/data/editorialArticles.js
 triggers:
   - blog
   - article
@@ -18,6 +20,7 @@ depends_on:
   - inquiry-forms
 requirement_docs:
   - requirements/current/blog.md
+  - workflows/blog-editorial-standard.md
 ---
 
 # blog-knowledge
@@ -45,6 +48,7 @@ requirement_docs:
 - 当前公开分类数：4
 - `buyerSummary` 只有部分文章有
 - `sectionNav` 由文章 headings 派生，不是手写目录
+- 重要指南从相关应用/产品或文章获得内容区入口，补链不刷新文章日期。
 - 可选 `sections[].links` 渲染段落相关资源链接，`imageFit: contain` 保留配图完整比例；既有图片裁剪默认不变
 - 可选 `relatedGuideSlugs` 明确指定最多 3 篇相关文章，未配置时继续自动匹配
 - 可选 `productNotes` 按产品 slug 在推荐卡展示选样用途说明
@@ -58,6 +62,7 @@ requirement_docs:
 - 改标题/slug/分类时同步检查列表页和详情页
 - `focusProducts` 必须指向真实产品 slug
 - 文章结构改动要注意 section 锚点生成规则
+- 新选题、关键词归属、事实核验、内容审稿和发布验收遵循 `workflows/blog-editorial-standard.md`
 
 ## 验证方式
 - `npm run build`

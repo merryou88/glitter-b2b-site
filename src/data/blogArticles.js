@@ -861,6 +861,10 @@ const allBlogArticles = [...editorialArticles,
     sections: [
       {
         heading: "1. Start with the market and application",
+        links: [
+          { href: "/blog/foil-fabric-colorfastness/", label: "Investigate color transfer before specifying a colorfastness test" },
+          { href: "/blog/fabric-compliance-document-scope/", label: "Check which material and order a compliance document covers" },
+        ],
         body:
           "A costume fabric for adult stagewear, dancewear or performance outfits may require different checks depending on the destination market, skin contact and buyer standard. Tell the factory how the material will be used so SGS, REACH-related testing or buyer-specific reports can be discussed at quotation stage.",
       },
@@ -2102,6 +2106,9 @@ const allBlogArticles = [...editorialArticles,
       },
       {
         heading: "7. Record an exception and decide whether to release",
+        links: [
+          { href: "/blog/incoming-fabric-roll-inspection-before-cutting/", label: "Check incoming fabric rolls before cutting" },
+        ],
         body:
           "When you find a problem, write it as an exception instead of sending a general message such as 'quality is not good'. Include the roll number, defect type, approximate size or length, photo, quantity affected and the action you need from the supplier. This gives both teams a clear basis for rework, replacement, credit discussion or conditional release.\n\nA shipment should be released only when the goods match the approved reference and the agreed specifications, or when the buyer has consciously accepted a documented deviation. If the issue could change the finished garment appearance, cutting yield, stretch behavior or customer compliance requirement, it should be resolved before shipment rather than left to the receiving team.",
         bullets: [
@@ -2283,6 +2290,10 @@ const allBlogArticles = [...editorialArticles,
       },
       {
         heading: "4. Ask for the commercial details",
+        links: [
+          { href: "/blog/china-foil-fabric-supplier-us-buyers-rfq-checklist/", label: "US buyer checklist for requesting a foil fabric quote" },
+          { href: "/blog/fabric-purchase-order-spec-revision-control/", label: "Keep the approved fabric specification consistent in your purchase order" },
+        ],
         body:
           "Ask for MOQ, width, weight, stock status, sample timing, bulk lead time, packing and trade terms. If the project has buyer-specific testing needs, mention them in the first RFQ.",
       },
