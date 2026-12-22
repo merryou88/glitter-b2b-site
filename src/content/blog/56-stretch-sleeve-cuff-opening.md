@@ -28,6 +28,14 @@ Have the wearer or fitting team check the sleeve at rest, with the arm raised an
 
 Repeat the same movement sequence for every comparison. A loose cuff strip can show surface appearance, but it cannot show how the opening interacts with the sleeve cap, armhole and bodice.
 
+## Compare one change at a time
+
+Suppose a hypothetical sample has a relaxed finished cuff circumference of 20 cm and the dressing team estimates that the hand needs a 25 cm passage. The geometric opening increase is **(25 - 20) / 20 = 25%**. A second sample with a 21 cm circumference needs about 19% extension to reach the same passage. These illustrative values describe opening geometry. The fabric, seam and lining must accommodate the movement together, and the larger opening may change wrist fit.
+
+Make the second sample with the same fabric direction, edge treatment and stitch while changing only the opening. Compare dressing ease, wrist position, surface appearance and the relaxed opening after the same agreed rest interval. Record the interval and observations for both samples. If the edge still restricts dressing, the next trial can change the construction while holding the opening constant. Avoid changing the opening and stitch simultaneously, which makes the cause harder to identify.
+
+For example, record sample A as 20 cm and sample B as 21 cm, then enter the actual measured result and the fitting team's decision beside each. Leave the result blank until the trial is performed. Use the [connected sleeve and armhole fit guide](/blog/dancewear-sleeve-armhole-fit/) if the whole sleeve rises during movement, and the [stretch direction guide](/blog/stretch-direction-across-roll/) when the cuff and sleeve require different panel orientations.
+
 ## Record the approval boundary
 
 Write the approved sample ID, product code, color, size, cuff construction, finished opening, fabric direction and any fitting limitation on the pattern or sample record. If the cuff is approved only for a particular lining or stitch, state that condition. The buyer approves the intended fit requirement, while the sample room records the construction that was actually trialed.

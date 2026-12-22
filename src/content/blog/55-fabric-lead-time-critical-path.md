@@ -22,6 +22,14 @@ Use one row for each handoff. A practical planning record can include:
 
 Treat each date as a gate rather than assuming that the next activity starts automatically. If the color reference changes after sampling, recalculate the remaining schedule. A custom pattern or color may require a different route from an existing catalog reference, so confirm the route before promising a launch date.
 
+## Calculate the longest dependent route
+
+Consider a hypothetical program allowing 3 working days for sample preparation, 4 for sample transport, 2 for buyer review, 12 for bulk preparation after approval, 5 for delivery and 2 for receiving checks. If each activity depends on completion of the previous one, the total is **28 working days** before cutting. A separately chosen 3-working-day contingency makes the planning allowance 31 working days. These figures illustrate the calculation and describe no Nixia product lead time.
+
+Use the working calendar for each party when converting that allowance into actual dates. Supplier holidays, destination receiving days and transport schedules can use different calendars. Confirm whether inspection happens before dispatch, after arrival or at both stages, and place the activity at the corresponding gate.
+
+The critical path is the longest sequence of dependent activities controlling the finish date. Pattern work may run alongside sample transport if the garment team accepts that dependency. Count concurrent work once in the elapsed schedule. A color reapproval that delays bulk release can extend the critical path even while other work continues. If the plan requires two deliveries, use the [split fabric delivery guide](/blog/fabric-split-delivery-schedule/) to determine which complete cutting run each shipment supports.
+
 ## Separate sample time from bulk time
 
 Sample review answers whether the proposed material and construction are suitable for the garment. Bulk production answers whether the approved route can be scheduled for the required quantity. Keep those time blocks separate in the purchase record and ask which date the supplier is quoting.
@@ -33,6 +41,8 @@ When comparing [plain iridescent laser spandex](https://nixiafabric.com/products
 Before asking for bulk scheduling, send one consolidated approval package. Include the approved sample reference, product code, color name or physical reference, required quantity, usable-width requirement, surface direction, destination, packing request and required delivery date. Add any inspection or testing request that must be reviewed before the order is accepted.
 
 Ask the supplier to return the same fields with the quotation or order confirmation. If a field is still open, mark it as pending and identify the person who must decide it. This makes a schedule change visible instead of hiding it inside an informal message thread.
+
+Keep the approved release package aligned with the [purchase-order specification revision](/blog/fabric-purchase-order-spec-revision-control/). Record the revised ready date, arrival estimate and cutting date whenever an approval or scope change affects the remaining route.
 
 For [dancewear fabric sourcing](https://nixiafabric.com/applications/dancewear-fabric-supplier/), send the schedule, product references and quantity to the [fabric inquiry form](https://nixiafabric.com/contact/#inquiry). State the date that controls cutting and whether the program can use an existing product route while a custom option is reviewed.
 

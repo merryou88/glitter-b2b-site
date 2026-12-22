@@ -9,7 +9,7 @@ const markdown = await createMarkdownProcessor({ gfm: true });
 const articleSettings = {
   "56-stretch-sleeve-cuff-opening.md": {
     image: "/images/products/H2013120101/detail/rainbow-iridescent-laser-foil-nylon-spandex-fabric-detail-11.webp",
-    imageAlt: "Rainbow iridescent foil knit gathered into soft folds",
+    imageAlt: "Gold and rainbow iridescent foil knit in angular folds",
     category: "Applications",
     tags: ["Stretch Sleeve Cuff Opening", "Costume Sleeve Fit"],
     application: "dancewear-fabric-supplier",
