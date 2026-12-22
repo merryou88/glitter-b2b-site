@@ -12,13 +12,13 @@ For a dancewear or stage-costume program, do not use the public event date as th
 
 Use one row for each handoff. A practical planning record can include:
 
-| Gate | Decision or output | Owner | Date to confirm |
-|---|---|---|---|
-| Application brief | Garment type, stretch direction, surface effect and color reference | Buyer and sample room | Before quotation |
-| Sample route | Product reference, sample quantity and construction to review | Buyer and supplier | Before sample request |
-| Approval record | Approved fabric, color, width, direction and any limitations | Buyer | Before bulk release |
-| Bulk schedule | Production route, quantity, packing and planned ready date | Supplier and buyer | In written quotation |
-| Receiving gate | Roll identification, quantity and visible condition check | Factory or buyer QC | Before cutting |
+| Gate | Required handoff |
+|---|---|
+| Brief | Buyer and sample room confirm garment type, stretch direction, surface effect and color reference before quotation. |
+| Sample | Buyer and supplier agree on product reference, quantity and construction to review before requesting samples. |
+| Approval | Buyer records the approved fabric, color, width, direction and any limitations before releasing bulk production. |
+| Bulk | Supplier and buyer confirm the production route, quantity, packing and planned ready date in the written quotation. |
+| Receiving | Factory or buyer QC checks roll identification, quantity and visible condition before releasing fabric to cutting. |
 
 Treat each date as a gate rather than assuming that the next activity starts automatically. If the color reference changes after sampling, recalculate the remaining schedule. A custom pattern or color may require a different route from an existing catalog reference, so confirm the route before promising a launch date.
 
