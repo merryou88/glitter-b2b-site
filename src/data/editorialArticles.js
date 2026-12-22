@@ -7,6 +7,26 @@ const contentDirectory = path.resolve(process.cwd(), "src/content/blog");
 const markdown = await createMarkdownProcessor({ gfm: true });
 
 const articleSettings = {
+  "56-stretch-sleeve-cuff-opening.md": {
+    image: "/images/products/H2013120101/detail/rainbow-iridescent-laser-foil-nylon-spandex-fabric-detail-11.webp",
+    imageAlt: "Rainbow iridescent foil knit gathered into soft folds",
+    category: "Applications",
+    tags: ["Stretch Sleeve Cuff Opening", "Costume Sleeve Fit"],
+    application: "dancewear-fabric-supplier",
+    metaTitle: "Set a Stretch Costume Sleeve Cuff",
+    metaDesc: "Approve a costume sleeve cuff on a sewn sample. Check the opening, edge, lining and movement before releasing the construction to bulk sewing.",
+    date: "2026-12-22",
+  },
+  "55-fabric-lead-time-critical-path.md": {
+    image: "/images/products/H2013090104/detail/rainbow-dot-laser-foil-knit-fabric-detail-5.webp",
+    imageAlt: "Reflective dot foil knit fabric spread to show its surface",
+    category: "Sourcing Guide",
+    tags: ["Fabric Lead Time Planning", "Garment Launch Schedule"],
+    application: "dancewear-fabric-supplier",
+    metaTitle: "Plan Fabric Lead Time for a Launch",
+    metaDesc: "Work backward from the cutting date and separate sample, approval, bulk, inspection and delivery gates before confirming a garment launch schedule.",
+    date: "2026-12-22",
+  },
   "53-fabric-price-kg-to-meter.md": {
     image: "/images/products/H2013090104/main/rainbow-dot-laser-foil-knit-fabric-main-2.webp",
     imageAlt: "Several rolls of colored dot foil fabric standing together",
