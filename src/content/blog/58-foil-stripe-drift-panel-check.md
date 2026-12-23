@@ -8,6 +8,22 @@ Start with the [uniform stripe placement drawing](/blog/cheer-uniform-stripe-pla
 
 On [rainbow stripe foil](https://nixiafabric.com/products/rainbow-stripe-foil-4-way-stretch-fabric/), follow a particular color boundary. Tilt the light while keeping the cloth still to distinguish a moving highlight from a printed edge. For a [gradient dot foil](https://nixiafabric.com/products/gradient-rainbow-dot-foil-knit-fabric/), agree on a reference row of dots if one can be traced. A soft color transition may need an approved visual range instead of a single line.
 
+Even on the same base fabric, different foil application methods and post-foiling treatments can change the sheen and clarity of stripe edges, so buyers should check a finished sample made with the processes planned for bulk production.
+
+## Separate fabric distortion from foil placement
+
+A stretchy knit can change shape as it relaxes after handling. Check whether the stripe still looks tilted or curved after the fabric has rested. The panel checks below help locate a problem. Agree on a formal method and acceptance limits separately if the order requires testing.
+
+During [Nixia's foil transfer setup](/factory/), the team adjusts heat, pressure, speed and alignment for the selected fabric and compares the first acceptable length with the approved reference. For a uniform order, mark the critical stripe boundary on that reference so the operator knows which edge to follow.
+
+Use the back of the fabric to trace a course, the row of knit loops running across the width. Compare it with the stripe on the face at the same marked positions. First check the artwork to see whether the two lines should run parallel.
+
+- **The course and stripe bend together.** Ask the mill to compare the relaxed base before foiling with the finished cloth. Review width and tension during heat setting and subsequent finishing if those steps were used.
+- **The course stays straight while the stripe drifts.** Ask the supplier to compare the artwork with the placement of the foil during transfer. If samples are available from immediately after transfer and after final finishing, compare the same stripe on both to narrow down when the change appeared.
+- **Both lines look correct on the roll, but the cut panel is off.** Lay the pattern back on the relaxed panel. Check the cutting direction, reference marks and whether the fabric shifted between layers during spreading or cutting.
+
+These observations guide the investigation. If the coating obscures the loops, ask the supplier for a matching base cutting before drawing a conclusion about the knit.
+
 ## Plot three signed offsets
 
 Lay the cloth flat under the sample room's agreed relaxation conditions. Align the pattern using its cutting direction and one agreed starting mark. Leave the fabric free of pulling tension. At each checkpoint measure along the same panel axis from the intended stripe edge to the actual edge. Write plus for a shift toward the hem and minus for a shift toward the neck.
@@ -25,7 +41,15 @@ Lift and replace the template to check alignment. A uniform offset at all points
 
 Repeat the check near the opposite roll edge and farther down the length. Record roll ID, position, panel size and a photo showing the scale. If the flat panel meets the drawing but the sewn front misses it, compare the two sides before and after joining to check for unequal feeding. Hold unresolved sections for buyer review against the agreed artwork and clearance.
 
-Use the [pattern repeat guide](/blog/pattern-repeat-measurement-foil-fabric/) to estimate spacing between complete bands. For [cheer uniform fabric selection](https://nixiafabric.com/applications/cheerleading-performance-costume-fabric/), [request a full-width sample](https://nixiafabric.com/contact/#inquiry) with the panel drawing, size range and critical lettering gap.
+## Agree on a sample and a pre-shipment check
+
+At sampling, ask for enough finished width and length to place the largest front and its matching back. Choose the size with the tightest lettering clearance as a second check if it differs. Keep a signed cutting with the stripe edge, roll direction and approved gap marked. Use the [pattern repeat guide](/blog/pattern-repeat-measurement-foil-fabric/) to specify how many complete bands the sample needs to show.
+
+Before bulk production, agree with the supplier on which rolls to inspect, where to take readings and the minimum clearance the buyer will accept. For example, the inspector could lay the approved template at the left, center and right of the usable width on selected rolls, then repeat farther along each roll. Ask for a photo with a ruler, roll ID, distance from the roll start and the measured gaps. Confirm whether the supplier can provide this check before placing the order.
+
+If the buyer requires at least 5 mm of clearance, the 4 mm center gap in the example calls for a hold on the affected section. Ask the supplier to mark its extent and submit a replacement layout or sample for approval before dispatch. Both figures are illustrative.
+
+For [cheer uniform fabric selection](https://nixiafabric.com/applications/cheerleading-performance-costume-fabric/), [request a full-width sample](https://nixiafabric.com/contact/#inquiry) with the panel drawing, size range and critical lettering gap.
 
 **Does a sloping stripe prove the knit itself is skewed?** The readings describe the decoration relative to a pattern. Establishing knit distortion requires a separate examination of the base structure.
 
