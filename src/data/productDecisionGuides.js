@@ -33,20 +33,20 @@ export const productDecisionGuides = {
     { title: "Compare weight before using it in moving costumes", desc: "At 200 GSM, review drape, pleat recovery and finished garment weight before confirming a dance or stage production." },
   ],
   "shiny-foil-4-way-stretch-knit-fabric": [
-    { title: "Choose for broad performance use", desc: "This is the more general-purpose shiny foil option for stage, concert, party and festival programs that need one flexible base across styles." },
-    { title: "Use the sample to check translucency", desc: "The cool translucent visual effect should be reviewed with the garment lining and stage lighting before bulk approval." },
+    { title: "Compare lining colors", desc: "Place the same foil swatch over two lining colors. Stretch both to the garment’s working width and check which lining edge is less visible under backlighting." },
+    { title: "Check the seam in motion", desc: "Sew a side seam using the intended stitch. Bend and straighten the panel, then inspect the foil along the stitch line for gaps or puckering." },
   ],
   "dense-dot-foil-suede-look-fabric": [
     { title: "Choose for props and display surfaces", desc: "Its suede-look base and dense dot foil are more relevant to backdrops, props and event decoration than high-stretch fitted garments." },
     { title: "Confirm flexibility instead of assuming garment stretch", desc: "The slight-stretch construction should be checked for the actual display, drape or costume-prop shape before cutting." },
   ],
   "iridescent-laser-hot-stamping-stretch-ice-silk": [
-    { title: "Choose for lightweight color shift", desc: "This option fits buyers prioritizing a light 160 GSM build and a changing laser effect for stage and dancewear." },
-    { title: "Discuss custom foil development early", desc: "When the visual target is not covered by the standard direction, confirm the custom foil route before finalizing the garment pattern." },
+    { title: "Check the color shift on a curve", desc: "Pin the swatch over a bodice and keep the light fixed. Turn the bodice from front to side and photograph both views to show which highlights you want." },
+    { title: "Measure recovery at the seam", desc: "Mark two points on a relaxed sewn panel. Stretch it to the width needed for a full reach, release it and measure the distance again." },
   ],
   "iridescent-gradient-laser-ice-silk": [
-    { title: "Choose for a gradient across the width", desc: "The defining decision is whether the design needs a built-in multi-color transition rather than a single-color iridescent surface." },
-    { title: "Match the gradient to cutting direction", desc: "Approve a sample with the intended marker layout because the gradient direction affects panels, hems and visual balance." },
+    { title: "Map the color bands", desc: "Mark both fabric edges on your cutting plan. Lay out the left and right skirt panels and check that the same color meets at each side seam." },
+    { title: "Confirm stretch before rotating the pattern", desc: "Mark the direction of stretch on the swatch. If you rotate a panel to move a color band toward the hem, check the fit again at the waist and hip." },
   ],
   "rainbow-dot-laser-foil-knit-fabric": [
     { title: "Choose for a visible dot pattern at distance", desc: "The rainbow dot laser effect is useful when stage visibility and repeat pattern matter more than a smooth foil finish." },

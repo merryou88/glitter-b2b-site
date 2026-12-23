@@ -1485,6 +1485,10 @@ const allBlogArticles = [...editorialArticles,
       },
       {
         heading: "2. Match the surface effect to the application",
+        links: [
+          { href: "/applications/foil-fabric-for-stage-costumes/#stage-costume-fabric-comparison", label: "Compare foil fabrics for fitted stage costumes, skirts and overlays" },
+          { href: "/applications/holographic-fabric-wholesale/#holographic-effects", label: "Compare wholesale holographic fabric finishes by pattern and base" },
+        ],
         body:
           "Foil fabric is often purchased for visual impact, but different effects solve different design problems. A smooth metallic finish gives a direct reflective look. A holographic or iridescent finish changes with viewing angle and light. A gradient foil can create movement across a panel before the garment even moves.\n\nThe buyer should connect the effect to the finished product. A stage costume viewed from a distance may need a stronger effect than a fashion top sold online. A fitted bodysuit needs the surface to look acceptable when stretched, while a skirt panel may prioritize drape and color flow.",
         bullets: [
@@ -1496,6 +1500,10 @@ const allBlogArticles = [...editorialArticles,
       },
       {
         heading: "3. Choose the base fabric before comparing price",
+        links: [
+          { href: "/applications/dancewear-fabric-supplier/#dancewear-samples", label: "Select dancewear fabric samples for recovery and coverage checks" },
+          { href: "/products/shiny-foil-4-way-stretch-knit-fabric/", label: "Shiny foil 4-way stretch knit for lined bodysuits", description: "Check the 150 GSM polyester knit over your lining at full stretch." },
+        ],
         body:
           "Price comparison is only useful when the fabrics are truly comparable. A lighter base, narrower usable width or different stretch behavior can change the garment cost even if the meter price looks attractive. For apparel, the base fabric often matters as much as the surface.\n\nFor fitted garments, ask whether the fabric has 2-way or 4-way stretch and whether it returns after repeated movement. For stage costumes or performance outfits, check whether the base feels soft enough, whether the foil surface changes when stretched and whether the fabric can be sewn without obvious stress at the seam.",
         table: {
@@ -1510,6 +1518,10 @@ const allBlogArticles = [...editorialArticles,
       },
       {
         heading: "4. Review shine under real lighting",
+        links: [
+          { href: "/products/iridescent-laser-hot-stamping-stretch-ice-silk/", label: "Iridescent laser foil 4-way stretch fabric", description: "Turn a fitted panel under one light to see the color shift." },
+          { href: "/products/iridescent-gradient-laser-ice-silk/", label: "Iridescent gradient foil stretch fabric for stage skirts", description: "Plan the waist and hem against the gradient across the fabric width." },
+        ],
         body:
           "A foil fabric can look different under daylight, LED stage lighting, warm indoor light and camera flash. Buyers should review samples under the closest lighting condition to the final product environment. This is especially important for holographic, iridescent and gradient surfaces because the color may shift strongly with angle.\n\nTake notes while viewing the sample flat, angled and lightly stretched. If the garment will be used on stage, view it from a distance as well as close up. If the fabric will be photographed for ecommerce, compare how the surface appears under the lighting used by the photo team.",
       },

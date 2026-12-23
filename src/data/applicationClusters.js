@@ -62,6 +62,7 @@ const productApplicationSlugs = {
     "cheerleading-performance-costume-fabric",
   ],
   "iridescent-gradient-laser-ice-silk": [
+    "foil-fabric-for-stage-costumes",
     "custom-foil-fabric-development",
     "holographic-fabric-wholesale",
     "dancewear-fabric-supplier",

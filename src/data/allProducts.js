@@ -33,6 +33,20 @@
  *      /products/{slug} and add it to the catalog listing — no page file needed.
  */
 
+const stockAndCustomSampleNote =
+  "Free standard stock swatches take 1-3 working days to prepare. Custom samples carry a fee and take 3-5 calendar days after confirmation. Buyers pay international shipping. Transit time is separate.";
+
+const stockAndCustomSampleFaq = {
+  question: "How long does it take to prepare a stock swatch or a custom sample?",
+  answer: stockAndCustomSampleNote,
+};
+
+const fabricTestingFaq = {
+  question: "Can I request an SGS test report or REACH documentation?",
+  answer:
+    "Send the fabric code, color, destination market and required tests. We check whether an existing report covers that exact fabric and finish. If additional testing is needed, we can arrange it for your project.",
+};
+
 export const allProducts = [
   {
     slug: "rainbow-stripe-foil-4-way-stretch-fabric",
@@ -1737,38 +1751,38 @@ export const allProducts = [
     slug: "shiny-foil-4-way-stretch-knit-fabric",
     metaTitle: "Shiny Foil 4-Way Stretch Knit Fabric | Nixia Fabric",
     metaDesc:
-      "Shiny foil 4-way stretch knit for performance wear, stage costumes and party apparel. 100% polyester, 57 in, 150 GSM, 30 colors, samples and custom development.",
+      "Wholesale shiny foil 4-way stretch knit for stage and party wear. 100% polyester, 57 in, 150 GSM, 30 colors. Request swatches for lining and fit checks.",
     title: "Shiny Foil 4-Way Stretch Knit Fabric for Performance & Party Wear",
     sku: "H2013060105",
     mainImageUrl: "/images/products/H2013060105/main/shiny-foil-4-way-stretch-knit-fabric-main-1.webp",
     mainImageWebp: "/images/products/H2013060105/main/shiny-foil-4-way-stretch-knit-fabric-main-1.webp",
     mainImageAlt:
-      "Shiny metallic foil 4-way stretch knit fabric for stage costumes and dancewear",
+      "Mint green shiny foil 4-way stretch knit fabric with a matching dress example",
     imageList: [
       {
         src: "/images/products/H2013060105/main/shiny-foil-4-way-stretch-knit-fabric-main-1.webp",
         webp: "/images/products/H2013060105/main/shiny-foil-4-way-stretch-knit-fabric-main-1.webp",
-        alt: "Shiny metallic foil 4-way stretch knit fabric main view for stage costumes",
+        alt: "Mint green shiny foil 4-way stretch knit fabric gathered beside a matching dress",
       },
       {
         src: "/images/products/H2013060105/main/shiny-foil-4-way-stretch-knit-fabric-main-2.webp",
         webp: "/images/products/H2013060105/main/shiny-foil-4-way-stretch-knit-fabric-main-2.webp",
-        alt: "Close-up of shiny metallic foil stretch knit fabric surface",
+        alt: "Pink shiny foil stretch knit with bright reflections on the folds",
       },
       {
         src: "/images/products/H2013060105/main/shiny-foil-4-way-stretch-knit-fabric-main-3.webp",
         webp: "/images/products/H2013060105/main/shiny-foil-4-way-stretch-knit-fabric-main-3.webp",
-        alt: "Reflective shiny foil knit fabric showing flexible drape for dancewear",
+        alt: "Mint green shiny foil knit twisted into a spiral",
       },
       {
         src: "/images/products/H2013060105/main/shiny-foil-4-way-stretch-knit-fabric-main-4.webp",
         webp: "/images/products/H2013060105/main/shiny-foil-4-way-stretch-knit-fabric-main-4.webp",
-        alt: "Shiny metallic foil stretch fabric for stage costume and performance apparel sourcing",
+        alt: "Folded burgundy shiny foil knit showing the face and reverse",
       },
       {
         src: "/images/products/H2013060105/main/shiny-foil-4-way-stretch-knit-fabric-main-5.webp",
         webp: "/images/products/H2013060105/main/shiny-foil-4-way-stretch-knit-fabric-main-5.webp",
-        alt: "Foil-finished 4-way stretch knit fabric detail for apparel manufacturers",
+        alt: "Pale gold shiny foil knit swatch with the white backing turned up",
       },
     ],
     galleryMainPath: "/images/products/H2013060105/main/",
@@ -1776,9 +1790,9 @@ export const allProducts = [
     detailImagePath: "/images/products/H2013060105/detail/",
     video: null,
     shortIntro:
-      "Shiny foil 4-way stretch knit fabric available in 30 colors for stage costumes, dancewear, performance bodysuits, concert outfits and party apparel.",
+      "For stage bodysuits, dancewear and party dresses, this 100% polyester knit combines a shiny foil finish with 4-way stretch. Choose from 30 colors and check the swatch over your lining under stage lights.",
     fullDescription:
-      "A shiny foil-finished 4-way stretch knit fabric designed for eye-catching performance costumes, dancewear and party apparel. The flexible stretch base provides comfort and freedom of movement, while the reflective foil surface creates a striking visual effect under stage and event lighting.",
+      "This 150 GSM polyester knit has a reflective foil face and 4-way stretch. Check a sewn panel at the intended fit to see how the lining and seams appear through the fabric under backlighting.",
     specs: {
       width: "57\"",
       weight: "150 GSM",
@@ -1804,7 +1818,7 @@ export const allProducts = [
     b2bTable: [
       { label: "MOQ", value: "50m Stock / 200m Custom" },
       { label: "Supply type", value: "Ready stock available; custom development available" },
-      { label: "Sample", value: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping." },
+      { label: "Sample", value: stockAndCustomSampleNote },
       { label: "Bulk Lead time", value: "7-15 days production" },
       { label: "Port", value: "Ningbo / Shanghai" },
       { label: "OEM / ODM", value: "Custom foil fabric development based on customer sample or requirements" },
@@ -1827,17 +1841,17 @@ export const allProducts = [
     colorCount: 30,
     tags: ["foil", "hot-stamping", "polyester", "knit", "stage-costume", "dancewear", "performance-wear", "party-wear"],
     availableColors: "30 colors available; custom colors on request",
-    sampleNote: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping.",
-    customizationNote: "Custom foil fabric development based on your sample or requirements",
+    sampleNote: stockAndCustomSampleNote,
+    customizationNote: "Send a color reference or fabric swatch for a custom foil review.",
     packaging: "Roll packing, export carton",
     tradeTerms: "FOB, CIF upon quotation",
     heroHighlights: [
-      "Shiny Foil Finish",
+      "100% Polyester",
       "4-Way Stretch",
       "57\" Width",
       "150 GSM Weight",
       "30 Colors",
-      "MOQ 50m Stock / 200m Custom",
+      "In-Stock",
     ],
     whyChooseHeading: "Key Features",
     whyChoose: [
@@ -1862,13 +1876,13 @@ export const allProducts = [
         desc: "The foil finish adds a bold and eye-catching appearance to garments.",
       },
       {
-        title: "Cool & Translucent Visual Effect",
-        desc: "Unlike standard shiny foil fabrics, this material offers a cooler, crisper look with a clearer, more translucent finish.",
+        title: "Lining and Coverage",
+        desc: "Stretch a swatch over the intended lining and check whether the seam allowance shows through under backlighting.",
       },
     ],
     valueStory: {
       title: "Why Choose This Foil Stretch Fabric?",
-      body: "Performance apparel needs more than ordinary fabric. This shiny foil stretch knit fabric combines flexibility with a bold reflective surface, helping costume manufacturers create garments with stronger visual impact for stage, dance and party environments.",
+      body: "A close-fitting bodysuit and a loose party dress put different amounts of tension on the knit. Pin the same color over a fitted panel and let a second piece hang in folds. Compare the reflections before choosing a color for both styles.",
     },
     applicationsHeading: "Recommended Applications",
     buyerApplications: [
@@ -1903,18 +1917,18 @@ export const allProducts = [
     ],
     stockDevelopment: [
       {
-        title: "Ready Stock for Faster Development",
-        desc: "We keep a selection of foil fabrics available in ready stock to support faster sampling and product development.",
+        title: "Check your chosen color",
+        desc: "Select from 30 colors and send your preferred shade and meterage so we can check stock before quoting.",
       },
       {
-        title: "Custom Development Available",
-        desc: "Have a reference fabric or visual effect in mind? We can support custom foil fabric development based on your sample or requirements.",
+        title: "Match a custom finish",
+        desc: "Send a physical reference and indicate which side faces out. We review the base, foil effect and color before confirming the custom MOQ.",
       },
     ],
     sampleCta: {
-      title: "Looking for Fabric for Your Next Costume Collection?",
-      body: "Request a sample to check the stretch, surface effect and appearance before production.",
-      buttonLabel: "Request a Sample",
+      title: "Check the shine against your lining",
+      body: "Request your preferred color of H2013060105. Sew it over the planned lining and check coverage as the garment stretches.",
+      buttonLabel: "Request a Shiny Foil Swatch",
     },
     samplePrompt:
       "Request a sample to check the stretch, surface effect and appearance before production.",
@@ -1925,37 +1939,37 @@ export const allProducts = [
           "Yes. The shiny foil surface creates a strong visual effect under stage and event lighting, while the 4-way stretch makes it suitable for movement-focused garments.",
       },
       {
-        question: "Does the fabric have 4-way stretch?",
+        question: "Does this polyester knit have 4-way stretch?",
         answer:
-          "Yes, this fabric features 4-way stretch for improved flexibility and movement.",
+          "Yes. H2013060105 is a 100% polyester knit with 4-way stretch. Check recovery on a sewn sample at the tension your pattern requires.",
       },
-      {
-        question: "Can I order a sample before bulk production?",
-        answer:
-          "Yes. Samples are available so you can evaluate the fabric's stretch, surface effect and suitability for your application.",
-      },
+      stockAndCustomSampleFaq,
+      fabricTestingFaq,
       {
         question: "Do you offer custom development?",
         answer:
-          "Yes. We can support foil fabric development based on customer samples or specific requirements.",
+          "Send a color reference or a sample of the finish you want. The custom MOQ starts at 200m and depends on the base, foil effect, color and design.",
       },
     ],
     skuImages: [],
+    applicationImageAlts: {
+      "shiny-foil-4-way-stretch-knit-fabric-application-1.webp": "Shiny foil stretch knit dress examples in pale gold, pink and silver",
+    },
     detailImageAlts: {
-      "shiny-foil-4-way-stretch-knit-fabric-detail-1.webp": "Shiny metallic foil 4-way stretch knit fabric detail showing reflective surface",
-      "shiny-foil-4-way-stretch-knit-fabric-detail-2.webp": "Close-up of shiny foil stretch knit fabric for dancewear sourcing",
-      "shiny-foil-4-way-stretch-knit-fabric-detail-3.webp": "Reflective shiny foil knit fabric texture for stage costume production",
-      "shiny-foil-4-way-stretch-knit-fabric-detail-4.webp": "4-way stretch polyester knit fabric with shiny foil finish",
-      "shiny-foil-4-way-stretch-knit-fabric-detail-5.webp": "Shiny foil fabric detail for performance bodysuit development",
-      "shiny-foil-4-way-stretch-knit-fabric-detail-6.webp": "Shiny foil stretch knit fabric surface for concert outfit sourcing",
-      "shiny-foil-4-way-stretch-knit-fabric-detail-7.webp": "Close-up of shiny foil texture on lightweight stretch knit fabric",
-      "shiny-foil-4-way-stretch-knit-fabric-detail-8.webp": "Shiny foil 4-way stretch fabric detail for party apparel",
-      "shiny-foil-4-way-stretch-knit-fabric-detail-9.webp": "Reflective foil knit fabric detail for festival costume production",
-      "shiny-foil-4-way-stretch-knit-fabric-detail-10.webp": "Wholesale shiny foil stretch fabric close-up for color review",
-      "shiny-foil-4-way-stretch-knit-fabric-detail-11.webp": "Shiny foil surface detail on polyester knit performance fabric",
-      "shiny-foil-4-way-stretch-knit-fabric-detail-12.webp": "4-way stretch foil fabric texture for fitted stage garments",
-      "shiny-foil-4-way-stretch-knit-fabric-detail-13.webp": "Shiny foil knit fabric detail for apparel manufacturer sourcing",
-      "shiny-foil-4-way-stretch-knit-fabric-detail-14.webp": "Wholesale shiny foil 4-way stretch knit fabric detail for US buyers",
+      "shiny-foil-4-way-stretch-knit-fabric-detail-1.webp": "Pink shiny foil stretch knit swatches with zigzag edges",
+      "shiny-foil-4-way-stretch-knit-fabric-detail-2.webp": "Six shiny foil knit color examples in red, gold, rose, green, blue and silver",
+      "shiny-foil-4-way-stretch-knit-fabric-detail-3.webp": "Folded shiny foil knit swatches in pink, gold, silver and green",
+      "shiny-foil-4-way-stretch-knit-fabric-detail-4.webp": "Mint green shiny foil knit gathered into loose folds",
+      "shiny-foil-4-way-stretch-knit-fabric-detail-5.webp": "Mint green shiny foil stretch knit twisted tightly at the center",
+      "shiny-foil-4-way-stretch-knit-fabric-detail-6.webp": "Deep blue shiny foil knit with radial folds",
+      "shiny-foil-4-way-stretch-knit-fabric-detail-7.webp": "Emerald green shiny foil stretch knit gathered in a spiral",
+      "shiny-foil-4-way-stretch-knit-fabric-detail-8.webp": "Turquoise shiny foil knit showing bright and dark folds",
+      "shiny-foil-4-way-stretch-knit-fabric-detail-9.webp": "Black shiny foil knit with silver highlights along the folds",
+      "shiny-foil-4-way-stretch-knit-fabric-detail-10.webp": "Purple shiny foil stretch knit with narrow, bright reflections",
+      "shiny-foil-4-way-stretch-knit-fabric-detail-11.webp": "Overlapping pink shiny foil knit swatches with cut edges",
+      "shiny-foil-4-way-stretch-knit-fabric-detail-12.webp": "Pale gold shiny foil knit folded back to show the reverse",
+      "shiny-foil-4-way-stretch-knit-fabric-detail-13.webp": "Mint shiny foil knit swatch with its green reverse exposed",
+      "shiny-foil-4-way-stretch-knit-fabric-detail-14.webp": "Shiny foil knit color comparison in champagne, silver, copper and gold",
     },
     detailImages: [
       "shiny-foil-4-way-stretch-knit-fabric-detail-1.webp",
@@ -2204,38 +2218,38 @@ export const allProducts = [
     slug: "iridescent-laser-hot-stamping-stretch-ice-silk",
     metaTitle: "Iridescent Laser Foil 4-Way Stretch Fabric | Nixia Fabric",
     metaDesc:
-      "Iridescent laser foil 4-way stretch fabric for stage costumes and dancewear. 95% polyester/5% spandex, 59 in, 160 GSM, in stock, samples and custom colors.",
+      "Wholesale iridescent laser foil 4-way stretch fabric for dancewear and stage costumes. 95% polyester, 5% spandex, 59 in, 160 GSM. Request a stock swatch.",
     title: "Iridescent Laser Foil 4-Way Stretch Fabric",
     sku: "H2013120107",
     mainImageUrl: "/images/products/H2013120107/main/iridescent-laser-hot-stamping-stretch-ice-silk-main-1.webp",
     mainImageWebp: "/images/products/H2013120107/main/iridescent-laser-hot-stamping-stretch-ice-silk-main-1.webp",
     mainImageAlt:
-      "Iridescent laser foil 4-way stretch fabric for stage costumes and show costumes",
+      "Pink iridescent laser foil 4-way stretch fabric draped in deep folds",
     imageList: [
       {
         src: "/images/products/H2013120107/main/iridescent-laser-hot-stamping-stretch-ice-silk-main-1.webp",
         webp: "/images/products/H2013120107/main/iridescent-laser-hot-stamping-stretch-ice-silk-main-1.webp",
-        alt: "Iridescent laser foil 4-way stretch fabric draped for stage costume sourcing",
+        alt: "Pink iridescent laser foil 4-way stretch fabric draped in deep folds",
       },
       {
         src: "/images/products/H2013120107/main/iridescent-laser-hot-stamping-stretch-ice-silk-main-2.webp",
         webp: "/images/products/H2013120107/main/iridescent-laser-hot-stamping-stretch-ice-silk-main-2.webp",
-        alt: "Iridescent laser foil 4-way stretch fabric gathered to show stretch and drape",
+        alt: "Pink iridescent laser foil stretch fabric twisted into a spiral",
       },
       {
         src: "/images/products/H2013120107/main/iridescent-laser-hot-stamping-stretch-ice-silk-main-3.webp",
         webp: "/images/products/H2013120107/main/iridescent-laser-hot-stamping-stretch-ice-silk-main-3.webp",
-        alt: "Close-up of pink-purple iridescent laser foil finish on 4-way stretch fabric",
+        alt: "Rainbow highlights across the folds of pink iridescent laser foil fabric",
       },
       {
         src: "/images/products/H2013120107/main/iridescent-laser-hot-stamping-stretch-ice-silk-main-4.webp",
         webp: "/images/products/H2013120107/main/iridescent-laser-hot-stamping-stretch-ice-silk-main-4.webp",
-        alt: "Iridescent laser foil 4-way stretch fabric texture for dancewear and show costumes",
+        alt: "Hands stretching the pink iridescent laser foil fabric across its folds",
       },
       {
         src: "/images/products/H2013120107/main/iridescent-laser-hot-stamping-stretch-ice-silk-main-5.webp",
         webp: "/images/products/H2013120107/main/iridescent-laser-hot-stamping-stretch-ice-silk-main-5.webp",
-        alt: "Detailed view of reflective iridescent laser foil stretch fabric surface",
+        alt: "Close-up of pale pink and lilac reflections on iridescent laser foil stretch fabric",
       },
     ],
     galleryMainPath: "/images/products/H2013120107/main/",
@@ -2246,9 +2260,9 @@ export const allProducts = [
       poster: "iridescent-laser-hot-stamping-stretch-ice-silk-main-1.webp",
     },
     shortIntro:
-      "Iridescent laser foil 4-way stretch fabric on a 95% polyester 5% spandex base for stage costumes, dancewear, performance wear, party wear and show costumes.",
+      "Iridescent laser foil shifts color as a fitted bodice turns under stage lights. The 160 GSM polyester-spandex base stretches in four directions.",
     fullDescription:
-      "Our iridescent laser foil 4-way stretch fabric uses a 95% polyester 5% spandex composition for flexible costume and apparel production. Its reflective surface changes with light and viewing angle, giving stage costumes and show costumes a strong visual effect.\n\nThe 4-way stretch construction supports fitted performance wear, dancewear and party wear while allowing movement and recovery. Request a physical sample to review the surface, hand feel and sewing performance before bulk production.",
+      "On fitted stage costumes and dancewear, the iridescent laser foil changes color as the wearer turns. The 95% polyester, 5% spandex base has 4-way stretch. Try the standard color on a curved bodice panel under your show lights.",
     specs: {
       width: "59\"",
       weight: "160 GSM",
@@ -2262,18 +2276,19 @@ export const allProducts = [
       { label: "Composition", value: "95% Polyester 5% Spandex" },
       { label: "Surface Finish", value: "Iridescent laser foil" },
       { label: "Stretch", value: "4-Way Stretch" },
+      { label: "Color", value: "1 standard color" },
       { label: "MOQ", value: "50m Stock / 200m Custom" },
-      { label: "Stock Status", value: "In-stock, ready to ship" },
-      { label: "Sampling", value: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping." },
+      { label: "Stock Status", value: "In-Stock" },
+      { label: "Sampling", value: stockAndCustomSampleNote },
       { label: "Customization", value: "Custom foil colors, width & backing on bulk orders" },
     ],
     b2bTable: [
       { label: "MOQ", value: "50m Stock / 200m Custom" },
       { label: "Supply type", value: "In-stock available" },
-      { label: "Sample", value: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping." },
+      { label: "Sample", value: stockAndCustomSampleNote },
       { label: "Bulk Lead time", value: "7-15 days production" },
       { label: "Port", value: "Ningbo / Shanghai" },
-      { label: "OEM / ODM", value: "Custom color, width, new fabric development & private label available" },
+      { label: "OEM / ODM", value: "Custom foil colors, width and backing for bulk orders, subject to review" },
       { label: "Testing & Compliance", value: "SGS / REACH testing can be arranged according to buyer requirements" },
       { label: "Package type", value: "Roll packing with paper tube inside, plastic bag outside; can follow customer requirement" },
       { label: "Trade Terms", value: "FOB, CIF available, provide commercial invoice & packing list" },
@@ -2282,15 +2297,15 @@ export const allProducts = [
     whyChoose: [
       {
         title: "Color-Shifting Laser Foil",
-        desc: "The reflective surface changes with light and viewing angle, creating a stronger stage and show-costume effect than a single-tone foil finish.",
+        desc: "Tilt the same swatch under a fixed light to see how its highlights change with the viewing angle.",
       },
       {
         title: "95% Polyester 5% Spandex Base",
-        desc: "The confirmed composition provides a clear base-fabric specification for fitted costume and performance apparel development.",
+        desc: "Use this blend as the reference when comparing the hand and drape of alternative bases.",
       },
       {
         title: "4-Way Stretch Construction",
-        desc: "The documented 4-way stretch supports movement-focused garments while allowing buyers to review recovery and sewing performance by sample.",
+        desc: "Check both the length and width of a sewn sample after repeated movement.",
       },
       {
         title: "Lightweight 160 GSM Build",
@@ -2298,7 +2313,7 @@ export const allProducts = [
       },
       {
         title: "Custom Foil Development",
-        desc: "The product data supports custom foil colors, width and backing on bulk orders in addition to the standard color.",
+        desc: "For bulk orders, send your target foil color, width and backing requirements for review.",
       },
     ],
     applications: [
@@ -2314,17 +2329,17 @@ export const allProducts = [
     colorCount: 1,
     tags: ["iridescent", "laser-foil", "4-way-stretch", "spandex", "stage-costume", "performance-wear", "dancewear", "party-wear", "show-costume"],
     availableColors: "1 standard color",
-    sampleNote: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping.",
-    customizationNote: "Custom foil colors & custom width",
+    sampleNote: stockAndCustomSampleNote,
+    customizationNote: "Ask about custom foil colors, width and backing for bulk orders.",
     packaging: "Roll packing, export carton",
     tradeTerms: "FOB, CIF upon quotation",
     heroHighlights: [
-      "Iridescent Laser Foil",
+      "1 Standard Color",
       "95% Polyester 5% Spandex",
       "4-Way Stretch",
       "59\" Width",
       "160 GSM Weight",
-      "MOQ 50m Stock / 200m Custom",
+      "In-Stock",
     ],
     applicationsHeading: "Recommended Applications",
     buyerApplications: [
@@ -2360,20 +2375,16 @@ export const allProducts = [
       },
     ],
     sampleCta: {
-      title: "Review the Foil Effect Before Production",
-      body: "Request a physical stock swatch to check color shift, hand feel, stretch and sewing performance for your costume or apparel project.",
-      buttonLabel: "Request a Stock Swatch",
+      title: "Check the color shift on a fitted panel",
+      body: "Request the standard color of H2013120107. Include your garment type and a lighting reference if you need a custom foil match.",
+      buttonLabel: "Request a Laser Foil Swatch",
     },
     faqList: [
       {
         question: "What is the MOQ for this fabric?",
-        answer: "50m Stock / 200m Custom.",
+        answer: "The MOQ is 50m for stock and 200m for custom orders. We confirm the custom minimum after reviewing your base, foil effect, color and design.",
       },
-      {
-        question: "Can I get a sample before placing a bulk order?",
-        answer:
-          "Yes. This is an in-stock product. The standard stock swatch is free and prepared in 1-3 working days. The buyer covers international shipping.",
-      },
+      stockAndCustomSampleFaq,
       {
         question: "What is the lead time?",
         answer: "Stock orders dispatch in 3-5 days after order and stock confirmation. Made-to-order production takes 7-15 days. Transit time is quoted separately.",
@@ -2388,20 +2399,19 @@ export const allProducts = [
         answer:
           "Recommended applications include stage costumes, performance wear, dancewear, party wear and show costumes.",
       },
-      {
-        question: "Is the fabric certified for export markets?",
-        answer:
-          "The material is SGS and REACH testing can be arranged according to product and buyer requirements. Buyer-specific test reports can be arranged by project.",
-      },
+      fabricTestingFaq,
     ],
     skuImages: [],
+    applicationImageAlts: {
+      "iridescent-laser-hot-stamping-stretch-ice-silk-application-1.webp": "Stage dress and shorts examples in pink iridescent laser foil stretch fabric",
+    },
     detailImageAlts: {
-      "iridescent-laser-hot-stamping-stretch-ice-silk-detail-1.webp": "Iridescent laser foil 4-way stretch fabric detail showing color-shifting surface",
-      "iridescent-laser-hot-stamping-stretch-ice-silk-detail-2.webp": "Close-up of reflective laser foil stretch fabric for dancewear sourcing",
-      "iridescent-laser-hot-stamping-stretch-ice-silk-detail-3.webp": "Polyester spandex 4-way stretch fabric with iridescent foil finish",
-      "iridescent-laser-hot-stamping-stretch-ice-silk-detail-4.webp": "Iridescent laser foil fabric texture for stage costume production",
-      "iridescent-laser-hot-stamping-stretch-ice-silk-detail-5.webp": "Reflective stretch foil fabric detail for show costume buyers",
-      "iridescent-laser-hot-stamping-stretch-ice-silk-detail-6.webp": "Wholesale iridescent laser foil 4-way stretch fabric detail for US buyers",
+      "iridescent-laser-hot-stamping-stretch-ice-silk-detail-1.webp": "Pink iridescent laser foil stretch fabric hanging over an edge",
+      "iridescent-laser-hot-stamping-stretch-ice-silk-detail-2.webp": "Radial folds in pink iridescent laser foil stretch fabric",
+      "iridescent-laser-hot-stamping-stretch-ice-silk-detail-3.webp": "Fine rainbow reflections on folded pink iridescent laser foil",
+      "iridescent-laser-hot-stamping-stretch-ice-silk-detail-4.webp": "Close-up of iridescent laser foil stretch fabric pulled between two hands",
+      "iridescent-laser-hot-stamping-stretch-ice-silk-detail-5.webp": "Lilac highlights on angular folds of pink iridescent laser foil fabric",
+      "iridescent-laser-hot-stamping-stretch-ice-silk-detail-6.webp": "Rainbow bands along a crease in pink iridescent laser foil stretch fabric",
     },
     detailImages: ["iridescent-laser-hot-stamping-stretch-ice-silk-detail-1.webp", "iridescent-laser-hot-stamping-stretch-ice-silk-detail-2.webp", "iridescent-laser-hot-stamping-stretch-ice-silk-detail-3.webp", "iridescent-laser-hot-stamping-stretch-ice-silk-detail-4.webp", "iridescent-laser-hot-stamping-stretch-ice-silk-detail-5.webp", "iridescent-laser-hot-stamping-stretch-ice-silk-detail-6.webp"],
   },
@@ -2410,39 +2420,39 @@ export const allProducts = [
     slug: "iridescent-gradient-laser-ice-silk",
     metaTitle: "Gradient Iridescent Foil Stretch Fabric | Nixia Fabric",
     metaDesc:
-      "Gradient iridescent foil stretch fabric for dancewear, stage costumes and festival outfits. 19 colors, 59 in, 160 GSM, 50m stock / 200m custom MOQ and samples.",
+      "Wholesale gradient iridescent foil stretch fabric for dancewear and stage skirts. 19 colors, 59 in, 160 GSM. Request a swatch and a full-width color reference.",
     title: "Iridescent Gradient Foil Stretch Fabric for Dancewear & Costumes",
     sku: "H2013120106",
     legacySkus: ["P0005"],
     mainImageUrl: "/images/products/H2013120106/main/iridescent-gradient-laser-ice-silk-main-1.webp",
     mainImageWebp: "/images/products/H2013120106/main/iridescent-gradient-laser-ice-silk-main-1.webp",
     mainImageAlt:
-      "Iridescent gradient foil stretch ice-silk fabric for dancewear and stage costumes",
+      "Iridescent gradient foil stretch fabric in a fan of bright color options",
     imageList: [
       {
         src: "/images/products/H2013120106/main/iridescent-gradient-laser-ice-silk-main-1.webp",
         webp: "/images/products/H2013120106/main/iridescent-gradient-laser-ice-silk-main-1.webp",
-        alt: "Iridescent gradient foil stretch ice-silk fabric main view for dancewear",
+        alt: "Iridescent gradient foil stretch fabric in a fan of bright color options",
       },
       {
         src: "/images/products/H2013120106/main/iridescent-gradient-laser-ice-silk-main-2.webp",
         webp: "/images/products/H2013120106/main/iridescent-gradient-laser-ice-silk-main-2.webp",
-        alt: "Ombre gradient iridescent foil stretch fabric drape for stage costumes",
+        alt: "Overlapping corners of iridescent gradient foil stretch fabric swatches",
       },
       {
         src: "/images/products/H2013120106/main/iridescent-gradient-laser-ice-silk-main-3.webp",
         webp: "/images/products/H2013120106/main/iridescent-gradient-laser-ice-silk-main-3.webp",
-        alt: "Color-shifting gradient foil ice-silk fabric surface for performance outfits",
+        alt: "Stack of folded iridescent gradient foil stretch fabrics in several colors",
       },
       {
         src: "/images/products/H2013120106/main/iridescent-gradient-laser-ice-silk-main-4.webp",
         webp: "/images/products/H2013120106/main/iridescent-gradient-laser-ice-silk-main-4.webp",
-        alt: "Iridescent gradient stretch fabric close-up for dancewear manufacturers",
+        alt: "Iridescent gradient foil stretch fabrics gathered in a multicolor circle",
       },
       {
         src: "/images/products/H2013120106/main/iridescent-gradient-laser-ice-silk-main-5.webp",
         webp: "/images/products/H2013120106/main/iridescent-gradient-laser-ice-silk-main-5.webp",
-        alt: "Gradient laser foil stretch fabric for festival and carnival costumes",
+        alt: "Orange iridescent gradient foil stretch fabric hanging in vertical folds",
       },
     ],
     galleryMainPath: "/images/products/H2013120106/main/",
@@ -2450,9 +2460,9 @@ export const allProducts = [
     detailImagePath: "/images/products/H2013120106/detail/",
     video: { src: "/images/products/H2013120106/video/1.mp4", poster: "iridescent-gradient-laser-ice-silk-main-1.webp" },
     shortIntro:
-      "Iridescent gradient foil stretch ice-silk fabric, available in 19 colors for dancewear, stage costumes, performance outfits and festival costumes.",
+      "The gradient runs across the 59-inch width. Compare 19 colors and plan where each shade falls on a dance skirt or costume panel.",
     fullDescription:
-      "The iridescent gradient laser hot-stamping ice-silk fabric features a smooth gradient that flows across the width of the fabric, shifting through multiple colors under light. The stretch ice-silk base keeps it comfortable against the skin and easy to sew. The flowing gradient gives dancewear, stage costumes and performance outfits a strong visual identity.",
+      "For dancewear and stage skirts, the iridescent gradient runs across the 59-inch width. The stretch base is 95% polyester and 5% spandex. Choose from 19 colors and map the waist and hem on a full-width photo before cutting.",
     specs: {
       width: "59\"",
       weight: "160 GSM",
@@ -2466,18 +2476,19 @@ export const allProducts = [
       { label: "Base Fabric", value: "95% Polyester, 5% Spandex" },
       { label: "Surface Finish", value: "Gradient multi-color iridescent laser foil" },
       { label: "Stretch", value: "Elastic with good recovery" },
+      { label: "Color", value: "19 colors, color card on request" },
       { label: "MOQ", value: "50m Stock / 200m Custom" },
-      { label: "Stock Status", value: "In-stock, ready to ship" },
-      { label: "Sampling", value: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping." },
+      { label: "Stock Status", value: "In-Stock" },
+      { label: "Sampling", value: stockAndCustomSampleNote },
       { label: "Customization", value: "Custom gradient colors & direction on bulk orders" },
     ],
     b2bTable: [
       { label: "MOQ", value: "50m Stock / 200m Custom" },
       { label: "Supply type", value: "In-stock available" },
-      { label: "Sample", value: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping." },
+      { label: "Sample", value: stockAndCustomSampleNote },
       { label: "Bulk Lead time", value: "7-15 days production" },
       { label: "Port", value: "Ningbo / Shanghai" },
-      { label: "OEM / ODM", value: "Custom color, width, new fabric development & private label available" },
+      { label: "OEM / ODM", value: "Custom gradient colors and direction for bulk orders, subject to review" },
       { label: "Testing & Compliance", value: "SGS / REACH testing can be arranged according to buyer requirements" },
       { label: "Package type", value: "Roll packing with paper tube inside, plastic bag outside; can follow customer requirement" },
       { label: "Trade Terms", value: "FOB, CIF available, provide commercial invoice & packing list" },
@@ -2493,12 +2504,12 @@ export const allProducts = [
         desc: "The laser foil shifts through multiple colors under light, creating a changing surface effect rather than a flat metallic finish.",
       },
       {
-        title: "Stretch Ice-Silk Base",
-        desc: "The stretch ice-silk base is described as comfortable against the skin and easy to sew for dancewear and costume development.",
+        title: "Polyester-Spandex Base",
+        desc: "Test a seam on the 160 GSM base using the stitch and lining planned for the garment.",
       },
       {
         title: "Elastic Recovery",
-        desc: "The product data specifies elastic stretch with good recovery for movement-focused apparel.",
+        desc: "Mark the stretch direction on the swatch and check how the panel returns to shape after movement.",
       },
       {
         title: "19 Colors and Custom Direction",
@@ -2517,12 +2528,12 @@ export const allProducts = [
     colorCount: 19,
     tags: ["gradient", "metallic", "hot-stamping", "spandex", "stage-costume", "dancewear", "performance-wear", "party-wear"],
     availableColors: "19 colors available, color card available on request",
-    sampleNote: "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping.",
-    customizationNote: "Custom gradient colors & direction",
+    sampleNote: stockAndCustomSampleNote,
+    customizationNote: "Send your color sequence and a sketch of the gradient direction for bulk review.",
     packaging: "Roll packing, export carton",
     tradeTerms: "FOB, CIF upon quotation",
     heroHighlights: [
-      "Gradient Across the Width",
+      "In-Stock",
       "95% Polyester 5% Spandex",
       "Elastic with Good Recovery",
       "59\" Width",
@@ -2559,8 +2570,8 @@ export const allProducts = [
       },
     ],
     sampleCta: {
-      title: "Choose the Right Gradient Direction",
-      body: "Request a physical swatch to review the color flow, surface effect, hand feel and recovery before production.",
+      title: "Plan the gradient across your pattern",
+      body: "A small swatch may show just one color band. Ask for an H2013120106 swatch and an edge-to-edge photo with a ruler to check color placement.",
       buttonLabel: "Request a Gradient Swatch",
     },
     faqList: [
@@ -2569,26 +2580,22 @@ export const allProducts = [
         answer:
           "The MOQ is 50m for in-stock products and 200m for custom development. Custom gradient projects are reviewed according to the fabric base, foil effect, color and design requirements.",
       },
-      {
-        question: "Can I get a sample before placing a bulk order?",
-        answer:
-          "Yes. This is an in-stock product. The standard stock swatch is free and prepared in 1-3 working days. The buyer covers international shipping.",
-      },
+      stockAndCustomSampleFaq,
       {
         question: "Can the gradient direction or colors be customized?",
         answer:
-          "Yes, on bulk orders we can develop custom gradient schemes and directions. A physical approval sample is always provided before mass production.",
+          "For bulk orders, send your color sequence and a sketch showing the waist, hem and seams. We review the gradient direction and confirm the sample for approval before production.",
       },
-      {
-        question: "What certifications are available?",
-        answer:
-          "The material is SGS and REACH testing can be arranged according to product and buyer requirements. Buyer-specific test reports can be arranged by project.",
-      },
+      fabricTestingFaq,
     ],
     skuImages: [],
+    applicationImageAlts: {
+      "iridescent-gradient-laser-ice-silk-application-1.webp": "Green iridescent gradient foil stretch fabric beside two party outfit examples",
+      "iridescent-gradient-laser-ice-silk-application-2.webp": "Green iridescent gradient foil stretch fabric shown as a bodysuit and a fabric panel",
+    },
     detailImageAlts: {
-      "iridescent-gradient-laser-ice-silk-detail-1.webp": "Iridescent gradient foil stretch ice-silk fabric detail showing smooth color flow",
-      "iridescent-gradient-laser-ice-silk-detail-2.webp": "Close-up of ombre gradient laser foil surface on stretch ice-silk fabric",
+      "iridescent-gradient-laser-ice-silk-detail-1.webp": "Iridescent gradient foil stretch fabric in pink, yellow, blue and green colorways",
+      "iridescent-gradient-laser-ice-silk-detail-2.webp": "Blue, green, purple and mint iridescent gradient foil stretch fabric swatches",
     },
     detailImages: ["iridescent-gradient-laser-ice-silk-detail-1.webp", "iridescent-gradient-laser-ice-silk-detail-2.webp"],
   },

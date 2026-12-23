@@ -26,11 +26,11 @@ status: current
 ### REQ-PRODUCT-003：询盘入口必须带着产品上下文
 - 状态：active
 - 当前规则：产品卡片和详情页的询盘入口要把产品名或 SKU 传给询盘流程，方便 Worker 和表单保留上下文。
-- 验收条件：从产品页发起询盘时，表单里能带上当前产品信息。
+- 验收条件：从产品页按款发起询盘时，表单里能带上当前产品信息。移动端详情页固定询样报价栏和 WhatsApp 链接可独立点击，通用询盘与联系浮钮位于栏上方。
 - 影响模块：`product-catalog`、`inquiry-forms`
 - 代码路径：`src/pages/products.astro`、`src/components/ProductDetail.astro`
 - 测试路径：手动从产品页打开询盘弹窗并提交
-- 最后变更编号：待确认
+- 最后变更编号：CHG-20261224-001-product-swatch-links
 - 待确认事项：无
 
 ### REQ-PRODUCT-004：指定产品图片按原始高度自然展示
@@ -650,10 +650,12 @@ status: current
 - 状态：active
 - 当前规则：第一周产品详情页范围包含 H2013120107、H2013120106 和 H2013060105。三个页面保留现有 URL、SKU、询盘流程、FAQ、canonical 和应用页内链。页面首屏使用海外采购商易懂的产品名，并将已确认的成分、幅宽、克重、颜色、库存、MOQ、样品和定制范围放在可见采购上下文中。
 - 验收条件：H2013120107 页面使用 `Iridescent Laser Foil 4-Way Stretch Fabric`，展示 95% Polyester 5% Spandex、4-Way Stretch、59 in、160 GSM、1 standard color、In-Stock 和 50m Stock / 200m Custom；H2013120106 页面使用 `Iridescent Gradient Foil Stretch Fabric for Dancewear & Costumes`，展示 95% Polyester 5% Spandex、19 colors、59 in、160 GSM、In-Stock 和 50m Stock / 200m Custom；H2013060105 页面使用 `Shiny Foil 4-Way Stretch Knit Fabric for Performance & Party Wear`，展示 100% Polyester、4-Way Stretch、57 in、150 GSM、30 colors、In-Stock 和 50m Stock / 200m Custom。三个页面均包含按款样品 CTA、应用说明和现有应用页内链，不新增未经确认的测试或性能结论。
+- 选样规则：H2013120107 说明灯光下的变色及试缝回弹，H2013120106 说明沿幅宽渐变、拼缝对色和弹力方向，H2013060105 说明背光下的里布和覆盖检查。主图、详情和应用图按实际画面描述。三款都提供舞台服与舞蹈服入口，渐变款按已确认弹性描述。
+- 询样及检测：按 REQ-PRODUCT-029 区分现货布样和收费定制样，注明国际运费承担及另计的运输时间。样品按钮关联当前产品，检测入口直达报告清单。现有报告适用范围按款号、颜色、市场及检测项目核对，必要时按项目安排补测。页面 FAQ 与 FAQPage 同源。
 - 影响模块：`product-catalog`、`site-shell`、`inquiry-forms`
-- 代码路径：`src/data/allProducts.js`、`src/components/ProductDetail.astro`、`src/pages/products/[slug].astro`、`src/data/applicationClusters.js`
+- 代码路径：`src/data/allProducts.js`、`src/data/productDecisionGuides.js`、`src/components/ProductDetail.astro`、`src/pages/products/[slug].astro`、`src/data/applicationClusters.js`
 - 测试路径：`npm run build`、`npm run validate:products`、`npm run validate:seo`；检查三个生成 HTML 的 title、description、H1、首屏采购要点、样品 CTA 和应用页链接
-- 最后变更编号：CHG-20261221-001-week1-search-intent
+- 最后变更编号：CHG-20261224-001-product-swatch-links
 - 待确认事项：上线后的 GSC 抓取、排名和 CTR 需要在新的 28 天窗口中复核。
 
 ### REQ-PRODUCT-067：金属光泽和幻彩弹力面料分类

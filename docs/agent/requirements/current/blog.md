@@ -159,10 +159,11 @@ status: current
 - 状态：active
 - 当前规则：核心公开 Blog 文章应采用面向美国 B2B fabric buyers 的深度采购指南结构，围绕材料/工艺原理、基布差异、应用判断、样品测试、商业采购信息和真实产品承接展开；不得为了增强专业感而虚构未确认性能、认证、测试结果或贸易承诺。
 - 验收条件：`hot-stamping-foil-finish-guide`、`what-is-foil-fabric-wholesale-buyer-guide`、`metallic-vs-iridescent-vs-holographic-fabric` 和 `best-foil-fabric-for-swimwear-and-bikinis` 保持原 URL 不变；正文包含可执行的采购判断、表格或清单、真实产品回链和询盘 CTA；泳装类文章继续避免未经确认的 chlorine、UV、saltwater、colorfastness 等性能承诺。
+- 烫金面料批发采购指南在表面效果、底布和光线检查段落提供六个描述性链接，直达舞台服对比、全息效果比较、舞蹈服选样以及 H2013060105、H2013120107、H2013120106 详情。保留既有推荐卡及文章日期。
 - 影响模块：`blog-knowledge`、`content-data`、`product-catalog`
 - 代码路径：`src/data/blogArticles.js`
 - 测试路径：`npm run build`、公开 Blog 数据检查
-- 最后变更编号：CHG-20261008-004-core-blog-depth-upgrade
+- 最后变更编号：CHG-20261224-001-product-swatch-links
 - 待确认事项：后续可按同一结构继续升级其他薄内容文章
 
 ### REQ-BLOG-014：下一批 Blog 真实内容缺口选题

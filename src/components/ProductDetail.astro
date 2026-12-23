@@ -91,6 +91,7 @@ const showExpandedHeroDescription = [
   "iridescent-gradient-laser-ice-silk",
 ].includes(product.slug);
 const isFullPrintHotStampingMilkSilk = product.slug === "full-print-hot-stamping-spandex-milk-silk";
+const showTestingChecklist = ["H2013120107", "H2013120106", "H2013060105"].includes(product.sku ?? "");
 const isMadeToOrder = product.inStock !== true;
 const madeToOrderAvailability = "Made to Order";
 const stockAvailability = "In Stock";
@@ -123,7 +124,7 @@ const hideProductDescription = [
 const dispatchLabel = "LEAD TIME";
 const dispatchUnit = "production";
 const displayLeadTime = standardBulkLeadTime;
-const displaySampleNote = isMadeToOrder ? customSamplePolicy : stockSamplePolicy;
+const displaySampleNote = isMadeToOrder ? customSamplePolicy : product.sampleNote || stockSamplePolicy;
 const samplePolicyIntro = displaySampleNote;
 const whyChooseHeading = product.whyChooseHeading ?? "Why Choose This Fabric?";
 const applicationsHeading = product.applicationsHeading ?? "Perfect For";
@@ -539,14 +540,20 @@ const heroVideo = product.video
           </div>
         )}
         <div class="detail-feature-tags">
-          <span class="feature-tag feature-tag--green">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>SGS on Request</span>
-          </span>
-          <span class="feature-tag feature-tag--blue">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>REACH on Request</span>
-          </span>
+          {showTestingChecklist ? (
+            <a class="feature-tag feature-tag--blue" href="/certifications/#report-checklist">Fabric testing &amp; compliance checklist →</a>
+          ) : (
+            <>
+              <span class="feature-tag feature-tag--green">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>SGS on Request</span>
+              </span>
+              <span class="feature-tag feature-tag--blue">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>REACH on Request</span>
+              </span>
+            </>
+          )}
           <span class="feature-tag feature-tag--amber">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             <span>Pre-shipment QC</span>
@@ -1610,6 +1617,12 @@ const heroVideo = product.video
 
   .feature-tag svg {
     flex-shrink: 0;
+  }
+
+  a.feature-tag {
+    white-space: normal;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   .feature-tag--green {
@@ -3236,8 +3249,14 @@ const heroVideo = product.video
       height: 22px;
     }
 
-    body:has(.mobile-inquiry-bar) {
-      padding-bottom: 76px;
+    :global(body:has(.mobile-inquiry-bar)) {
+      --inquiry-clearance: calc(76px + env(safe-area-inset-bottom));
+      padding-bottom: var(--inquiry-clearance);
+    }
+
+    :global(body:has(.mobile-inquiry-bar) .rfq-floating-trigger),
+    :global(body:has(.mobile-inquiry-bar) #float-contact) {
+      bottom: var(--inquiry-clearance);
     }
   }
 
