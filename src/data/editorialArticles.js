@@ -7,6 +7,26 @@ const contentDirectory = path.resolve(process.cwd(), "src/content/blog");
 const markdown = await createMarkdownProcessor({ gfm: true });
 
 const articleSettings = {
+  "57-fabric-splice-marker-overlap.md": {
+    image: "/images/products/H2013090104/detail/rainbow-dot-laser-foil-knit-fabric-detail-8.webp",
+    imageAlt: "Gold, silver and orange dotted foil fabric laid side by side",
+    category: "Sourcing Guide",
+    tags: ["Fabric Splice Allowance", "Marker Overlap"],
+    application: "dancewear-fabric-supplier",
+    metaTitle: "Fabric Splice Allowance for Cutting",
+    metaDesc: "Calculate the overlap between two short fabric lengths, check each section against the cutting marker and count complete panels before accepting roll ends.",
+    date: "2026-12-23",
+  },
+  "58-foil-stripe-drift-panel-check.md": {
+    image: "/images/products/H2013060102/detail/rainbow-stripe-foil-4-way-stretch-fabric-detail-4.webp",
+    imageAlt: "Bands of rainbow foil with diagonal streaks of reflected light",
+    category: "Fabric Selection",
+    tags: ["Foil Stripe Drift", "Uniform Panel Alignment"],
+    application: "cheerleading-performance-costume-fabric",
+    metaTitle: "Check Foil Stripe Drift on Uniforms",
+    metaDesc: "Measure foil stripe alignment at the seams and center front of a cheer uniform. Check for tilt or bow before cutting panels around team lettering.",
+    date: "2026-12-23",
+  },
   "56-stretch-sleeve-cuff-opening.md": {
     image: "/images/products/H2013120101/detail/rainbow-iridescent-laser-foil-nylon-spandex-fabric-detail-11.webp",
     imageAlt: "Gold and rainbow iridescent foil knit in angular folds",
