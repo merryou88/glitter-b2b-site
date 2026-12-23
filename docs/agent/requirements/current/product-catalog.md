@@ -584,18 +584,22 @@ status: current
 
 ### REQ-PRODUCT-059：全息应用页区分视觉效果与底布规格
 - 状态：active
-- 当前规则：仅全息应用页在 Hero 后以四款现有产品展示光面、渐变、蛇纹和鳞片效果；自然使用 holographic clothing material，不新建近似页面，保留 title/H1/canonical。照片、款号和实际规格同源，每卡分列视觉效果与底布成分、弹力、克重、幅宽和 MOQ，替代原通用 shortlist。保留其他产品入口及样品检查。
+- 当前规则：全息应用页在首屏后说明光面连续变色、渐变色带和蛇纹或鳞片图案的选用场景。以 holographic clothing material 引出四款对比表，列出产品名及款号、表面效果、底布成分、适用服装和验样重点。产品名进入详情，效果跳到同款实拍和询样卡片。表格与卡片复用同一组选款，卡片列明弹力、克重、幅宽和 MOQ。表后关联金属、幻彩与全息效果比较指南，更多产品区展示其他款式。
 - 验收条件：蛇纹明确为 Slight stretch；不把 holographic、milk-silk 或 ice-silk 当成成分/性能等级；未知成分比例说明待确认。现有静态照片不能声称同一样品受控角度或拉伸对比，提示按款申请相同色号的角度/拉伸视频与实物样品；不编造视频及测试结论。四款均有详情与按款样品 RFQ，图片响应式且移动端不溢出。
 - 影响模块：product-catalog
-- 代码路径：`src/components/HolographicBuyerGuide.astro`、`src/pages/applications/[slug].astro`
+- 代码路径：`src/components/HolographicBuyerGuide.astro`、`src/pages/applications/[slug].astro`、`src/styles/application-comparison.css`
 - 测试路径：npm run build；桌面与移动预览、按款 RFQ 检查（不提交）
-- 最后变更编号：CHG-20261025-001-holographic-effect-comparison
+- 最后变更编号：CHG-20261222-001-stage-holographic-comparison
 - 待确认事项：同色同样角度变化及拉伸实拍视频尚未提供。
-# REQ-PRODUCT-060 Stage costume sourcing
 
-- 当前规则：舞台服饰应用页说明金属感、烫金及幻彩面料的选材用途，提供舞蹈和全息应用内链，并提示买家按款号确认样品、MOQ 和交期。
-- 验收条件：页面保留产品对比及询盘入口，展示用途说明、相关应用链接和采购信息；不虚构产品规格或采购条件。
-
+### REQ-PRODUCT-060：舞台服饰应用页选材与询样
+- 状态：active
+- 当前规则：按贴身裁片、半裙及罩层、远距可辨的舞台裁片，分别介绍光面烫金、幻彩渐变和全息图案的效果及验样方法。光面组比较 H2013120107 与 H2013060101，渐变组展示 H2013120106，图案组使用 H2013120105。图片和款号定位至规格行，产品名称链接至详情，按款申请样品及报价。结合连体衣回弹与舞台图案可见性，分别关联舞蹈服和全息应用页。
+- 验收条件：桌面及移动端均可查阅四款的表面效果、底布、英寸幅宽、GSM、弹力及 MOQ，规格来自产品目录。询盘带入对应产品，提示按款确认样品、MOQ 和交期。更多产品区避免重复展示上述四款。
+- 影响模块：`product-catalog`、`site-shell`
+- 代码路径：`src/pages/applications/[slug].astro`、`src/styles/application-comparison.css`
+- 测试路径：`npm run build`，桌面及移动端检查三个效果分组、四款规格、锚点与询盘预填。
+- 最后变更编号：CHG-20261222-001-stage-holographic-comparison
 
 ### REQ-PRODUCT-061：经确认的跨页产品事实与正式型号
 - 状态：active

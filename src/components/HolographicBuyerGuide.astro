@@ -2,29 +2,86 @@
 import { performanceProducts } from "@data/allProducts";
 import { responsiveImage } from "../lib/responsive-image";
 const options = [
-  { slug: "plain-iridescent-laser-spandex-4-way-stretch", effect: "Smooth iridescent laser", note: "Compare a continuous reflective surface without a defined animal or scale motif. Check the chosen color under your intended lighting.", view: 0, detail: 1 },
-  { slug: "blue-purple-gradient-laser-foil-spandex-fabric", effect: "Blue-purple gradient", note: "Compare the blue-purple color flow and plan panel orientation before cutting. A gradient colorway and an angle-dependent color shift are different things.", view: 0, detail: 1 },
-  { slug: "holographic-snakeskin-stretch-fabric", effect: "Snakeskin pattern", note: "Compare the smaller snakeskin motif and its visibility at garment-viewing distance. This option is listed as slight stretch, not four-way stretch.", view: 0, detail: 1 },
-  { slug: "holographic-mermaid-scale-milk-silk-stretch-fabric", effect: "Mermaid-scale pattern", note: "Compare the defined scale outline for themed panels. Check scale direction and alignment across seams; approve the actual color separately.", view: 3, detail: 4 },
+  {
+    slug: "plain-iridescent-laser-spandex-4-way-stretch",
+    effect: "Smooth iridescent laser",
+    garment: "Fitted dance bodysuits",
+    check: "Tilt the swatch under one light, then stretch and release it to check recovery.",
+    note: "Pin a swatch over a curved bodice panel. Turn it under stage lights to see where the highlights move across the garment.",
+    view: 0, detail: 1,
+  },
+  {
+    slug: "blue-purple-gradient-laser-foil-spandex-fabric",
+    effect: "Blue-purple gradient",
+    garment: "Dance skirts and stage dresses",
+    check: "Check where the blue and purple bands meet on mirrored panels.",
+    note: "Lay the left and right pattern pieces on the same length of fabric. Mark the color at each hem before cutting the full skirt.",
+    view: 0, detail: 1,
+  },
+  {
+    slug: "holographic-snakeskin-stretch-fabric",
+    effect: "Snakeskin pattern",
+    garment: "Loose costume panels and inserts",
+    check: "Check the motif at garment tension and from the audience’s distance.",
+    note: "Allow room for movement with this slight-stretch fabric. Sew the insert to the main fabric and check for pulling along the join.",
+    view: 0, detail: 1,
+  },
+  {
+    slug: "holographic-mermaid-scale-milk-silk-stretch-fabric",
+    effect: "Mermaid-scale pattern",
+    garment: "Mermaid skirts and themed costumes",
+    check: "Match the scale direction and repeat across a test seam.",
+    note: "Pin the scales in the intended direction and stretch the panel over the hip. Check how the outlines change when the wearer sits or turns.",
+    view: 3, detail: 4,
+  },
 ];
 const field = (p, labels, fallback = "To be confirmed") => p.specTable?.find(row => labels.includes(row.label))?.value || fallback;
 const choices = await Promise.all(options.map(async option => {
   const product = performanceProducts.find(p => p.slug === option.slug);
   if (!product) throw new Error(`Missing holographic comparison product: ${option.slug}`);
   const photos = await Promise.all([option.view, option.detail].map(async index => ({ ...product.imageList[index], optimized: await responsiveImage(product.imageList[index].src) })));
-  return { ...option, product, photos };
+  const base = field(product, ["Base Fabric", "Material"], product.specs.baseMaterial);
+  return { ...option, product, photos, base };
 }));
 ---
 <section class="section section--alt holo-guide" id="holographic-effects" aria-labelledby="holo-effects-title">
   <div class="container">
     <div class="section-header">
-      <span class="eyebrow">COMPARE THE EFFECT, THEN THE BASE</span>
-      <h2 id="holo-effects-title">Compare holographic clothing material by finish and fabric code</h2>
-      <p>Start with the look your garment needs: smooth, gradient, snakeskin or mermaid scale. Then compare the base composition, stretch and weight separately. “Holographic” describes a visual effect, not a fiber composition or a performance grade.</p>
+      <h2 id="holo-effects-title">Compare holographic clothing material</h2>
+      <p>Smooth laser suits continuous color shift. Snakeskin and scale effects create a more defined surface pattern. Choose a gradient when you want the color to change across the garment.</p>
     </div>
+    <table class="application-fabric-table" aria-label="Holographic fabric samples by finish and garment">
+      <thead>
+        <tr>
+          <th scope="col">Product</th>
+          <th scope="col">Surface effect</th>
+          <th scope="col">Base fabric</th>
+          <th scope="col">Garment</th>
+          <th scope="col">Sample check</th>
+        </tr>
+      </thead>
+      <tbody>
+        {choices.map(({ product, effect, base, garment, check }) => (
+          <tr>
+            <th scope="row">
+              <a href={`/products/${product.slug}/`}>{product.title}</a>
+              <span>{product.sku}</span>
+            </th>
+            <td data-label="Surface effect"><a href={`#finish-${product.sku}`}>{effect}</a></td>
+            <td data-label="Base fabric">{base}</td>
+            <td data-label="Garment">{garment}</td>
+            <td data-label="Sample check">{check}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="holo-guide__link">
+      “Holographic” describes the finish. Check each fabric code for fiber content and stretch. For a comparison under different lighting, read
+      <a href="/blog/metallic-vs-iridescent-vs-holographic-fabric/">Metallic vs. Iridescent vs. Holographic Fabric</a>.
+    </p>
     <div class="holo-grid">
-      {choices.map(({ effect, note, product, photos }) => (
-        <article class="holo-card">
+      {choices.map(({ effect, note, product, photos, base }) => (
+        <article class="holo-card" id={`finish-${product.sku}`}>
           <header><h3>{effect}</h3><a href={`/products/${product.slug}/`}>{product.sku} · View fabric specifications</a></header>
           <div class="holo-photos">
             {photos.map((photo, index) => <figure><a href={`/products/${product.slug}/`}><img src={photo.optimized.src} srcset={photo.optimized.srcSet.attribute} sizes="(max-width: 700px) 45vw, 280px" {...photo.optimized.attributes} alt={photo.alt} loading="lazy" /></a><figcaption>{index === 0 ? "Catalog surface view" : "Additional catalog view / color reference"}</figcaption></figure>)}
@@ -32,7 +89,7 @@ const choices = await Promise.all(options.map(async option => {
           <p>{note}</p>
           <dl>
             <div><dt>Visual finish</dt><dd>{field(product, ["Surface Effect", "Surface"])}</dd></div>
-            <div><dt>Base / composition</dt><dd>{field(product, ["Base Fabric", "Material"], product.specs.baseMaterial)}</dd></div>
+            <div><dt>Base / composition</dt><dd>{base}</dd></div>
             <div><dt>Stretch</dt><dd>{field(product, ["Stretch"])}</dd></div>
             <div><dt>Weight / width</dt><dd>{product.specs.weight} / {product.specs.width}</dd></div>
             <div><dt>MOQ</dt><dd>{product.specs.moq}</dd></div>
@@ -51,6 +108,33 @@ const choices = await Promise.all(options.map(async option => {
   </div>
 </section>
 <style>
+  .holo-guide {
+    scroll-margin-top: var(--header-height);
+    padding-top: var(--space-2xl);
+  }
+
+  .holo-guide .section-header {
+    margin-bottom: var(--space-xl);
+  }
+
+  .holo-guide__link {
+    margin-block: var(--space-lg) var(--space-xl);
+  }
+
+  .holo-guide__link a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .holo-card {
+    scroll-margin-top: calc(var(--header-height) + var(--space-md));
+  }
+
+  .holo-card:target {
+    outline: 2px solid var(--color-accent);
+  }
+
   .holo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-xl)}
   .holo-card{min-width:0;padding:var(--space-lg);border:1px solid var(--color-border);border-radius:12px;background:var(--color-bg,#fff)}
   .holo-card header a,.holo-checks a{color:var(--color-accent-dark);font-weight:700}

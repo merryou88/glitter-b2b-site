@@ -358,9 +358,11 @@ status: current
 ### REQ-SHELL-036：第一周应用页搜索意图优化
 - 状态：active
 - 当前规则：舞台服、全息面料和舞蹈服三个应用页的公开标题、H1、首屏介绍、采购事实和主 CTA 需要分别承接 stage costume foil fabric、holographic fabric wholesale 和 wholesale dancewear fabric supplier 的采购意图。保留现有 URL、结构化数据、产品比较组件、样品路径和已确认产品事实。
+- 舞台服页首段说明 wholesale foil fabric、stage costumes、samples 和底布、幅宽、GSM、弹力、表面效果及 MOQ。主按钮 `Request Stage Costume Fabric Samples` 打开样品询盘，次按钮定位到三组面料与四款规格。
+- 全息页首段包含 holographic fabric supplier、表面效果、底布和 MOQ，回弹通过实物样品检查。主按钮 `Compare Holographic Fabric Samples` 定位到四款比较表，次按钮 `Request Samples` 打开样品询盘。
 - 验收条件：三个页面均有唯一 title、description 和 H1；首屏能看到应用、材质效果、关键规格或采购条件以及样品/比较入口；CTA 文字明确对应页面用途；页面不新增未经确认的性能、库存或认证声明。
 - 影响模块：`site-shell`、`product-catalog`
 - 代码路径：`src/pages/applications/[slug].astro`
-- 测试路径：`npm run build`、`npm run validate:seo`；检查三个生成 HTML 的 title、description、H1、首屏事实和 CTA
-- 最后变更编号：CHG-20261221-001-week1-search-intent
+- 测试路径：`npm run build`、`npm run validate:seo`，检查生成 HTML 的 title、description、H1、首屏事实、CTA 顺序与跳转目标。
+- 最后变更编号：CHG-20261222-001-stage-holographic-comparison
 - 待确认事项：上线后的 GSC 抓取、排名和 CTR 需要在新的 28 天窗口中复核。
