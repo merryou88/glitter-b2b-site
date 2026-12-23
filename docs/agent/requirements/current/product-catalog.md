@@ -488,11 +488,11 @@ status: current
 ### REQ-PRODUCT-049：舞蹈服落地页收敛到三款选样路径
 - 状态：active
 - 当前规则：`/applications/dancewear-fabric-supplier/` 保留 URL、标题、canonical 和 BreadcrumbList，不展示可视 Breadcrumb。首屏说明三种效果及采购范围，主 CTA 定位到选样区；首屏之后只展示 REQ-PRODUCT-062 的三款，不再重复旧四款推荐、八款产品网格、通用场景及采购比较表。保留样品检验建议、相关指南和 FAQ。
-- 验收条件：首屏有三个采购标签；选样区三款可比较、查看详情并选择；其他应用页结构和单品询盘可用。
+- 验收条件：首屏有三个采购标签和一个选样入口。三款可在同一张表查看规格、进入详情和勾选。选样说明链接至弹力回弹、舞蹈服里布与遮透、烫金面料缝后测试三篇指南。其他应用页结构和单品询盘可用。
 - 影响模块：`product-catalog`、`inquiry-forms`
 - 代码路径：`src/pages/applications/[slug].astro`、`src/components/DancewearSampleGuide.astro`
 - 测试路径：构建、手机及桌面浏览检查
-- 最后变更编号：CHG-20261205-001-dancewear-sample-path
+- 最后变更编号：CHG-20261223-001-dancewear-testing
 - 待确认事项：无
 
 ### REQ-PRODUCT-050：Full-Print 产品采购详情样板
@@ -613,11 +613,11 @@ status: current
 ### REQ-PRODUCT-062：舞蹈服三款对比与样品选择
 - 状态：active
 - 当前规则：第一版以 H2013060101（金属亮面）、H2013120101（彩虹幻彩）、H2013060102（彩虹条纹）构成三种外观路径，不表示销售排名。图片、名称、正式型号、成分、克重、幅宽、弹性、颜色、MOQ 和样品说明来自当前产品目录。支持选 1–3 款、取消和清空；未选时禁用提交入口。现货标准布样免费、准备 1–3 工作日；定制样收费、准备 3–5 自然日，H2013060102 按定制样路线；国际运费由买家支付，运输时间另计。现货订单确认后 3–5 天发货，按需生产 7–15 天。不得把可选色写成全部现货，不得增加未验证性能。无 JavaScript 时显示单款联系页链接及型号提示，不承诺自动填充或多选提交。
-- 验收条件：各款有可见实图和真实参数、样品费用/准备时间及针对性的检验建议；混合清单分别说明现货与定制政策；选样按钮把清单交给 REQ-FORM-011；FAQ 可见内容与结构化数据一致；手机无横向溢出。
+- 验收条件：三款在同一张表展示实图、成分、英寸幅宽、GSM、弹力、回弹检查、遮透检查和 MOQ。每款列明样品费用与准备时间，回弹与遮透为验样方法。勾选后可定位到选样清单，混合清单分别说明现货与定制政策。选样按钮把清单交给 REQ-FORM-011。FAQ 可见内容与结构化数据一致，手机逐款显示全部字段。
 - 影响模块：`product-catalog`、`inquiry-forms`
 - 代码路径：`src/components/DancewearSampleGuide.astro`、`src/pages/applications/[slug].astro`
 - 测试路径：`npm run build`；375/390/768/1440 视口的选样与表单交互检查
-- 最后变更编号：CHG-20261205-001-dancewear-sample-path
+- 最后变更编号：CHG-20261223-001-dancewear-testing
 - 待确认事项：后续补充三款的背面、透光/拉伸和缝制实拍素材；当前不新增性能结论。
 
 ### REQ-PRODUCT-063：统一说明特殊定制项目的 MOQ 条件

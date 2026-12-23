@@ -168,10 +168,10 @@ status: current
 
 ### REQ-COMPANY-018：检测合规页搜索意图与采购资料说明
 - 状态：active
-- 当前规则：`/certifications/` 使用 `Fabric Testing`、`SGS`、`REACH` 和 `buyer-specific documentation` 说明当前服务范围。页面首屏要求买家按 SKU、颜色、目的市场、检测项目、报告日期、受测样品和结果核对文件覆盖范围。已有适用报告与额外可安排的检测继续分开表述。
-- 验收条件：页面 title、description 和 H1 清楚包含面料检测与合规主题；正文不把按款确认的资料扩张成全产品认证；CTA 指向检测文件申请和样品申请。
+- 当前规则：`/certifications/` 首段说明 fabric testing、SGS、REACH 和 buyer-specific testing。现有报告按款号、颜色、市场和检测范围确认适用性，缺项可另行安排检测。清单区列出申请时需提供的面料 SKU、颜色、目的市场和检测项目，以及收到报告后要核对的报告日期、样品说明和检测结果。链接至 SGS 与 REACH 指南、出货前质检清单。
+- 验收条件：title、description 和 H1 体现面料检测与合规主题。首屏按钮可定位到七项清单。SGS、REACH 和通用资料申请均进入联系页并预填对应主题，样品申请打开 sample 询盘。报告适用性限定于受测样品与项目。
 - 影响模块：`company-pages`、`site-shell`
 - 代码路径：`src/pages/certifications.astro`
 - 测试路径：`npm run build`、`npm run validate:seo`；检查生成 HTML 的 title、description、H1、报告范围和 CTA
-- 最后变更编号：CHG-20261221-001-week1-search-intent
+- 最后变更编号：CHG-20261223-001-dancewear-testing
 - 待确认事项：具体报告编号、日期和覆盖产品仍按实际文件确认后公开。

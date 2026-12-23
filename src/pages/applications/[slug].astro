@@ -270,9 +270,12 @@ const applicationPages = [
     metaTitle: "Wholesale Dancewear Fabric Supplier | Nixia Fabric",
     keywords: "dancewear fabric supplier, dancewear fabric wholesale, 4-way stretch fabric for dancewear, foil spandex fabric, iridescent spandex fabric",
     description:
-      "Wholesale foil and iridescent stretch fabrics for dancewear, bodysuits and competition costumes. Compare recovery, opacity, width, GSM, samples and MOQ.",
+      "Compare wholesale foil and iridescent stretch fabrics for dancewear, bodysuits and competition costumes. Review recovery, opacity, width, GSM, samples and MOQ.",
     intro:
-      "Compare three wholesale foil stretch options for dancewear, bodysuits and competition costumes. Review composition, weight, width and stretch recovery, then choose 1–3 samples to test.",
+      "We supply wholesale stretch foil fabrics to dancewear brands making bodysuits and competition costumes. Compare metallic shine, rainbow iridescence and stripes, then choose samples to check recovery and opacity.",
+    heroActions: [
+      { label: "Request 1–3 Dancewear Fabric Samples", href: "#dancewear-samples" },
+    ],
     image: "/images/products/H2013120101/main/rainbow-iridescent-laser-foil-nylon-spandex-fabric-main-1.webp",
     imageAlt: "Rainbow iridescent stretch fabric shown in a dancewear application",
     productSlugs: [
@@ -282,7 +285,7 @@ const applicationPages = [
     ],
     tags: [],
     applications: ["Dancewear", "Stage costumes", "Bodysuits", "Competition costumes"],
-    heroFacts: ["3 fabrics to compare", "Stock & made-to-order options", "Select 1–3 samples for testing"],
+    heroFacts: ["4-way stretch", "Stock and made-to-order fabrics", "MOQ by style"],
     benefits: [
       "4-way stretch and recovery options for fitted garments",
       "Foil, iridescent and holographic surface choices",
@@ -306,8 +309,6 @@ const applicationPages = [
       "how-to-choose-hot-stamping-spandex-fabric-for-dancewear-stage-costumes",
       "how-much-fabric-needed-dancewear-costumes",
       "how-to-choose-4-way-stretch-fabric-for-bodysuits",
-      "stretch-recovery-vs-stretch-amount-fabric-buyers",
-      "how-to-test-foil-fabric-after-sewing-stretching",
     ],
     sourcingScenario: {
       buyer: "Competition dancewear brand",
@@ -516,11 +517,10 @@ const relatedProducts = page.productSlugs?.length
     ? performanceProducts
     : performanceProducts.filter((product) => page.tags.some((tag) => product.tags.includes(tag)));
 const isDancewear = page.slug === "dancewear-fabric-supplier";
-const dancewearAction = { label: "Choose Your Samples", href: "#dancewear-samples" };
-const heroActions = page.heroActions ?? (isDancewear ? [dancewearAction, dancewearAction] : [
+const heroActions = page.heroActions ?? [
   { label: "Request Samples & Quote", href: "/contact/", intent: "sample-and-quote" },
   { label: "Compare Fabrics", href: page.slug === "cheerleading-performance-costume-fabric" ? "#cheerleading-shortlist" : "#recommended-materials" },
-]);
+];
 const stageFinishes = await Promise.all((page.stageFinishes ?? []).map(async (finish) => {
   const products = await Promise.all(finish.slugs.map(async (slug) => {
     const product = performanceProducts.find((item) => item.slug === slug);
@@ -872,7 +872,7 @@ const faqSchema = {
         <h2>Move from shortlist to quotation</h2>
         <p>{isDancewear ? "Select your samples above. Your fabric codes and names will be included automatically; add colors, quantity and delivery details if you have them." : "Send the product links you are comparing together with your application, quantity, target color, destination and required test standards. We will confirm the relevant sample and quotation route."}</p>
         <div class="commercial-path__actions">
-          <a href={isDancewear ? "#dancewear-samples" : "/contact/"} data-rfq-open={isDancewear ? undefined : true} class="btn btn--primary">{isDancewear ? "Choose Your Samples" : "Request Samples & Quote"}</a>
+          <a href={isDancewear ? "#dancewear-samples" : "/contact/"} data-rfq-open={isDancewear ? undefined : true} class="btn btn--primary">{isDancewear ? "Choose 1–3 samples" : "Request Samples & Quote"}</a>
           <a href="/sample-policy/" class="text-link">Review sample policy</a>
         </div>
       </aside>

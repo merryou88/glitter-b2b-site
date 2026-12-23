@@ -3,9 +3,24 @@ import { performanceProducts } from "@data/allProducts";
 import { responsiveImage } from "../lib/responsive-image";
 
 const routes = [
-  { sku: "H2013060101", effect: "Metallic shine", description: "Compare an all-over metallic foil finish for reflective dance costumes and fitted panels.", check: "Check opacity with your lining and inspect the foil after stretching and sewing." },
-  { sku: "H2013120101", effect: "Rainbow iridescence", description: "Compare a color-shifting foil surface when the lighting effect is part of your costume design.", check: "Approve the color under your performance lighting; check recovery at the intended garment tension." },
-  { sku: "H2013060102", effect: "Rainbow stripes", description: "Compare a directional stripe pattern when the fabric itself carries the costume design.", check: "Check stripe direction and matching across seams, then review cutting yield and sewn stretch." },
+  {
+    sku: "H2013060101",
+    effect: "Metallic shine",
+    recovery: "Mark the waist width on a bodysuit panel. Stretch and release it, then measure the marks again.",
+    opacity: "Check for show-through at the hip under backlighting, with and without lining.",
+  },
+  {
+    sku: "H2013120101",
+    effect: "Rainbow iridescence",
+    recovery: "Bend and straighten a fitted sleeve several times. Check for slack at the elbow.",
+    opacity: "Hold the panel at full reach under stage lights and check for a visible lining edge.",
+  },
+  {
+    sku: "H2013060102",
+    effect: "Rainbow stripes",
+    recovery: "Match the stripes at a seam. Check whether they realign after repeated movement.",
+    opacity: "Stretch the panel over a contrasting backing. Inspect both the stripes and the gaps.",
+  },
 ];
 const choices = await Promise.all(routes.map(async (route) => {
   const product = performanceProducts.find((item) => item.sku === route.sku);
@@ -18,43 +33,60 @@ const field = (product, label) => product.specTable.find((row) => row.label.toLo
 <section class="section dance-samples" id="dancewear-samples" aria-labelledby="dance-sample-heading">
   <div class="container">
     <div class="section-header section-header--left">
-      <span class="eyebrow">1. COMPARE THE FINISH · 2. SELECT SAMPLES · 3. SEND YOUR REQUEST</span>
-      <h2 id="dance-sample-heading" tabindex="-1">Choose your dancewear fabric samples</h2>
-      <p>Start with the look you need for a bodysuit, leotard or dance costume. Compare these three fabrics, then select one or more to review in your own garment construction.</p>
+      <h2 id="dance-sample-heading" tabindex="-1">Compare dancewear fabrics and select 1–3 samples</h2>
+      <p>All three fabrics offer 4-way stretch. Use the recovery and opacity checks below on a sewn sample at the tension your pattern requires.</p>
     </div>
-    <p class="dance-intro-note">All three list 4-way stretch. Recovery, opacity and wash performance still need sample testing. These are catalog fabric photos, not finished-garment test results.</p>
-    <div class="dance-grid">
-      {choices.map(({ sku, effect, description, check, product, image }) => (
-        <article class="dance-card" data-dance-card={sku}>
-          <a href={`/products/${product.slug}/`} class="dance-image" aria-label={`View ${sku} fabric details`}>
-            <img src={image.src} srcset={image.srcSet.attribute} sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 900px) calc(50vw - 36px), (max-width: 1280px) calc(33vw - 32px), 395px" width="800" height="800" loading="lazy" decoding="async" alt={`${sku}: ${effect} — catalog fabric photo`} />
-          </a>
-          <div class="dance-card-body">
-            <p class="dance-availability">{product.inStock ? "Stock fabric · confirm your color" : "Made to order"}</p>
-            <h3>{effect}</h3>
-            <p class="dance-code">{sku}</p>
-            <p>{description}</p>
-            <dl>
-              <div><dt>Composition</dt><dd>{product.specs.baseMaterial}</dd></div>
-              <div><dt>Weight / width</dt><dd>{product.specs.weight} / {product.specs.width}</dd></div>
-              <div><dt>Stretch</dt><dd>{field(product, "Stretch")}</dd></div>
-              <div><dt>Colors</dt><dd>{product.availableColors}</dd></div>
-              <div><dt>Bulk MOQ</dt><dd>{product.specs.moq}</dd></div>
-            </dl>
-            <p class="dance-check"><strong>Check on your sample:</strong> {check}</p>
-            <p class="dance-policy">{product.sampleNote}</p>
-            <label class="dance-select" data-dance-enhanced hidden>
-              <input type="checkbox" value={sku} data-dance-choice aria-label={`Select ${sku} — ${effect}`} />
-              <span>Add to my sample request</span>
-            </label>
-            <a class="dance-detail-link" href={`/products/${product.slug}/`}>View full specifications →</a>
-            <noscript><p>Include {sku} in your message on the contact page.</p><a class="btn btn--primary" href={`/contact/?sku=${encodeURIComponent(`${sku} — ${product.title}`)}&subject=${encodeURIComponent("Dancewear fabric sample request")}`}>Request this sample</a></noscript>
-          </div>
-        </article>
-      ))}
-    </div>
+    <table class="application-fabric-table dance-table" aria-labelledby="dance-sample-heading">
+      <thead>
+        <tr>
+          <th scope="col">Fabric</th>
+          <th scope="col">Composition</th>
+          <th scope="col">Width</th>
+          <th scope="col">GSM</th>
+          <th scope="col">Stretch</th>
+          <th scope="col">Recovery check</th>
+          <th scope="col">Opacity</th>
+          <th scope="col">MOQ</th>
+        </tr>
+      </thead>
+      <tbody>
+        {choices.map(({ sku, effect, recovery, opacity, product, image }) => (
+          <tr data-dance-card={sku}>
+            <th scope="row">
+              <a href={`/products/${product.slug}/`} class="dance-product" aria-label={`${effect}, ${sku} — ${product.title}`}>
+                <img src={image.src} srcset={image.srcSet.attribute} sizes="(max-width: 900px) 100px, 160px" {...image.attributes} loading="lazy" alt={product.mainImageAlt} />
+                <span>{effect} · {sku}</span>
+              </a>
+              <p class="dance-colors">{product.availableColors}</p>
+            </th>
+            <td data-label="Composition">{product.specs.baseMaterial}</td>
+            <td data-label="Width">{product.specs.width}</td>
+            <td data-label="GSM">{product.specs.weight}</td>
+            <td data-label="Stretch">{field(product, "Stretch")}</td>
+            <td data-label="Recovery check">{recovery}</td>
+            <td data-label="Opacity">{opacity}</td>
+            <td data-label="MOQ">
+              <div>
+                <strong>{product.specs.moq}</strong>
+                <p class="dance-availability">{product.inStock ? "Confirm stock color" : "Made to order"}</p>
+                <p class="dance-policy">{product.sampleNote}</p>
+                <label class="dance-select" data-dance-enhanced hidden>
+                  <input type="checkbox" value={sku} data-dance-choice aria-label={`Select sample ${sku} — ${effect}`} />
+                  Select sample
+                </label>
+                <a class="dance-review" href="#dance-request">Review selection</a>
+                <noscript>
+                  <p>Include {sku} in your message.</p>
+                  <a href={`/contact/?sku=${encodeURIComponent(`${sku} — ${product.title}`)}&subject=${encodeURIComponent("Dancewear fabric sample request")}`}>Request this sample</a>
+                </noscript>
+              </div>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
 
-    <div class="dance-request" data-dance-enhanced hidden>
+    <div class="dance-request" id="dance-request" data-dance-enhanced hidden>
       <div>
         <span class="eyebrow">YOUR SAMPLE REQUEST</span>
         <h3 id="dance-selection-count" aria-live="polite" aria-atomic="true">Select 1–3 fabrics above</h3>
@@ -69,7 +101,16 @@ const field = (product, label) => product.specTable.find((row) => row.label.toLo
       </div>
     </div>
     <div class="dance-next">
-      <div><h3>What happens after your request?</h3><p>We confirm your selected fabrics, colors, sample charges and shipping. Review the samples before approving bulk production. Stock orders dispatch in 3–5 days after order and stock confirmation; made-to-order production takes 7–15 days. Transit is additional.</p></div>
+      <div>
+        <h3>How to check your samples</h3>
+        <p>
+          Use the <a href="/blog/stretch-recovery-vs-stretch-amount-fabric-buyers/">stretch recovery guide</a>
+          to compare how each swatch returns to shape. If the lining shows through, follow the
+          <a href="/blog/dancewear-lining-opacity/">dancewear lining guide</a> to compare partial and full coverage.
+          Before cutting the order, review <a href="/blog/how-to-test-foil-fabric-after-sewing-stretching/">how to test foil fabric after sewing</a>.
+        </p>
+        <p>Approve your sample before bulk production. Stock orders dispatch in 3–5 days after order and stock confirmation. Made-to-order production takes 7–15 days. Allow additional time for transit.</p>
+      </div>
       <div><h3>Need a different effect?</h3><p>These three are a starting point. <a href="/products/">Browse all fabrics</a> or <a href="/applications/custom-foil-fabric-development/">explore custom development</a>.</p></div>
     </div>
   </div>
@@ -109,26 +150,92 @@ const field = (product, label) => product.specTable.find((row) => row.label.toLo
 
 <style>
   [hidden] { display: none !important; }
-  .dance-samples, #dance-sample-heading { scroll-margin-top: 90px; }
-  .dance-intro-note { max-width: 85ch; margin: -1rem 0 2rem; color: var(--color-text-secondary); }
-  .dance-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
-  .dance-card { min-width: 0; border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; background: #fff; }
-  .dance-card.is-selected { border-color: var(--color-primary); box-shadow: 0 0 0 2px var(--color-primary); }
-  .dance-image { display: block; background: #f5f6f8; }
-  .dance-image img { width: 100%; aspect-ratio: 4/3; object-fit: contain; }
-  .dance-card-body { padding: 1.25rem; }
+  .dance-samples {
+    padding-top: var(--space-2xl);
+    scroll-margin-top: var(--header-height);
+  }
+
+  #dance-sample-heading, #dance-request {
+    scroll-margin-top: calc(var(--header-height) + var(--space-md));
+  }
+
+  .section-header {
+    margin-bottom: var(--space-xl);
+    text-wrap: balance;
+  }
+
+  .dance-table :is(th, td) {
+    padding: 0.8rem;
+  }
+
+  .dance-table tbody th {
+    width: 17%;
+  }
+
+  .dance-table td:last-child {
+    width: 21%;
+  }
+
+  .dance-product img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+  }
+
+  .dance-product span {
+    font-weight: 700;
+  }
+
+  .dance-colors, .dance-policy {
+    margin-top: var(--space-sm);
+    font-size: var(--text-sm);
+    line-height: 1.45;
+    font-weight: 400;
+  }
+
+  .dance-availability {
+    font-size: var(--text-sm);
+  }
+
+  .dance-table tr.is-selected {
+    background: var(--color-bg-alt);
+    box-shadow: inset 3px 0 var(--color-primary);
+  }
+
+  .dance-select {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+    padding: 0.5rem;
+    min-height: 44px;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    color: var(--color-primary);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .dance-select input {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    accent-color: var(--color-primary);
+  }
+
+  .dance-review {
+    display: none;
+  }
+
+  .is-selected .dance-review {
+    display: inline-block;
+    padding-block: var(--space-sm);
+  }
+
   h3 { font-size: 1.3rem; color: var(--color-primary); margin-block: .5rem; }
-  p { line-height: 1.65; }
-  .dance-availability { font-size: .8rem; font-weight: 700; color: var(--color-primary); }
-  .dance-code { font-weight: 600; margin-bottom: .75rem; font-size: .9rem; }
-  dl { margin-block: 1rem; font-size: .875rem; }
-  dl div { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: .6rem; padding-block: .55rem; border-bottom: 1px solid var(--color-border); }
-  dt { color: var(--color-text-secondary); } dd { margin: 0; overflow-wrap: anywhere; }
-  .dance-check, .dance-policy { font-size: .875rem; margin-block: 1rem; }
-  .dance-policy { padding: .75rem; background: var(--color-bg-alt); border-radius: 6px; }
-  .dance-select { display: flex; align-items: center; gap: .7rem; padding: .8rem; min-height: 48px; border: 1px solid var(--color-primary); border-radius: 6px; font-weight: 600; cursor: pointer; font-size: .9rem; }
-  .dance-select input { width: 20px; height: 20px; flex-shrink: 0; accent-color: var(--color-primary); }
-  .dance-detail-link { display: inline-block; padding-block: .8rem; text-decoration: underline; font-size: .9rem; }
   .dance-request { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; margin-top: 2rem; padding: 1.5rem; border: 1px solid var(--color-border); background: var(--color-bg-alt); border-radius: 12px; }
   .dance-request p { margin-top: .65rem; font-size: .9rem; }
   #dance-selection-list { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: .75rem; }
@@ -139,7 +246,46 @@ const field = (product, label) => product.specTable.find((row) => row.label.toLo
   .dance-clear { background: none; border: 0; text-decoration: underline; min-height: 44px; cursor: pointer; }
   button:disabled { opacity: .55; cursor: not-allowed; }
   .dance-next { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-top: 2rem; }
+  .dance-next p + p { margin-top: var(--space-md); }
   a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
-  @media(max-width:900px) { .dance-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .dance-request { grid-template-columns: 1fr; } }
-  @media(max-width:640px) { .dance-grid, .dance-next { grid-template-columns: 1fr; } .dance-card-body, .dance-request { padding: 1rem; } .dance-request-actions { align-items: stretch; text-align: center; } }
+  @media (max-width: 1050px) {
+    .dance-table :is(th, td) {
+      padding: 0.625rem;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .dance-table tbody th, .dance-table td:last-child {
+      width: 100%;
+    }
+
+    .dance-table tbody th {
+      padding: var(--space-md);
+    }
+
+    .dance-product img {
+      float: left;
+      width: 100px;
+      margin-right: var(--space-md);
+      aspect-ratio: 1;
+    }
+
+    .dance-product span {
+      margin-top: 0;
+    }
+
+    .dance-table tbody th::after {
+      content: "";
+      display: block;
+      clear: both;
+    }
+
+    .dance-request { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 640px) {
+    .dance-next { grid-template-columns: 1fr; }
+    .dance-request { padding: 1rem; }
+    .dance-request-actions { align-items: stretch; text-align: center; }
+  }
 </style>
