@@ -4,6 +4,7 @@
  * Product-led catalog with responsive purchasing controls and finish shortcuts.
  * Filtering and sorting are implemented client-side on the static-rendered grid.
  */
+import { fabricCollections, collectionPath, collectionsFor } from "@data/fabricCollections";
 import Layout from "@layouts/Layout.astro";
 import { performanceProducts } from "@data/allProducts";
 import { Image, getImage } from "astro:assets";
@@ -166,13 +167,17 @@ const sourcingLinks = [
 
 
       <p id="catalog-result-status" class="sr-only" role="status" aria-live="polite">{sortedProducts.length} fabrics found</p>
+      <nav class="compare-finishes" aria-label="Wholesale fabric collections">
+        <strong>Compare styles</strong>
+        {fabricCollections.map(group => <a href={collectionPath(group)}>{group.name}</a>)}
+      </nav>
       <div class="product-grid" id="product-grid">
         {
           sortedProducts.map((item, index) => (
             <div
               class="product-card"
               data-id={item.slug}
-              data-search={[item.title, item.shortIntro, item.specs.baseMaterial, ...(item.tags || []), ...(item.applications || [])].join(" ").toLowerCase()}
+              data-search={[item.title, item.sku, ...collectionsFor(item.sku).map(group => group.name), item.shortIntro, item.specs.baseMaterial, ...(item.tags || []), ...(item.applications || [])].join(" ").toLowerCase()}
             >
               <a href={`/products/${item.slug}/`} class="product-card__link" aria-label={`View ${item.title}`}>
                 <div class="product-card__image-wrap">
@@ -362,6 +367,20 @@ const sourcingLinks = [
     padding-block: var(--space-xl) 0;
   }
 
+  .compare-finishes {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .25rem 1.25rem;
+    margin: 0 0 1rem;
+    font-size: .9rem;
+  }
+  .compare-finishes a {
+    padding-block: .35rem;
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
   .sourcing-paths {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -951,7 +970,7 @@ const sourcingLinks = [
         if (show) visible++;
       });
       if (emptyEl) emptyEl.hidden = visible !== 0;
-      if (resultStatus) resultStatus.textContent = visible + " fabrics found";
+      if (resultStatus) resultStatus.textContent = visible + (visible === 1 ? " fabric found" : " fabrics found");
       if (resetButton) resetButton.hidden = !search && effectValue === "all";
       effectButtons.forEach((button) => {
         button.setAttribute("aria-pressed", button.getAttribute("data-effect") === effectValue ? "true" : "false");

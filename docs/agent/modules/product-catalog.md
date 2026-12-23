@@ -91,3 +91,6 @@ requirement_docs:
 - `/applications/dancewear-fabric-supplier/` 首屏 CTA 定位 `#dancewear-samples`，`DancewearSampleGuide.astro` 从目录读取 H2013060101、H2013120101、H2013060102，展示三款比较和选样清单。
 - 选择由页面复选框持有，按钮 `data-rfq-sample-codes` 将型号交给共享 RFQ；不增加路由、产品数据副本或 Worker API。
 - 舞蹈页不再显示旧推荐网格/通用比较表；保留样品检验建议、指南和 FAQ。见 REQ-PRODUCT-049/062、REQ-FORM-011。
+
+## 按面料效果比较
+src/data/fabricCollections.js 维护分类选款与样品检查建议，src/pages/collections/[slug].astro 按正式款号取在售规格并静态生成两个分类。产品目录和 ProductDetail 反向引用同一映射，筛选结果不生成新网址。具体规则见 REQ-PRODUCT-067。

@@ -655,3 +655,11 @@ status: current
 - 测试路径：`npm run build`、`npm run validate:products`、`npm run validate:seo`；检查三个生成 HTML 的 title、description、H1、首屏采购要点、样品 CTA 和应用页链接
 - 最后变更编号：CHG-20261221-001-week1-search-intent
 - 待确认事项：上线后的 GSC 抓取、排名和 CTR 需要在新的 28 天窗口中复核。
+
+### REQ-PRODUCT-067：金属光泽和幻彩弹力面料分类
+- 状态：active
+- 当前规则：金属氨纶与幻彩弹力各一个静态分类，分别比较底布和金属纹理、变色与幅宽方向。每组四款，按正式 SKU 读取 performanceProducts，图、弹力或氨纶成分缺失以及组内重复必须阻断构建。保留 H2013120101 原路径和涤纶成分，H2013120106 不推断四面弹。样品报价按款预填，回退至带款号的联系页。
+- 验收条件：两个自规范网址出现在地图，输出 BreadcrumbList 和 CollectionPage 内含 ItemList。每页有目录、四个关联产品、两篇采购文章和另一分类页的入口。目录可搜索分类词与款号，清空恢复完整产品。
+- 代码路径：src/data/fabricCollections.js、src/pages/collections/[slug].astro、src/pages/products.astro、src/components/ProductDetail.astro、src/data/blogArticles.js
+- 测试路径：npm run build，检查两页各四个有效商品、配图和询样入口，桌面与手机宽度下无横向溢出。
+- 最后变更编号：CHG-20261223-003-fabric-collections

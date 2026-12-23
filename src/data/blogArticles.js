@@ -1215,6 +1215,9 @@ const allBlogArticles = [...editorialArticles,
     sections: [
       {
         heading: "1. Compare the surface effect first",
+        links: [
+          { href: "/collections/iridescent-stretch-fabric/", label: "Compare iridescent stretch fabrics for stage lighting" },
+        ],
         body:
           "Holographic fabric is often chosen for a sharper reflective shine. Iridescent fabric is chosen when buyers want a shifting color effect that changes with light and angle. Gradient foil adds a more directional color story across the garment.\n\nFor costume collections, the right choice depends on whether the design needs uniform shine, color movement or a dramatic gradient.",
       },
@@ -3443,6 +3446,9 @@ const allBlogArticles = [...editorialArticles,
       },
       {
         heading: "2. Nylon-spandex vs polyester-spandex: the practical difference",
+        links: [
+          { href: "/collections/metallic-spandex-fabric/", label: "Compare metallic spandex fabric on nylon and polyester bases" },
+        ],
         body:
           "Nylon-spandex fabrics are often considered when a buyer wants a smooth, flexible hand feel for fitted apparel. Polyester-spandex fabrics can also provide stretch and may be selected for their particular surface appearance, structure or application fit. Neither description is enough to approve a fabric without checking the actual product.\n\nThe ratio matters. An 80% nylon 20% spandex fabric and a different nylon-spandex blend will not necessarily stretch or recover in the same way. The same applies to polyester-spandex. A 95% polyester 5% spandex foil knit will have a different movement profile from a fabric with a higher spandex content.\n\nFor that reason, the fiber comparison should be used to create a sample shortlist, not to replace sample approval.",
         table: {
@@ -3649,6 +3655,10 @@ const allBlogArticles = [...editorialArticles,
       },
       {
         heading: "3. Compare the effect by buyer use case",
+        links: [
+          { href: "/collections/metallic-spandex-fabric/", label: "View metallic foil spandex fabric styles" },
+          { href: "/collections/iridescent-stretch-fabric/", label: "Compare iridescent fabrics by color shift and pattern" },
+        ],
         body:
           "A sourcing manager should connect the visual effect to the actual use case. Metallic surfaces are often easier when a design needs a strong but more stable color read. Iridescent fabrics are useful when the garment should shift softly as the wearer moves. Holographic fabrics can create the most noticeable surface effect, but the buyer needs to confirm whether the pattern scale and color shift support the garment instead of distracting from it.\n\nFor teamwear or repeat programs, consistency may matter more than maximum shine. For stage costumes, visibility under light may matter more. For fashion apparel, the buyer may care most about how the surface looks in close-up photos and how it sits across seams.",
         table: {
