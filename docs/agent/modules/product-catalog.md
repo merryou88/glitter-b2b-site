@@ -94,3 +94,6 @@ requirement_docs:
 
 ## 按面料效果比较
 src/data/fabricCollections.js 维护分类选款与样品检查建议，src/pages/collections/[slug].astro 按正式款号取在售规格并静态生成两个分类。产品目录和 ProductDetail 反向引用同一映射，筛选结果不生成新网址。具体规则见 REQ-PRODUCT-067。
+
+## 队服选样与首件核对
+teamFabricChecks.js 以正式款号查询 allProducts.js，供 CheerleadingBuyerGuide、ProductDetail 和 factory 共用。更换款号须同步核对队服用量段内链接与采购条件，详见 REQ-PRODUCT-068。

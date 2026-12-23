@@ -1,16 +1,6 @@
 ---
-import { performanceProducts } from "@data/allProducts";
+import { teamFabricChecks as choices } from "@data/teamFabricChecks";
 
-const choices = [
-  { slug: "plain-iridescent-laser-spandex-4-way-stretch", use: "Compare for fitted panels needing a smooth color-shifting finish. Test recovery and foil appearance at the intended garment tension." },
-  { slug: "full-print-hot-stamping-spandex-milk-silk", use: "Compare the 160 GSM all-over foil construction for lighter panels. Confirm opacity with the intended lining and garment tension." },
-  { slug: "rainbow-stripe-foil-4-way-stretch-fabric", use: "Compare for directional stripe panels or accents. Check stripe alignment across seams before cutting." },
-  { slug: "blue-purple-gradient-laser-foil-spandex-fabric", use: "Compare for blue-purple gradient panels. Approve the gradient direction and color under the intended lighting." },
-].map((choice) => {
-  const product = performanceProducts.find((item) => item.slug === choice.slug);
-  if (!product) throw new Error(`Missing cheerleading shortlist product: ${choice.slug}`);
-  return { ...choice, product };
-});
 const field = (product, labels, fallback) => product.specTable?.find((row) => labels.includes(row.label.toLowerCase()))?.value || fallback;
 ---
 
@@ -18,7 +8,7 @@ const field = (product, labels, fallback) => product.specTable?.find((row) => la
   <div class="container">
     <div class="section-header section-header--left">
       <span class="eyebrow">COMPARE FOUR FABRIC OPTIONS</span>
-      <h2 id="cheer-shortlist-title">Shortlist fabric for your cheerleading uniform project</h2>
+      <h2 id="cheer-shortlist-title">Compare cheerleading uniform fabric by panel</h2>
       <p>These are starting points for sampling, not a guarantee of finished-uniform performance. Check recovery, opacity, seams and foil appearance in your own garment construction before bulk approval.</p>
     </div>
     <div class="cheer-table" role="region" aria-label="Cheerleading fabric specifications" tabindex="0">
@@ -44,7 +34,7 @@ const field = (product, labels, fallback) => product.specTable?.find((row) => la
 
     <div class="cheer-cards">
       {choices.map(({ product }) => (
-        <article class="cheer-card">
+        <article class="cheer-card" id={`sample-${product.sku}`}>
           <h3><a href={`/products/${product.slug}/`}>{product.title}</a></h3>
           <p class="cheer-code">Fabric code: {product.sku}</p>
           <div class="cheer-images">
@@ -53,15 +43,25 @@ const field = (product, labels, fallback) => product.specTable?.find((row) => la
           </div>
           <p>{product.sampleNote}</p>
           <div class="cheer-actions">
-            <a href={`/contact/?sku=${encodeURIComponent(product.title)}`} data-rfq-open data-rfq-sku={product.title} data-rfq-intent="sample" data-cheer-rfq data-fabric-code={product.sku} class="btn btn--primary" aria-label={`Request a sample of ${product.sku}`}>Request this sample</a>
-            <a href={`/contact/?sku=${encodeURIComponent(product.title)}`} data-rfq-open data-rfq-sku={product.title} data-rfq-intent="quote" data-cheer-rfq data-fabric-code={product.sku} class="btn btn--outline" aria-label={`Request bulk pricing for ${product.sku}`}>Get bulk quote</a>
+            <a href={`/contact/?sku=${encodeURIComponent(product.sku)}`} data-rfq-open data-rfq-sku={product.title} data-rfq-intent="sample" data-cheer-rfq data-fabric-code={product.sku} class="btn btn--primary" aria-label={`Request a sample of ${product.sku}`}>Request this sample</a>
+            <a href={`/contact/?sku=${encodeURIComponent(product.sku)}`} data-rfq-open data-rfq-sku={product.title} data-rfq-intent="quote" data-cheer-rfq data-fabric-code={product.sku} class="btn btn--outline" aria-label={`Request bulk pricing for ${product.sku}`}>Get bulk quote</a>
           </div>
         </article>
       ))}
     </div>
     <p class="cheer-note">These existing catalog photos show appearance only. They are not stretch-test, reverse-side, colorfastness or finished cheerleading-uniform evidence. Request reverse-side and stretched-sample views for your chosen code, and approve a physical sample.</p>
 
-    <div class="cheer-procurement">
+    <div class="cheer-procurement" id="team-order">
+      <div>
+        <h3>How do I estimate fabric for cheerleading uniforms?</h3>
+        <p>Use the cutting room’s marker for each fabric and color. For example, 24 uniforms at 1.5 m of body fabric each use 36 m before allowances. If that color qualifies for a 50 m stock minimum, 14 m remain for matching, recuts and spares. Price contrast panels separately.</p>
+        <p>Check stock for <a href="#sample-H2013090102">plain iridescent</a> or <a href="#sample-H2013060101">full-print foil</a>. The <a href="#sample-H2013060102">stripe</a> and <a href="#sample-H2013120102">blue-purple gradient</a> are made to order with a 200 m minimum each. Confirm color splits before combining quantities.</p>
+      </div>
+      <div>
+        <h3>How do I match replacement uniforms?</h3>
+        <p>Keep a signed cutting with the fabric code, lot, face and top edge marked. Ask the supplier to compare the next lot beside it with the original trim. Approve the pair under event lighting before cutting replacements.</p>
+        <p><a href="/factory/#foil-approval">Review factory checks for these four finishes</a> or compare other <a href="/collections/metallic-spandex-fabric/">metallic spandex fabrics</a> and <a href="/collections/iridescent-stretch-fabric/">iridescent stretch fabrics</a>.</p>
+      </div>
       <div>
         <h3>What is listed, and what needs a quote?</h3>
         <p>The table uses current product data, including the listed fiber composition for each fabric. Confirm any project-specific testing requirements in your inquiry.</p>
@@ -95,6 +95,8 @@ const field = (product, labels, fallback) => product.specTable?.find((row) => la
 </script>
 
 <style>
+  .cheer-card, #team-order { scroll-margin-top: 7rem; }
+  .cheer-procurement a { text-decoration: underline; }
   .cheer-table { overflow-x: auto; border: 1px solid var(--color-border); border-radius: 12px; }
   table { width: 100%; border-collapse: collapse; min-width: 960px; text-align: left; font-size: 0.9rem; }
   caption { padding: 1rem; text-align: left; color: var(--color-text-muted); background: #fff; }

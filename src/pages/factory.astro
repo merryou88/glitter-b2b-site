@@ -6,6 +6,7 @@
  *           Production Process, Quality Control, Testing, Custom Orders,
  *           Packing, Commercial Conditions and Factory Audit
  */
+import { teamFabricChecks } from "@data/teamFabricChecks";
 import Layout from "@layouts/Layout.astro";
 import CTAButton from "@components/CTAButton.astro";
 
@@ -627,6 +628,26 @@ const factorySnapshot = [
     </div>
   </section>
 
+  <section class="section" id="foil-approval" aria-labelledby="foil-approval-title">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">First-piece approval</span>
+        <h2 id="foil-approval-title">What to check with a foil fabric manufacturer before bulk production</h2>
+        <p>Send the Guangzhou workshop your reference cutting, panel layout and intended use. Select a finish below to see the fabric specification and the check to agree on before production.</p>
+      </div>
+      <div class="order-conditions-grid">
+        {teamFabricChecks.map(({ product, name, control }) => (
+          <article class="order-condition" id={`check-${product.sku}`}>
+            <h3>{name}</h3>
+            <p>{control}</p>
+            <a href={`/products/${product.slug}/`}>View {product.sku} specifications →</a>
+          </article>
+        ))}
+      </div>
+      <p class="approval-links">For a team order, <a href="/applications/cheerleading-performance-costume-fabric/#team-order">estimate uniform fabric quantities</a>. For a new finish, <a href="/applications/custom-foil-fabric-development/">prepare a custom foil development brief</a>. If a report is required, <a href="/certifications/#report-checklist">check the test scope against the selected fabric</a>.</p>
+    </div>
+  </section>
+
   <!-- Order Conditions -->
   <section class="section">
     <div class="container">
@@ -788,6 +809,9 @@ const factorySnapshot = [
 </Layout>
 
 <style>
+  #foil-approval, #foil-approval article { scroll-margin-top: 7rem; }
+  .approval-links { margin: 1.5rem auto 0; max-width: 78ch; line-height: 1.7; }
+  .approval-links a { text-decoration: underline; }
   /* Factory Hero */
   .factory-hero {
     background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);

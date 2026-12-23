@@ -87,6 +87,8 @@ const other = fabricCollections.find(entry => entry.slug !== group.slug);
       {group.advice.map(([question,answer]) => <div><h2>{question}</h2><p>{answer}</p></div>)}
     </section>
     <nav class="more" aria-label="Related fabric comparisons">
+      <a href="/applications/cheerleading-performance-costume-fabric/#team-order">Estimate fabric for a cheerleading team order</a>
+      <a href="/factory/#foil-approval">Check foil finishes before production</a>
       <a href={collectionPath(other)}>{other.name}</a>
       <a href={"/blog/" + group.guide + "/"}>{group.guideLabel}</a>
       <a href={"/applications/" + group.application + "/"}>{group.applicationLabel}</a>

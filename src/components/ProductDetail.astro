@@ -11,6 +11,7 @@
  * This component contains NO <head>, NO meta tags, and NO ld+json scripts;
  * those are emitted by the dynamic route page pages/products/[slug].astro.
  */
+import { teamFabricChecks } from "../data/teamFabricChecks";
 import { collectionsFor, collectionPath } from "../data/fabricCollections";
 import FullPrintBuyingDetails from "./FullPrintBuyingDetails.astro";
 import { getRelatedProducts } from "../data/productRecommendations";
@@ -1426,6 +1427,13 @@ const heroVideo = product.video
           <span>Compare Related Fabrics</span>
         </h2>
         <p>Compare surface effect, base fabric and stretch for your project. Review physical samples before choosing a material.</p>
+        {teamFabricChecks.some(check => check.sku === product.sku) && (
+          <p>
+            <a class="text-link" href={`/factory/#check-${product.sku}`}>Factory approval checks for {product.sku}</a>
+            {" · "}
+            <a class="text-link" href={`/applications/cheerleading-performance-costume-fabric/#sample-${product.sku}`}>Request a cheerleading uniform sample</a>
+          </p>
+        )}
         {collectionsFor(product.sku).map(group => (
           <a class="text-link" href={collectionPath(group)}>Compare {group.name} styles →</a>
         ))}

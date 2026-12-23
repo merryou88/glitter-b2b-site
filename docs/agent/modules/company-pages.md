@@ -77,3 +77,6 @@ requirement_docs:
 
 ## 采购内链（CHG-20261223-002-week1-sourcing-links）
 样品页四步流程后提供舞蹈服选样、舞台服比较和全息效果比较三个入口。样品页三个入口分别定位到 dancewear-samples、stage-costume-fabric-comparison 和 holographic-effects。
+
+## 工厂首件核对
+factory.astro 从 teamFabricChecks.js 引用四种效果的检查方法和产品链接。#foil-approval 与 #check-款号 供分类、应用及产品页定位。规格及商业条件仍由产品和报价确认。见 REQ-PRODUCT-068。

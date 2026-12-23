@@ -663,3 +663,11 @@ status: current
 - 代码路径：src/data/fabricCollections.js、src/pages/collections/[slug].astro、src/pages/products.astro、src/components/ProductDetail.astro、src/data/blogArticles.js
 - 测试路径：npm run build，检查两页各四个有效商品、配图和询样入口，桌面与手机宽度下无横向溢出。
 - 最后变更编号：CHG-20261223-003-fabric-collections
+
+### REQ-PRODUCT-068：队服选料与工厂首件确认
+- 状态：active
+- 当前规则：工厂、队服、产品详情从 teamFabricChecks.js 关联四款在售面料，工厂按效果说明采购确认方法，规格与交期由详情和报价承载。队服页按裁片给出比较方法，列明用量示例、批次复核、按款询样及报价。两个分类链接到首件与用量区。
+- 验收条件：每款详情可以定位到对应工厂检查和队服样品卡，弹窗保持品名、款号、意向，回退链接使用正式款号。延续 REQ-PRODUCT-058 及 REQ-COMPANY-011。
+- 代码路径：src/data/teamFabricChecks.js、src/pages/factory.astro、src/components/CheerleadingBuyerGuide.astro、src/components/ProductDetail.astro、src/pages/collections/[slug].astro
+- 测试路径：npm run build，核对四款双向链接和移动、桌面表单。
+- 最后变更编号：CHG-20261224-002-team-fabric
