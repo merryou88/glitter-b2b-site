@@ -97,12 +97,12 @@ status: current
 
 ### REQ-BLOG-007：博客内容集群、内链与采购模板
 - 状态：active
-- 当前规则：公开博客需要按 `Fabric Selection`、`Applications`、`Sample & RFQ`、`Testing & Compliance` 四类采购任务组织入口；文章详情页必须包含统一的采购动作模块、推荐产品和 Related Buyer Guides 内链。重要文章除博客目录外应有主题相关的内容区入链；美国买家 RFQ 清单与色牢度指南分别从定制/啦啦队应用页及相关采购/测试文章获得入口。段落资源链接使用能说明目标内容的锚文本，普通内链调整不刷新文章日期。公开集合继续排除 glitter、鞋包配件等不符合当前定位的内容，并保留 RFQ、样品、MOQ、GSM、合规和质检类高意图文章。
-- 验收条件：`/blog/` 展示四个资源主题分组；公开文章详情页展示 Sample & RFQ Next Steps、Recommended Products 和 Related Buyer Guides；公开 Blog 路由不生成 glitter/shoes/bags 主题文章；美国买家 RFQ 清单、色牢度指南均至少有两个非目录内容页入口；其他弱文章通过相关质检、批次、订单和泳帽用料上下文补链；构建成功。
+- 当前规则：公开博客需要按 `Fabric Selection`、`Applications`、`Sample & RFQ`、`Testing & Compliance` 四类采购任务组织入口；文章详情页必须包含统一的采购动作模块、推荐产品和 Related Buyer Guides 内链。重要文章除博客目录外应有主题相关的内容区入链；美国买家 RFQ 清单与色牢度指南分别从定制/啦啦队应用页及相关采购/测试文章获得入口。段落资源链接使用能说明目标内容的锚文本，普通内链调整不刷新文章日期。公开集合继续排除 glitter、鞋包配件等不符合当前定位的内容，并保留 RFQ、样品、MOQ、GSM、合规和质检类高意图文章。舞服选样、舞台服对比、全息效果比较通过文章相关段落直达对应区域。检测范围、SGS 及出货质检指南提供报告清单入口，供应商比较与质检指南关联工厂流程。
+- 验收条件：`/blog/` 展示四个资源主题分组；公开文章详情页展示 Sample & RFQ Next Steps、Recommended Products 和 Related Buyer Guides；公开 Blog 路由不生成 glitter/shoes/bags 主题文章；美国买家 RFQ 清单、色牢度指南均至少有两个非目录内容页入口；其他弱文章通过相关质检、批次、订单和泳帽用料上下文补链；构建成功。构建后核查正文片段链接及关联目标唯一 ID，保留原有文章发布日期和主应用卡片。
 - 影响模块：`blog-knowledge`、`content-data`、`product-catalog`
-- 代码路径：`src/data/blogArticles.js`、`src/content/blog/08-dancewear-fabric-reorder.md`、`src/pages/applications/[slug].astro`、`src/components/FullPrintBuyingDetails.astro`、`src/pages/blog/index.astro`、`src/pages/blog/[slug].astro`
+- 代码路径：`src/data/blogArticles.js`、`src/content/blog/*.md`、`src/pages/applications/[slug].astro`、`src/components/FullPrintBuyingDetails.astro`、`src/pages/blog/index.astro`、`src/pages/blog/[slug].astro`
 - 测试路径：`npm run build`
-- 最后变更编号：CHG-20261217-003-internal-link-coverage
+- 最后变更编号：CHG-20261223-002-week1-sourcing-links
 - 待确认事项：无
 
 ### REQ-BLOG-008：Custom Foil Fabric Development 决策文章

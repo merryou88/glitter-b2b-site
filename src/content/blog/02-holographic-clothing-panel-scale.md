@@ -22,4 +22,4 @@ Compare [mermaid-scale holographic fabric](https://nixiafabric.com/products/holo
 
 **What if the sample is smaller than the repeat?** Leave placement open. Request a continuous section large enough to move the window between two matching landmarks. Approving the fragment would approve only that fragment.
 
-See [pattern families compared](https://nixiafabric.com/blog/dot-scale-snakeskin-gradient-foil-fabric/) and [wholesale holographic options](https://nixiafabric.com/applications/holographic-fabric-wholesale/). [Ask for a repeat review](https://nixiafabric.com/contact/#inquiry) with the visible dimensions, grain direction, intended decoration and size range. Specify whether every garment must show the same motif.
+Review [pattern families compared](https://nixiafabric.com/blog/dot-scale-snakeskin-gradient-foil-fabric/) and [holographic finishes by pattern and base fabric](/applications/holographic-fabric-wholesale/#holographic-effects). [Ask for a repeat review](https://nixiafabric.com/contact/#inquiry) with the visible dimensions, grain direction, intended decoration and size range. Specify whether every garment must show the same motif.

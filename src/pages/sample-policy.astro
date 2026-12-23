@@ -128,6 +128,12 @@ const sampleIncludes = [
           </div>
         ))}
       </div>
+      <nav class="sample-shortlist" aria-label="Fabric sample selection">
+        <strong>Need help choosing swatches?</strong>
+        <a href="/applications/dancewear-fabric-supplier/#dancewear-samples">Select dancewear samples</a>
+        <a href="/applications/foil-fabric-for-stage-costumes/#stage-costume-fabric-comparison">Compare stage costume fabrics</a>
+        <a href="/applications/holographic-fabric-wholesale/#holographic-effects">Compare holographic finishes</a>
+      </nav>
     </div>
   </section>
 
@@ -276,6 +282,25 @@ const sampleIncludes = [
   }
 
   /* Steps Grid */
+  .sample-shortlist {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0 var(--space-lg);
+    margin-top: var(--space-lg);
+    color: var(--color-primary);
+  }
+
+  .sample-shortlist a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
   .steps-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);

@@ -25,7 +25,7 @@ These are observations for fitting, not evidence of a universal stretch or recov
 
 If the smallest and largest sizes use materially different sleeve shapes, test those endpoints before releasing the graded run. Record approved sample ID, product code, size, color, direction arrows, seam construction and any fit limitation. The buyer approves the fit requirement; the factory or sample room confirms the construction that was trialed.
 
-Use the [bodysuit stretch selection guide](/blog/how-to-choose-4-way-stretch-fabric-for-bodysuits/) and visit [dancewear fabric supply](https://nixiafabric.com/applications/dancewear-fabric-supplier/). [Request sleeve and bodice cuttings](https://nixiafabric.com/contact/#inquiry) with the size range, pattern, lining and movement sequence.
+Use the [bodysuit stretch selection guide](/blog/how-to-choose-4-way-stretch-fabric-for-bodysuits/) and open [the dancewear sample selector](/applications/dancewear-fabric-supplier/#dancewear-samples). [Request sleeve and bodice cuttings](https://nixiafabric.com/contact/#inquiry) with the size range, pattern, lining and movement sequence.
 
 **Can a stretch swatch confirm sleeve mobility?** It can help shortlist a base. The armhole seam and bodice connection need a sewn fitting.
 

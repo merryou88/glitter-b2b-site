@@ -12,7 +12,7 @@ For a [full-print metallic foil stretch fabric](https://nixiafabric.com/products
 
 Ask the customer or responsible compliance lead to state the requirement and accepted method. Check that the report tests the relevant property, uses the required method and identifies a sample traceable to the proposed material. Review any limitations, exclusions, pass criteria and sampling basis stated in the document. If the order requires batch-specific evidence, confirm how the supplied roll or lot will be connected to the report.
 
-Ask the supplier to identify the exact item being offered, including product code, color, base composition and applied finish. Then compare those details with the report's sample description. If the report identifies only a base fabric, a different color, an upstream material or an earlier revision, ask the issuer or responsible compliance contact whether it can support the buyer's stated requirement. Do not infer that it does.
+Use the [fabric test report checklist](/certifications/#report-checklist) to identify the product code, color and tests you need. Ask the supplier to confirm the base composition and applied finish. Then compare those details with the report's sample description. If the report identifies only a base fabric, a different color, an upstream material or an earlier revision, ask the issuer or responsible compliance contact whether it can support the buyer's stated requirement. Do not infer that it does.
 
 | Review field | Question |
 |---|---|

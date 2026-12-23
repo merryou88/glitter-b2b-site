@@ -26,4 +26,4 @@ Return one signed cutting and keep its twin. Write down the sample code, face, v
 
 **Can a screen color code replace the cutting?** Use it to narrow the first selection. It cannot show which angle produced the highlight in a photo.
 
-Use the [dancewear selection page](https://nixiafabric.com/applications/dancewear-fabric-supplier/) to narrow the bases and the [sample request guide](https://nixiafabric.com/blog/how-to-request-fabric-sample-from-china-supplier/) to plan the shipment. [Request a purple shade review](https://nixiafabric.com/contact/#inquiry) with your garment part, quantity, deadline and whether a gradient is acceptable. Ask where to send your physical reference before mailing it.
+Use the [dancewear fabric sample selector](/applications/dancewear-fabric-supplier/#dancewear-samples) to narrow the bases and the [sample request guide](https://nixiafabric.com/blog/how-to-request-fabric-sample-from-china-supplier/) to plan the shipment. [Request a purple shade review](https://nixiafabric.com/contact/#inquiry) with your garment part, quantity, deadline and whether a gradient is acceptable. Ask where to send your physical reference before mailing it.

@@ -26,7 +26,7 @@ If the design requires alignment between panels, include paired pieces and seam 
 
 ## Tie material approval to the cut plan
 
-Retain the approved swatch and sewn panel with the marker revision. If the color, repeat, finish or fabric base changes, check whether the marker still represents the new material. The [guide to planning holographic panel scale](https://nixiafabric.com/blog/holographic-clothing-panel-scale/) covers motif placement on garment pieces. See [foil fabric for stage costumes](https://nixiafabric.com/applications/foil-fabric-for-stage-costumes/) and send the pattern, size range, direction rules and volume through the [inquiry form](https://nixiafabric.com/contact/#inquiry).
+Retain the approved swatch and sewn panel with the marker revision. If the color, repeat, finish or fabric base changes, check whether the marker still represents the new material. The [guide to planning holographic panel scale](https://nixiafabric.com/blog/holographic-clothing-panel-scale/) covers motif placement on garment pieces. See [stage costume fabric options by surface effect](/applications/foil-fabric-for-stage-costumes/#stage-costume-fabric-comparison) and send the pattern, size range, direction rules and volume through the [inquiry form](https://nixiafabric.com/contact/#inquiry).
 
 **Can directional foil fabric be cut in both directions?** Only after visual review confirms the effect remains acceptable when a piece is rotated. Ask the production team to test the actual fabric and color.
 

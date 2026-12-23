@@ -16,6 +16,6 @@ Compare [rainbow dot laser foil knit](https://nixiafabric.com/products/rainbow-d
 |Lettering disappears during the turn|Move the foil accent away from the lettering and repeat the cue.|
 |Camera and live audience prefer different samples|Ask which view governs this order; record the other as a limitation.|
 
-Label the selected clip with the fabric reference, color, cue and camera position. For smaller cut pieces, check [how much of a motif fits the panel](/blog/holographic-clothing-panel-scale/). Browse [wholesale holographic fabrics](https://nixiafabric.com/applications/holographic-fabric-wholesale/) or [request camera-test cuttings](https://nixiafabric.com/contact/#inquiry) with your panel dimensions and filming date.
+Label the selected clip with the fabric reference, color, cue and camera position. For smaller cut pieces, check [how much of a motif fits the panel](/blog/holographic-clothing-panel-scale/). Browse [holographic fabrics for camera tests](/applications/holographic-fabric-wholesale/#holographic-effects) or [request camera-test cuttings](https://nixiafabric.com/contact/#inquiry) with your panel dimensions and filming date.
 
 **Is a supplier video enough for final approval?** Use it to shortlist effects. Final approval needs the production’s own lighting, camera position and garment construction.

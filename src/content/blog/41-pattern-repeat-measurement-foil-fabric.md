@@ -16,7 +16,7 @@ Suppose four complete lengthwise repeats span 48 cm, measured from the first mar
 
 The buyer should identify the seam that matters most, such as the center front of a cheer top. The cutter lays the left and right pattern pieces against the measured repeat, matching at the stitching lines. A match at the raw edges can move once the allowances are sewn. Record any extra marker length from that layout before purchasing adds a matching allowance.
 
-For [holographic fabric sourcing](https://nixiafabric.com/applications/holographic-fabric-wholesale/), [send the motif photograph and seam drawing](https://nixiafabric.com/contact/#inquiry) with the intended garment size. Use the [directional cutting guide](/blog/directional-foil-pattern-cutting/) when marking the top of each piece.
+[Compare holographic finishes](/applications/holographic-fabric-wholesale/#holographic-effects), then [send the motif photograph and seam drawing](https://nixiafabric.com/contact/#inquiry) with the intended garment size. Use the [directional cutting guide](/blog/directional-foil-pattern-cutting/) when marking the top of each piece.
 
 **Can I use the repeat from a digital product photo?** A photo can identify the motif. A physical measurement needs a scale in the same plane as the fabric and confirmation of the sample direction.
 

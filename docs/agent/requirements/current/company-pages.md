@@ -25,12 +25,12 @@ status: current
 
 ### REQ-COMPANY-003：样品与认证文案必须贴合当前事实
 - 状态：active
-- 当前规则：`sample-policy` 明确现货标准布样免费、准备 1–3 个工作日；定制样收定制费、准备 3–5 个自然日；国际运费买家承担，运输时间另计，样品尺寸与可提供范围按所选产品确认。可见 FAQ 与 FAQ JSON-LD 从同一数组生成。`certifications` 明确已有适用报告可提供，按款号、检测项目和目的地确认覆盖范围；额外 SGS / REACH / buyer-specific testing 可另行安排。不得将已有报告扩张为全产品认证、每票成分/纯度必测或从原料到交付的完整追溯保证。
-- 验收条件：政策页、目录/应用页入口、产品页与文章无笼统全免费或 3–7 天承诺；不再统一承诺仅两种底布；报告说明区分已有适用资料与需新增检测。
+- 当前规则：`sample-policy` 明确现货标准布样免费、准备 1–3 个工作日；定制样收定制费、准备 3–5 个自然日；国际运费买家承担，运输时间另计，样品尺寸与可提供范围按所选产品确认。可见 FAQ 与 FAQ JSON-LD 从同一数组生成。`certifications` 明确已有适用报告可提供，按款号、检测项目和目的地确认覆盖范围；额外 SGS / REACH / buyer-specific testing 可另行安排。不得将已有报告扩张为全产品认证、每票成分/纯度必测或从原料到交付的完整追溯保证。样品页四步流程后提供舞蹈服选样、舞台服比较和全息效果比较三个入口。
+- 验收条件：政策页、目录/应用页入口、产品页与文章无笼统全免费或 3–7 天承诺；不再统一承诺仅两种底布；报告说明区分已有适用资料与需新增检测。样品页三个入口分别定位到 dancewear-samples、stage-costume-fabric-comparison 和 holographic-effects。
 - 影响模块：`company-pages`
 - 代码路径：`src/pages/sample-policy.astro`、`src/pages/certifications.astro`
 - 测试路径：手动打开对应页面
-- 最后变更编号：CHG-20261204-003-p0-business-facts-alignment
+- 最后变更编号：CHG-20261223-002-week1-sourcing-links
 - 待确认事项：无
 
 ### REQ-COMPANY-004：隐私页记录当前代码里可见的处理事实

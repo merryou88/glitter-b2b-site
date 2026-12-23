@@ -74,3 +74,6 @@ requirement_docs:
 
 ## 404 性能
 错误页短恢复区使用立即布局，避免通用 section 的 720px 延迟渲染占位推动可见页脚。直接访问错误页文档的性能检查与任意缺失 URL 的 HTTP 状态检查分开记录；全站性能目标见 REQ-SHELL-032。
+
+## 采购内链（CHG-20261223-002-week1-sourcing-links）
+样品页四步流程后提供舞蹈服选样、舞台服比较和全息效果比较三个入口。样品页三个入口分别定位到 dancewear-samples、stage-costume-fabric-comparison 和 holographic-effects。

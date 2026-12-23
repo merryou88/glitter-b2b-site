@@ -24,7 +24,7 @@ Keep these decisions separate in the approval record:
 
 A fabric that works as a loose overlay may not be the best choice for a high-extension bodice. Likewise, a stretch fabric should not be assumed to create the desired skirt drape. Use a sample to resolve the garment-specific question rather than relying on the category name.
 
-Review the [stage costume fabric application page](https://nixiafabric.com/applications/foil-fabric-for-stage-costumes/) and the [stage skirt drape trial](https://nixiafabric.com/blog/stage-skirt-drape/). Send a sketch or pattern, panel role, sample quantity and target order through the [inquiry form](https://nixiafabric.com/contact/#inquiry).
+Review the [stage costume fabric comparison](/applications/foil-fabric-for-stage-costumes/#stage-costume-fabric-comparison) and the [stage skirt drape trial](https://nixiafabric.com/blog/stage-skirt-drape/). Send a sketch or pattern, panel role, sample quantity and target order through the [inquiry form](https://nixiafabric.com/contact/#inquiry).
 
 **Can the same foil fabric work for both an overlay and a fitted panel?** It can be evaluated for both, but each use needs its own sample construction and acceptance review.
 

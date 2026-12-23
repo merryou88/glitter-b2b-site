@@ -24,7 +24,7 @@ A pattern piece can have adequate stretch but still show a reversed motif after 
 
 Lay the main body, sleeve and gusset pattern on a full-width cutting. Mark the required extension direction on each piece and compare it with the roll arrows. Make a sewn panel using the intended seam and lining before approving the orientation for bulk. Record any pattern piece that cannot be rotated.
 
-Read the [directional foil cutting guide](/blog/directional-foil-pattern-cutting/) and review [dancewear fabric options](https://nixiafabric.com/applications/dancewear-fabric-supplier/). [Request a sample for a direction check](https://nixiafabric.com/contact/#inquiry) with the pattern pieces, intended movement and marker orientation.
+Read the [directional foil cutting guide](/blog/directional-foil-pattern-cutting/) and review [dancewear samples for stretch testing](/applications/dancewear-fabric-supplier/#dancewear-samples). [Request a sample for a direction check](https://nixiafabric.com/contact/#inquiry) with the pattern pieces, intended movement and marker orientation.
 
 **Does “four-way stretch” mean equal extension in every direction?** It does not state that the directions extend equally. Check the actual sample using one agreed procedure.
 

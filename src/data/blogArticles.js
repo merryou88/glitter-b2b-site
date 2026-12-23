@@ -870,6 +870,7 @@ const allBlogArticles = [...editorialArticles,
       },
       {
         heading: "2. Match the test request to the exact material",
+        links: [{ href: "/certifications/#report-checklist", label: "Check the fabric code, color and test scope before requesting a report" }],
         body:
           "Reports are most useful when they match the material you are buying. Color, coating, foil finish, adhesive layer and backing can all affect the final requirement. If you change color or backing during development, confirm whether the previous report still applies or whether new testing is needed.",
       },
@@ -1141,6 +1142,7 @@ const allBlogArticles = [...editorialArticles,
       },
       {
         heading: "3. Confirm width, MOQ and stock status",
+        links: [{ href: "/applications/holographic-fabric-wholesale/#holographic-effects", label: "Compare holographic finishes by base fabric, width and minimum order" }],
         body:
           "For wholesale buying, width and MOQ directly affect costing. A 59\" fabric can improve cutting efficiency for many costume panels. MOQ such as 50m is also important when planning a first trial order or team costume production.\n\nStock fabric is the fastest route for urgent events, while custom colors or surface effects need more approval time.",
       },
@@ -1302,6 +1304,7 @@ const allBlogArticles = [...editorialArticles,
       },
       {
         heading: "2. Use samples to reduce order risk",
+        links: [{ href: "/applications/dancewear-fabric-supplier/#dancewear-samples", label: "Select dancewear samples for a bodysuit fit test" }],
         body:
           "Foil spandex fabric should be sampled before bulk order because shine, stretch and hand feel are difficult to judge from photos. Buyers should test the sample by stretching, sewing and reviewing the surface under real lighting.",
       },
@@ -1942,6 +1945,7 @@ const allBlogArticles = [...editorialArticles,
       },
       {
         heading: "4. Compare the base fabric and finish with GSM",
+        links: [{ href: "/applications/foil-fabric-for-stage-costumes/#stage-costume-fabric-comparison", label: "Compare stage costume fabrics by weight, stretch and finish" }],
         body: "Read fiber content, knit or base construction, usable width, stretch direction and finish together with weight. A polyester-spandex knit and a nylon-spandex knit at similar GSM are not automatically interchangeable. Likewise, a smooth foil, iridescent surface or dimensional pattern may look different when the fabric is relaxed, stretched or cut in another direction.\n\nAsk for the exact listed specification of each candidate and compare physical samples under the conditions expected in the garment. Do not infer a performance property from the surface finish or weight alone.",
       },
       {
@@ -2081,6 +2085,7 @@ const allBlogArticles = [...editorialArticles,
       },
       {
         heading: "5. Confirm quantity, roll condition and packing",
+        links: [{ href: "/factory/", label: "See how Nixia inspects and packs fabric rolls" }],
         body:
           "Count the rolls and confirm the quantity against the packing list. Where the order is sold by length, the buyer should agree in advance how roll length is measured and how short rolls, joins or damaged sections are reported. If the supplier provides roll labels, photograph the labels before the goods are packed.\n\nInspect the outside and inside protection. Foil surfaces can be marked by pressure, moisture, rough handling or contact with unsuitable packaging materials. The packing method should protect the fabric during domestic transport and international shipment, while still allowing your warehouse team to identify product, color, roll number and length without opening every package.",
         table: {
@@ -2095,6 +2100,7 @@ const allBlogArticles = [...editorialArticles,
       },
       {
         heading: "6. Review documents before giving shipment approval",
+        links: [{ href: "/certifications/#report-checklist", label: "Check the test report against the fabric on order" }],
         body:
           "The final document review should match the commercial terms already confirmed, not introduce new requirements at the last minute. Check the commercial invoice, packing list, product description, roll information and any documents specifically requested during the RFQ or sample approval stage.\n\nFor SGS testing or REACH documentation, confirm what document is actually available, which product or material it covers and whether it meets your buyer's requested scope. Do not describe a document as a blanket guarantee for every color, construction or future order without verification. If a report is missing or the product description is inconsistent, pause approval and ask for clarification before the shipment is released.",
         bullets: [
@@ -2817,11 +2823,13 @@ const allBlogArticles = [...editorialArticles,
     sections: [
       {
         heading: "1. Define the end product first",
+        links: [{ href: "/applications/dancewear-fabric-supplier/#dancewear-samples", label: "Compare stretch fabrics for dancewear and select samples" }],
         body:
           "Dancewear, stage costumes, cheerleading uniforms and performance outfits do not require exactly the same construction. A fitted bodysuit usually needs a flexible stretch base, while a stage skirt or costume panel may prioritize drape, pleat structure or a stronger surface effect. Props and backdrops may need a more stable textured material.",
       },
       {
         heading: "2. Compare the supplier's fabric range",
+        links: [{ href: "/factory/", label: "Review Nixia’s foil finishing and inspection process" }],
         body:
           "A focused foil fabric supplier should be able to show several surface routes: full-print foil, iridescent laser, holographic texture, gradient foil, dot foil and pleated foil. A broader range helps buyers compare the visual effect against the base fabric instead of selecting from one isolated sample.",
       },

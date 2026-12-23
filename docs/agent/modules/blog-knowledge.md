@@ -75,3 +75,6 @@ requirement_docs:
 
 ## 首屏图片性能
 文章首图通过 src/lib/responsive-image.ts 在构建时生成响应式 WebP，候选不超过源图宽度；head 预加载与图片 srcset/sizes 匹配，保留原图片语义、alt 和 OG/schema 引用。全站逐页检测遵循 REQ-SHELL-032。
+
+## 采购内链（CHG-20261223-002-week1-sourcing-links）
+舞服选样、舞台服对比、全息效果比较通过文章相关段落直达对应区域。检测范围、SGS 及出货质检指南提供报告清单入口，供应商比较与质检指南关联工厂流程。构建后核查正文片段链接及关联目标唯一 ID，保留原有文章发布日期和主应用卡片。
