@@ -7,6 +7,46 @@ const contentDirectory = path.resolve(process.cwd(), "src/content/blog");
 const markdown = await createMarkdownProcessor({ gfm: true });
 
 const articleSettings = {
+  "59-foil-fabric-reverse-stage-skirt.md": {
+    image: "/images/products/H2013060102/detail/rainbow-stripe-foil-4-way-stretch-fabric-detail-6.webp",
+    imageAlt: "A folded corner of rainbow stripe fabric showing both surfaces",
+    category: "Fabric Selection",
+    tags: ["foil fabric reverse side","exposed skirt hem"],
+    application: "foil-fabric-for-stage-costumes",
+    metaTitle: "Check the Reverse of a Foil Stage Skirt",
+    metaDesc: "See how much backing shows in a turn and compare a narrow facing with a lined skirt using the actual hem curve and stage lighting.",
+    date: "2026-12-24",
+  },
+  "60-adjustable-dancewear-strap-slider.md": {
+    image: "/images/products/H2013060105/detail/shiny-foil-4-way-stretch-knit-fabric-detail-6.webp",
+    imageAlt: "Blue metallic stretch knit gathered into radiating folds",
+    category: "Applications",
+    tags: ["adjustable dancewear straps","slider clearance"],
+    application: "dancewear-fabric-supplier",
+    metaTitle: "Fit a Slider to a Foil Dancewear Strap",
+    metaDesc: "Check the folded strap at its thickest join and track slider movement during a fitting before ordering hardware for a dance costume.",
+    date: "2026-12-24",
+  },
+  "61-fabric-roll-shipping-volume.md": {
+    image: "/images/products/H2013090104/detail/rainbow-dot-laser-foil-knit-fabric-detail-10.webp",
+    imageAlt: "Several colors of dotted foil fabric arranged side by side",
+    category: "Sourcing Guide",
+    tags: ["fabric roll shipping volume","packed roll dimensions"],
+    application: "holographic-fabric-wholesale",
+    metaTitle: "Calculate Fabric Roll Shipping Volume",
+    metaDesc: "Estimate cubic meters from packed roll measurements, check mixed roll sizes and decide which dimensions to send for a fabric freight quote.",
+    date: "2026-12-24",
+  },
+  "62-foil-fabric-lab-sample-cutting.md": {
+    image: "/images/products/H2013120103/detail/gradient-rainbow-dot-foil-knit-fabric-detail-3.webp",
+    imageAlt: "Folded lengths of multicolored gradient dot foil knit",
+    category: "Compliance Guide",
+    tags: ["foil fabric lab sample","test sample cutting plan"],
+    application: "custom-foil-fabric-development",
+    metaTitle: "Cut a Foil Fabric Sample for the Lab",
+    metaDesc: "Map color zones, label separate cuttings and confirm sample size with the laboratory before sending patterned foil fabric for testing.",
+    date: "2026-12-24",
+  },
   "57-fabric-splice-marker-overlap.md": {
     image: "/images/products/H2013090104/detail/rainbow-dot-laser-foil-knit-fabric-detail-8.webp",
     imageAlt: "Gold, silver and orange dotted foil fabric laid side by side",
