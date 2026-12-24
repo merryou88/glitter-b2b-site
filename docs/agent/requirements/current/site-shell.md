@@ -358,13 +358,28 @@ status: current
 
 ### REQ-SHELL-036：第一周应用页搜索意图优化
 - 状态：active
-- 当前规则：舞台服、全息面料和舞蹈服三个应用页的公开标题、H1、首屏介绍、采购事实和主 CTA 需要分别承接 stage costume foil fabric、holographic fabric wholesale 和 wholesale dancewear fabric supplier 的采购意图。保留现有 URL、结构化数据、产品比较组件、样品路径和已确认产品事实。
+- 当前规则：舞台服、全息面料和舞蹈服三个应用页的公开标题、H1、首屏介绍、采购事实和主 CTA 需要分别承接 stage costume foil fabric、holographic fabric wholesale 和 wholesale dancewear fabric supplier 的采购意图。保留现有 URL、结构化数据、产品比较组件、样品路径和已确认产品事实。摘要、首屏事实与 CTA 顺序的后续调整见 REQ-SHELL-040。
 - 舞台服页首段说明 wholesale foil fabric、stage costumes、samples 和底布、幅宽、GSM、弹力、表面效果及 MOQ。主按钮 `Request Stage Costume Fabric Samples` 打开样品询盘，次按钮定位到三组面料与四款规格。
-- 全息页首段包含 holographic fabric supplier、表面效果、底布和 MOQ，回弹通过实物样品检查。主按钮 `Compare Holographic Fabric Samples` 定位到四款比较表，次按钮 `Request Samples` 打开样品询盘。
-- 舞蹈服页首段面向 dancewear brands，说明 bodysuits 和 competition costumes 的三种面料效果及验样重点。首屏仅设一个选样按钮 `Request 1–3 Dancewear Fabric Samples`，定位到 `#dancewear-samples` 对比表。
+- 全息页首段包含 holographic fabric supplier、表面效果、底布和 MOQ，回弹通过实物样品检查。主按钮与次按钮的当前顺序见 REQ-SHELL-040。
+- 舞蹈服页首段面向 dancewear brands，说明 bodysuits 和 competition costumes 的三种面料效果及验样重点。首屏 CTA 的当前组合见 REQ-SHELL-040。
 - 验收条件：三个页面均有唯一 title、description 和 H1；首屏能看到应用、材质效果、关键规格或采购条件以及样品/比较入口；CTA 文字明确对应页面用途；页面不新增未经确认的性能、库存或认证声明。
 - 影响模块：`site-shell`、`product-catalog`
 - 代码路径：`src/pages/applications/[slug].astro`
 - 测试路径：`npm run build`、`npm run validate:seo`，检查生成 HTML 的 title、description、H1、首屏事实、CTA 顺序与跳转目标。
-- 最后变更编号：CHG-20261223-001-dancewear-testing
+- 最后变更编号：CHG-20261224-004-core-application-ctr
 - 待确认事项：上线后的 GSC 抓取、排名和 CTR 需要在新的 28 天窗口中复核。
+
+### REQ-SHELL-040：核心应用页搜索摘要与询盘入口优化
+- 状态：active
+- 当前规则：舞台服、全息、舞蹈服和啦啦队服四个应用页的 meta title 与 description 以已确认采购词开头，并加入可核验的索样条件；title 计入 Layout 自动追加的 ` | Nixia Fabric` 后不超过 60 字符，description 不超过 160 字符。
+- 舞台服页 meta title `Stage Costume Fabric Supplier | Free Swatches`，description 说明 wholesale foil and iridescent stretch fabric、stage costumes、foil/gradient/holographic styles、GSM、width、MOQ 和 free stock swatches。首屏事实为 `Smooth foil, gradients and scales`、`MOQ 50m stock / 200m custom`、`Free stock swatches, 1–3 days`；主按钮仍为 `Request Stage Costume Fabric Samples`，次按钮 `Compare Stage Fabrics`。
+- 全息页 meta title `Holographic Fabric Wholesale | Free Swatches`，description 说明 wholesale holographic stretch fabric、laser/gradient/snakeskin/scale、GSM、width、MOQ 和 free stock swatches。首屏事实为 `Width and GSM by fabric code`、`4-way stretch options`、`Free stock swatches, 1–3 days`；主按钮 `Request Holographic Fabric Samples` 打开样品询盘，次按钮 `Compare Holographic Effects` 定位到 `#holographic-effects`。
+- 舞蹈服页 meta title `Dancewear Fabric Wholesale | 4-Way Stretch`，description 说明 wholesale foil and iridescent stretch fabric、dancewear/bodysuits/competition costumes、recovery、opacity、GSM、MOQ 和 free stock swatches。首屏事实为 `4-way stretch`、`Stock and made-to-order fabrics`、`Free stock swatches, 1–3 days`；主按钮 `Request Samples & Quote` 打开询盘，次按钮 `Select 1–3 Dancewear Samples` 定位到 `#dancewear-samples`。
+- 啦啦队服页 meta title `Cheerleading Fabric Wholesale | Team Colors`，description 说明 wholesale stretch foil fabric、cheerleading uniforms/performance costumes、recovery、shine、GSM、MOQ 和 team color matching。新增首屏事实 `MOQ 50m stock / 200m custom`、`Free stock swatches, 1–3 days`、`Team color matching for bulk orders`；首屏按钮沿用默认 `Request Samples & Quote` 与 `Compare Fabrics`。
+- 四个页面首屏介绍均补充 `We reply within 24 hours.`；样品与回复时效沿用 sample-policy 和询盘弹窗已确认口径，不新增性能、库存或认证声明。
+- 验收条件：四个页面均有唯一 title、description 和 H1；title 计入品牌后缀不超过 60 字符，description 不超过 160 字符；首屏事实、按钮顺序与跳转目标与本节一致；`npm run build` 通过全站 SEO 门禁。
+- 影响模块：`site-shell`、`product-catalog`
+- 代码路径：`src/pages/applications/[slug].astro`
+- 测试路径：`npm run build`、`npm run validate:seo`，检查生成 HTML 的 title、description、H1、首屏事实与 CTA 顺序。
+- 最后变更编号：CHG-20261224-004-core-application-ctr
+- 待确认事项：上线后需在新的 GSC 28 天窗口中复核展示、点击与 CTR；本次未改动 H1、产品数据和表单提交逻辑。
