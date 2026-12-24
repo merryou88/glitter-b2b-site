@@ -74,7 +74,7 @@ const other = fabricCollections.find(entry => entry.slug !== group.slug);
             <p>{f.check}</p>
             <div class="actions">
               <a href={f.path}>View specifications</a>
-              <a class="request" data-rfq-open data-rfq-sku={f.item.title} data-rfq-intent="sample-and-quote"
+              <a class="request sample-button" data-cta-location="fabric_collection" data-rfq-open data-rfq-sku={f.item.title} data-rfq-intent="sample-and-quote"
                 aria-haspopup="dialog" aria-controls="rfq-quote-modal" aria-label={"Request sample & quote for " + f.sku}
                 href={"/contact/?sku=" + encodeURIComponent(f.sku)}>Request sample &amp; quote</a>
             </div>

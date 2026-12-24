@@ -166,11 +166,12 @@ status: current
 ### REQ-SHELL-031：全站行动按钮点击事件
 - 状态：active
 - 当前规则：Layout 统一监听可见行动按钮的点击，包括通用 CTA、产品卡片行动按钮、样品入口、浮动询盘与联系入口、表单提交按钮及感谢页行动按钮。每次有效点击发送 GA4 `cta_click`，包含稳定定位用的 `cta_id`、按钮文案、目标链接、页面路径、模块位置及该模块内序号；不替代既有 `rfq_open`、`whatsapp_click`、`product_cta_click` 或 `generate_lead` 等细分事件。静态首页 HomeHero 的两个按钮纳入统一选择器，data-cta-location 为 home_hero，点击各产生一条 cta_click，RFQ 继续使用现有弹窗打开与关闭流程。
+- 询价按钮覆盖：分类卡、舞台服比较表和产品移动底栏采用已有 sample-button 入口，分别标为 fabric_collection、stage_comparison、product_mobile_bar，继续保留原有各页细分事件，点击不代表提交成功。
 - 验收条件：在 Tag Assistant/GA4 DebugView 点击任一覆盖范围内的行动按钮时，可看到一条带 `cta_id`、`cta_location`、`cta_position` 的 `cta_click`；已禁用按钮不发送；同一次点击仍保留适用的细分事件。
 - 影响模块：`site-shell`、`inquiry-forms`、`product-catalog`、`company-pages`
 - 代码路径：`src/layouts/Layout.astro`
 - 测试路径：`npm run build`；使用 Tag Assistant 点击通用 CTA、产品询盘按钮、WhatsApp 和表单提交按钮。
-- 最后变更编号：CHG-20261204-004-home-hero-release
+- 最后变更编号：CHG-20261224-003-rfq-click-coverage
 - 待确认事项：发布后在 GA4 将 `cta_click` 注册为自定义事件维度时，可按 `cta_id`、`cta_location`、`cta_position`、`cta_label` 和 `cta_destination` 做探索报告。
 
 ### REQ-SHELL-017：Products 页目录首屏与产品卡片局部优化
