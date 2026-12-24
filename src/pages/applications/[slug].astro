@@ -7,6 +7,7 @@ import Layout from "@layouts/Layout.astro";
 import DancewearSampleGuide from "@components/DancewearSampleGuide.astro";
 import HolographicBuyerGuide from "@components/HolographicBuyerGuide.astro";
 import CheerleadingBuyerGuide from "@components/CheerleadingBuyerGuide.astro";
+import MobileInquiryBar from "@components/MobileInquiryBar.astro";
 import { performanceProducts } from "@data/allProducts";
 import { blogArticles } from "@data/blogArticles";
 import { responsiveImage } from "../../lib/responsive-image";
@@ -915,6 +916,7 @@ const faqSchema = {
       ))}
     </div>
   </section>
+  <MobileInquiryBar />
 </Layout>
 
 <style>

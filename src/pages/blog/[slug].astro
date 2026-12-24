@@ -5,6 +5,7 @@
  */
 import Layout from "@layouts/Layout.astro";
 import CTAButton from "@components/CTAButton.astro";
+import MobileInquiryBar from "@components/MobileInquiryBar.astro";
 import { blogArticles } from "@data/blogArticles";
 import { performanceProducts } from "@data/allProducts";
 import { responsiveImage } from "../../lib/responsive-image";
@@ -433,6 +434,7 @@ const faqSchema = {
       </div>
     </div>
   </section>
+  <MobileInquiryBar />
 </Layout>
 
 <style>

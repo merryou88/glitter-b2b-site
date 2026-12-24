@@ -124,3 +124,13 @@ status: current
 - 测试路径：`npm run build`；检查两个静态表单入口及移动/桌面布局。
 - 最后变更编号：CHG-20261213-001-sitewide-moq-availability
 - 待确认事项：无
+
+### REQ-FORM-014：长内容页移动端固定询盘栏
+- 状态：active
+- 当前规则：应用页和博客文章页在视口宽度 ≤768px 时显示底部固定询盘栏（`MobileInquiryBar.astro`）：主按钮 `Request Samples & Quote` 复用 `data-rfq-open` 打开共享 RFQ 弹窗，`data-rfq-intent="sample-and-quote"`，`data-cta-location="mobile_inquiry_bar"`；次按钮为 WhatsApp 直达链接。桌面端不显示。带该栏的页面为底部栏预留滚动空间，并将浮动询盘图标与联系浮钮上移避免遮挡；不改变页面原有 CTA、表单、弹窗逻辑和追踪事件名称。
+- 验收条件：应用页和博客文章页移动端显示固定栏，主按钮可打开 RFQ 弹窗，WhatsApp 链接可点；桌面端不显示；不出现横向溢出或按钮遮挡；`npm run build` 通过。
+- 影响模块：`inquiry-forms`、`site-shell`
+- 代码路径：`src/components/MobileInquiryBar.astro`、`src/pages/applications/[slug].astro`、`src/pages/blog/[slug].astro`
+- 测试路径：`npm run build`；生成 HTML 检查与 390/768/1440 视口检查。
+- 最后变更编号：CHG-20261224-005-mobile-inquiry-bar
+- 待确认事项：未做手机真机测试；上线后观察移动端询盘点击变化。

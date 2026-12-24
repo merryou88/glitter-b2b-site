@@ -28,6 +28,11 @@ const { image, sizes } = Astro.props;
         We manufacture foil and stretch fabrics for costume and apparel manufacturers,
         with selected ready-stock styles and custom development from your sample.
       </p>
+      <ul class="home-hero__facts" aria-label="Sample and ordering facts">
+        <li>Free stock swatches</li>
+        <li>MOQ 50m stock / 200m custom</li>
+        <li>Reply within 24 hours</li>
+      </ul>
       <div class="home-hero__actions">
         <a class="home-hero__button home-hero__button--primary" data-cta-location="home_hero" href="/products/">Explore Foil Fabrics</a>
         <a class="home-hero__button home-hero__button--outline" data-cta-location="home_hero" href="#rfq-buyer-resource" data-rfq-home-open data-rfq-open aria-haspopup="dialog" aria-controls="rfq-quote-modal">Request Sample &amp; Quote</a>
@@ -91,10 +96,30 @@ const { image, sizes } = Astro.props;
 
   .home-hero__intro {
     max-width: 49ch;
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.25rem;
     color: #f0f2f6;
     font-size: 1rem;
     line-height: 1.65;
+  }
+
+  .home-hero__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .home-hero__facts li {
+    padding: 0.4rem 0.7rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    background: rgba(13, 27, 51, 0.4);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.2;
   }
 
   .home-hero__actions {
@@ -152,6 +177,7 @@ const { image, sizes } = Astro.props;
     }
     .home-hero__eyebrow { font-size: 0.6875rem; }
     .home-hero__intro { margin-inline: auto; }
+    .home-hero__facts { justify-content: center; }
     .home-hero__actions { justify-content: center; }
   }
 </style>

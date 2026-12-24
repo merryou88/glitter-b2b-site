@@ -42,6 +42,7 @@ requirement_docs:
 - `ContactForm` 和 `RfqQuoteForm` 都用 `FormData` 组装 JSON 后 `fetch()` 到 Worker
 - 首页和产品卡片上的 `data-rfq-open` 会打开 `RFQQuoteModal`
 - `RFQQuoteModal` 提供移动端左下方浮动询盘按钮，复用 `data-rfq-open`；首页也挂载该弹窗，但通过 floatingOnly 绑定浮动表单图标及首屏 `Request Sample & Quote`（`data-rfq-home-open`）入口，其他 CTA 链接与内联表单保留原行为。
+- `MobileInquiryBar` 在应用页和博客文章页 ≤768px 显示底部固定询盘栏，主按钮复用 `data-rfq-open` 打开共享 RFQ 弹窗，`data-cta-location="mobile_inquiry_bar"`，WhatsApp 为次入口；产品页继续使用 ProductDetail 自带的 `mobile-inquiry-bar`。
 - 成功后将一次性 GA4 lead 上下文写入 sessionStorage，并统一跳转到 `/thank-you/`；感谢页在 Analytics 就绪后发送 `generate_lead`，避免跳转取消事件请求。
 
 ## 数据与状态

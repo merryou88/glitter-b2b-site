@@ -383,3 +383,13 @@ status: current
 - 测试路径：`npm run build`、`npm run validate:seo`，检查生成 HTML 的 title、description、H1、首屏事实与 CTA 顺序。
 - 最后变更编号：CHG-20261224-004-core-application-ctr
 - 待确认事项：上线后需在新的 GSC 28 天窗口中复核展示、点击与 CTR；本次未改动 H1、产品数据和表单提交逻辑。
+
+### REQ-SHELL-041：首页首屏采购事实
+- 状态：active
+- 当前规则：首页 Hero 在介绍段落与按钮之间展示三项采购事实：`Free stock swatches`、`MOQ 50m stock / 200m custom`、`Reply within 24 hours`。桌面左对齐，移动端居中换行；不改变 H1、介绍、两个按钮及 `home_hero` 追踪标识。事实口径沿用 sample-policy（标准现货布样免费，买家承担国际运费）、REQ-PRODUCT-063 和 24 小时回复说明。
+- 验收条件：`/` 首屏包含以上三项事实，桌面与移动端完整显示且无水平溢出；不新增未确认的性能、库存或认证声明。
+- 影响模块：`site-shell`
+- 代码路径：`src/components/HomeHero.astro`
+- 测试路径：`npm run build`；检查生成首页 HTML 与 375/390/768/1440 视口显示。
+- 最后变更编号：CHG-20261224-005-mobile-inquiry-bar
+- 待确认事项：上线后观察首页 CTA 点击与询盘变化。
