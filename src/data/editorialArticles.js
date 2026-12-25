@@ -7,6 +7,46 @@ const contentDirectory = path.resolve(process.cwd(), "src/content/blog");
 const markdown = await createMarkdownProcessor({ gfm: true });
 
 const articleSettings = {
+  "63-foil-piping-motif-width.md": {
+    image: "/images/products/H2013090104/detail/rainbow-dot-laser-foil-knit-fabric-detail-1.webp",
+    imageAlt: "Pink foil knit with a fine repeating dot pattern",
+    category: "Fabric Selection",
+    tags: ["foil fabric piping", "visible cord width"],
+    application: "foil-fabric-for-stage-costumes",
+    metaTitle: "Choosing Foil Fabric for Narrow Piping",
+    metaDesc: "Compare dot spacing and a continuous metallic finish on a covered cord before approving narrow costume piping for straight and curved seams.",
+    date: "2026-12-25",
+  },
+  "64-stage-costume-mic-pack-pocket.md": {
+    image: "/images/products/H2013060105/detail/shiny-foil-4-way-stretch-knit-fabric-detail-9.webp",
+    imageAlt: "Black metallic stretch fabric gathered into folds",
+    category: "Applications",
+    tags: ["costume mic pack pocket", "support belt"],
+    application: "dancewear-fabric-supplier",
+    metaTitle: "Where to Support a Stage Costume Mic Pack",
+    metaDesc: "Compare a pocket on the costume shell with a separate support belt using a weighted dummy, movement marks and a timed wardrobe change.",
+    date: "2026-12-25",
+  },
+  "65-fabric-sample-fee-credit.md": {
+    image: "/images/products/H2013060105/detail/shiny-foil-4-way-stretch-knit-fabric-detail-11.webp",
+    imageAlt: "Overlapping pink swatches with pinked edges",
+    category: "Sourcing Guide",
+    tags: ["fabric sample fee credit", "bulk order threshold"],
+    application: "holographic-fabric-wholesale",
+    metaTitle: "How to Compare Fabric Sample Fee Credits",
+    metaDesc: "Separate swatch, development and courier costs and calculate what a conditional sample credit saves on a bulk fabric order.",
+    date: "2026-12-25",
+  },
+  "66-foil-fabric-blocking-check.md": {
+    image: "/images/products/H2013060101/detail/full-print-hot-stamping-spandex-milk-silk-detail-6.webp",
+    imageAlt: "Four colors of metallic fabric arranged in a grid",
+    category: "Compliance Guide",
+    tags: ["foil fabric blocking", "surface sticking"],
+    application: "custom-foil-fabric-development",
+    metaTitle: "Checking Foil Fabric for Blocking in Storage",
+    metaDesc: "Compare face-to-face and face-to-back contact with separated swatches to investigate sticking and choose a packing trial for metallic costumes.",
+    date: "2026-12-25",
+  },
   "59-foil-fabric-reverse-stage-skirt.md": {
     image: "/images/products/H2013060102/detail/rainbow-stripe-foil-4-way-stretch-fabric-detail-6.webp",
     imageAlt: "A folded corner of rainbow stripe fabric showing both surfaces",
