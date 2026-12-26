@@ -7,6 +7,46 @@ const contentDirectory = path.resolve(process.cwd(), "src/content/blog");
 const markdown = await createMarkdownProcessor({ gfm: true });
 
 const articleSettings = {
+  "67-foil-fabric-ruching-ratio.md": {
+    image: "/images/products/H2013090104/detail/rainbow-dot-laser-foil-knit-fabric-detail-12.webp",
+    imageAlt: "Pink dot foil knit gathered into radiating folds",
+    category: "Fabric Selection",
+    tags: ["foil fabric ruching", "gather ratio"],
+    application: "foil-fabric-for-stage-costumes",
+    metaTitle: "Choosing a Ruching Ratio for Foil Fabric",
+    metaDesc: "Compare three gathered panels at the same finished length to choose a foil finish and calculate the extra fabric needed for a ruched bodice.",
+    date: "2026-12-27",
+  },
+  "68-dancewear-fringe-tape.md": {
+    image: "/images/products/H2013060105/detail/shiny-foil-4-way-stretch-knit-fabric-detail-10.webp",
+    imageAlt: "Bright purple stretch knit with a reflective foil surface",
+    category: "Applications",
+    tags: ["dancewear fringe tape", "stretch trim placement"],
+    application: "dancewear-fabric-supplier",
+    metaTitle: "Will Fringe Tape Restrict a Dance Costume?",
+    metaDesc: "Measure how far a dance costume panel must extend and compare a continuous fringe header with separate sections before attaching trim.",
+    date: "2026-12-27",
+  },
+  "69-fabric-price-yard-to-meter.md": {
+    image: "/images/products/H2013060106/detail/dense-dot-foil-suede-look-fabric-detail-2.webp",
+    imageAlt: "Peach metallic dotted fabric twisted into radiating folds",
+    category: "Sourcing Guide",
+    tags: ["fabric price per yard to meter", "whole yard rounding"],
+    application: "holographic-fabric-wholesale",
+    metaTitle: "Fabric Prices per Yard vs. per Meter",
+    metaDesc: "Convert fabric rates and order lengths separately, round whole-yard orders by color and compare invoice totals for the same cutting plan.",
+    date: "2026-12-27",
+  },
+  "70-foil-fabric-bundle-labels.md": {
+    image: "/images/products/H2013060105/detail/shiny-foil-4-way-stretch-knit-fabric-detail-4.webp",
+    imageAlt: "Mint green foil knit showing highlights across the folded surface",
+    category: "Compliance Guide",
+    tags: ["foil fabric bundle labels", "adhesive residue"],
+    application: "custom-foil-fabric-development",
+    metaTitle: "Where to Put Bundle Labels on Foil Fabric",
+    metaDesc: "Compare adhesive tickets with off-panel labels on foil fabric cut parts. Check for residue and lost bundle identity before releasing the stack.",
+    date: "2026-12-27",
+  },
   "63-foil-piping-motif-width.md": {
     image: "/images/products/H2013090104/detail/rainbow-dot-laser-foil-knit-fabric-detail-1.webp",
     imageAlt: "Pink foil knit with a fine repeating dot pattern",
