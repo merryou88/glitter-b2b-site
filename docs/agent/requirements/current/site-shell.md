@@ -393,3 +393,11 @@ status: current
 - 测试路径：`npm run build`；检查生成首页 HTML 与 375/390/768/1440 视口显示。
 - 最后变更编号：CHG-20261224-005-mobile-inquiry-bar
 - 待确认事项：上线后观察首页 CTA 点击与询盘变化。
+
+### REQ-SHELL-042：站内入链与采购指南覆盖
+- 状态：active
+- 当前规则：产品目录采购路径在样品政策后依次增加舞台服、啦啦队制服、定制烫金开发入口。
+- 验收条件：/products/ 正文中 sourcingLinks 指向五个不同应用页和 /sample-policy/，另有两个独立集合入口。八个路径均对应有效生成路由。
+- 代码路径：`src/pages/products.astro`
+- 测试路径：`npm run build` 后运行 `node scripts/check-internal-links.mjs`。
+- 最后变更编号：CHG-20261227-003-products-sourcing-links
