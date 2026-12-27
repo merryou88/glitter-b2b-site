@@ -45,6 +45,7 @@ const other = fabricCollections.find(entry => entry.slug !== group.slug);
         <span class="kicker">Wholesale fabrics</span>
         <h1>{group.name}</h1>
         <p>{group.intro}</p>
+        {group.introExtra && <p>{group.introExtra}</p>}
       </div>
       <aside>
         <strong>Ordering samples</strong>
@@ -83,6 +84,12 @@ const other = fabricCollections.find(entry => entry.slug !== group.slug);
       </div>
       <p class="terms">Confirm stock and color availability before ordering. Custom development starts at 200 m and depends on the base, foil effect, color and design.</p>
     </section>
+    {group.stockHeading && (
+      <section aria-labelledby="stock-title">
+        <h2 id="stock-title">{group.stockHeading}</h2>
+        {group.stockParagraphs.map(text => <p>{text}</p>)}
+      </section>
+    )}
     <section class="advice" aria-label="Sample checks">
       {group.advice.map(([question,answer]) => <div><h2>{question}</h2><p>{answer}</p></div>)}
     </section>

@@ -1,5 +1,45 @@
 // These notes answer different buyer decisions instead of repeating generic feature claims.
 export const productDecisionGuides = {
+  "gold-silver-metallic-foil-denim-fabric": [
+    {
+      title: "Match the trim",
+      desc: "Set the actual zip, snap or buckle on both finishes under the same light.",
+    },
+    {
+      title: "Try a folded hem",
+      desc: "Fold a sample to the intended hem depth and sew it before choosing your seam finish.",
+    },
+  ],
+  "distressed-foil-washed-cotton-denim": [
+    {
+      title: "Check a full panel",
+      desc: "Lay your largest paper pattern piece over a cutting to see how much exposed denim it includes.",
+    },
+    {
+      title: "Pair pockets before cutting",
+      desc: "Move the pocket templates together until the two sides have a similar amount of foil.",
+    },
+  ],
+  "iridescent-star-foil-washed-denim": [
+    {
+      title: "Compare under two lights",
+      desc: "Tilt one light and one dark swatch under daylight and indoor lighting to check the color shift.",
+    },
+    {
+      title: "Plan the seam line",
+      desc: "Mark the finished stitch line on a pocket template to see which stars will fall inside the seam allowance.",
+    },
+  ],
+  "black-foil-mesh-lining-fabric": [
+    {
+      title: "Check the opening size",
+      desc: "Place a swatch over a seam allowance and a pocket bag. Check which edges remain visible through the mesh.",
+    },
+    {
+      title: "Test the seam direction",
+      desc: "Stitch two strips cut in different directions to the same shell. Compare the seams after bending and releasing each strip.",
+    },
+  ],
   "clear-holographic-foil-dot-nylon-spandex": [
     { title: "Check dot spacing", desc: "Stretch the swatch to the intended sleeve width and compare the spacing with a relaxed section." },
     { title: "Test the lining", desc: "Place the chosen lining behind the stretched fabric and check coverage in strong light." },

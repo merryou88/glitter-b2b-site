@@ -523,12 +523,13 @@ status: current
 
 ### REQ-PRODUCT-053：Products 广告落地页以产品特性和采购服务为主
 - 状态：active
-- 当前规则：仅 /products/ 使用 H1 Wholesale Foil & Metallic Fabrics；简介为 Explore holographic, iridescent and foil stretch fabrics for costume and apparel production. Custom colors available for bulk orders. 保留已确认 Stock MOQ from 50m 和 Custom MOQ from 200m，另外两项为 Fabric Swatches Available、Custom Colors Available。不统一承诺四面弹。保留金色 Request Samples 在左、描边 Request Bulk Quote 在右，继续复用现有 quote/sample RFQ。首屏下全端按特性筛选，默认不限制应用；产品卡缩短图片并提前展示真实规格。其他页面、产品原始数据、RFQ 提交流程不变。
-- 验收条件：18 个产品默认全部可见；搜索、特性快捷入口及清除可组合操作，默认推荐顺序不变；375/390/768/1024/1440px 无横向溢出，材料与弹力可读；quote/sample 意图及产品上下文保留；既有响应式图片和预加载保留。
+- 当前规则：仅 /products/ 使用 H1 Wholesale Foil & Metallic Fabrics；简介为 Compare stretch foil fabric for dancewear and stage costumes. Filter by stretch and stock status, then choose a holographic, iridescent or metallic finish. 保留已确认 Stock MOQ from 50m 和 Custom MOQ from 200m，另外两项为 Fabric Swatches Available、Custom Colors Available。不统一承诺四面弹。保留金色 Request Samples 在左、描边 Request Bulk Quote 在右，继续复用现有 quote/sample RFQ。首屏下全端按特性筛选，默认不限制应用；产品卡缩短图片并提前展示真实规格。其他页面、产品原始数据、RFQ 提交流程不变。
+- 目录末尾的询价说明区分批量采购四面弹面料与定制烫金图案。前者提示款号、颜色、数量和目的地，后者提示花型尺寸、表面效果及参考样。
+- 验收条件：目录内全部公开产品默认可见；搜索、特性快捷入口及清除可组合操作，默认推荐顺序不变；375/390/768/1024/1440px 无横向溢出，材料与弹力可读；quote/sample 意图及产品上下文保留；既有响应式图片和预加载保留。
 - 影响模块：`product-catalog`
 - 代码路径：`src/pages/products.astro`
 - 测试路径：`npm run build`、`git diff --check`、本地浏览器响应式/筛选/RFQ 检查。
-- 最后变更编号：CHG-20261024-004-catalog-five-columns
+- 最后变更编号：CHG-20261227-021-commercial-keywords
 - 待确认事项：尚未部署；线上广告效果需发布后观察。
 
 ### REQ-PRODUCT-054：产品目录移动端加载速度
@@ -674,3 +675,12 @@ status: current
 - 代码路径：src/data/teamFabricChecks.js、src/pages/factory.astro、src/components/CheerleadingBuyerGuide.astro、src/components/ProductDetail.astro、src/pages/collections/[slug].astro
 - 测试路径：npm run build，核对四款双向链接和移动、桌面表单。
 - 最后变更编号：CHG-20261224-002-team-fabric
+
+### REQ-PRODUCT-077：按面料用途和选样条件编写商业页与产品文案
+- 状态：active
+- 当前规则：金属氨纶集合比较 160 GSM 涤氨与 200 GSM 尼氨、整面反光与分散光点。幻彩集合区分转动时的反光与沿幅宽分布的渐变。保留每组四款、采购条件、样品入口和问答。
+- 产品详情按实际渲染字段写清款式、底布或克重，并说明成衣用途和取样方法。普通款按模板使用 shortIntro 或 fullDescription，满版款使用 REQ-PRODUCT-050 的专用首屏。搜索摘要按款说明效果与采购条件，商品名称、网址和规格以正式目录为准。涤氨款不按旧网址推断为尼龙，金色渐变不承诺纯金色，微弹里布与四面弹网布分开说明。测试步骤只描述如何核验。
+- 验收条件：实际滚动到目标段落可读，手机无横向溢出。修改 shortIntro 后核对商品结构化描述、目录效果筛选与款号搜索。保留主标题、规范网址、FAQ、规格、MOQ、库存、选样及询价上下文。
+- 代码路径：`src/data/fabricCollections.js`、`src/data/allProducts.js`、`src/components/ProductDetail.astro`
+- 测试路径：npm run build、node scripts/check-internal-links.mjs、npm run validate:schema、生成页面正文与浏览器检查。
+- 最后变更编号：CHG-20261227-021-commercial-keywords

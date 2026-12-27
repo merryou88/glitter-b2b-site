@@ -76,11 +76,12 @@ status: current
 ### REQ-SHELL-014：应用页作为商业主题中心
 - 状态：active
 - 当前规则：6 个公开应用页必须围绕各自采购场景提供独立的选材标准、重点产品参数对比、样品验收清单、相关采购指南和带应用上下文的 RFQ 路径。内容不得只替换关键词形成重复模板，不得声明产品数据未确认的性能；泳装应用尤其不得默认声明抗氯、UV、盐水或湿态色牢度表现。重点产品与应用页之间保持双向主题内链。
+- 采购文案分工：全息页说明 hologram spandex fabric、底布成分、伸展检查与按款确认供货。舞服页用 160 GSM 和 180 GSM 三款说明四面弹选样与批量下单前的试缝。舞台服页按观众距离比较图案，啦啦队页按裙褶和队色核样。定制页用 foil print fabric 和 metallic print fabric 说明现有样布和开发参考的区别，不承诺来料加工。
 - 验收条件：每个应用页包含 4 项独立选材标准、有效产品对比表、4 项样品检查、3 篇有效 buyer guide 和询盘入口；表格在移动端可横向滚动；所有产品和博客链接通过 SEO 构建门禁；定制开发页只展示经过筛选的代表产品。
 - 影响模块：`site-shell`、`product-catalog`、`blog-knowledge`
 - 代码路径：`src/pages/applications/[slug].astro`、`src/data/applicationClusters.js`
 - 测试路径：`npm run build`，检查 6 个生成应用页及其产品/博客内链
-- 最后变更编号：CHG-20261008-010-application-hero-product-images
+- 最后变更编号：CHG-20261227-021-commercial-keywords
 - 待确认事项：上线后在 Google Search Console 按应用页观察非品牌查询、展示、点击与平均排名变化
 
 ### REQ-SHELL-015：应用页常见采购场景
@@ -176,12 +177,12 @@ status: current
 
 ### REQ-SHELL-017：Products 页目录首屏与产品卡片局部优化
 - 状态：active
-- 当前规则：仅 Products 页 Hero 压缩上下内边距，桌面端顶部为 1rem，底部保持 1.5rem；移动端（≤768px）顶部内边距为 0.75rem，底部为 1rem。首屏采用短 H1 `Wholesale Metallic Fabrics for Dance & Stage Costumes`、一条 B2B 介绍、四项采购事实及 quote/sample 双入口，不展示重复 eyebrow 与长促销段落；样品运费及定制费用说明放在产品网格后的底部 CTA，具体按 REQ-PRODUCT-053 展示；Hero 描述文字铺满容器可用宽度，不使用窄栏最大宽度限制。产品目录不显示 Showing N products 数量提示，全端移除 Grid / List 切换及其操作行占位，固定网格展示；保留筛选、排序和空结果提示，Clear filters 置于桌面筛选栏内；桌面 Hero 与目录筛选框外边框直接贴齐，catalog 顶部 padding 为 0；移动端保留原标签栏顶部间距，分类标签与首张产品卡之间仅保留标签栏底部 0.75rem 间距。保留原有深蓝渐变背景；Buyer Guide 三卡片位于产品网格之后，卡片样式、文字和颜色保持不变。首页 Hero 不修改；首页前三张 Featured Foil Fabrics 卡片保留既有移动端缩略图与辅助链接规则。产品目录移动端完整显示 `95% Polyester 5% Spandex`，并在 In-Stock 标签旁显示 `✅ Free swatch card available`。
-- 验收条件：访问 `/products/` 时，Hero 显示 REQ-PRODUCT-053 的采购标题、条件和双 CTA 后直接进入产品目录；滚动经过产品列表后才出现 Buyer Guide 三卡片；Products 页桌面和移动端均满足该顺序；首页 Hero、其他页面和产品卡片既有样式不受影响。
+- 当前规则：仅 Products 页 Hero 压缩上下内边距，桌面端顶部为 1rem，底部保持 1.5rem；移动端（≤768px）顶部内边距为 0.75rem，底部为 1rem。首屏采用短 H1 `Wholesale Foil & Metallic Fabrics`、一条 B2B 介绍、四项采购事实及 quote/sample 双入口，不展示重复 eyebrow 与长促销段落；样品运费及定制费用说明放在产品网格后的底部 CTA，具体按 REQ-PRODUCT-053 展示；Hero 描述文字铺满容器可用宽度，不使用窄栏最大宽度限制。产品目录不显示 Showing N products 数量提示，全端移除 Grid / List 切换及其操作行占位，固定网格展示；保留筛选、排序和空结果提示，Clear filters 置于桌面筛选栏内；桌面 Hero 与目录筛选框外边框直接贴齐，catalog 顶部 padding 为 0；移动端保留原标签栏顶部间距，分类标签与首张产品卡之间仅保留标签栏底部 0.75rem 间距。保留原有深蓝渐变背景；Buyer Guide 卡片位于产品网格之后，卡片样式、文字和颜色保持不变。首页 Hero 不修改；首页前三张 Featured Foil Fabrics 卡片保留既有移动端缩略图与辅助链接规则。产品目录移动端完整显示 `95% Polyester 5% Spandex`，并在 In-Stock 标签旁显示 `✅ Free swatch card available`。
+- 验收条件：访问 `/products/` 时，Hero 显示 REQ-PRODUCT-053 的采购标题、条件和双 CTA 后直接进入产品目录；滚动经过产品列表后才出现 Buyer Guide 卡片；Products 页桌面和移动端均满足该顺序；首页 Hero、其他页面和产品卡片既有样式不受影响。
 - 影响模块：`site-shell`、`product-catalog`
 - 代码路径：`src/pages/products.astro`、`src/pages/index.astro`、`src/styles/global.css`、`public/images/products/H2013120107/main/iridescent-laser-hot-stamping-stretch-ice-silk-main-1.webp`
 - 测试路径：`npm run build`；桌面与 375px/768px 视口手动检查首页和 `/products/`
-- 最后变更编号：CHG-20261022-001-products-b2b-landing
+- 最后变更编号：CHG-20261227-021-commercial-keywords
 - 待确认事项：当前源码未发现字面量 `<h2>Products</h2>`，因此仅保留可恢复的 CSS 选择器，不添加或删除该标题。
 
 ### REQ-SHELL-018：首页热销产品卡片移动端单列展示

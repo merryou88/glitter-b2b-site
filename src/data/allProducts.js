@@ -91,7 +91,7 @@ export const allProducts = [
     detailImagePath: "/images/products/H2013060102/detail/",
     video: null,
     shortIntro:
-      "Rainbow stripe foil stretch fabric with 4-way stretch, available in 2 colors for dance costumes, stagewear, performance apparel and carnival costumes.",
+      "This rainbow stripe foil stretch fabric has a 180 GSM base of 95% polyester and 5% spandex. Choose from two colors for dance costumes and stagewear. Check that the stripes line up at the waist seam when stretched.",
     fullDescription:
       "Rainbow stripe foil fabric with a flexible 4-way stretch base for colorful stage costumes and performance garments. Factory wholesale supply with OEM/ODM support for buyers and apparel manufacturers.",
     specs: {
@@ -289,7 +289,7 @@ export const allProducts = [
     shortIntro:
       "Iridescent laser foil spandex fabric with 4-way stretch for dancewear, stage costumes, fitted performance apparel and carnival costumes.",
     fullDescription:
-      "This iridescent spandex stretch fabric combines a reflective laser foil surface with a flexible 4-way stretch base. It is designed for fitted performance garments where visual impact and fabric movement both matter, including dancewear, stage costumes and performance outfits.",
+      "A smooth laser foil finish gives this 180 GSM iridescent fabric a continuous shift in color. The 4-way stretch base contains 92% polyester and 8% spandex. For fitted dancewear, drape a swatch over a curved seam and turn it under one light to see where the highlight falls.",
     specs: {
       width: "59\"",
       weight: "180 GSM",
@@ -429,7 +429,7 @@ export const allProducts = [
     slug: "rainbow-iridescent-laser-foil-nylon-spandex-fabric",
     metaTitle: "Rainbow Iridescent Foil 4-Way Stretch Spandex",
     metaDesc:
-      "Rainbow iridescent foil stretch fabric for bodysuits, swimwear and stagewear. In stock. MOQ: 50m Stock / 200m Custom. Free stock swatches.",
+      "Source 180 GSM rainbow iridescent foil spandex for dance bodysuits. Compare 15 colors and request a free stock swatch. Stock orders start at 50m.",
     title: "Rainbow Iridescent Foil 4-Way Stretch Spandex Fabric",
     sku: "H2013120101",
     mainImageUrl: "/images/products/H2013120101/main/rainbow-iridescent-laser-foil-nylon-spandex-fabric-main-1.webp",
@@ -468,7 +468,7 @@ export const allProducts = [
     detailImagePath: "/images/products/H2013120101/detail/",
     video: null,
     shortIntro:
-      "Rainbow iridescent foil polyester spandex fabric with 4-way stretch, available in 15 colors for bodysuits, swimwear, dancewear and stage costumes.",
+      "Choose from 15 colors of rainbow iridescent foil on 180 GSM polyester spandex fabric with 4-way stretch. For dance bodysuits, check the lining edge at full reach under stage lights.",
     fullDescription:
       "Rainbow iridescent foil on a 4-way stretch polyester-spandex base for bodysuits, swimwear and stagewear.",
     specs: {
@@ -700,7 +700,7 @@ export const allProducts = [
     detailImagePath: "/images/products/H2013120103/detail/",
     video: null,
     shortIntro:
-      "Gradient rainbow dot foil knit fabric with 15 color options for stage costumes, dancewear, performance apparel and decorative costume panels.",
+      "For light costume panels, this 90 GSM gradient rainbow dot foil knit combines 92% polyester and 8% spandex with slight stretch. Compare the 15 colors using a cutting the size of your panel.",
     fullDescription:
       "Gradient rainbow dot foil on a lightweight knit fabric for stage costumes, performance wear and colorful costume accessories.",
     specs: {
@@ -930,7 +930,7 @@ export const allProducts = [
     detailImagePath: "/images/products/H2013120104/detail/",
     video: null,
     shortIntro:
-      "Rainbow fingerprint dot foil stretch knit fabric for dresses, tops, formalwear, stage costumes and dancewear, with custom colors available on request.",
+      "This rainbow fingerprint dot foil stretch knit weighs 150 GSM. The ice-silk base contains 98% polyester and 2% spandex with 4-way stretch. For a fitted dress, pin a dart to check where the dots meet. Custom colors are available on request.",
     fullDescription:
       "Rainbow fingerprint-dot foil on an ice-silk knit base for dresses, tops, formalwear and performance garments.",
     specs: {
@@ -1179,7 +1179,7 @@ export const allProducts = [
     detailImagePath: "/images/products/H2013120105/detail/",
     video: null,
     shortIntro:
-      "Holographic mermaid scale stretch fabric on a milk-silk spandex base, available in 11 colors for mermaid skirts, dance costumes, stagewear and performance apparel.",
+      "Choose from 11 colors of holographic fish scale spandex fabric for mermaid skirts and dance costumes. The 180 GSM milk-silk base contains 92% polyester and 8% spandex. When cutting mermaid costume fabric, match the rows of scales at the side seams.",
     fullDescription:
       "Holographic mermaid-scale foil on a high-stretch milk-silk base for mermaid skirts, stage costumes and dancewear.",
     specs: {
@@ -1561,7 +1561,7 @@ export const allProducts = [
     detailImagePath: "/images/products/H2013060104/detail/",
     video: null,
     shortIntro:
-      "Double-layer pleated knit fabric with vertical texture and foil finish for performance skirts, stage costumes, dresses and dancewear.",
+      "This 200 GSM double-layer pleated foil knit has a polyester-spandex base with slight stretch. For a performance skirt, hang a swatch from the waistband to see how the vertical pleats open at the hem.",
     fullDescription:
       "Double-layer pleated knit fabric with vertical texture and foil finish for performance skirts, stage costumes, dresses and dancewear.",
     specs: {
@@ -1790,7 +1790,7 @@ export const allProducts = [
     detailImagePath: "/images/products/H2013060105/detail/",
     video: null,
     shortIntro:
-      "For stage bodysuits, dancewear and party dresses, this 100% polyester knit combines a shiny foil finish with 4-way stretch. Choose from 30 colors and check the swatch over your lining under stage lights.",
+      "This shiny 4-way stretch knit fabric is 100% polyester and weighs 150 GSM. Choose from 30 colors for stage bodysuits, dancewear and party dresses. Check a sewn panel over your lining under backlighting.",
     fullDescription:
       "This 150 GSM polyester knit has a reflective foil face and 4-way stretch. Check a sewn panel at the intended fit to see how the lining and seams appear through the fabric under backlighting.",
     specs: {
@@ -2031,7 +2031,7 @@ export const allProducts = [
     detailImagePath: "/images/products/H2013060106/detail/",
     video: null,
     shortIntro:
-      "Dense dot foil suede-look fabric with slight stretch, available in 16 colors for stage costumes, performance props, backdrops and event decoration.",
+      "Fine foil dots catch the light on this 130 GSM suede-look fabric with slight stretch. Choose from 16 colors for stage costumes, props and backdrops. Compare folded and flat swatches from the back of the venue.",
     fullDescription:
       "Soft suede-like base paired with a dense small-dot foil finish for an elevated visual effect. Wrinkle-resistant and more flexible than full-area hot stamping fabrics. Suitable for stage costumes, performance props, backdrops and event decoration.",
     specs: {
@@ -2262,7 +2262,7 @@ export const allProducts = [
     shortIntro:
       "Iridescent laser foil shifts color as a fitted bodice turns under stage lights. The 160 GSM polyester-spandex base stretches in four directions.",
     fullDescription:
-      "On fitted stage costumes and dancewear, the iridescent laser foil changes color as the wearer turns. The 95% polyester, 5% spandex base has 4-way stretch. Try the standard color on a curved bodice panel under your show lights.",
+      "On a fitted bodice, the highlight on this 160 GSM iridescent laser foil spandex moves as the dancer turns. The 4-way stretch base contains 95% polyester and 5% spandex. Try the standard color over a curved seam under show lights, then check how the panel recovers after stretching.",
     specs: {
       width: "59\"",
       weight: "160 GSM",
@@ -2462,7 +2462,7 @@ export const allProducts = [
     shortIntro:
       "The gradient runs across the 59-inch width. Compare 19 colors and plan where each shade falls on a dance skirt or costume panel.",
     fullDescription:
-      "For dancewear and stage skirts, the iridescent gradient runs across the 59-inch width. The stretch base is 95% polyester and 5% spandex. Choose from 19 colors and map the waist and hem on a full-width photo before cutting.",
+      "The colors on this 160 GSM gradient foil fabric run across the 59-inch width. The stretch base contains 95% polyester and 5% spandex. Choose from 19 colors and mark the waist and hem of each skirt panel on a full-width photo. Match the shade at adjoining seams and check the stretch direction before cutting.",
     specs: {
       width: "59\"",
       weight: "160 GSM",
@@ -2642,7 +2642,7 @@ export const allProducts = [
     detailImagePath: "/images/products/H2013090104/detail/",
     video: null,
     shortIntro:
-      "Rainbow dot laser foil knit fabric, available in 28 colors for stage costumes, dancewear, performance wear and decorative costume panels.",
+      "This 90 GSM rainbow dot laser foil knit uses 100% polyester and has slight stretch. Compare the 28 colors for dancewear and stage costumes. Gather one edge of a swatch to see how many dots show between folds.",
     fullDescription:
       "Rainbow dot laser foil knit fabric for stage costumes, performance outfits and colorful decorative garment panels.",
     specs: {
@@ -2887,7 +2887,7 @@ export const allProducts = [
     detailImagePath: "/images/products/H2013120102/detail/",
     video: null,
     shortIntro:
-      "Blue-purple gradient laser foil 4-way stretch spandex fabric for stage costumes, dancewear, performance apparel, party wear and festival costumes.",
+      "Blue-purple gradient laser foil gives this 180 GSM polyester-spandex fabric a band of shifting color. For a dance skirt, mark the blue and purple areas on both panels before cutting the 4-way stretch fabric.",
     fullDescription:
       "Blue-purple gradient laser foil on a 4-way stretch spandex base for stage costumes, dancewear and performance apparel.",
     specs: {
@@ -3070,7 +3070,7 @@ export const allProducts = [
     slug: "holographic-snakeskin-stretch-fabric",
     metaTitle: "Holographic Snakeskin Stretch Fabric | Nixia Fabric",
     metaDesc:
-      "Holographic snakeskin stretch fabric for swimwear, leggings and dancewear. Made to order, 200m MOQ. Samples and custom development available.",
+      "Sample holographic snakeskin foil for dancewear and leggings. This 160 GSM polyester and spandex fabric has slight stretch. Made to order from 200m.",
     title: "Laser Foil Snakeskin Stretch Fabric",
     sku: "H2013090101",
     mainImageUrl: "/images/products/H2013090101/main/holographic-snakeskin-stretch-fabric-main-1.webp",
@@ -3109,7 +3109,7 @@ export const allProducts = [
     detailImagePath: "/images/products/H2013090101/detail/",
     video: null,
     shortIntro:
-      "Holographic snakeskin stretch fabric on a polyester-spandex base, available in 70 colors for swimwear, leggings, dancewear and mermaid-inspired costumes.",
+      "This 160 GSM holographic snakeskin stretch fabric has a 92% polyester and 8% spandex base with slight stretch. Choose from 70 colors for dancewear, leggings and mermaid costumes. Test a sewn insert for pulling at the seam.",
     fullDescription:
       "This laser foil snakeskin stretch fabric combines a glossy holographic surface with a flexible 92% polyester and 8% spandex base. The raised snakeskin look creates strong visual movement under light, while the slight stretch supports fitted apparel and costume applications.\n\nIt is developed for swimwear, leggings, dancewear, stage costumes and mermaid-inspired performance designs. Request a physical sample to review the surface effect, color and sewing performance before bulk production.",
     specs: {
@@ -3298,7 +3298,7 @@ export const allProducts = [
     slug: "gold-rainbow-gradient-metallic-foil-4-way-stretch-fabric",
     metaTitle: "Gold Rainbow Metallic Foil Stretch Fabric | Nixia Fabric",
     metaDesc:
-      "Gold rainbow metallic foil 4-way stretch nylon spandex for swimwear, dancewear and performance apparel. 41 stock colors; 50m Stock / 200m Custom MOQ.",
+      "Compare gold rainbow gradient foil on 200 GSM 4-way stretch nylon spandex for dancewear. Request a stock swatch and check color placement before cutting.",
     title: "Gold Rainbow Gradient Metallic Foil 4-Way Stretch Fabric",
     sku: "H2015030102",
     mainImageUrl: "/images/products/H2015030102/main/gold-rainbow-gradient-metallic-foil-4-way-stretch-fabric-main-1.webp",
@@ -3337,7 +3337,7 @@ export const allProducts = [
     detailImagePath: "/images/products/H2015030102/detail/",
     video: null,
     shortIntro:
-      "Gold rainbow gradient metallic foil 4-way stretch nylon spandex fabric with 41 stock colors for swimwear, lingerie, dancewear, dresses and performance apparel.",
+      "Gold blends into rainbow tones on this 200 GSM metallic foil nylon spandex fabric with 4-way stretch. For mirrored dancewear panels, mark the gold band on both pattern pieces. Confirm your choice from 41 stock colors.",
     fullDescription:
       "Gold rainbow gradient metallic foil 4-way stretch fabric uses an 80% nylon and 20% spandex base with a reflective foil surface. The source data lists 41 stock colors or customized colors for swimwear, lingerie, dancewear, dresses, skirts and performance apparel programs.",
     specs: {
@@ -3519,7 +3519,7 @@ export const allProducts = [
     slug: "iridescent-mystic-metallic-foil-nylon-spandex-fabric",
     metaTitle: "Iridescent Mystic Metallic Foil Fabric | Nixia Fabric",
     metaDesc:
-      "Iridescent mystic metallic foil nylon spandex for swimwear, dancewear and apparel. 18 colors or custom options, 59-inch width, 200 GSM and a 200m MOQ.",
+      "Compare the color shift of mystic metallic foil on 200 GSM nylon spandex for dancewear. Request a sample for your design. Made to order from 200m.",
     title: "Iridescent Mystic Metallic Foil Nylon Spandex Fabric",
     sku: "H2015030101",
     mainImageUrl: "/images/products/H2015030101/main/iridescent-mystic-metallic-foil-nylon-spandex-fabric-main-1.webp",
@@ -3564,7 +3564,7 @@ export const allProducts = [
     detailImagePath: "/images/products/H2015030101/detail/",
     video: null,
     shortIntro:
-      "Iridescent mystic metallic foil nylon spandex fabric with 4-way stretch, quick-dry and breathable features for swimwear, lingerie, dancewear, dresses and apparel programs.",
+      "Pin this 200 GSM mystic metallic foil fabric beside your dress trim and turn both under one light to check the iridescent effect. The 4-way stretch base contains 80% nylon and 20% spandex. Choose from 18 colors or request a custom shade for dancewear.",
     fullDescription:
       "Iridescent mystic metallic foil nylon spandex fabric uses an 80% nylon and 20% spandex base with a reflective foil surface. The source data lists 18 colors or customization for swimwear, lingerie, dancewear, dresses, skirts, T-shirts and bikini swimwear programs.",
     specs: {
@@ -3748,7 +3748,7 @@ export const allProducts = [
     slug: "shattered-glass-metallic-foil-dot-4-way-stretch-nylon-spandex-fabric",
     metaTitle: "Shattered Glass Foil Dot Stretch Fabric | Nixia Fabric",
     metaDesc:
-      "Wholesale shattered glass foil dot nylon spandex for swimwear, lingerie and dancewear. 4-way stretch, 59-inch width, 200 GSM, 22 colors and 200m MOQ.",
+      "Source shattered glass foil dot fabric for dancewear. Check the 200 GSM nylon spandex base and compare 22 colors. Made to order from 200m.",
     title: "Shattered Glass Metallic Foil Dot 4-Way Stretch Nylon Spandex Fabric",
     sku: "H2015030103",
     mainImageUrl: "/images/products/H2015030103/main/shattered-glass-metallic-foil-dot-4-way-stretch-nylon-spandex-fabric-main-1.webp",
@@ -3786,7 +3786,7 @@ export const allProducts = [
     detailImagePath: "/images/products/H2015030103/detail/",
     video: null,
     shortIntro:
-      "Shattered glass metallic foil dot nylon spandex fabric with 4-way stretch, quick-dry and breathable features for swimwear, lingerie, dancewear, dresses and performance apparel.",
+      "Shattered glass foil dots scatter light across this 200 GSM nylon spandex fabric with 4-way stretch. For a fitted dance sleeve, check the spacing between dots with the elbow bent. Choose from 22 colors or discuss a custom shade.",
     fullDescription:
       "Shattered glass metallic foil dot 4-way stretch fabric uses an 80% nylon and 20% spandex base with a reflective foil surface. This made-to-order fabric offers 22 available colors or customized colors for swimwear, lingerie, dancewear, dresses, skirts, T-shirts and performance dress programs.",
     specs: {
@@ -3903,7 +3903,7 @@ export const allProducts = [
     detailImagePath: "/images/products/H2015030105/detail/",
     video: null,
     shortIntro: "Fine points of light follow the folds of this 200 GSM nylon spandex mesh. Choose black, blue or purple for fitted dancewear panels and activewear.",
-    fullDescription: "This 55–56 inch nylon spandex mesh combines four-way stretch with a fine holographic foil finish. Compare the fabric over your chosen lining to see how the color and coverage change under tension.",
+    fullDescription: "This 200 GSM 4-way stretch mesh fabric combines 67% nylon and 33% spandex with a fine holographic foil finish. The mesh is 55–56 inches wide. For a fitted dancewear panel, stretch a swatch over the intended lining to check how much of the backing shows through.\n\nFor a two-tone costume, pin the blue and purple holographic fabric swatches side by side. Compare them with the black mesh under stage lights to see which shade gives the clearest contrast with your trim.",
     specs: {
       width: "55–56 in",
       weight: "200 GSM",
@@ -4198,6 +4198,468 @@ export const allProducts = [
     "detailImageAlts": {},
     "detailImages": []
   },
+  {
+    slug: "black-foil-mesh-lining-fabric",
+    metaTitle: "Black Foil Mesh Lining Fabric | 83 GSM | Nixia Fabric",
+    metaDesc: "Explore 83 GSM black foil mesh for garment linings and jacket panels. This single-layer polyester warp knit has slight stretch. Request a swatch or quote.",
+    title: "Glossy Black Foil Mesh Lining Fabric",
+    sku: "H2015030106",
+    mainImageUrl: "/images/products/H2015030106/main/black-foil-mesh-lining-fabric-main-1.webp",
+    mainImageWebp: "/images/products/H2015030106/main/black-foil-mesh-lining-fabric-main-1.webp",
+    mainImageAlt: "Glossy black foil mesh in folds with an enlarged view of the open knit",
+    imageList: [
+      {
+        src: "/images/products/H2015030106/main/black-foil-mesh-lining-fabric-main-1.webp",
+        webp: "/images/products/H2015030106/main/black-foil-mesh-lining-fabric-main-1.webp",
+        alt: "Glossy black foil mesh in folds with an enlarged view of the open knit",
+      },
+      {
+        src: "/images/products/H2015030106/main/black-foil-mesh-lining-fabric-main-2.webp",
+        webp: "/images/products/H2015030106/main/black-foil-mesh-lining-fabric-main-2.webp",
+        alt: "Matte black mesh folded over the glossy foil face",
+      },
+      {
+        src: "/images/products/H2015030106/main/black-foil-mesh-lining-fabric-main-3.webp",
+        webp: "/images/products/H2015030106/main/black-foil-mesh-lining-fabric-main-3.webp",
+        alt: "Light catching the foil along vertical folds in black mesh",
+      },
+    ],
+    galleryMainPath: "/images/products/H2015030106/main/",
+    galleryImages: ["black-foil-mesh-lining-fabric-main-1.webp", "black-foil-mesh-lining-fabric-main-2.webp", "black-foil-mesh-lining-fabric-main-3.webp"],
+    detailImagePath: "/images/products/H2015030106/detail/",
+    video: null,
+    shortIntro: "Rows of open mesh catch the light along each fold. This glossy black lining weighs 83 GSM and has a little give for shaped garment panels.",
+    fullDescription: "This glossy black foil fabric is an 83 GSM warp-knit mesh made from 100% polyester. It has slight stretch. For a jacket lining, overlap the mesh at a seam and hold it against the outer fabric to see where the double layer changes the shine.",
+    specs: {
+      width: "59 in",
+      weight: "83 GSM",
+      baseMaterial: "100% Polyester",
+      thickness: "",
+      moq: "200m",
+      leadTime: "7-15 days",
+    },
+    specTable: [
+      { label: "Product Type", value: "Glossy Black Foil Mesh Lining Fabric" },
+      { label: "Surface Effect", value: "Glossy black foil" },
+      { label: "Base Fabric", value: "100% Polyester" },
+      { label: "Stretch", value: "Slight stretch" },
+      { label: "Width", value: "59 in" },
+      { label: "Weight", value: "83 GSM" },
+      { label: "Color", value: "Glossy Black" },
+      { label: "MOQ", value: "200m" },
+      { label: "Finishing", value: "Hot-stamped foil" },
+      { label: "Pattern / Construction", value: "Single-layer warp knit mesh" },
+      { label: "Typical Applications", value: "Garment Linings, Jacket Panels, Headwear" },
+    ],
+    b2bTable: [
+      { label: "MOQ", value: "200m" },
+      { label: "Supply type", value: "Made to Order" },
+      { label: "Sample", value: "Custom samples take 3–5 calendar days to prepare. A customization fee applies and the buyer covers international shipping." },
+      { label: "Bulk Lead time", value: "7–15 days after approval of production details" },
+      { label: "Available Colors", value: "Glossy Black" },
+      { label: "OEM / ODM", value: "Send your target mesh size and finish for review" },
+      { label: "Testing & Compliance", value: "Specify any required tests when requesting a quote" },
+      { label: "Package type", value: "Confirm roll length and packing with your quote" },
+      { label: "Trade Terms", value: "Confirmed in quotation" },
+    ],
+    applications: ["Garment Linings", "Jacket Panels", "Headwear"],
+    inStock: false,
+    stockStatus: "Made to Order",
+    badge: "83 GSM",
+    colorCount: 1,
+    tags: ["foil", "metallic", "black mesh", "polyester", "warp knit", "lining", "hot stamping"],
+    availableColors: "Glossy Black",
+    sampleNote: "Custom samples take 3–5 calendar days to prepare. A customization fee applies and the buyer covers international shipping.",
+    customizationNote: "Send a reference swatch and the intended panel dimensions for review.",
+    packaging: "Confirm roll length and packing with your quote",
+    tradeTerms: "Confirmed in quotation",
+    heroHighlights: ["Glossy Black Foil", "83 GSM", "59 in Width", "100% Polyester", "Open Mesh", "Slight Stretch"],
+    whyChooseHeading: "Fabric Features",
+    whyChoose: [
+      { title: "Open warp knit", desc: "The single layer has rows of elongated openings. A contrasting backing makes the pattern easier to see." },
+      { title: "Glossy foil face", desc: "Hot stamping gives the raised strands a metallic shine. The reverse has a more muted finish." },
+      { title: "Slight stretch", desc: "The knit has a little give. Pin a swatch to a curved seam to check how it sits against the outer fabric." },
+    ],
+    valueStory: {
+      title: "Which side should face out?",
+      body: "For a visible panel, turn the glossy face toward the light. For a jacket lining, sew a short test seam with the shell and check how the reverse feels against the layer underneath.",
+    },
+    applicationsHeading: "Recommended Applications",
+    buyerApplications: [
+      { title: "Garment linings", desc: "Place the mesh behind the shell to check whether the foil shows through lighter cloth." },
+      { title: "Jacket panels", desc: "Try a strip inside a vent or along a front opening so the finish shows when the jacket moves." },
+      { title: "Headwear", desc: "Test a small insert against the crown fabric. Compare the mesh over a dark backing and a light one." },
+    ],
+    stockDevelopment: [
+      { title: "Glossy black", desc: "Review the finish on a physical swatch under the lighting you expect in use." },
+      { title: "Made to order", desc: "Include your order quantity and delivery destination in your inquiry." },
+    ],
+    sampleCta: {
+      title: "Try the mesh with your shell fabric",
+      body: "Request the 83 GSM black mesh swatch to compare the foil face and reverse against your shell fabric.",
+      buttonLabel: "Request a Sample",
+    },
+    samplePrompt: "Request the 83 GSM black mesh swatch to compare the foil face and reverse against your shell fabric.",
+    faqList: [
+      { question: "What is the composition and weight?", answer: "This single-layer warp knit is 100% polyester and weighs 83 grams per square meter." },
+      { question: "Does this mesh contain graphene?", answer: "The graphene-like description refers to the glossy black appearance. The listed fiber is polyester. No graphene content or heating performance is claimed." },
+      { question: "How much does the mesh stretch?", answer: "The mesh has slight stretch. For fitted panels that need four-way stretch, compare a nylon spandex mesh swatch before cutting." },
+      { question: "How wide is the mesh?", answer: "The mesh is approximately 59 inches wide. Allow for the edges when planning your cutting layout." },
+      { question: "What is the MOQ for the black mesh?", answer: "The minimum order is 200 meters for made-to-order production." },
+    ],
+    skuImages: [],
+    detailImageAlts: {
+      "black-foil-mesh-lining-fabric-detail-1.webp": "Close view of elongated mesh openings edged with glossy black foil",
+    },
+    detailImages: ["black-foil-mesh-lining-fabric-detail-1.webp"],
+  },
+  {
+    slug: "gold-silver-metallic-foil-denim-fabric",
+    metaTitle: "Gold and Silver Foil Denim Fabric | Nixia Fabric",
+    metaDesc: "Compare gold and silver metallic foil denim for jackets, jeans and skirts. The non-stretch fabric is about 59 inches wide. Request a swatch of either finish.",
+    title: "Gold and Silver Metallic Foil Denim Fabric",
+    sku: "H2015030107",
+    mainImageUrl: "/images/products/H2015030107/main/gold-silver-metallic-foil-denim-fabric-main-1.webp",
+    mainImageWebp: "/images/products/H2015030107/main/gold-silver-metallic-foil-denim-fabric-main-1.webp",
+    mainImageAlt: "Gold and silver foil denim with close views of both folded edges",
+    imageList: [
+      {
+        src: "/images/products/H2015030107/main/gold-silver-metallic-foil-denim-fabric-main-1.webp",
+        webp: "/images/products/H2015030107/main/gold-silver-metallic-foil-denim-fabric-main-1.webp",
+        alt: "Gold and silver foil denim with close views of both folded edges",
+      },
+      {
+        src: "/images/products/H2015030107/main/gold-silver-metallic-foil-denim-fabric-main-2.webp",
+        webp: "/images/products/H2015030107/main/gold-silver-metallic-foil-denim-fabric-main-2.webp",
+        alt: "Gold and silver denim side by side in loose folds",
+      },
+      {
+        src: "/images/products/H2015030107/main/gold-silver-metallic-foil-denim-fabric-main-3.webp",
+        webp: "/images/products/H2015030107/main/gold-silver-metallic-foil-denim-fabric-main-3.webp",
+        alt: "Folded gold foil denim showing the texture along the edge",
+      },
+    ],
+    galleryMainPath: "/images/products/H2015030107/main/",
+    galleryImages: ["gold-silver-metallic-foil-denim-fabric-main-1.webp", "gold-silver-metallic-foil-denim-fabric-main-2.webp", "gold-silver-metallic-foil-denim-fabric-main-3.webp"],
+    detailImagePath: "/images/products/H2015030107/detail/",
+    video: null,
+    shortIntro: "Choose gold or silver for a continuous metallic finish on firm, non-stretch denim. The weave is visible through the foil when the fabric catches the light.",
+    fullDescription: "Choose gold or silver metallic foil denim for a non-stretch jacket, skirt or pair of jeans. Each finish follows the grain of the denim. Fold a swatch to the depth of a pocket flap and compare the reflection along the edge with the flat front panel.",
+    specs: {
+      width: "59 in",
+      weight: "To be confirmed",
+      baseMaterial: "Denim",
+      thickness: "Heavy",
+      moq: "200m",
+      leadTime: "7-15 days",
+    },
+    specTable: [
+      { label: "Product Type", value: "Gold and Silver Metallic Foil Denim Fabric" },
+      { label: "Surface Effect", value: "Allover metallic foil" },
+      { label: "Base Fabric", value: "Denim" },
+      { label: "Stretch", value: "Non-stretch" },
+      { label: "Width", value: "59 in" },
+      { label: "Weight", value: "To be confirmed" },
+      { label: "Color", value: "Gold, Silver" },
+      { label: "MOQ", value: "200m" },
+      { label: "Yarn Count", value: "10 × 10" },
+      { label: "Finishing", value: "Metallic foil stamping" },
+      { label: "Pattern / Construction", value: "Denim" },
+      { label: "Typical Applications", value: "Jackets, Jeans, Denim Skirts" },
+    ],
+    b2bTable: [
+      { label: "MOQ", value: "200m" },
+      { label: "Supply type", value: "Made to Order" },
+      { label: "Sample", value: "Custom samples take 3–5 calendar days to prepare. A customization fee applies and the buyer covers international shipping." },
+      { label: "Bulk Lead time", value: "7–15 days after approval of production details" },
+      { label: "Available Colors", value: "Gold, Silver" },
+      { label: "OEM / ODM", value: "Send a reference cutting or target foil color for review" },
+      { label: "Testing & Compliance", value: "Specify any required tests when requesting a quote" },
+      { label: "Package type", value: "Confirm roll length and packing with your quote" },
+      { label: "Trade Terms", value: "Confirmed in quotation" },
+    ],
+    applications: ["Jackets", "Jeans", "Denim Skirts"],
+    inStock: false,
+    stockStatus: "Made to Order",
+    badge: "2 colors",
+    colorCount: 2,
+    tags: ["denim", "metallic", "foil", "gold", "silver", "non-stretch"],
+    availableColors: "Gold, Silver",
+    sampleNote: "Custom samples take 3–5 calendar days to prepare. A customization fee applies and the buyer covers international shipping.",
+    customizationNote: "Send a reference cutting and the target finish for review.",
+    packaging: "Confirm roll length and packing with your quote",
+    tradeTerms: "Confirmed in quotation",
+    heroHighlights: ["Gold or Silver", "Allover Foil", "Non-Stretch Denim", "59 in Width", "10 × 10 Yarn"],
+    whyChooseHeading: "Fabric Features",
+    whyChoose: [
+      { title: "Two finishes", desc: "Compare the warm gold and cool silver swatches next to your garment hardware." },
+      { title: "Continuous coverage", desc: "Broad panels show the metallic face clearly. Folds create narrower lines of reflected light." },
+      { title: "Non-stretch denim", desc: "Allow movement through the cut of the garment, especially at the knee and elbow." },
+    ],
+    valueStory: {
+      title: "How will a metallic finish look on a coat?",
+      body: "Drape a swatch over a rounded shoulder and leave the rest hanging straight. The difference between the curved and flat sections shows where a lapel or sleeve will catch the most light.",
+    },
+    applicationsHeading: "Recommended Applications",
+    buyerApplications: [
+      { title: "Jackets", desc: "Compare a large back panel with a narrow lapel before choosing where to use the metallic face." },
+      { title: "Jeans", desc: "Check sitting ease with a non-stretch toile before cutting the denim." },
+      { title: "Denim Skirts", desc: "Try a straight panel and a flared panel to compare the highlights along the hem." },
+    ],
+    stockDevelopment: [
+      { title: "Color selection", desc: "Request gold and silver cuttings together to compare the shade, weight and stiffness before cutting." },
+      { title: "Made to order", desc: "Include the selected shade, required meters and delivery destination with your inquiry." },
+    ],
+    sampleCta: {
+      title: "Compare gold and silver",
+      body: "Request gold and silver cuttings together to compare the shade, weight and stiffness before cutting.",
+      buttonLabel: "Request a Sample",
+    },
+    samplePrompt: "Request gold and silver cuttings together to compare the shade, weight and stiffness before cutting.",
+    faqList: [
+      { question: "Are gold and silver printed on the same cloth?", answer: "They are separate color options. The comparison photos show the two finishes together." },
+      { question: "Does this denim stretch?", answer: "The gold and silver denim options are non-stretch. Use a pattern cut for rigid denim." },
+      { question: "What are the fiber content and weight?", answer: "The base is denim. Ask for the fiber breakdown and fabric weight for your chosen finish before approving the order." },
+      { question: "What is the MOQ for this denim?", answer: "The minimum order is 200 meters for made-to-order production. Please include the meters you need in each shade." },
+    ],
+    skuImages: [],
+    detailImageAlts: {
+      "gold-silver-metallic-foil-denim-fabric-detail-1.webp": "Close comparison of gold and silver metallic finishes on denim",
+    },
+    detailImages: ["gold-silver-metallic-foil-denim-fabric-detail-1.webp"],
+  },
+  {
+    slug: "distressed-foil-washed-cotton-denim",
+    metaTitle: "Distressed Foil Denim | 10 oz Cotton Twill | Nixia Fabric",
+    metaDesc: "Explore 10 oz washed denim with a broken metallic foil pattern. Compare seven colorways on 100% cotton twill for jackets, hats and garment panels.",
+    title: "Distressed Foil Washed Cotton Twill Denim",
+    sku: "H2015030108",
+    mainImageUrl: "/images/products/H2015030108/main/distressed-foil-washed-cotton-denim-main-1.webp",
+    mainImageWebp: "/images/products/H2015030108/main/distressed-foil-washed-cotton-denim-main-1.webp",
+    mainImageAlt: "Gold, bronze and turquoise foil patches on washed cotton denim",
+    imageList: [
+      {
+        src: "/images/products/H2015030108/main/distressed-foil-washed-cotton-denim-main-1.webp",
+        webp: "/images/products/H2015030108/main/distressed-foil-washed-cotton-denim-main-1.webp",
+        alt: "Gold, bronze and turquoise foil patches on washed cotton denim",
+      },
+      {
+        src: "/images/products/H2015030108/main/distressed-foil-washed-cotton-denim-main-2.webp",
+        webp: "/images/products/H2015030108/main/distressed-foil-washed-cotton-denim-main-2.webp",
+        alt: "Scattered metallic print on folds of blue cotton twill",
+      },
+      {
+        src: "/images/products/H2015030108/main/distressed-foil-washed-cotton-denim-main-3.webp",
+        webp: "/images/products/H2015030108/main/distressed-foil-washed-cotton-denim-main-3.webp",
+        alt: "Blue twill reverse folded over gold foil denim",
+      },
+    ],
+    galleryMainPath: "/images/products/H2015030108/main/",
+    galleryImages: ["distressed-foil-washed-cotton-denim-main-1.webp", "distressed-foil-washed-cotton-denim-main-2.webp", "distressed-foil-washed-cotton-denim-main-3.webp"],
+    detailImagePath: "/images/products/H2015030108/detail/",
+    video: null,
+    shortIntro: "This 10 oz washed cotton twill combines patches of metallic foil with exposed denim. Choose from seven colorways for jackets, caps and contrast panels.",
+    fullDescription: "This distressed foil denim pairs a broken metallic pattern with 10 oz washed cotton twill. The base is 100% cotton and comes in seven colorways. Lay a pocket pattern over a larger jacket panel to see how much exposed denim and foil each piece will show.",
+    specs: {
+      width: "59 in",
+      weight: "10 oz",
+      baseMaterial: "100% Cotton",
+      thickness: "",
+      moq: "200m",
+      leadTime: "7-15 days",
+    },
+    specTable: [
+      { label: "Product Type", value: "Distressed Foil Washed Cotton Twill Denim" },
+      { label: "Surface Effect", value: "Distressed metallic foil print" },
+      { label: "Base Fabric", value: "100% Cotton" },
+      { label: "Stretch", value: "To be confirmed" },
+      { label: "Width", value: "59 in" },
+      { label: "Weight", value: "10 oz" },
+      { label: "Color", value: "7 colorways" },
+      { label: "MOQ", value: "200m" },
+      { label: "Yarn Count", value: "10 × 10" },
+      { label: "Density", value: "80 × 60" },
+      { label: "Finishing", value: "Washed, metallic foil print" },
+      { label: "Pattern / Construction", value: "Twill denim" },
+      { label: "Typical Applications", value: "Jackets, Headwear, Garment Panels" },
+    ],
+    b2bTable: [
+      { label: "MOQ", value: "200m" },
+      { label: "Supply type", value: "Made to Order" },
+      { label: "Sample", value: "Custom samples take 3–5 calendar days to prepare. A customization fee applies and the buyer covers international shipping." },
+      { label: "Bulk Lead time", value: "7–15 days after approval of production details" },
+      { label: "Available Colors", value: "7 colorways" },
+      { label: "OEM / ODM", value: "Send a reference cutting or target foil color for review" },
+      { label: "Testing & Compliance", value: "Specify any required tests when requesting a quote" },
+      { label: "Package type", value: "Confirm roll length and packing with your quote" },
+      { label: "Trade Terms", value: "Confirmed in quotation" },
+    ],
+    applications: ["Jackets", "Headwear", "Garment Panels"],
+    inStock: false,
+    stockStatus: "Made to Order",
+    badge: "7 colors",
+    colorCount: 7,
+    tags: ["denim", "metallic", "foil", "cotton", "washed twill", "distressed"],
+    availableColors: "7 colorways",
+    sampleNote: "Custom samples take 3–5 calendar days to prepare. A customization fee applies and the buyer covers international shipping.",
+    customizationNote: "Send a reference cutting and the target finish for review.",
+    packaging: "Confirm roll length and packing with your quote",
+    tradeTerms: "Confirmed in quotation",
+    heroHighlights: ["10 oz Denim", "100% Cotton", "Washed Twill", "7 Colorways", "59 in Width"],
+    whyChooseHeading: "Fabric Features",
+    whyChoose: [
+      { title: "Broken foil pattern", desc: "The printed patches vary in size and coverage, giving each small cut a different balance of foil and denim." },
+      { title: "Cotton twill", desc: "The diagonal weave shows through the gaps in the print. Turn a swatch over to see the plain reverse." },
+      { title: "Seven colorways", desc: "The photos show selected finishes. Request the color card to compare all seven." },
+    ],
+    valueStory: {
+      title: "How much of the print will fit on a cap?",
+      body: "Cut a paper window the size of one crown panel. Slide it over a large fabric sample and compare several positions. A small panel may show a dense metallic patch or mostly blue twill.",
+    },
+    applicationsHeading: "Recommended Applications",
+    buyerApplications: [
+      { title: "Jackets", desc: "Try the print across a back yoke and compare it with the full back panel." },
+      { title: "Headwear", desc: "Check several crown pieces together before cutting a set of caps." },
+      { title: "Garment Panels", desc: "Use a cuff or pocket template to pick the balance of foil and exposed twill." },
+    ],
+    stockDevelopment: [
+      { title: "Color selection", desc: "Ask for a seven-color card and a larger cutting of your preferred finish to check the print at garment scale." },
+      { title: "Made to order", desc: "Include the selected shade, required meters and delivery destination with your inquiry." },
+    ],
+    sampleCta: {
+      title: "Review the foil coverage",
+      body: "Ask for a seven-color card and a larger cutting of your preferred finish to check the print at garment scale.",
+      buttonLabel: "Request a Sample",
+    },
+    samplePrompt: "Ask for a seven-color card and a larger cutting of your preferred finish to check the print at garment scale.",
+    faqList: [
+      { question: "What is the denim weight?", answer: "This washed cotton twill is listed at 10 oz." },
+      { question: "How many colorways can I compare?", answer: "There are seven colorways. Request the full card if you need to match a specific metallic shade." },
+      { question: "Is the cotton twill stretchy?", answer: "Stretch has not been specified. Check a cutting in both directions before choosing a fitted pattern." },
+      { question: "What is the MOQ for this denim?", answer: "The minimum order is 200 meters for made-to-order production. Please include the meters you need in each shade." },
+    ],
+    skuImages: [],
+    detailImageAlts: {
+      "distressed-foil-washed-cotton-denim-detail-1.webp": "Reverse of the twill beside two distressed foil finishes",
+    },
+    detailImages: ["distressed-foil-washed-cotton-denim-detail-1.webp"],
+  },
+  {
+    slug: "iridescent-star-foil-washed-denim",
+    metaTitle: "Iridescent Star Foil Denim Fabric | 280 GSM | Nixia Fabric",
+    metaDesc: "Explore 280 GSM washed denim with iridescent foil stars for jackets and shirts. Choose light blue, medium blue, dark blue or black in a non-stretch blend.",
+    title: "Iridescent Star Foil Washed Denim Fabric",
+    sku: "H2015030109",
+    mainImageUrl: "/images/products/H2015030109/main/iridescent-star-foil-washed-denim-main-1.webp",
+    mainImageWebp: "/images/products/H2015030109/main/iridescent-star-foil-washed-denim-main-1.webp",
+    mainImageAlt: "Folded star foil denim with four swatches in light blue, medium blue, dark blue and black",
+    imageList: [
+      {
+        src: "/images/products/H2015030109/main/iridescent-star-foil-washed-denim-main-1.webp",
+        webp: "/images/products/H2015030109/main/iridescent-star-foil-washed-denim-main-1.webp",
+        alt: "Folded star foil denim with four swatches in light blue, medium blue, dark blue and black",
+      },
+      {
+        src: "/images/products/H2015030109/main/iridescent-star-foil-washed-denim-main-2.webp",
+        webp: "/images/products/H2015030109/main/iridescent-star-foil-washed-denim-main-2.webp",
+        alt: "Iridescent stars across three blue denim shades",
+      },
+      {
+        src: "/images/products/H2015030109/main/iridescent-star-foil-washed-denim-main-3.webp",
+        webp: "/images/products/H2015030109/main/iridescent-star-foil-washed-denim-main-3.webp",
+        alt: "Light and dark washed denim showing solid and outlined foil stars",
+      },
+    ],
+    galleryMainPath: "/images/products/H2015030109/main/",
+    galleryImages: ["iridescent-star-foil-washed-denim-main-1.webp", "iridescent-star-foil-washed-denim-main-2.webp", "iridescent-star-foil-washed-denim-main-3.webp"],
+    detailImagePath: "/images/products/H2015030109/detail/",
+    video: null,
+    shortIntro: "Small foil stars shift from pink to green and gold as the light moves. Choose a light, medium or dark blue wash, or a black base for stronger contrast.",
+    fullDescription: "Filled and outlined stars shift color across this 280 GSM iridescent star foil denim. The non-stretch base contains 70% cotton and 30% polyester. For a jacket, allow ease at the shoulder and check where the stars fall along the sleeve seam.",
+    specs: {
+      width: "59 in",
+      weight: "280 GSM",
+      baseMaterial: "70% Cotton / 30% Polyester",
+      thickness: "Medium",
+      moq: "200m",
+      leadTime: "7-15 days",
+    },
+    specTable: [
+      { label: "Product Type", value: "Iridescent Star Foil Washed Denim Fabric" },
+      { label: "Surface Effect", value: "Iridescent foil stars" },
+      { label: "Base Fabric", value: "70% Cotton / 30% Polyester" },
+      { label: "Stretch", value: "Non-stretch" },
+      { label: "Width", value: "59 in" },
+      { label: "Weight", value: "280 GSM" },
+      { label: "Color", value: "Light Blue, Medium Blue, Dark Blue, Black" },
+      { label: "MOQ", value: "200m" },
+      { label: "Yarn Count", value: "10 × 10" },
+      { label: "Density", value: "80 × 50" },
+      { label: "Finishing", value: "Washed, iridescent foil print" },
+      { label: "Pattern / Construction", value: "Star print on denim" },
+      { label: "Typical Applications", value: "Jackets, Shirts, Denim Skirts" },
+    ],
+    b2bTable: [
+      { label: "MOQ", value: "200m" },
+      { label: "Supply type", value: "Made to Order" },
+      { label: "Sample", value: "Custom samples take 3–5 calendar days to prepare. A customization fee applies and the buyer covers international shipping." },
+      { label: "Bulk Lead time", value: "7–15 days after approval of production details" },
+      { label: "Available Colors", value: "Light Blue, Medium Blue, Dark Blue, Black" },
+      { label: "OEM / ODM", value: "Send a reference cutting or target foil color for review" },
+      { label: "Testing & Compliance", value: "Specify any required tests when requesting a quote" },
+      { label: "Package type", value: "Confirm roll length and packing with your quote" },
+      { label: "Trade Terms", value: "Confirmed in quotation" },
+    ],
+    applications: ["Jackets", "Shirts", "Denim Skirts"],
+    inStock: false,
+    stockStatus: "Made to Order",
+    badge: "4 colors",
+    colorCount: 4,
+    tags: ["denim", "metallic", "foil", "iridescent", "star print", "cotton blend", "non-stretch"],
+    availableColors: "Light Blue, Medium Blue, Dark Blue, Black",
+    sampleNote: "Custom samples take 3–5 calendar days to prepare. A customization fee applies and the buyer covers international shipping.",
+    customizationNote: "Send a reference cutting and the target finish for review.",
+    packaging: "Confirm roll length and packing with your quote",
+    tradeTerms: "Confirmed in quotation",
+    heroHighlights: ["Iridescent Stars", "280 GSM", "4 Colors", "Non-Stretch", "59 in Width"],
+    whyChooseHeading: "Fabric Features",
+    whyChoose: [
+      { title: "Two star shapes", desc: "Solid stars and fine outlines share the same print, with small points of foil between them." },
+      { title: "Four denim shades", desc: "The print blends into the lighter wash and stands out against dark blue and black." },
+      { title: "280 GSM blend", desc: "The non-stretch fabric combines 70% cotton and 30% polyester." },
+    ],
+    valueStory: {
+      title: "Which base gives the stars more contrast?",
+      body: "Place light blue and black cuttings side by side. Look at both from arm’s length, then turn them slightly. The dark ground makes the smaller outlines easier to pick out, while the light wash gives a subtler effect.",
+    },
+    applicationsHeading: "Recommended Applications",
+    buyerApplications: [
+      { title: "Jackets", desc: "Compare the stars across a shoulder yoke and the larger back panel." },
+      { title: "Shirts", desc: "Check the placement of the larger stars along a placket or cuff." },
+      { title: "Denim Skirts", desc: "Check the star spacing around pockets and allow enough ease at the hips." },
+    ],
+    stockDevelopment: [
+      { title: "Color selection", desc: "Compare the same star print on light blue, medium blue, dark blue and black denim." },
+      { title: "Made to order", desc: "Include the selected shade, required meters and delivery destination with your inquiry." },
+    ],
+    sampleCta: {
+      title: "Compare four denim shades",
+      body: "Compare the same star print on light blue, medium blue, dark blue and black denim.",
+      buttonLabel: "Request a Sample",
+    },
+    samplePrompt: "Compare the same star print on light blue, medium blue, dark blue and black denim.",
+    faqList: [
+      { question: "What is the fabric composition?", answer: "The denim is 70% cotton and 30% polyester. It weighs 280 GSM." },
+      { question: "Does the star denim stretch?", answer: "No. Choose a pattern for non-stretch denim and allow room for movement." },
+      { question: "Which colors are available?", answer: "Light blue, medium blue, dark blue and black are available for comparison. The star foil changes color with the angle of the light." },
+      { question: "What is the MOQ for this denim?", answer: "The minimum order is 200 meters for made-to-order production. Please include the meters you need in each shade." },
+    ],
+    skuImages: [],
+    detailImageAlts: {
+      "iridescent-star-foil-washed-denim-detail-1.webp": "Four shades of star foil denim shown at close range",
+    },
+    detailImages: ["iridescent-star-foil-washed-denim-detail-1.webp"],
+  },
 ];
 
 // Keep every public product page answer-ready for the core B2B buying questions.
@@ -4297,6 +4759,10 @@ export const performanceProductSlugs = [
   "shattered-glass-metallic-foil-dot-4-way-stretch-nylon-spandex-fabric",
   "holographic-foil-stretch-mesh-fabric",
   "clear-holographic-foil-dot-nylon-spandex",
+  "black-foil-mesh-lining-fabric",
+  "gold-silver-metallic-foil-denim-fabric",
+  "distressed-foil-washed-cotton-denim",
+  "iridescent-star-foil-washed-denim",
 ];
 
 export const performanceProducts = allProducts.filter((product) =>
