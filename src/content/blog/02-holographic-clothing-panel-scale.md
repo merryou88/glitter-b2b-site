@@ -18,6 +18,8 @@ Slide the small window across the swatch without rotating it. Photograph the bes
 
 For illustration, an 80 mm opening with a 20 mm border on each side leaves 40 mm. If the proposed motif spans 32 mm, one complete motif could fit when centered. Two cannot sit side by side without overlap. This is a paper exercise, not a published repeat size. Ask for a ruler photo in both directions and check a physical piece under garment tension.
 
+For fitted dancewear panels, compare the same [dancewear fabrics](/applications/dancewear-fabric-supplier/) on a sewn sample at the intended stretch.
+
 Compare [mermaid-scale holographic fabric](https://nixiafabric.com/products/holographic-mermaid-scale-milk-silk-stretch-fabric/) with [plain iridescent laser spandex](https://nixiafabric.com/products/plain-iridescent-laser-spandex-4-way-stretch/). Both listings specify 180 GSM. That makes them useful examples of why a weight specification cannot tell you what a narrow panel will show.
 
 **What if the sample is smaller than the repeat?** Leave placement open. Request a continuous section large enough to move the window between two matching landmarks. Approving the fragment would approve only that fragment.

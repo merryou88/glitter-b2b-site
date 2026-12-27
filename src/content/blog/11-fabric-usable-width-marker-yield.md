@@ -4,6 +4,8 @@ Usable fabric width is the width a cutting room can actually place pattern piece
 
 ## Separate listed width from usable width
 
+**Short answer:** Start with the nominal width in the [fabric catalog](/products/). Exclude unusable edges, then lay out the full size mix within the confirmed cutting width. Apply grain, stretch and motif rules before dividing marker length by the number of complete sets.
+
 Product listings normally state a nominal width. A cutting plan may need to exclude selvages, edge curl, a printed or foil zone that cannot be used, or a section reserved for alignment. Ask the supplier how width is measured and confirm the usable width on the submitted sample or bulk inspection record. Keep the measurement method consistent when comparing suppliers.
 
 For example, a listing of [rainbow stripe foil stretch fabric](https://nixiafabric.com/products/rainbow-stripe-foil-4-way-stretch-fabric/) states a 59-inch width. That catalog fact does not establish the width available to a particular marker. The cutting team should make a marker with the actual garment pattern and the agreed edge exclusions before calculating expected sets per roll.

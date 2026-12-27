@@ -4,7 +4,7 @@ A foil fabric specification sheet helps compare listed facts, but it does not ap
 
 ## Separate base-fabric facts from surface claims
 
-Start with product code, base composition, nominal width and weight. Check whether the width is listed width or a buyer-confirmed usable width. Ask whether weight refers to the fabric base or the finished construction if the document does not say. A surface name such as “holographic” or “rainbow” describes appearance, not fiber content, stretch amount or test performance.
+Start with product code, base composition, nominal width and weight. Check whether the width is listed width or a buyer-confirmed usable width. Ask whether weight refers to the fabric base or the finished construction if the document does not say. A surface name such as “holographic” or “rainbow” describes appearance, not fiber content, stretch amount or test performance. If you are comparing [holographic fabric](/applications/holographic-fabric-wholesale/) finishes, check the base, stretch and MOQ by fabric code before requesting a sample.
 
 For example, the listing for [rainbow stripe foil stretch fabric](https://nixiafabric.com/products/rainbow-stripe-foil-4-way-stretch-fabric/) shows a 59-inch width, 180 GSM and a 95% polyester / 5% spandex base. [Plain iridescent laser spandex](https://nixiafabric.com/products/plain-iridescent-laser-spandex-4-way-stretch/) also lists 59 inches and 180 GSM, with a 92% polyester / 8% spandex base. The shared width and weight do not make the fabrics interchangeable. These are current catalog facts, not an offer for a particular color or lot.
 

@@ -4,6 +4,8 @@ Reconcile a fabric roll packing list one roll at a time before releasing goods t
 
 ## Build a one-to-one roll register
 
+**Short answer:** Match each roll ticket to one packing list row. Check the product code, color, unit and length against the [factory packing list](/factory/). If two tickets show the same ID, hold both rolls and ask dispatch to check the loading record, even when the totals agree.
+
 Use one row per physical roll. Record purchase order line, supplier roll ID, receiving ID, product, color, lot if provided, ticket length, unit and storage location. If the supplier reuses roll numbers across colors or shipments, include the shipment reference in the receiving key. Keep a photo of an unreadable ticket with the temporary receiving ID.
 
 A delivery may include both [dense dot foil fabric](https://nixiafabric.com/products/dense-dot-foil-suede-look-fabric/) and [rainbow dot foil knit](https://nixiafabric.com/products/rainbow-dot-laser-foil-knit-fabric/). Similar descriptions on a shortened warehouse label justify checking the product code before storing the rolls in the same bay.

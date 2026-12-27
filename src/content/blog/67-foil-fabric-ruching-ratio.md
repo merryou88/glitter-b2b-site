@@ -16,7 +16,7 @@ These are comparison points, not recommended settings. Add the same allowances o
 
 ## Look at the center as well as the seams
 
-Try [full-print metallic spandex](https://nixiafabric.com/products/full-print-hot-stamping-spandex-milk-silk/) beside [rainbow dot foil knit](https://nixiafabric.com/products/rainbow-dot-laser-foil-knit-fabric/). View both at the same distance under the intended lighting. A continuous highlight across a ridge and a line of isolated points can read differently even when the fold depths match.
+Try [full-print metallic spandex](https://nixiafabric.com/products/full-print-hot-stamping-spandex-milk-silk/) beside [rainbow dot foil knit](https://nixiafabric.com/products/rainbow-dot-laser-foil-knit-fabric/). Full-print metallic is one of four [metallic spandex fabrics](/collections/metallic-spandex-fabric/) listed with base, GSM and MOQ. View both at the same distance under the intended lighting. A continuous highlight across a ridge and a line of isolated points can read differently even when the fold depths match.
 
 Have the wearer reach up and lower both arms. If the center flattens while the sides stay crowded, pin a temporary support line to the foundation on the fitting form and compare again. If folds stay in place but the surface loses its effect, check [foil coverage under tension](/blog/foil-coverage-on-stretched-knit/) before adding more fabric.
 

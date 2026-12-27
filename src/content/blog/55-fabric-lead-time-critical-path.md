@@ -6,7 +6,7 @@ Work backward from the date the factory must start cutting, then separate the ac
 
 Start with the first date that cannot move. It may be the factory cutting date, a fitting date, a photo-shoot date or a shipment booking. Record the date, time zone and whether the date is fixed or provisional. Then allow time for incoming inspection and any cutting decision before the fabric reaches the production line.
 
-For a dancewear or stage-costume program, do not use the public event date as the only target. A factory may need approved yardage earlier for pattern checks, size-set samples and marker planning. Ask the garment team to identify the date when usable fabric must be released to cutting.
+For a dancewear or stage-costume program, do not use the public event date as the only target. If you are sourcing [stage costume fabric](/applications/foil-fabric-for-stage-costumes/), confirm sample preparation and production time before fixing the order date. A factory may need approved yardage earlier for pattern checks, size-set samples and marker planning. Ask the garment team to identify the date when usable fabric must be released to cutting.
 
 ## Build a backward schedule with decision gates
 

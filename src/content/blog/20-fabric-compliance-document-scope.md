@@ -8,6 +8,8 @@ Record the document type, issuer, report or certificate number, date and stated 
 
 For a [full-print metallic foil stretch fabric](https://nixiafabric.com/products/full-print-hot-stamping-spandex-milk-silk/) or [holographic mermaid-scale fabric](https://nixiafabric.com/products/holographic-mermaid-scale-milk-silk-stretch-fabric/), identify the exact construction and finish in the request. Product names and visual similarity do not establish that a report covers a selected color or production batch.
 
+For the range of [holographic fabric](/applications/holographic-fabric-wholesale/) finishes, confirm which construction, finish and color the document must cover.
+
 ## Match requirement, method and sample
 
 Ask the customer or responsible compliance lead to state the requirement and accepted method. Check that the report tests the relevant property, uses the required method and identifies a sample traceable to the proposed material. Review any limitations, exclusions, pass criteria and sampling basis stated in the document. If the order requires batch-specific evidence, confirm how the supplied roll or lot will be connected to the report.

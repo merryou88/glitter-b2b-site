@@ -6,7 +6,7 @@ Stage costume overlays and fitted panels place different demands on fabric. An o
 
 An overlay may hang from a shoulder, skirt, sleeve or detachable layer. Record the finished dimensions, attachment points, desired fold behavior and whether the piece must move independently from the base garment. A fitted panel follows body movement and needs review with the actual pattern, stretch direction, seams and lining.
 
-For a flowing or pleated layer, the [double-layer pleated foil knit](https://nixiafabric.com/products/double-layer-pleated-foil-knit-fabric/) is a product reference to assess for the specific panel shape and movement. For a close-fitting costume panel, compare the [full-print metallic foil stretch fabric](https://nixiafabric.com/products/full-print-hot-stamping-spandex-milk-silk/) by reviewing its listed construction and a sample sewn into the intended garment.
+For a flowing or pleated layer, the [double-layer pleated foil knit](https://nixiafabric.com/products/double-layer-pleated-foil-knit-fabric/) is a product reference to assess for the specific panel shape and movement. For a close-fitting costume panel, compare the [full-print metallic foil stretch fabric](https://nixiafabric.com/products/full-print-hot-stamping-spandex-milk-silk/) by reviewing its listed construction and a sample sewn into the intended garment. It is one of four [metallic spandex fabrics](/collections/metallic-spandex-fabric/) on polyester and nylon bases.
 
 ## Make the right sample for each use
 

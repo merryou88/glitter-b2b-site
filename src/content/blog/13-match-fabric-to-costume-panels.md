@@ -16,7 +16,7 @@ Start with the garment pattern and mark each panel's movement, visibility, seam 
 
 Use the map to shortlist rather than to claim a fabric passes. A useful handoff for each panel names the pattern piece, visible area, stretch direction, lining, neighboring material and sample construction. If two panels must match in color or shine, identify them as a pair and review them together.
 
-Use a [rainbow iridescent stretch fabric](https://nixiafabric.com/products/rainbow-iridescent-laser-foil-nylon-spandex-fabric/) as a candidate for fitted visual panels only after confirming the offered specification and testing the planned construction. For a lighter visual accent, compare a [rainbow dot laser foil knit](https://nixiafabric.com/products/rainbow-dot-laser-foil-knit-fabric/) against the pattern and panel size.
+Use a [rainbow iridescent stretch fabric](https://nixiafabric.com/products/rainbow-iridescent-laser-foil-nylon-spandex-fabric/) as a candidate for fitted visual panels only after confirming the offered specification and testing the planned construction. It is one of four [iridescent stretch fabrics](/collections/iridescent-stretch-fabric/) grouped by effect and base. For a lighter visual accent, compare a [rainbow dot laser foil knit](https://nixiafabric.com/products/rainbow-dot-laser-foil-knit-fabric/) against the pattern and panel size.
 
 ## Review a sewn assembly, not isolated swatches
 

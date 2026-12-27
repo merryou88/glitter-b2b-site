@@ -35,7 +35,7 @@ const allBlogArticles = [...editorialArticles,
     sections: [
       {
         heading: "1. Write a precise recycled-content requirement",
-        body: "Replace a broad request for sustainable foil fabric with a measurable brief. Name the garment, desired fiber blend, target recycled content, foil effect, quantity and evidence your customer requires. Ask the supplier to identify the claimed material and its origin, including any pre-consumer or post-consumer distinction needed by your program. Record unresolved fields as unconfirmed rather than filling them from a photograph or a product name.\n\nFor a stretch fabric, keep the polyester and spandex portions separate. A request that all polyester be recycled does not mean every component of the finished material must be recycled. Similarly, a request for recycled polyester does not specify the origin or composition of the foil finish. Have the supplier identify which part of the proposed construction each statement covers.",
+        body: "Short answer: Ask which part of the fabric the recycled percentage covers. A percentage of the polyester alone can differ from a percentage of the whole textile base. Match the supporting documents to the finishing route and purchase order, then assess the sewn sample separately.\n\nReplace a broad request for sustainable foil fabric with a measurable brief. Name the garment, desired fiber blend, target recycled content, foil effect, quantity and evidence your customer requires. Ask the supplier to identify the claimed material and its origin, including any pre-consumer or post-consumer distinction needed by your program. Record unresolved fields as unconfirmed rather than filling them from a photograph or a product name.\n\nFor a stretch fabric, keep the polyester and spandex portions separate. A request that all polyester be recycled does not mean every component of the finished material must be recycled. Similarly, a request for recycled polyester does not specify the origin or composition of the foil finish. Have the supplier identify which part of the proposed construction each statement covers.",
         table: {
           headers: ["RFQ field", "What to specify", "Question to resolve"],
           rows: [
@@ -72,6 +72,7 @@ const allBlogArticles = [...editorialArticles,
           ],
         },
         callout: "This is a buyer's review checklist, not a certification audit or a complete statement of scheme rules. Resolve document requirements with the relevant certification body before claiming compliance.",
+        links: [{ href: "/certifications/", label: "Review the fabric test report checklist", description: "Verify recycled origin separately against the records for your order." }],
       },
       {
         heading: "5. Use current product specifications as construction references",
@@ -98,6 +99,7 @@ const allBlogArticles = [...editorialArticles,
       {
         heading: "8. Conclude with a claim you can support",
         body: "The practical buying decision is to select a fabric whose stated recycled content is supported on the agreed basis, whose documents match the order, and whose finished sample meets the garment brief. Keep any public statement within that verified scope.\n\nA recycled-content record alone is not a calculation of the finished fabric's carbon footprint, proof of recyclability or a biodegradability assessment. Request separate evidence if those are project requirements. Clear limits make the sourcing decision easier to explain to purchasing, production and the customer without extending a narrow material claim into a broader environmental promise.",
+        links: [{ href: "/applications/foil-fabric-for-stage-costumes/", label: "Compare stage costume fabrics for your sample brief", description: "Use the listings as construction references and request separate evidence for any recycled content claim." }],
       },
     ],
     decisionChecklist: [
@@ -546,12 +548,20 @@ const allBlogArticles = [...editorialArticles,
       "Record the approved product, color and construction and confirm order terms for that selection.",
     ],
     sections: [
-      { heading: "1. Define the garment and label each stage costume fabric sample", body: "List the garment panels, fit and intended movement before comparing samples. A fitted bodysuit or sleeve may need a different stretch direction from a loose skirt panel or overlay. Label each swatch with the supplier, product code, color and date so feedback can be traced to the right fabric.\n\nAsk for the composition, usable width, weight and stretch direction for each selection. Confirm missing specifications with the supplier instead of assuming that a metallic finish identifies the base fabric." },
+      {
+        heading: "1. Define the garment and label each stage costume fabric sample",
+        body: "Short answer: Mark a length on each swatch, stretch it in the direction the costume will move, then release it and measure again. Sew a panel with the planned lining and seams. Check opacity and surface appearance at working tension under show lighting from the expected audience distance.\n\nList the garment panels, fit and intended movement before comparing samples. A fitted bodysuit or sleeve may need a different stretch direction from a loose skirt panel or overlay. Label each swatch with the supplier, product code, color and date so feedback can be traced to the right fabric.\n\nAsk for the composition, usable width, weight and stretch direction for each selection. Confirm missing specifications with the supplier instead of assuming that a metallic finish identifies the base fabric.",
+        links: [{ href: "/applications/foil-fabric-for-stage-costumes/", label: "Compare stage costume fabrics for each garment panel" }],
+      },
       { heading: "2. Check stretch and recovery in the garment direction", body: "Mark a measured length on the sample, stretch it gently in the direction used by the pattern and release it. Repeat using the movement expected in the costume, then compare the released sample with its starting length. Check both directions when the garment requires stretch across and along the body.\n\nNote whether the foil surface changes, cracks or shows an unacceptable difference at working tension. This is a practical comparison, not a certified durability test; agree a formal method and acceptance limit with your customer when required." },
       { heading: "3. Review metallic and foil fabric under stage lighting", body: "View the metallic or foil fabric flat and at the intended garment tension under the lighting available for the show. Compare warm and cool light, different angles and the expected audience distance. Record whether the design needs a smooth metallic reflection, a gradient or a color-shifting effect.\n\nIf possible, photograph all samples under the same conditions and retain the physical swatches. Photographs alone can change apparent color and brightness." },
       { heading: "4. Sew a representative costume panel", body: "Use the planned needle, thread, stitch and seam allowance to make a small panel. Check the seam while the fabric is stretched as it would be worn, and note puckering, skipped stitches, edge curling or visible surface marks. Compare a single layer and any lining or layers intended for the garment.\n\nFor skirts and overlays, hang a larger piece to assess drape. For fitted costumes, a trial garment or fitting panel gives more useful information than a flat swatch alone." },
       { heading: "5. Check opacity, pattern direction and cutting yield", body: "Review the sample at working tension against the intended lining and skin tone. Check whether seams or underlayers show through. For stripes, scales or gradients, mark the roll direction and compare mirrored panels before approving placement.\n\nUse the confirmed usable width and a representative pattern layout to estimate cutting yield. Ask the supplier about color or pattern consistency between rolls when the order requires matching garments." },
-      { heading: "6. Approve the sample and request bulk-order details", body: "Keep a labeled approval sample and record the product code, color, base, width, weight and any agreed tolerances. Ask how the production lot will be compared with that sample and what evidence or tests can be provided for your project.\n\nFor a wholesale stage costume fabric quote, send the intended garment, selected codes, target colors, estimated quantity, destination and required delivery date. Confirm sample availability, MOQ and lead time for each fabric; terms may differ between stock and custom orders." },
+      {
+        heading: "6. Approve the sample and request bulk-order details",
+        body: "Keep a labeled approval sample and record the product code, color, base, width, weight and any agreed tolerances. Ask how the production lot will be compared with that sample and what evidence or tests can be provided for your project.\n\nFor a wholesale stage costume fabric quote, send the intended garment, selected codes, target colors, estimated quantity, destination and required delivery date. Confirm sample availability, MOQ and lead time for each fabric; terms may differ between stock and custom orders.",
+        links: [{ href: "/sample-policy/", label: "Review the sample policy before requesting swatches by fabric code and color" }],
+      },
     ],
     decisionChecklist: ["Label the product code, color and garment use.", "Check stretch, recovery and surface appearance at working tension.", "Review lighting, audience distance and opacity.", "Sew a representative panel and check pattern direction.", "Retain the approval sample and confirm MOQ, quantity, destination and timing."],
     ctaHeading: "Need stage costume fabric samples?",
@@ -1472,7 +1482,7 @@ const allBlogArticles = [...editorialArticles,
       {
         heading: "1. What foil fabric means in wholesale sourcing",
         body:
-          "When a supplier says foil fabric, the word foil normally describes the surface finish rather than the whole textile. The fabric may be a spandex blend, milk-silk base, stretch knit, ice-silk or a more stable decorative base. This distinction matters because the same foil surface can behave very differently depending on what it is bonded to.\n\nFor wholesale buyers, a useful specification should include the surface route, base fabric, width, weight, stretch, MOQ and sample availability. Without those details, two quotes may look comparable even though one fabric is wider, heavier, stretchier or more practical for the intended garment.",
+          "Short answer: Foil fabric has a thin reflective layer bonded to a textile base. The finish gives the fabric its shine, while the base affects stretch, recovery and drape. For a fitted costume, sew a sample seam and check the reflection at working tension under the intended lights.\n\nWhen a supplier says foil fabric, the word foil normally describes the surface finish rather than the whole textile. The fabric may be a spandex blend, milk-silk base, stretch knit, ice-silk or a more stable decorative base. This distinction matters because the same foil surface can behave very differently depending on what it is bonded to.\n\nFor wholesale buyers, a useful specification should include the surface route, base fabric, width, weight, stretch, MOQ and sample availability. Without those details, two quotes may look comparable even though one fabric is wider, heavier, stretchier or more practical for the intended garment.",
         table: {
           headers: ["Specification area", "Why it matters", "What to ask"],
           rows: [
@@ -1540,6 +1550,7 @@ const allBlogArticles = [...editorialArticles,
         heading: "6. Ask commercial questions early",
         body:
           "Wholesale foil fabric sourcing should separate stock options from custom development. Stock fabric is usually better for faster sample review and smaller trial quantities. Custom development is useful when the buyer needs a specific foil color, pattern, gradient direction, width, base fabric or private-label route.\n\nA clear RFQ should include application, quantity, target effect, width or weight requirement, sample need, destination and timeline. If the buyer has testing or document requirements, mention them before quotation so the supplier can confirm whether the exact product can support the request.",
+        links: [{ href: "/products/", label: "Compare foil fabrics by finish, base and weight before requesting swatches" }],
       },
     ],
     decisionChecklist: [

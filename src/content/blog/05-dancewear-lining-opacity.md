@@ -17,7 +17,7 @@ Place each panel over the same contrasting card on a form. Mark the relaxed widt
 
 ## Repeat the comparison when the outer fabric changes
 
-The [full-print metallic foil](https://nixiafabric.com/products/full-print-hot-stamping-spandex-milk-silk/) is listed at 160 GSM. The [rainbow iridescent stretch fabric](https://nixiafabric.com/products/rainbow-iridescent-laser-foil-nylon-spandex-fabric/) is listed at 180 GSM. Neither number establishes opacity. Keep a separate fitting sheet for each color and construction, even when the base pattern is unchanged.
+The [full-print metallic foil](https://nixiafabric.com/products/full-print-hot-stamping-spandex-milk-silk/) is listed at 160 GSM. The [rainbow iridescent stretch fabric](https://nixiafabric.com/products/rainbow-iridescent-laser-foil-nylon-spandex-fabric/) is listed at 180 GSM. Compare the metallic options in [metallic spandex fabrics](/collections/metallic-spandex-fabric/) and the iridescent options separately, because the listed weights differ. Neither number establishes opacity. Keep a separate fitting sheet for each color and construction, even when the base pattern is unchanged. The iridescent options are grouped in [iridescent stretch fabrics](/collections/iridescent-stretch-fabric/) by effect, base and MOQ.
 
 **What should the factory keep?** Mark a copy of the pattern with lined zones, attachment seams and the approved lining face. Include the movement and lighting condition that exposed the problem. That gives the next sample maker a specific check to repeat.
 

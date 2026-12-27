@@ -6,7 +6,7 @@ Approve a zipper opening on a sewn back panel with the intended zipper, backing 
 
 Cut both sides in the intended direction. Mark corresponding points at the top, waist seam and bottom stop before sewing. Fit the zipper using the planned seam allowance and backing. Close it on the form and check the marks. Then have the fitting team check reaching forward and dressing through the opening.
 
-Use [full-print metallic foil stretch fabric](https://nixiafabric.com/products/full-print-hot-stamping-spandex-milk-silk/) to review reflections along a continuous panel. With [rainbow stripe foil](https://nixiafabric.com/products/rainbow-stripe-foil-4-way-stretch-fabric/), align a named stripe edge across the closed zipper. Record any mismatch before adjusting the pattern: a stripe shift caused by feeding one side longer needs a sewing correction.
+Use [full-print metallic foil stretch fabric](https://nixiafabric.com/products/full-print-hot-stamping-spandex-milk-silk/) to review reflections along a continuous panel. Compare the four [metallic spandex fabrics](/collections/metallic-spandex-fabric/) by base and weight before choosing the shell. With [rainbow stripe foil](https://nixiafabric.com/products/rainbow-stripe-foil-4-way-stretch-fabric/), align a named stripe edge across the closed zipper. Record any mismatch before adjusting the pattern: a stripe shift caused by feeding one side longer needs a sewing correction.
 
 ## Decide what the sample room should change
 

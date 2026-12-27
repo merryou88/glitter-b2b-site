@@ -6,7 +6,7 @@ Before laying out a stretch costume pattern, identify which way the fabric exten
 
 Cut a rectangular sample with one edge parallel to the roll length and the other across the roll. Mark face, roll direction, color and sample ID. Draw equal gauge marks in both directions. Let each piece lie flat under the same conditions before measuring. Do not pull the sample while marking or compare a relaxed reading in one direction with a tensioned reading in the other.
 
-On [plain iridescent laser spandex](https://nixiafabric.com/products/plain-iridescent-laser-spandex-4-way-stretch/), the listing identifies a polyester-spandex base and four-way stretch. [Full-print metallic foil stretch fabric](https://nixiafabric.com/products/full-print-hot-stamping-spandex-milk-silk/) is another listed four-way-stretch option. The labels are useful for shortlisting, but the buyer should confirm orientation on a physical sample and match the selected color and construction.
+On [plain iridescent laser spandex](https://nixiafabric.com/products/plain-iridescent-laser-spandex-4-way-stretch/), the listing identifies a polyester-spandex base and four-way stretch. [Full-print metallic foil stretch fabric](https://nixiafabric.com/products/full-print-hot-stamping-spandex-milk-silk/) is another listed four-way-stretch option. You can compare all four [metallic spandex fabrics](/collections/metallic-spandex-fabric/) by base, weight and stretch before requesting swatches. The labels are useful for shortlisting, but the buyer should confirm orientation on a physical sample and match the selected color and construction.
 
 ## Record the check, not just a percentage
 

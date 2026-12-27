@@ -6,7 +6,7 @@ Choose leotard leg opening elastic on a sewn opening with the intended outer fab
 
 Measure the opening on the seam line, with the garment relaxed. Record the usable elastic loop length separately from the cut length, which may include a join allowance. For example, a 54 cm cut strip with a 2 cm overlap produces a nominal 52 cm loop before sewing. Do not subtract that overlap twice in the trim order.
 
-Make two otherwise identical openings with different labeled loop lengths. Use the same elastic construction, width, join and application method. A [shiny foil stretch knit](https://nixiafabric.com/products/shiny-foil-4-way-stretch-knit-fabric/) and a [plain iridescent spandex](https://nixiafabric.com/products/plain-iridescent-laser-spandex-4-way-stretch/) should each have a trial when either could be the nominated shell.
+Make two otherwise identical openings with different labeled loop lengths. Use the same elastic construction, width, join and application method. A [shiny foil stretch knit](https://nixiafabric.com/products/shiny-foil-4-way-stretch-knit-fabric/) and a [plain iridescent spandex](https://nixiafabric.com/products/plain-iridescent-laser-spandex-4-way-stretch/) should each have a trial when either could be the nominated shell. The plain iridescent spandex is one of four [iridescent stretch fabrics](/collections/iridescent-stretch-fabric/) listed with effect, base and MOQ by code.
 
 ## Read the fit before changing the elastic
 

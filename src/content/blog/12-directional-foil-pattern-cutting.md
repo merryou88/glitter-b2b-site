@@ -4,7 +4,7 @@ When a foil effect or motif has a clear top and bottom, cutting every garment pi
 
 ## Identify the direction on the actual fabric
 
-View a sample from both ends under the lighting used for approval. Some effects change with viewing angle, while a printed motif can have an obvious repeat. Mark the roll direction and face on the sample card. Do not assume that a product name such as rainbow, laser or holographic describes whether the design is directional.
+View a sample from both ends under the lighting used for approval. Some effects change with viewing angle, while a printed motif can have an obvious repeat. Mark the roll direction and face on the sample card. Do not assume that a product name such as rainbow, laser or holographic describes whether the design is directional. Compare [holographic fabric finishes](/applications/holographic-fabric-wholesale/) such as smooth laser, snakeskin and scale before you set the cut direction.
 
 For a [gradient rainbow dot foil knit](https://nixiafabric.com/products/gradient-rainbow-dot-foil-knit-fabric/), ask the supplier to identify the gradient direction and usable repeat on the proposed color. A [holographic mermaid-scale fabric](https://nixiafabric.com/products/holographic-mermaid-scale-milk-silk-stretch-fabric/) should also be reviewed for scale orientation and the intended top of each panel.
 

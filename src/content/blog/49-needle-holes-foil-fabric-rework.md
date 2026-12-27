@@ -6,7 +6,7 @@ Reuse an unpicked foil fabric panel only if the old needle line falls in an acce
 
 Use an offcut from the same roll, in the same direction, with the actual seam stack and production stitch. Sew the original line, remove the thread carefully and sew the proposed replacement line. Mark which side will be visible on the garment. Keep a neighboring unsewn piece for comparison.
 
-Review a [rainbow iridescent foil nylon spandex](https://nixiafabric.com/products/rainbow-iridescent-laser-foil-nylon-spandex-fabric/) and a [full-print hot-stamping spandex](https://nixiafabric.com/products/full-print-hot-stamping-spandex-milk-silk/) separately if both appear on the style. The reflection of one finish is a poor proxy for another. A new stitch line may conceal the holes in an enclosed seam yet leave them exposed when a seam is let out.
+Review a [rainbow iridescent foil nylon spandex](https://nixiafabric.com/products/rainbow-iridescent-laser-foil-nylon-spandex-fabric/) and a [full-print hot-stamping spandex](https://nixiafabric.com/products/full-print-hot-stamping-spandex-milk-silk/) separately if both appear on the style. The rainbow iridescent option is one of four [iridescent stretch fabrics](/collections/iridescent-stretch-fabric/) listed by effect and base. The reflection of one finish is a poor proxy for another. A new stitch line may conceal the holes in an enclosed seam yet leave them exposed when a seam is let out.
 
 ## Make a disposition at the finished seam line
 

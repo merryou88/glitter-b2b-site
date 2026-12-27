@@ -4,9 +4,11 @@ To control shade continuity, compare rolls under the same viewing conditions, gr
 
 ## Set up a comparable shade review
 
+**Short answer:** For [metallic spandex fabrics](/collections/metallic-spandex-fabric/), line up labeled roll cuttings with the approved sample under the same light, at the same angle and distance. Record which rolls can supply adjacent panels, keep paired pieces together and hold any disputed roll until the reviewer documents a decision.
+
 Use the approved color sample as the reference and identify its version. Compare roll cuttings under consistent lighting, orientation and viewing distance. Allow the fabric to rest or relax when required by the agreed process. Record roll IDs, lot references, date, reviewer and the reference used. Keep photos as supporting records, while recognizing that screens and camera settings can alter perceived color.
 
-For a [purple foil color approval](https://nixiafabric.com/blog/purple-foil-color-matching/), labeled cuttings and repeatable lighting notes provide a useful workflow. A [rainbow iridescent foil stretch fabric](https://nixiafabric.com/products/rainbow-iridescent-laser-foil-nylon-spandex-fabric/) may change appearance with angle, so compare samples in matching orientation and inspect the finished panel under the intended viewing conditions.
+For a [purple foil color approval](https://nixiafabric.com/blog/purple-foil-color-matching/), labeled cuttings and repeatable lighting notes provide a useful workflow. A [rainbow iridescent foil stretch fabric](https://nixiafabric.com/products/rainbow-iridescent-laser-foil-nylon-spandex-fabric/) may change appearance with angle, so compare samples in matching orientation and inspect the finished panel under the intended viewing conditions. It is one of four [iridescent stretch fabrics](/collections/iridescent-stretch-fabric/) grouped by effect.
 
 If the design uses a stripe, compare the [rainbow stripe foil stretch fabric](https://nixiafabric.com/products/rainbow-stripe-foil-4-way-stretch-fabric/) by roll and color with the stripe alignment visible. Ask the cutting team whether paired panels must come from the same shade group.
 

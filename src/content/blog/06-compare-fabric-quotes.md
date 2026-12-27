@@ -4,6 +4,8 @@ A lower price per meter can produce a higher fabric bill per costume. Ask your c
 
 ## Get the two offers onto the same basis
 
+**Short answer:** Divide each comparable order total by the number of complete costume sets you can use. For each fabric in the [product catalog](/products/), confirm usable width and ask for a marker with the same size mix. Count a front and its matching back together.
+
 Confirm the currency, unit, delivery destination and which charges are included. Ask for usable cutting width after edge exclusions. Obtain a marker for the same size mix and pattern direction on each base. A cut front without its matching back does not count as a complete set.
 
 For example, [shiny foil stretch knit](https://nixiafabric.com/products/shiny-foil-4-way-stretch-knit-fabric/) lists a 57-inch width and [rainbow stripe foil](https://nixiafabric.com/products/rainbow-stripe-foil-4-way-stretch-fabric/) lists 59 inches. Neither listing establishes usable width. A stripe alignment rule may also restrict rotation. Request a layout before deciding which width offers better value.

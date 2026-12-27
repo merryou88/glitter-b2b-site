@@ -14,7 +14,7 @@ Keep an unused cutting from the original order and one garment currently in serv
 
 ## Ask for a candidate lot, not a generic showroom swatch
 
-For [rainbow stripe stretch foil](https://nixiafabric.com/products/rainbow-stripe-foil-4-way-stretch-fabric/), mark two corresponding stripe edges on the original cutting and check their spacing against the replacement. For [rainbow iridescent stretch fabric](https://nixiafabric.com/products/rainbow-iridescent-laser-foil-nylon-spandex-fabric/), tilt the old and new pieces together with the face arrows pointing up. A match straight ahead may still look different during a turn.
+For [rainbow stripe stretch foil](https://nixiafabric.com/products/rainbow-stripe-foil-4-way-stretch-fabric/), mark two corresponding stripe edges on the original cutting and check their spacing against the replacement. For [rainbow iridescent stretch fabric](https://nixiafabric.com/products/rainbow-iridescent-laser-foil-nylon-spandex-fabric/), tilt the old and new pieces together with the face arrows pointing up. Compare the four [iridescent stretch fabrics](/collections/iridescent-stretch-fabric/) by effect and base before ordering a replacement. A match straight ahead may still look different during a turn.
 
 Request the candidate lot reference, available continuous lengths and the date through which availability can be confirmed. Ask the supplier to identify any change between the sample and the goods offered for shipment. An approved swatch does not reserve inventory.
 

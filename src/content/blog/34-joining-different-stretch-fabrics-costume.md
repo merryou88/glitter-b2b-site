@@ -6,7 +6,7 @@ When two stretch fabrics meet in one costume, approve the seam as a pair. Each p
 
 Choose the exact two products, colors and faces. Mark each fabric’s roll direction and the panel’s stretch direction. Cut equal sample widths using the production pattern orientation. Sew them with the planned seam allowance, stitch and thread. Keep an unjoined sample of each fabric for comparison and identify every piece on the sample card.
 
-For a continuous contrast, compare [full-print metallic stretch fabric](https://nixiafabric.com/products/full-print-hot-stamping-spandex-milk-silk/) with [plain iridescent spandex](https://nixiafabric.com/products/plain-iridescent-laser-spandex-4-way-stretch/). These are references for a sample brief, not a claim that the pair has been tested together. Confirm the offered construction, color and current route before approval.
+For a continuous contrast, compare [full-print metallic stretch fabric](https://nixiafabric.com/products/full-print-hot-stamping-spandex-milk-silk/) with [plain iridescent spandex](https://nixiafabric.com/products/plain-iridescent-laser-spandex-4-way-stretch/). For the metallic side of the pair, compare the [metallic spandex fabrics](/collections/metallic-spandex-fabric/) by base and weight. These are references for a sample brief, not a claim that the pair has been tested together. Confirm the offered construction, color and current route before approval.
 
 ## Check the seam at rest and in movement
 

@@ -4,6 +4,8 @@ A defect note becomes useful to the cutting room when it identifies where the is
 
 ## Make the defect map traceable
 
+**Short answer:** For a [fabric inspection at the factory](/factory/), record the roll ID and measure each defect from the roll start and the agreed edge. Overlay the approved marker to identify affected pieces. Before shifting the layout, check grain, stretch direction and motif placement, then record any change in yield.
+
 Use the roll ID and a clear start point. Record approximate distance from the roll start and from the agreed edge reference. Describe what is visible without guessing the cause. Photograph with a scale and face/roll arrow when possible. If the roll is not fully inspected, label the map as a partial observation.
 
 For [rainbow stripe foil](https://nixiafabric.com/products/rainbow-stripe-foil-4-way-stretch-fabric/) or [full-print metallic foil](https://nixiafabric.com/products/full-print-hot-stamping-spandex-milk-silk/), note whether the observation crosses a stripe, repeat or garment area. These are product references only; no defect rate or quality result is implied.

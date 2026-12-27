@@ -4,6 +4,8 @@ When a cheer team stands in a line, the eye follows the stripe across the group.
 
 ## Agree on one landmark
 
+**Short answer:** Choose one landmark, such as the lower edge of the team name, and specify which stripe edge must align with it. Check the smallest and largest sizes with the artwork in place. If you compare [metallic spandex fabrics](/collections/metallic-spandex-fabric/) for a separate insert, check the added seams at the fitting.
+
 For a chest band, the lower edge of the team name may be the best reference. For a sleeve, use the cuff seam or a marked point at the armhole. For a two-piece set, check the top and skirt together before deciding whether their stripes should line up. Ask the designer to rank those goals if they conflict.
 
 Draw the measurement from the finished seam rather than the raw edge. Put the same dimension on the pattern, the decorated sample and the inspection sheet. Specify which edge of a multicolor stripe counts as the measuring point.
@@ -16,7 +18,7 @@ Draw the measurement from the finished seam rather than the raw edge. Put the sa
 |Largest top|Front and side|Does the band meet the back panel at the seam?|
 |Paired sizes|Arms raised, then lowered|Does the band return to its intended relationship with the lettering?|
 
-Use a [rainbow stripe foil knit](https://nixiafabric.com/products/rainbow-stripe-foil-4-way-stretch-fabric/) to investigate the direction and spacing of the printed bands. Request the distance between matching edges on the actual roll. If the repeat conflicts with several sizes, try a separately cut insert in [plain iridescent stretch fabric](https://nixiafabric.com/products/plain-iridescent-laser-spandex-4-way-stretch/). The insert gives the pattern maker control of the band width, but adds seams that need another fitting.
+Use a [rainbow stripe foil knit](https://nixiafabric.com/products/rainbow-stripe-foil-4-way-stretch-fabric/) to investigate the direction and spacing of the printed bands. Request the distance between matching edges on the actual roll. If the repeat conflicts with several sizes, try a separately cut insert in [plain iridescent stretch fabric](https://nixiafabric.com/products/plain-iridescent-laser-spandex-4-way-stretch/). Compare the four [iridescent stretch fabrics](/collections/iridescent-stretch-fabric/) by effect and base before choosing the insert. The insert gives the pattern maker control of the band width, but adds seams that need another fitting.
 
 ## Send a marked decision to production
 

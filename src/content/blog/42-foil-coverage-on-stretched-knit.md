@@ -8,6 +8,8 @@ Set a [rainbow dot foil knit](https://nixiafabric.com/products/rainbow-dot-laser
 
 Distinguish ground showing *between* reflective elements from a lining showing *through* the textile. To investigate the second question, keep extension fixed and change only the backing color. The [lining opacity guide](/blog/dancewear-lining-opacity/) explains how to review the garment stack.
 
+If the panel is for a fitted garment, compare [dancewear fabric](/applications/dancewear-fabric-supplier/) options at the same working stretch.
+
 ## Reproduce the extension at the garment panel
 
 Have the sample room mark two points across the panel on the relaxed garment and measure them again on the intended fit form. For example, a change from 10 to 12 cm is 20% extension relative to the original distance. Recreate that distance on the swatch in the same direction. This example gives a method for choosing a trial condition, not a target for every garment.

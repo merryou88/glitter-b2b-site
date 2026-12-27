@@ -6,7 +6,7 @@ Set the gusset direction by checking both stride and side opening on a fitted pa
 
 Mark roll length and width on the shell and lining. Cut two gussets from the same sample length, rotating only the shell gusset for the second trial. Keep size, seam allowance, stitch and lining orientation constant. For directional foil, photograph how the motif meets each leg before sewing.
 
-A [holographic snakeskin stretch shell](https://nixiafabric.com/products/holographic-snakeskin-stretch-fabric/) makes motif rotation visible. A [plain iridescent spandex shell](https://nixiafabric.com/products/plain-iridescent-laser-spandex-4-way-stretch/) provides a different appearance option if a directional motif at the inset is undesirable. Each candidate needs its own assembled fit check.
+A [holographic snakeskin stretch shell](https://nixiafabric.com/products/holographic-snakeskin-stretch-fabric/) makes motif rotation visible. If you are comparing [holographic fabric](/applications/holographic-fabric-wholesale/) effects for a gusset, check how the motif reads in each orientation before cutting. A [plain iridescent spandex shell](https://nixiafabric.com/products/plain-iridescent-laser-spandex-4-way-stretch/) provides a different appearance option if a directional motif at the inset is undesirable. Each candidate needs its own assembled fit check.
 
 ## Locate the restriction before correcting it
 

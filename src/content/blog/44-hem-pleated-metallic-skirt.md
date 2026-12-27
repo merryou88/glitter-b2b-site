@@ -6,7 +6,7 @@ Choose a pleated skirt hem by comparing finished sections hung in their intended
 
 Cut matching lower-skirt sections from the actual pattern. A straight strip can hide a problem on a flared skirt because the turned hem edge has a different circumference from the line it meets. Label the finished length and pleat direction before sewing.
 
-Try the proposed narrow turnback beside the alternate finish available to the sewing line. Keep the lining separate if the design calls for a free-hanging lining. Use [double-layer pleated foil knit](https://nixiafabric.com/products/double-layer-pleated-foil-knit-fabric/) for the pleated-shell trial. If a smooth [iridescent ice silk](https://nixiafabric.com/products/iridescent-laser-hot-stamping-stretch-ice-silk/) is being considered for a contrasting flounce, make a second curved sample for that piece.
+Try the proposed narrow turnback beside the alternate finish available to the sewing line. Compare the four [metallic spandex fabrics](/collections/metallic-spandex-fabric/) by base and weight before choosing the shell. Keep the lining separate if the design calls for a free-hanging lining. Use [double-layer pleated foil knit](https://nixiafabric.com/products/double-layer-pleated-foil-knit-fabric/) for the pleated-shell trial. If a smooth [iridescent ice silk](https://nixiafabric.com/products/iridescent-laser-hot-stamping-stretch-ice-silk/) is being considered for a contrasting flounce, make a second curved sample for that piece.
 
 ## Read the hem from three positions
 

@@ -10,7 +10,7 @@ Consider a hypothetical 12 mm strap in a slider with 13 mm of clear width. The s
 
 ## Track the slider and the fabric separately
 
-Make two straps from adjacent cuttings in the same direction. Keep the stitch, internal support and strap length fixed while trying two slider sizes. Compare [shiny foil knit](https://nixiafabric.com/products/shiny-foil-4-way-stretch-knit-fabric/) and [plain iridescent spandex](https://nixiafabric.com/products/plain-iridescent-laser-spandex-4-way-stretch/) in separate trials so the trim comparison stays easy to interpret.
+Make two straps from adjacent cuttings in the same direction. Keep the stitch, internal support and strap length fixed while trying two slider sizes. Compare [shiny foil knit](https://nixiafabric.com/products/shiny-foil-4-way-stretch-knit-fabric/) and [plain iridescent spandex](https://nixiafabric.com/products/plain-iridescent-laser-spandex-4-way-stretch/) in separate trials so the trim comparison stays easy to interpret. The plain iridescent spandex is listed among four [iridescent stretch fabrics](/collections/iridescent-stretch-fabric/) with effect, base and MOQ by code.
 
 1. Set the fitted length and mark the strap beside the slider with a loose thread on the trial piece. Mark two more points along the free span away from the hardware.
 2. Have the fitting team repeat the same reaches and turns. Stop if the hardware pinches or the strap causes discomfort.
