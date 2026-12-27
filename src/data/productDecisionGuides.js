@@ -1,5 +1,19 @@
 // These notes answer different buyer decisions instead of repeating generic feature claims.
 export const productDecisionGuides = {
+  "clear-holographic-foil-dot-nylon-spandex": [
+    { title: "Check dot spacing", desc: "Stretch the swatch to the intended sleeve width and compare the spacing with a relaxed section." },
+    { title: "Test the lining", desc: "Place the chosen lining behind the stretched fabric and check coverage in strong light." },
+  ],
+  "holographic-foil-stretch-mesh-fabric": [
+    {
+      title: "Compare at the same stretch",
+      desc: "Pin two swatches over the same lining at the stretch required by your pattern. Compare coverage where the mesh opens most.",
+    },
+    {
+      title: "Allow for the narrower cut",
+      desc: "Check your marker against the 55–56 inch width before using a yardage estimate based on a 59-inch fabric.",
+    },
+  ],
   "rainbow-stripe-foil-4-way-stretch-fabric": [
     { title: "Choose for full-print visual continuity", desc: "Use this option when the stripe effect must continue across a costume panel rather than read as a small surface accent." },
     { title: "Confirm color direction first", desc: "The product has two color options, so approve the exact stripe layout and color before committing to a carnival or team program." },

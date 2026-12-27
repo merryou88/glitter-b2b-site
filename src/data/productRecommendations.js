@@ -24,7 +24,9 @@ export const relatedProductSkus = {
   // Nylon-spandex finishes first; third choices compare a different surface/base.
   H2015030102: ['H2015030101', 'H2015030103', 'H2013120106'],
   H2015030101: ['H2015030102', 'H2015030103', 'H2013120101'],
-  H2015030103: ['H2015030101', 'H2015030102', 'H2013090101'],
+  H2015030103: ['H2015030110', 'H2015030102', 'H2015030105'],
+  H2015030110: ['H2015030103', 'H2015030101', 'H2015030105'],
+  H2015030105: ['H2015030103', 'H2015030101'],
 };
 
 export const getRelatedProducts = (product, products) =>

@@ -97,12 +97,12 @@ status: current
 
 ### REQ-BLOG-007：博客内容集群、内链与采购模板
 - 状态：active
-- 当前规则：公开博客需要按 `Fabric Selection`、`Applications`、`Sample & RFQ`、`Testing & Compliance` 四类采购任务组织入口；文章详情页必须包含统一的采购动作模块、推荐产品和 Related Buyer Guides 内链。重要文章除博客目录外应有主题相关的内容区入链；美国买家 RFQ 清单与色牢度指南分别从定制/啦啦队应用页及相关采购/测试文章获得入口。底布和表面效果对比指南在相应段落指向金属氨纶或幻彩弹力分类页。段落资源链接使用能说明目标内容的锚文本，普通内链调整不刷新文章日期。公开集合继续排除 glitter、鞋包配件等不符合当前定位的内容，并保留 RFQ、样品、MOQ、GSM、合规和质检类高意图文章。舞服选样、舞台服对比、全息效果比较通过文章相关段落直达对应区域。检测范围、SGS 及出货质检指南提供报告清单入口，供应商比较与质检指南关联工厂流程。本批 22 篇指南在选材、打样和排料段落增加 23 条应用页与集合页链接。10 篇重点旧文在首个正文小节开头用 40–60 个英文单词回答采购问题，保留已有的文末应用页引导，缺少入口时在末节补充相关采购动作。
+- 当前规则：公开博客需要按 `Fabric Selection`、`Applications`、`Sample & RFQ`、`Testing & Compliance` 四类采购任务组织入口；文章详情页必须包含统一的采购动作模块、推荐产品和 Related Buyer Guides 内链。重要文章除博客目录外应有主题相关的内容区入链；美国买家 RFQ 清单与色牢度指南分别从定制/啦啦队应用页及相关采购/测试文章获得入口。底布和表面效果对比指南在相应段落指向金属氨纶或幻彩弹力分类页。段落资源链接使用能说明目标内容的锚文本，普通内链调整不刷新文章日期。公开集合继续排除 glitter、鞋包配件等不符合当前定位的内容，并保留 RFQ、样品、MOQ、GSM、合规和质检类高意图文章。舞服选样、舞台服对比、全息效果比较通过文章相关段落直达对应区域。检测范围、SGS 及出货质检指南提供报告清单入口，供应商比较与质检指南关联工厂流程。本批 22 篇指南在选材、打样和排料段落增加 23 条应用页与集合页链接。10 篇重点旧文在首个正文小节开头用 40–60 个英文单词回答采购问题，保留已有的文末应用页引导，缺少入口时在末节补充相关采购动作。渐变排料指南在腰缝定位示例中链接金彩渐变款 H2015030102，受拉遮盖指南在衬底对照示例中链接全息弹力网布 H2015030105。
 - 验收条件：`/blog/` 展示四个资源主题分组；公开文章详情页展示 Sample & RFQ Next Steps、Recommended Products 和 Related Buyer Guides；公开 Blog 路由不生成 glitter/shoes/bags 主题文章；美国买家 RFQ 清单、色牢度指南均至少有两个非目录内容页入口；其他弱文章通过相关质检、批次、订单和泳帽用料上下文补链；构建成功。构建后核查正文片段链接及关联目标唯一 ID，保留原有文章发布日期和主应用卡片。按文章正文核对新增链接，站内绝对路径和相对路径指向同一页面时只计一次。每个新增目标在对应正文仅出现一次，生成页可见短答案和文末入口。
 - 影响模块：`blog-knowledge`、`content-data`、`product-catalog`
 - 代码路径：`src/data/blogArticles.js`、`src/content/blog/*.md`、`src/pages/applications/[slug].astro`、`src/components/FullPrintBuyingDetails.astro`、`src/pages/blog/index.astro`、`src/pages/blog/[slug].astro`
 - 测试路径：`npm run build`
-- 最后变更编号：CHG-20261227-008-blog-internal-links、CHG-20261227-009-blog-priority-updates
+- 最后变更编号：CHG-20261227-008-blog-internal-links、CHG-20261227-009-blog-priority-updates、CHG-20261227-013-v2-202、CHG-20261227-014-v2-203
 - 待确认事项：无
 
 ### REQ-BLOG-008：Custom Foil Fabric Development 决策文章
@@ -137,12 +137,12 @@ status: current
 
 ### REQ-BLOG-011：文章与应用页、产品页导流
 - 状态：active
-- 当前规则：每篇公开 Blog 文章配置一个语义匹配的主应用页入口，并推荐 2–4 个真实、相关的产品；不得把全部产品泛化地挂到所有文章。被文章关联的产品详情页可展示最多两条简短 Related Buyer Guides 延伸阅读入口，不复制 Blog 长篇正文。正文可按采购问题链接应用页、集合页、产品目录、工厂、检测资料或样品政策。内联文章通过相应小节的 `links` 添加入口，Markdown 文章在正文使用描述性链接。
-- 验收条件：文章详情页每篇最多展示一个主应用页入口和 2–4 个有效产品；文章关联产品页只出现简短 Blog 标题、分类与阅读时长链接；Blog 首页主题分组能发现新增文章。正文链接与模板的主应用卡片分别核对，保留原有主应用和产品推荐。
+- 当前规则：每篇公开 Blog 文章配置一个语义匹配的主应用页入口，并推荐 2–4 个真实、相关的产品；不得把全部产品泛化地挂到所有文章。被文章关联的产品详情页可展示最多两条简短 Related Buyer Guides 延伸阅读入口，不复制 Blog 长篇正文。正文可按采购问题链接应用页、集合页、具体产品、产品目录、工厂、检测资料或样品政策。内联文章通过相应小节的 `links` 添加入口，Markdown 文章在正文使用描述性链接。
+- 验收条件：文章详情页每篇最多展示一个主应用页入口和 2–4 个有效产品；文章关联产品页只出现简短 Blog 标题、分类与阅读时长链接；Blog 首页主题分组能发现新增文章。正文链接与模板的主应用卡片分别核对，保留原有主应用和产品推荐。渐变排料和受拉遮盖指南各用一条站内相对链接展示补充产品，保留各自原有的两张推荐卡。
 - 影响模块：`blog-knowledge`、`product-catalog`
-- 代码路径：`src/data/blogArticles.js`、`src/pages/blog/index.astro`、`src/pages/blog/[slug].astro`、`src/components/ProductDetail.astro`
+- 代码路径：`src/data/blogArticles.js`、`src/pages/blog/index.astro`、`src/pages/blog/[slug].astro`、`src/components/ProductDetail.astro`、`src/content/blog/*.md`
 - 测试路径：`npm run build`、`npm run validate:products`；检查公开 Blog 的产品 slug、应用页映射和图片资源
-- 最后变更编号：CHG-20261227-008-blog-internal-links、CHG-20261227-009-blog-priority-updates
+- 最后变更编号：CHG-20261227-008-blog-internal-links、CHG-20261227-009-blog-priority-updates、CHG-20261227-013-v2-202、CHG-20261227-014-v2-203
 - 待确认事项：既有文章的应用页如缺少明确语义映射，应后续按文章主题补齐，不依赖默认排序选择
 
 ### REQ-BLOG-012：Blog 最终渲染标题长度校验
@@ -160,10 +160,11 @@ status: current
 - 当前规则：核心公开 Blog 文章应采用面向美国 B2B fabric buyers 的深度采购指南结构，围绕材料/工艺原理、基布差异、应用判断、样品测试、商业采购信息和真实产品承接展开；不得为了增强专业感而虚构未确认性能、认证、测试结果或贸易承诺。
 - 验收条件：`hot-stamping-foil-finish-guide`、`what-is-foil-fabric-wholesale-buyer-guide`、`metallic-vs-iridescent-vs-holographic-fabric` 和 `best-foil-fabric-for-swimwear-and-bikinis` 保持原 URL 不变；正文包含可执行的采购判断、表格或清单、真实产品回链和询盘 CTA；泳装类文章继续避免未经确认的 chlorine、UV、saltwater、colorfastness 等性能承诺。
 - 烫金面料批发采购指南在表面效果、底布和光线检查段落提供六个描述性链接，直达舞台服对比、全息效果比较、舞蹈服选样以及 H2013060105、H2013120107、H2013120106 详情。保留既有推荐卡及文章日期。
+- 连体衣四面弹指南 `how-to-choose-4-way-stretch-fabric-for-bodysuits` 按弹向、实际拉伸下的回弹、里布与接缝试缝、封样和订货信息组织四节。分别记录臀围横向和肩至坐部纵向的松弛、拉伸及释放后尺寸，不设未经核实的合格值。首节链接卷布弹向指南一次，第二节保留舞服选样锚点。摘要与清单对应试样任务，原有两条问答、商品推荐和询价入口保持不变。
 - 影响模块：`blog-knowledge`、`content-data`、`product-catalog`
 - 代码路径：`src/data/blogArticles.js`
 - 测试路径：`npm run build`、公开 Blog 数据检查
-- 最后变更编号：CHG-20261224-001-product-swatch-links
+- 最后变更编号：CHG-20261227-015-v2-601、CHG-20261224-001-product-swatch-links
 - 待确认事项：后续可按同一结构继续升级其他薄内容文章
 
 ### REQ-BLOG-014：下一批 Blog 真实内容缺口选题

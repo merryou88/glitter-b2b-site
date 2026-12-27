@@ -662,9 +662,10 @@ status: current
 - 状态：active
 - 当前规则：金属氨纶与幻彩弹力各一个静态分类，分别比较底布和金属纹理、变色与幅宽方向。每组四款，按正式 SKU 读取 performanceProducts，图、弹力或氨纶成分缺失以及组内重复必须阻断构建。保留 H2013120101 原路径和涤纶成分，H2013120106 不推断四面弹。样品报价按款预填，回退至带款号的联系页。
 - 验收条件：两个自规范网址出现在地图，输出 BreadcrumbList 和 CollectionPage 内含 ItemList。每页有目录、四个关联产品、两篇采购文章和另一分类页的入口。目录可搜索分类词与款号，清空恢复完整产品。
+- H2015030110 详情页在 Compare Related Fabrics 区提供一次金属氨纶集合的比较入口，方便核对点状烫金效果和底布。仅通过 `compareFrom` 关联，保留两组各四款的正式选款、目录分类检索及集合结构化数据。
 - 代码路径：src/data/fabricCollections.js、src/pages/collections/[slug].astro、src/pages/products.astro、src/components/ProductDetail.astro、src/data/blogArticles.js
 - 测试路径：npm run build，检查两页各四个有效商品、配图和询样入口，桌面与手机宽度下无横向溢出。
-- 最后变更编号：CHG-20261223-003-fabric-collections
+- 最后变更编号：CHG-20261227-016-foil-dot-comparison、CHG-20261223-003-fabric-collections
 
 ### REQ-PRODUCT-068：队服选料与工厂首件确认
 - 状态：active

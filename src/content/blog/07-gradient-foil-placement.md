@@ -8,6 +8,8 @@ Ask for a face-up view with one ruler across the width and another along the len
 
 Use [iridescent gradient foil](https://nixiafabric.com/products/iridescent-gradient-laser-ice-silk/) to discuss a flowing transition and [blue-purple gradient foil](https://nixiafabric.com/products/blue-purple-gradient-laser-foil-spandex-fabric/) to identify a palette. Request the map for the specific option being quoted. The product names do not establish repeat dimensions or the ability to move a color boundary.
 
+For a [gold rainbow gradient foil](/products/gold-rainbow-gradient-metallic-foil-4-way-stretch-fabric/), mark the gold band on a full-width reference before placing the waistband seam.
+
 ## Choose between a fixed and proportional position
 
 Imagine a designer wants the transition halfway down two finished panels. For a 40 cm panel that means 20 cm below the waistband. For a 60 cm panel it means 30 cm. If the team wants a single uninterrupted line in a group photo, a fixed distance from the waistband may matter more than a halfway point.

@@ -3,6 +3,7 @@ export const fabricCollections = [
   {
     slug: "metallic-spandex-fabric",
     name: "Metallic Spandex Fabric",
+    compareFrom: ["H2015030105", "H2015030110"],
     title: "Metallic Spandex Fabric Wholesale | Nixia Fabric",
     description: "Compare metallic foil spandex fabric on polyester and nylon bases for dancewear. Check four-way stretch, GSM, minimum orders and request samples by style.",
     intro: "Choose a continuous metallic surface for a clean reflection, a gradient for a color transition or a broken foil pattern for smaller points of light.",
@@ -49,3 +50,7 @@ export const fabricCollections = [
 export const collectionPath = (group) => `/collections/${group.slug}/`;
 export const collectionsFor = (sku) =>
   fabricCollections.filter(group => group.styles.some(style => style.sku === sku));
+
+// Related finishes give buyers alternatives without changing collection membership or search.
+export const comparisonCollectionsFor = (sku) =>
+  fabricCollections.filter(group => group.compareFrom?.includes(sku) || group.styles.some(style => style.sku === sku));

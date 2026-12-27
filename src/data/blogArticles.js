@@ -1273,8 +1273,9 @@ const allBlogArticles = [...editorialArticles,
     title: "How to Choose 4-Way Stretch Fabric for Bodysuits",
     slug: "how-to-choose-4-way-stretch-fabric-for-bodysuits",
     date: "2026-09-16",
+    updatedDate: "2026-12-27",
     readTime: "6 min read",
-    tags: ["Foil Spandex", "MOQ Guide"],
+    tags: ["Foil Spandex", "Bodysuit Fit"],
     category: "Sourcing Guide",
     image: "/images/products/H2013060101/main/full-print-hot-stamping-spandex-milk-silk-main-2.webp",
     imageWebp: "/images/products/H2013060101/main/full-print-hot-stamping-spandex-milk-silk-main-2.webp",
@@ -1294,49 +1295,50 @@ const allBlogArticles = [...editorialArticles,
     quoteAngle:
       "Send your estimated quantity, color target and sample needs. We will confirm stock route, MOQ and bulk timing.",
     intro:
-      "Bodysuit buyers need fabric that stretches in both directions, recovers after movement and keeps the surface effect stable after sewing. The answer depends on whether the order uses stock material, custom color, custom pattern or a special backing. A clear sample-to-bulk plan helps buyers avoid delays and compare supplier quotes more fairly.",
+      "Check a bodysuit swatch across the body and along the shoulder-to-seat line. Sew it with the intended lining and elastic, then check coverage and recovery at the extension the pattern requires.",
     takeaways: [
-      "For many stock foil stretch fabrics, MOQ can start from 50m.",
-      "Custom colors, print patterns or backing changes may require a higher project minimum.",
-      "Samples should be approved before bulk production, especially for reflective surface effects.",
+      "Mark both fabric directions before cutting.",
+      "Record the relaxed, extended and released lengths separately.",
+      "Check the foil surface over the actual lining under show lighting.",
     ],
     buyerSummary: {
-      heading: "Order planning basics",
+      heading: "Bodysuit sample checks",
       items: [
-        { label: "Stock MOQ", value: "Often starts from 50m" },
-        { label: "Sample", value: "Used to confirm color, stretch and foil effect" },
-        { label: "Custom Route", value: "MOQ depends on color, pattern, width and backing" },
-        { label: "Best For", value: "Dancewear, stage costumes and performance outfits" },
+        { label: "Direction", value: "Mark the roll length and width." },
+        { label: "Fit", value: "Match the extension of each panel." },
+        { label: "Recovery", value: "Measure again after the same rest period." },
+        { label: "Coverage", value: "Compare the lined panel under show lighting." },
       ],
     },
     sections: [
       {
-        heading: "1. Separate stock orders from custom orders",
+        heading: "1. Compare two-way and four-way stretch",
+        links: [{ href: "/blog/stretch-direction-across-roll/", label: "Check stretch direction on the roll" }],
         body:
-          "A stock order usually uses an existing color, base and surface finish. This is the fastest path for trial orders and urgent stage costume projects. A custom order changes the foil color, pattern, width, backing or construction, so MOQ and timing must be quoted by project.",
+          "A two-way stretch label usually describes stretch along one axis. Four-way stretch describes movement along both the length and the width. The label does not tell you how far the fabric extends or how well it recovers. Mark the roll direction on each sample and match it to the pattern before testing.",
       },
       {
-        heading: "2. Use samples to reduce order risk",
+        heading: "2. Check recovery at the working extension",
         links: [{ href: "/applications/dancewear-fabric-supplier/#dancewear-samples", label: "Select dancewear samples for a bodysuit fit test" }],
         body:
-          "Foil spandex fabric should be sampled before bulk order because shine, stretch and hand feel are difficult to judge from photos. Buyers should test the sample by stretching, sewing and reviewing the surface under real lighting.",
+          "Mark two points on a relaxed swatch. Measure the distance at the extension needed across the hip, release the swatch and measure again after a recorded rest period. Repeat along the shoulder-to-seat line. Compare samples under the same conditions and keep the two sets of results separate.",
       },
       {
-        heading: "3. Confirm commercial details early",
+        heading: "3. Test the lining and seams together",
         body:
-          "Ask for MOQ, available width, stock color options, sample timing, packing and estimated bulk lead time. For example, a buyer may compare 50m trial order options before committing to larger team costume production.",
+          "Sew a trial panel with the planned seam, elastic and lining. View it relaxed and fitted against the same background. Check for a visible lining edge, gaps in the reflection and restriction at the seam. Change one component at a time if the panel needs another trial.",
       },
       {
-        heading: "4. Give suppliers enough RFQ context",
+        heading: "4. Specify the sample before a bulk order",
         body:
-          "The supplier can quote faster if the RFQ includes application, target color, estimated quantity, destination country and delivery date. For custom projects, include artwork, reference photos or approved color standards.",
+          "Send the fabric code, pattern direction, panel measurements, color, quantity and destination. Ask for usable width and the applicable minimum order. Keep the approved sewn panel with the measurements so the cutting room can repeat the check.",
       },
     ],
     decisionChecklist: [
-      "Ask whether the fabric is stock or custom",
-      "Confirm MOQ in meters and include any yard conversion your team needs",
-      "Approve a physical sample before bulk production",
-      "Share application, quantity, color target and delivery timing in the first RFQ",
+      "Mark the roll direction on each piece",
+      "Record both axes before and after release",
+      "Review the lined seam at working extension",
+      "Confirm usable width and MOQ for the chosen code",
     ],
     ctaHeading: "Need 4-way stretch fabric samples for bodysuits?",
     ctaText:

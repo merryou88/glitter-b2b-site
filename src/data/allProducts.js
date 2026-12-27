@@ -3877,6 +3877,327 @@ export const allProducts = [
     ],
   },
 
+  {
+    slug: "holographic-foil-stretch-mesh-fabric",
+    metaTitle: "Holographic Foil Stretch Mesh Fabric | Nixia Fabric",
+    metaDesc: "Wholesale 200 GSM holographic foil stretch mesh for dancewear and activewear. Compare black, blue and purple samples. Made to order with a 200m MOQ.",
+    title: "Holographic Foil 4-Way Stretch Nylon Spandex Mesh Fabric",
+    sku: "H2015030105",
+    mainImageUrl: "/images/products/H2015030105/main/holographic-foil-stretch-mesh-fabric-main-1.webp",
+    mainImageWebp: "/images/products/H2015030105/main/holographic-foil-stretch-mesh-fabric-main-1.webp",
+    mainImageAlt: "Blue holographic foil stretch mesh with black, blue and purple swatches",
+    imageList: [
+      {
+        src: "/images/products/H2015030105/main/holographic-foil-stretch-mesh-fabric-main-1.webp",
+        webp: "/images/products/H2015030105/main/holographic-foil-stretch-mesh-fabric-main-1.webp",
+        alt: "Blue holographic foil stretch mesh with black, blue and purple swatches",
+      },
+      {
+        src: "/images/products/H2015030105/main/holographic-foil-stretch-mesh-fabric-main-2.webp",
+        webp: "/images/products/H2015030105/main/holographic-foil-stretch-mesh-fabric-main-2.webp",
+        alt: "Blue foil fabric draped beside an activewear design reference",
+      },
+    ],
+    galleryMainPath: "/images/products/H2015030105/main/",
+    galleryImages: ["holographic-foil-stretch-mesh-fabric-main-1.webp", "holographic-foil-stretch-mesh-fabric-main-2.webp"],
+    detailImagePath: "/images/products/H2015030105/detail/",
+    video: null,
+    shortIntro: "Fine points of light follow the folds of this 200 GSM nylon spandex mesh. Choose black, blue or purple for fitted dancewear panels and activewear.",
+    fullDescription: "This 55–56 inch nylon spandex mesh combines four-way stretch with a fine holographic foil finish. Compare the fabric over your chosen lining to see how the color and coverage change under tension.",
+    specs: {
+      width: "55–56 in",
+      weight: "200 GSM",
+      baseMaterial: "67% Nylon / 33% Spandex",
+      thickness: "Medium",
+      moq: "200m",
+      leadTime: "7-15 days",
+    },
+    specTable: [
+      { label: "Product Type", value: "Holographic Foil 4-Way Stretch Nylon Spandex Mesh Fabric" },
+      { label: "Surface Effect", value: "Holographic foil" },
+      { label: "Base Fabric", value: "67% Nylon / 33% Spandex" },
+      { label: "Stretch", value: "4-Way Stretch" },
+      { label: "Width", value: "55–56 in" },
+      { label: "Weight", value: "200 GSM" },
+      { label: "Color", value: "Black, Blue, Purple" },
+      { label: "MOQ", value: "200m" },
+      { label: "Yarn Count", value: "75D/30D" },
+      { label: "Finishing", value: "Plain dyed, holographic foil" },
+      { label: "Pattern / Construction", value: "Knitted mesh" },
+      { label: "Typical Applications", value: "Dancewear, Activewear, Stage Costumes, Dresses" },
+    ],
+    b2bTable: [
+      { label: "MOQ", value: "200m" },
+      { label: "Supply type", value: "Made to Order" },
+      { label: "Sample", value: "Custom samples take 3–5 calendar days to prepare. A customization fee applies and the buyer covers international shipping." },
+      { label: "Bulk Lead time", value: "7–15 days after approval of production details" },
+      { label: "Available Colors", value: "Black, Blue, Purple" },
+      { label: "OEM / ODM", value: "Send a target shade or reference swatch for review" },
+      { label: "Testing & Compliance", value: "Specify required tests when requesting a quote" },
+      { label: "Package type", value: "Confirm roll length and packing with your quote" },
+      { label: "Trade Terms", value: "Confirmed in quotation" },
+    ],
+    applications: ["Dancewear", "Activewear", "Stage Costumes", "Dresses"],
+    inStock: false,
+    stockStatus: "Made to Order",
+    badge: "3 colors",
+    colorCount: 3,
+    tags: ["holographic", "metallic-foil", "nylon-spandex", "4-way-stretch", "mesh", "dancewear", "activewear"],
+    availableColors: "Black, Blue, Purple",
+    sampleNote: "Custom samples take 3–5 calendar days to prepare. A customization fee applies and the buyer covers international shipping.",
+    customizationNote: "Send your target color and panel dimensions for review.",
+    packaging: "Confirm roll length and packing with your quote",
+    tradeTerms: "Confirmed in quotation",
+    heroHighlights: ["Holographic Foil", "4-Way Stretch", "67% Nylon / 33% Spandex", "55–56 in Width", "200 GSM", "3 Colors"],
+    whyChooseHeading: "Fabric Features",
+    whyChoose: [
+      { title: "Fine foil finish", desc: "The blue fabric shows small reflective points along the folds. Check a curved panel under the light you plan to use." },
+      { title: "Four-way stretch", desc: "The knit stretches across the width and along the length. Test both directions with the intended seam and lining." },
+      { title: "Knitted mesh", desc: "A 75D/30D yarn construction gives you a starting point for comparing samples of the same weight." },
+    ],
+    valueStory: {
+      title: "How does the lining affect the look?",
+      body: "Place the same swatch over a matching lining and a contrasting one. Stretch both over a curved form and compare the color at the seams and across the center. This simple test helps you choose a lining before cutting a full garment.",
+    },
+    applicationsHeading: "Recommended Applications",
+    buyerApplications: [
+      { title: "Dancewear", desc: "Try the mesh over a lined leotard panel. Check the foil at full reach and again when the dancer lowers their arms." },
+      { title: "Activewear", desc: "For a sports top, sew a sample with the intended lining and elastic. Compare how the layers stretch at the band." },
+      { title: "Stage costumes and dresses", desc: "Drape a sample into the folds planned for the skirt. View it under stage lights from the audience position." },
+    ],
+    stockDevelopment: [
+      { title: "Three color references", desc: "Use black, blue or purple as a starting point. Approve the physical shade before production." },
+      { title: "Made to order", desc: "Include the color, required meters and delivery destination in your quotation request." },
+    ],
+    sampleCta: {
+      title: "Compare foil mesh swatches",
+      body: "Request a swatch in black, blue or purple to check the foil and coverage over your lining.",
+      buttonLabel: "Request a Sample",
+    },
+    samplePrompt: "Request a swatch in black, blue or purple to check the foil and coverage over your lining.",
+    faqList: [
+      { question: "Will the mesh need a lining?", answer: "Coverage depends on the shade and how tightly the garment stretches. Hold a sample over the intended lining under direct light before deciding." },
+      { question: "What is the fabric composition?", answer: "The knitted mesh is 67% nylon and 33% spandex." },
+      { question: "Which colors can I sample?", answer: "Specify black, blue or purple and include a reference if you need a precise shade match." },
+      { question: "What is the MOQ for this mesh?", answer: "The made-to-order minimum is 200 meters. Include your color breakdown when requesting a quote." },
+    ],
+    skuImages: [],
+    detailImageAlts: {
+      "holographic-foil-stretch-mesh-fabric-detail-1.webp": "Holographic foil mesh color references in black, blue and purple",
+    },
+    detailImages: ["holographic-foil-stretch-mesh-fabric-detail-1.webp"],
+  },
+
+  {
+    "slug": "clear-holographic-foil-dot-nylon-spandex",
+    "metaTitle": "Holographic Foil Dot Nylon Spandex | 220 GSM | Nixia Fabric",
+    "metaDesc": "Explore 220 GSM nylon spandex with clear holographic foil dots and four-way stretch for leotards, dancewear and skating dresses. Request a color swatch.",
+    "title": "Clear Holographic Foil Dot Nylon Spandex Fabric",
+    "sku": "H2015030110",
+    "mainImageUrl": "/images/products/H2015030110/main/clear-holographic-foil-dot-nylon-spandex-main-1.webp",
+    "mainImageWebp": "/images/products/H2015030110/main/clear-holographic-foil-dot-nylon-spandex-main-1.webp",
+    "mainImageAlt": "Pink nylon spandex with fine holographic foil dots and a strip of color samples",
+    "imageList": [
+      {
+        "src": "/images/products/H2015030110/main/clear-holographic-foil-dot-nylon-spandex-main-1.webp",
+        "webp": "/images/products/H2015030110/main/clear-holographic-foil-dot-nylon-spandex-main-1.webp",
+        "alt": "Pink nylon spandex with fine holographic foil dots and a strip of color samples"
+      },
+      {
+        "src": "/images/products/H2015030110/main/clear-holographic-foil-dot-nylon-spandex-main-2.webp",
+        "webp": "/images/products/H2015030110/main/clear-holographic-foil-dot-nylon-spandex-main-2.webp",
+        "alt": "Close view of the clear foil dots on folded fuchsia fabric"
+      },
+      {
+        "src": "/images/products/H2015030110/main/clear-holographic-foil-dot-nylon-spandex-main-3.webp",
+        "webp": "/images/products/H2015030110/main/clear-holographic-foil-dot-nylon-spandex-main-3.webp",
+        "alt": "Ten base colors for holographic dot fabric, from white and gold to navy and black"
+      },
+      {
+        "src": "/images/products/H2015030110/main/clear-holographic-foil-dot-nylon-spandex-main-4.webp",
+        "webp": "/images/products/H2015030110/main/clear-holographic-foil-dot-nylon-spandex-main-4.webp",
+        "alt": "Pink foil dot knit stretched across its width by hand"
+      }
+    ],
+    "galleryMainPath": "/images/products/H2015030110/main/",
+    "galleryImages": [
+      "clear-holographic-foil-dot-nylon-spandex-main-1.webp",
+      "clear-holographic-foil-dot-nylon-spandex-main-2.webp",
+      "clear-holographic-foil-dot-nylon-spandex-main-3.webp",
+      "clear-holographic-foil-dot-nylon-spandex-main-4.webp"
+    ],
+    "detailImagePath": "/images/products/H2015030110/detail/",
+    "video": null,
+    "shortIntro": "Fine holographic dots catch the light as the fabric moves. The 220 GSM four-way stretch knit suits fitted leotards and skating dresses.",
+    "fullDescription": "Small, evenly spaced foil dots leave the base color visible between reflections. The 80% nylon and 20% spandex interlock stretches along both the length and width. For a two-tone costume, pair a dotted bodice with a plain sleeve and compare the colors under stage lighting.",
+    "specs": {
+      "width": "58–60 inches",
+      "weight": "220 GSM",
+      "baseMaterial": "80% Nylon, 20% Spandex",
+      "thickness": "Medium",
+      "moq": "50m Stock / 200m Custom",
+      "leadTime": "3–5 days for confirmed stock"
+    },
+    "specTable": [
+      {
+        "label": "Surface Effect",
+        "value": "Clear holographic foil dots"
+      },
+      {
+        "label": "Base Fabric",
+        "value": "80% Nylon, 20% Spandex"
+      },
+      {
+        "label": "Construction",
+        "value": "Interlock knit"
+      },
+      {
+        "label": "Yarn Count",
+        "value": "40D"
+      },
+      {
+        "label": "Stretch",
+        "value": "4-way stretch"
+      },
+      {
+        "label": "Width",
+        "value": "58–60 inches (147–152 cm)"
+      },
+      {
+        "label": "Weight",
+        "value": "220 GSM"
+      },
+      {
+        "label": "Color",
+        "value": "10+ stock colors, subject to availability. Custom base colors on request."
+      },
+      {
+        "label": "MOQ",
+        "value": "50m Stock / 200m Custom"
+      },
+      {
+        "label": "Typical Applications",
+        "value": "Gymnastics Leotards, Dancewear, Figure Skating Dresses"
+      }
+    ],
+    "b2bTable": [
+      {
+        "label": "MOQ",
+        "value": "50m Stock / 200m Custom"
+      },
+      {
+        "label": "Supply type",
+        "value": "Stock and custom colors"
+      },
+      {
+        "label": "Sample",
+        "value": "Standard stock swatches are free. Allow 1–3 working days for preparation. The buyer pays international shipping."
+      },
+      {
+        "label": "Bulk Lead time",
+        "value": "Stock dispatch in 3–5 days after confirmation. Custom production takes 7–15 days."
+      },
+      {
+        "label": "Available Colors",
+        "value": "10+ stock colors, subject to availability. Custom base colors on request."
+      },
+      {
+        "label": "OEM / ODM",
+        "value": "Send a color reference for matching."
+      }
+    ],
+    "applications": [
+      "Gymnastics Leotards",
+      "Dancewear",
+      "Figure Skating Dresses"
+    ],
+    "inStock": true,
+    "stockStatus": "In-Stock",
+    "badge": "10+ colors",
+    "tags": [
+      "holographic",
+      "foil-dot",
+      "nylon-spandex",
+      "4-way-stretch",
+      "dancewear",
+      "gymnastics"
+    ],
+    "availableColors": "10+ stock colors, subject to availability. Custom base colors on request.",
+    "sampleNote": "Standard stock swatches are free. Allow 1–3 working days for preparation. The buyer pays international shipping.",
+    "customizationNote": "Send a swatch or color reference for a custom base color. Custom orders start at 200 meters.",
+    "packaging": "Confirm roll length and packing with your quote.",
+    "tradeTerms": "Confirmed in quotation",
+    "heroHighlights": [
+      "Clear Foil Dots",
+      "4-Way Stretch",
+      "220 GSM",
+      "58–60 in Width",
+      "10+ Colors"
+    ],
+    "whyChooseHeading": "Fabric Features",
+    "whyChoose": [
+      {
+        "title": "Fine dot pattern",
+        "desc": "Regular rows of small dots create separate points of light across the knit."
+      },
+      {
+        "title": "Four-way stretch",
+        "desc": "The interlock stretches across the body and along the torso."
+      },
+      {
+        "title": "Color selection",
+        "desc": "Compare a bright base with a dark one to see how the contrast changes."
+      }
+    ],
+    "valueStory": {
+      "title": "How will the dots look in motion?",
+      "body": "Drape a swatch over a curved surface and turn it under a fixed light. Step back to the audience distance to see how the individual dots blend into a shimmer."
+    },
+    "applicationsHeading": "Recommended Applications",
+    "buyerApplications": [
+      {
+        "title": "Gymnastics Leotards",
+        "desc": "Check coverage with the torso panel stretched to the intended fit."
+      },
+      {
+        "title": "Dancewear",
+        "desc": "Use the dotted fabric on a bodice or side panel alongside a solid knit."
+      },
+      {
+        "title": "Figure Skating Dresses",
+        "desc": "Compare the reflections on a fitted sleeve and a softly draped skirt."
+      }
+    ],
+    "stockDevelopment": [
+      {
+        "title": "Stock shades",
+        "desc": "Tell us the shade and meterage so we can check the current lot."
+      },
+      {
+        "title": "Custom colors",
+        "desc": "Send a reference swatch and your target quantity for color matching."
+      }
+    ],
+    "sampleCta": {
+      "title": "Compare foil dot colors",
+      "body": "Tell us which shades you want to compare and where to send the swatches.",
+      "buttonLabel": "Request a Sample"
+    },
+    "samplePrompt": "Request two base colors to compare under stage lighting.",
+    "faqList": [
+      {
+        "question": "Is the fabric itself transparent?",
+        "answer": "Clear describes the foil dots. The base is a colored interlock knit. Check opacity on a stretched swatch with your intended lining."
+      },
+      {
+        "question": "How does this differ from shattered glass foil?",
+        "answer": "This 220 GSM knit has regularly spaced dots. Our 200 GSM shattered glass style has a more angular reflective pattern."
+      }
+    ],
+    "skuImages": [],
+    "detailImageAlts": {},
+    "detailImages": []
+  },
 ];
 
 // Keep every public product page answer-ready for the core B2B buying questions.
@@ -3974,6 +4295,8 @@ export const performanceProductSlugs = [
   "gold-rainbow-gradient-metallic-foil-4-way-stretch-fabric",
   "iridescent-mystic-metallic-foil-nylon-spandex-fabric",
   "shattered-glass-metallic-foil-dot-4-way-stretch-nylon-spandex-fabric",
+  "holographic-foil-stretch-mesh-fabric",
+  "clear-holographic-foil-dot-nylon-spandex",
 ];
 
 export const performanceProducts = allProducts.filter((product) =>

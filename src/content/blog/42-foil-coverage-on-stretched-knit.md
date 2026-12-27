@@ -8,6 +8,8 @@ Set a [rainbow dot foil knit](https://nixiafabric.com/products/rainbow-dot-laser
 
 Distinguish ground showing *between* reflective elements from a lining showing *through* the textile. To investigate the second question, keep extension fixed and change only the backing color. The [lining opacity guide](/blog/dancewear-lining-opacity/) explains how to review the garment stack.
 
+For [holographic stretch mesh](/products/holographic-foil-stretch-mesh-fabric/), photograph the same openings over both backings so the sample room can distinguish a change in coverage from a change in reflection.
+
 If the panel is for a fitted garment, compare [dancewear fabric](/applications/dancewear-fabric-supplier/) options at the same working stretch.
 
 ## Reproduce the extension at the garment panel
