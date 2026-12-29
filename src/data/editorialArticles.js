@@ -7,6 +7,26 @@ const contentDirectory = path.resolve(process.cwd(), "src/content/blog");
 const markdown = await createMarkdownProcessor({ gfm: true });
 
 const articleSettings = {
+  "71-stage-costume-repair-fabric.md": {
+    image: "/images/products/H2013090104/detail/rainbow-dot-laser-foil-knit-fabric-detail-13.webp",
+    imageAlt: "Pale pink dotted foil knit gathered into folds",
+    category: "Sourcing Guide",
+    tags: ["stage costume repair fabric", "spare costume panels"],
+    application: "foil-fabric-for-stage-costumes",
+    metaTitle: "Costume Repairs: Fabric or Spare Panels?",
+    metaDesc: "Use a cutting template to check same-lot remnants, plan spare panels by size and decide what to send with the wardrobe crew before a tour.",
+    date: "2026-12-29",
+  },
+  "71-stage-costume-repair-fabric.md": {
+    image: "/images/products/H2013090104/detail/rainbow-dot-laser-foil-knit-fabric-detail-13.webp",
+    imageAlt: "Pale pink dotted foil knit gathered into folds",
+    category: "Sourcing Guide",
+    tags: ["stage costume repair fabric", "spare costume panels"],
+    application: "foil-fabric-for-stage-costumes",
+    metaTitle: "Costume Repairs: Fabric or Spare Panels?",
+    metaDesc: "Use a cutting template to check same-lot remnants, plan spare panels by size and decide what to send with the wardrobe crew before a tour.",
+    date: "2026-12-29",
+  },
   "67-foil-fabric-ruching-ratio.md": {
     image: "/images/products/H2013090104/detail/rainbow-dot-laser-foil-knit-fabric-detail-12.webp",
     imageAlt: "Pink dot foil knit gathered into radiating folds",
@@ -68,6 +88,7 @@ const articleSettings = {
     date: "2026-12-25",
   },
   "65-fabric-sample-fee-credit.md": {
+    updatedDate: "2026-12-26",
     image: "/images/products/H2013060105/detail/shiny-foil-4-way-stretch-knit-fabric-detail-11.webp",
     imageAlt: "Overlapping pink swatches with pinked edges",
     category: "Sourcing Guide",
@@ -128,6 +149,7 @@ const articleSettings = {
     date: "2026-12-24",
   },
   "57-fabric-splice-marker-overlap.md": {
+    updatedDate: "2026-12-26",
     image: "/images/products/H2013090104/detail/rainbow-dot-laser-foil-knit-fabric-detail-8.webp",
     imageAlt: "Gold, silver and orange dotted foil fabric laid side by side",
     category: "Sourcing Guide",
@@ -168,6 +190,7 @@ const articleSettings = {
     date: "2026-12-22",
   },
   "53-fabric-price-kg-to-meter.md": {
+    updatedDate: "2026-12-26",
     image: "/images/products/H2013090104/main/rainbow-dot-laser-foil-knit-fabric-main-2.webp",
     imageAlt: "Several rolls of colored dot foil fabric standing together",
     category: "Sourcing Guide",
@@ -543,6 +566,7 @@ const articleSettings = {
     metaDesc: "Assess lining coverage for foil dance bodysuits with a three-panel fitting under realistic light and movement.",
   },
   "06-compare-fabric-quotes.md": {
+    updatedDate: "2026-12-26",
     image: "/images/products/H2013060105/detail/shiny-foil-4-way-stretch-knit-fabric-detail-3.webp",
     imageAlt: "Folded metallic swatches in several finishes for a quote comparison",
     category: "Sourcing Guide",
@@ -637,6 +661,7 @@ const articleSettings = {
     metaDesc: "Plan wholesale fabric quantities around listed stock and custom routes, color allocation, samples and written confirmation.",
   },
   "16-landed-cost-fabric-quote-comparison.md": {
+    updatedDate: "2026-12-26",
     image: "/images/products/H2013060106/main/dense-dot-foil-suede-look-fabric-main-1-card.webp",
     imageAlt: "Assorted metallic fabric rolls grouped for order comparison",
     category: "Sourcing Guide",
@@ -721,6 +746,7 @@ const makeArticle = async (filename) => {
     title,
     slug,
     date: settings.date ?? "2026-12-17",
+    updatedDate: settings.updatedDate,
     readTime: `${Math.max(2, Math.ceil(raw.split(/\s+/).length / 220))} min read`,
     tags: settings.tags,
     category: settings.category,
