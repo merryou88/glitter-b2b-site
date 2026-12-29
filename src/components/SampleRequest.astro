@@ -1,0 +1,82 @@
+---
+interface Props { slug: string }
+const { slug } = Astro.props;
+---
+
+<div class="dance-request" id={slug === "dancewear-fabric-supplier" ? "dance-request" : "sample-request"} data-sample-enhanced hidden>
+  <div>
+    <span class="eyebrow">YOUR SAMPLE REQUEST</span>
+    <h3 id="dance-selection-count" aria-live="polite" aria-atomic="true">Select 1–3 fabrics above</h3>
+    <ul id="dance-selection-list" aria-label="Selected fabric codes"></ul>
+    <p id="dance-selection-policy">Select a fabric to review its sample terms.</p>
+    <p>International shipping is paid by the buyer. Transit time is separate. We will confirm sample dimensions, the selected colors and any charges before proceeding.</p>
+  </div>
+  <div class="dance-request-actions">
+    <button type="button" class="btn btn--primary" id="dance-sample-request" data-rfq-open data-rfq-intent="sample" data-rfq-sample-codes="[]" data-rfq-selected-products="[]" data-rfq-sku="" data-cta-location={slug + "_sample_selection"} aria-haspopup="dialog" aria-controls="rfq-quote-modal" disabled>Request selected samples</button>
+    <button type="button" class="dance-clear" id="dance-sample-clear" disabled>Clear selection</button>
+    <a data-cta-location={slug + "_sample_policy"} href="/sample-policy/">Read sample policy</a>
+  </div>
+</div>
+
+<script>
+  for (const guide of document.querySelectorAll<HTMLElement>("[data-sample-guide]")) {
+    const inputs = [...guide.querySelectorAll<HTMLInputElement>("[data-sample-choice]")];
+    const request = guide.querySelector<HTMLButtonElement>("#dance-sample-request")!;
+    const clear = guide.querySelector<HTMLButtonElement>("#dance-sample-clear")!;
+    const count = guide.querySelector<HTMLElement>("#dance-selection-count")!;
+    const list = guide.querySelector<HTMLElement>("#dance-selection-list")!;
+    const policy = guide.querySelector<HTMLElement>("#dance-selection-policy")!;
+    function update(trackChange = false) {
+      const checked = inputs.filter(input => input.checked).slice(0, 3);
+      const selected = checked.map(input => input.value);
+      for (const input of inputs) {
+        input.checked = checked.includes(input);
+        input.disabled = !input.checked && checked.length >= 3;
+      }
+      request.dataset.rfqSku = selected.join(", ");
+      request.dataset.rfqSelectedProducts = request.dataset.rfqSampleCodes = JSON.stringify(selected);
+      request.disabled = clear.disabled = selected.length === 0;
+      count.textContent = selected.length ? `${selected.length} fabric${selected.length === 1 ? "" : "s"} selected` : "Select 1–3 fabrics above";
+      list.replaceChildren(...selected.map(sku => { const li = document.createElement("li"); li.textContent = sku; return li; }));
+      const custom = checked.filter(input => input.dataset.stock !== "true").map(input => input.value);
+      const stock = checked.some(input => input.dataset.stock === "true");
+      policy.textContent = selected.length ? [
+        stock ? "Standard stock swatches are free and take 1–3 working days to prepare. Custom samples carry a fee." : "",
+        custom.length ? "Custom samples for " + custom.join(", ") + " carry a fee and take 3–5 calendar days after confirmation." : "",
+        selected.length === 3 ? "To choose another fabric, remove one first." : "",
+      ].filter(Boolean).join(" ") : "Select a fabric to review its sample terms.";
+      inputs.forEach(input => input.closest("tr")?.classList.toggle("is-selected", input.checked));
+      if (trackChange) (window as any).__nixiaTrack?.("sample_selection_change", { sample_path: guide.dataset.samplePath, product_codes: selected.join(","), selected_count: selected.length });
+    }
+    guide.querySelectorAll<HTMLElement>("[data-sample-enhanced]").forEach(el => el.hidden = false);
+    inputs.forEach(input => input.addEventListener("change", () => update(true)));
+    clear.addEventListener("click", () => { inputs.forEach(input => input.checked = false); update(true); inputs[0]?.focus(); });
+    document.getElementById("rfq-edit-samples")?.addEventListener("click", () => {
+      const codes = Array.from(document.querySelectorAll<HTMLElement>("#rfq-sample-list [data-sku]"), el => el.dataset.sku);
+      inputs.forEach(input => input.checked = codes.includes(input.value));
+      update();
+    });
+    window.addEventListener("pageshow", () => update());
+    update();
+  }
+</script>
+
+<style>
+  [hidden] { display: none !important; }
+  .dance-request { scroll-margin-top: calc(var(--header-height) + var(--space-md)); }
+  .dance-request :is(button, a) { scroll-margin-block: calc(var(--header-height) + 1rem) calc(var(--inquiry-clearance, 76px) + 1rem); }
+  h3 { font-size: 1.3rem; color: var(--color-primary); margin-block: .5rem; }
+  .dance-request { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; margin-top: 2rem; padding: 1.5rem; border: 1px solid var(--color-border); background: var(--color-bg-alt); border-radius: 12px; }
+  .dance-request p { margin-top: .65rem; font-size: .9rem; }
+  #dance-selection-list { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: .75rem; }
+  #dance-selection-list :global(li) { padding: .3rem .6rem; border-radius: 4px; background: #e6ebf3; font-size: .8rem; }
+  .dance-request-actions { display: flex; flex-direction: column; gap: .8rem; align-items: center; justify-content: center; }
+  .dance-request-actions a { text-decoration: underline; }
+  .dance-request .btn { white-space: normal; text-align: center; }
+  .dance-clear { background: none; border: 0; text-decoration: underline; min-height: 44px; cursor: pointer; }
+  button:disabled { opacity: .55; cursor: not-allowed; }
+  @media (max-width: 900px) {
+    .dance-request { grid-template-columns: 1fr; padding: 1rem; }
+    .dance-request-actions { align-items: stretch; text-align: center; }
+  }
+</style>

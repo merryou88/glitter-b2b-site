@@ -12,14 +12,12 @@ Next, identify the event that releases the credit. Ask whether the supplier redu
 
 ## Compare two offers for the same sample set
 
-Consider two hypothetical offers in US dollars for identical sample lengths and delivery service. These numbers illustrate the calculation and are not Nixia terms.
+Compare two hypothetical offers for identical sample lengths and delivery service. Suppose A credits the sample fabric fee when one color meets a written threshold. B charges less upfront but offers no credit. Neither offer credits shipping.
 
-- Offer A charges $80 for sample fabric and $30 for shipping. It deducts $80 from the first bulk invoice if one color reaches 300 meters.
-- Offer B charges $45 for fabric and $25 for shipping with no deduction.
+- If one color qualifies, compare A's shipping charge with B's combined sample and shipping charges.
+- If splitting the order across colors leaves each below the threshold, compare the full upfront totals. B then costs less for sampling.
 
-For 320 meters in one color, A costs $110 upfront and leaves $30 in sampling expense after credit. B costs $70. With equal bulk prices, A saves $40. For two colors of 160 meters each, neither reaches 300 meters. A now costs $40 more than B.
-
-Even on the qualifying order, an extra $0.15 per meter in A's bulk price adds $48 over 320 meters. That reverses the comparison by $8 before any other cost differences. Check the [full delivered cost](/blog/landed-cost-fabric-quote-comparison/) before selecting a supplier.
+Next, multiply any difference in bulk rates by the planned meterage. If A's higher bulk cost exceeds its sample savings, the credit no longer makes A the cheaper choice. Check the [full delivered cost](/blog/landed-cost-fabric-quote-comparison/) before selecting a supplier.
 
 ## Get the deduction onto the right invoice
 

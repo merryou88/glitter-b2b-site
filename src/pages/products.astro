@@ -75,6 +75,36 @@ const catalogTitle = (product) => product.title.split(/ for /i)[0];
 const catalogStretch = (product) =>
   findRowValue(product.specTable, ["Stretch", "Elasticity"]) || "Check sample";
 
+const stretchGroup = (item) => {
+  const stretch = catalogStretch(item);
+  return /4-way stretch/i.test(stretch) ? "4-Way Stretch" : stretch;
+};
+const applicationKey = (value: string) => value.trim().toLowerCase().replaceAll("-", " ");
+const applications = new Map<string, string>();
+for (const item of sortedProducts) {
+  for (const name of item.applications || []) {
+    const key = applicationKey(name);
+    if (!applications.has(key)) applications.set(key, name);
+  }
+}
+const applicationKeys = (item) => [...new Set(
+  [...(item.applications || []), ...(item.tags || [])].map(applicationKey).filter(key => applications.has(key))
+)];
+const filterGroups = [
+  { key: "effect", label: "Effect", options: effectOptions },
+  { key: "supply", label: "Supply", options: [
+    { value: "all", label: "All" }, { value: "in-stock", label: "In stock" }, { value: "made-to-order", label: "Made to order" },
+  ] },
+  { key: "stretch", label: "Stretch", options: [
+    { value: "all", label: "All" },
+    ...[...new Set(sortedProducts.map(stretchGroup))].sort().map(label => ({ value: label, label })),
+  ] },
+  { key: "application", label: "Application", options: [
+    { value: "all", label: "All" },
+    ...Array.from(applications, ([value, label]) => ({ value, label })),
+  ] },
+];
+
 const breadcrumbData = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -154,8 +184,8 @@ const sourcingLinks = [
         <span>Custom Colors Available</span>
       </div>
       <div class="page-hero__actions btn-group">
-        <a href="/sample-policy/" data-rfq-open data-rfq-intent="sample" class="btn btn--primary" aria-haspopup="dialog" aria-controls="rfq-quote-modal">Request Samples</a>
-        <a href="/contact/" data-rfq-open data-rfq-intent="quote" class="btn btn--outline" aria-haspopup="dialog" aria-controls="rfq-quote-modal">Request Bulk Quote</a>
+        <a data-cta-location="products_hero_samples" href="/sample-policy/" data-rfq-open data-rfq-intent="sample" class="btn btn--primary" aria-haspopup="dialog" aria-controls="rfq-quote-modal">Request Samples</a>
+        <a data-cta-location="products_hero_quote" href="/contact/" data-rfq-open data-rfq-intent="quote" class="btn btn--outline" aria-haspopup="dialog" aria-controls="rfq-quote-modal">Request Bulk Quote</a>
       </div>
     </div>
   </section>
@@ -167,20 +197,30 @@ const sourcingLinks = [
         <label class="catalog-search">
           <span class="sr-only">Search fabrics</span>
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-          <input id="catalog-search" type="search" placeholder="Search fabrics" autocomplete="off" />
+          <input id="catalog-search" type="search" placeholder="Search" autocomplete="off" />
         </label>
-      <div class="catalog-effect-filters" aria-label="Filter fabrics by effect">
-        {effectOptions.map((option) => (
-          <button type="button" class="catalog-effect-filter" data-effect={option.value} aria-pressed={option.value === "all" ? "true" : "false"}>
-            {option.label}
-          </button>
+        <label class="catalog-sort">
+          <span>Sort by</span>
+          <select id="catalog-sort">
+            <option value="default">Default</option>
+            <option value="stock">In stock first</option>
+            <option value="moq">Lowest MOQ first</option>
+          </select>
+        </label>
+        <button type="button" id="catalog-reset" class="catalog-reset" hidden>Clear filters</button>
+        {filterGroups.map(({ key, label, options }) => (
+          <div role="group" aria-label={label} class="catalog-group" data-filter-group={key}>
+            <strong>{label}</strong>
+            <div class="catalog-effect-filters">
+              {options.map(option => (
+                <button type="button" class="catalog-effect-filter" data-filter={key} data-value={option.value}
+                  data-effect={key === "effect" ? option.value : undefined}
+                  aria-pressed={option.value === "all" ? "true" : "false"}>{option.label}</button>
+              ))}
+            </div>
+          </div>
         ))}
       </div>
-        <button type="button" id="catalog-reset" class="catalog-reset" hidden>Clear filters</button>
-      </div>
-
-
-
       <p id="catalog-result-status" class="sr-only" role="status" aria-live="polite">{sortedProducts.length} fabrics found</p>
       <nav class="compare-finishes" aria-label="Wholesale fabric collections">
         <strong>Compare styles</strong>
@@ -192,6 +232,10 @@ const sourcingLinks = [
             <div
               class="product-card"
               data-id={item.slug}
+              data-supply={item.inStock ? "in-stock" : "made-to-order"}
+              data-stretch={stretchGroup(item)}
+              data-applications={JSON.stringify(applicationKeys(item))}
+              data-moq={parseFloat(productMoqDisplay(item)) || undefined}
               data-search={[item.title, item.sku, ...collectionsFor(item.sku).map(group => group.name), item.shortIntro, item.specs.baseMaterial, ...(item.tags || []), ...(item.applications || [])].join(" ").toLowerCase()}
             >
               <a href={`/products/${item.slug}/`} class="product-card__link" aria-label={`View ${item.title}`}>
@@ -253,8 +297,8 @@ const sourcingLinks = [
                 <p class="product-card__applications"><strong>Applications:</strong> {(item.applications || []).slice(0, 4).join(" · ")}</p>
 
                 <div class="product-card__actions">
-                  <a href={`/contact/?sku=${encodeURIComponent(item.title)}`} data-rfq-open data-rfq-sku={item.title} class="product-card__btn product-card__btn--primary">Request Sample / Quote</a>
-                  <a href={`/products/${item.slug}/`} class="product-card__details-link">View Details</a>
+                  <a data-cta-location={"products_card_" + item.slug} href={`/contact/?sku=${encodeURIComponent(item.title)}`} data-rfq-open data-rfq-sku={item.title} class="product-card__btn product-card__btn--primary">Request Sample / Quote</a>
+                  <a href={`/products/${item.slug}/`} data-cta-location={"products_details_" + item.slug} class="product-card__details-link">View Details</a>
                 </div>
               </div>
             </div>
@@ -290,8 +334,8 @@ const sourcingLinks = [
       </p>
       <p class="catalog-sample-note">Standard stock swatches are free; buyer pays international shipping. Custom samples require a customization fee.</p>
       <div class="btn-group" style="justify-content:center">
-        <a href="/sample-policy/" data-rfq-open class="btn btn--primary">Request Sample</a>
-        <a href="/contact/" data-rfq-open class="btn btn--outline">Request a Quote</a>
+        <a data-cta-location="products_final_sample" href="/sample-policy/" data-rfq-open class="btn btn--primary">Request Sample</a>
+        <a data-cta-location="products_final_quote" href="/contact/" data-rfq-open class="btn btn--outline">Request a Quote</a>
       </div>
     </div>
   </section>
@@ -448,8 +492,9 @@ const sourcingLinks = [
   }
 
   .catalog-toolbar {
-    display: flex;
-    gap: var(--space-md);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: .4rem 1rem;
     align-items: center;
     padding: var(--space-md);
     margin-bottom: 0.75rem;
@@ -459,10 +504,29 @@ const sourcingLinks = [
     box-shadow: 0 4px 16px rgba(22, 41, 77, 0.05);
   }
 
+  .catalog-sort, .catalog-group {
+    display: flex;
+    gap: .75rem;
+    align-items: center;
+    min-width: 0;
+    font-size: .875rem;
+    white-space: nowrap;
+  }
+  .catalog-sort select {
+    min-height: 42px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding-inline: .65rem;
+    background: var(--color-white);
+    color: var(--color-primary);
+    font: inherit;
+  }
+  .catalog-group { grid-column: 1 / -1; }
+  .catalog-group strong { flex: 0 0 5.5rem; }
+  .catalog-effect-filter:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -3px; }
   .catalog-search {
     position: relative;
     display: block;
-    flex: 0 0 240px;
     min-width: 0;
   }
 
@@ -944,9 +1008,13 @@ const sourcingLinks = [
   }
   .product-card__actions { margin-top: auto; }
   @media (max-width: 768px) {
-    .catalog-search { flex-basis: 140px; }
+    .catalog-toolbar { grid-template-columns: minmax(0, 1fr) auto; }
+    .catalog-sort span { position: absolute; clip-path: inset(50%); }
+    .catalog-sort select { width: 8.4rem; font-size: .78rem; padding-inline: .2rem; }
+    .catalog-group { gap: .25rem; font-size: .75rem; }
+    .catalog-group strong { flex-basis: 4.6rem; }
     .catalog-search input { padding-right: 0.4rem; font-size: 12px; }
-    .catalog-reset { flex: 0 0 45px; font-size: 12px; line-height: 1.2; }
+    .catalog-reset { grid-column: 1 / -1; order: 1; font-size: .8rem; }
     .catalog-effect-filters { flex-wrap: nowrap; overflow-x: auto; }
     .catalog-effect-filter { flex: 0 0 auto; }
     .product-card__image-wrap { aspect-ratio: 16 / 9; }
@@ -970,40 +1038,64 @@ const sourcingLinks = [
     const resetButton = document.getElementById("catalog-reset");
     const emptyEl = document.getElementById("catalog-empty");
     const resultStatus = document.getElementById("catalog-result-status");
-    const effectButtons = Array.from(document.querySelectorAll(".catalog-effect-filter"));
+    const sort = document.querySelector<HTMLSelectElement>("#catalog-sort")!;
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>("#catalog [data-filter]"));
     if (!grid) return;
-    const cards = Array.from(grid.querySelectorAll(".product-card"));
-    let effectValue = "all";
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>(".product-card"), card => ({
+      card, search: card.dataset.search, stretch: card.dataset.stretch,
+      supply: card.dataset.supply, moq: Number(card.dataset.moq ?? Infinity),
+      applications: JSON.parse(card.dataset.applications || "[]") as string[],
+    }));
+    const initial = { effect: "all", supply: "all", stretch: "all", application: "all" };
+    const filters: Record<string, string> = { ...initial };
+    let currentSort = "default";
 
     function applyFilters() {
-      const search = (searchInput?.value || "").trim().toLowerCase();
+      const search = searchInput.value.trim().toLowerCase();
+      const { effect, supply, stretch, application } = filters;
+      if (currentSort !== sort.value) {
+        currentSort = sort.value;
+        const rank = (item: typeof cards[number]) => currentSort === "stock" ? Number(item.supply !== "in-stock")
+          : currentSort === "moq" ? item.moq : 0;
+        // Stable sort from the original array keeps the recommended order for ties.
+        const ordered = [...cards].sort((a, b) => rank(a) - rank(b));
+        grid!.append(...ordered.map(item => item.card));
+      }
       let visible = 0;
-      cards.forEach((card) => {
-        const text = card.getAttribute("data-search") || "";
-        const show = (!search || text.includes(search)) && (effectValue === "all" || text.includes(effectValue));
-        card.classList.toggle("is-hidden", !show);
+      for (const item of cards) {
+        const text = item.search || "";
+        const show = text.includes(search) && (effect === "all" || text.includes(effect))
+          && (supply === "all" || supply === item.supply)
+          && (stretch === "all" || stretch === item.stretch)
+          && (application === "all" || item.applications.includes(application));
+        item.card.classList.toggle("is-hidden", !show);
         if (show) visible++;
-      });
+      }
       if (emptyEl) emptyEl.hidden = visible !== 0;
       if (resultStatus) resultStatus.textContent = visible + (visible === 1 ? " fabric found" : " fabrics found");
-      if (resetButton) resetButton.hidden = !search && effectValue === "all";
-      effectButtons.forEach((button) => {
-        button.setAttribute("aria-pressed", button.getAttribute("data-effect") === effectValue ? "true" : "false");
-      });
+      if (resetButton) resetButton.hidden = !search && currentSort === "default" && Object.values(filters).every(value => value === "all");
+      for (const button of buttons) {
+        button.setAttribute("aria-pressed", String(filters[button.dataset.filter!] === button.dataset.value));
+      }
     }
 
-    effectButtons.forEach((button) => {
+    for (const button of buttons) {
       button.addEventListener("click", () => {
-        effectValue = button.getAttribute("data-effect") || "all";
+        filters[button.dataset.filter!] = button.dataset.value!;
         applyFilters();
       });
-    });
-    searchInput?.addEventListener("input", applyFilters);
+    }
+    searchInput.addEventListener("input", applyFilters);
+    sort.addEventListener("change", applyFilters);
     resetButton?.addEventListener("click", () => {
-      if (searchInput) searchInput.value = "";
-      effectValue = "all";
+      searchInput.value = "";
+      sort.value = "default";
+      Object.assign(filters, initial);
+      document.querySelectorAll(".catalog-effect-filters").forEach(row => row.scrollLeft = 0);
       applyFilters();
+      searchInput.focus({ preventScroll: true });
     });
+    window.addEventListener("pageshow", applyFilters);
     applyFilters();
   })();
 </script>

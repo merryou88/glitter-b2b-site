@@ -11,6 +11,7 @@
 | 联系表单 | `modules/inquiry-forms.md` | `workflows/contact-form-submit.md`、`workflows/worker-request-flow.md` | `requirements/current/inquiry-forms.md`、`requirements/current/cloudflare-worker.md` | `src/components/ContactForm.astro`、`src/pages/contact.astro` |
 | Cloudflare Functions / Worker | `modules/cloudflare-worker.md` | `workflows/worker-request-flow.md` | `requirements/current/cloudflare-worker.md` | `rfq-worker/src/index.ts`、`rfq-worker/wrangler.toml` |
 | Resend 邮件 | `modules/legacy-resend-api.md` | `workflows/legacy-resend-flow.md` | `requirements/current/legacy-resend-api.md` | 已废弃，当前无代码入口 |
+| 样品测试清单 / 打印资源 | `modules/site-shell.md` | `modules/company-pages.md`、`modules/blog-knowledge.md` | `requirements/current/site-shell.md` REQ-SHELL-045 | `src/pages/resources/sample-test-checklist.astro` |
 | SEO / Meta / Schema | `modules/site-shell.md` | `workflows/seo-metadata.md` | `requirements/current/site-shell.md` | `src/layouts/Layout.astro`、相关页面 frontmatter |
 | 候选产品 / 下一批上架 / 30 天产品计划 | `modules/product-catalog.md`、`modules/content-data.md` | `workflows/next-product-candidate-plan.md` | `requirements/current/product-catalog.md` | 用户确认后才涉及 `src/data/allProducts.js`、`public/images/products/**` |
 | 构建 / 部署 | `architecture.md` | `workflows/build-deploy.md` | `requirements/current/content-data.md`、`requirements/current/cloudflare-worker.md` | `package.json`、`rfq-worker/package.json` |
@@ -18,3 +19,5 @@
 | 需求新增 / 需求变更 | `requirements/INDEX.md`、`requirements/CHANGE_TEMPLATE.md` | 对应模块文档 | 对应 current 需求 | 相关代码路径 |
 | 博客选题 / 写作 / 审稿 / 发布 | `workflows/blog-editorial-standard.md`、`modules/blog-knowledge.md` | `requirements/current/blog.md`、博客关键词矩阵审计 | `requirements/current/blog.md` | `src/content/blog/**`、`src/data/editorialArticles.js`、`src/data/blogArticles.js`、`src/pages/blog/**` |
 | 舞蹈服 / dancewear / 选样路径 | `modules/product-catalog.md`、`modules/inquiry-forms.md` | `workflows/worker-request-flow.md` | `requirements/current/product-catalog.md`、`requirements/current/inquiry-forms.md` | `src/components/DancewearSampleGuide.astro`、`src/pages/applications/[slug].astro`、`src/components/RFQQuoteModal.astro`、`src/components/RfqQuoteForm.astro` |
+
+| 实时监控 / monitor / analytics | `modules/cloudflare-worker.md`、`modules/site-shell.md` | `workflows/build-deploy.md` | `requirements/current/site-shell.md` REQ-SHELL-037~039、`requirements/current/cloudflare-worker.md` REQ-WORKER-005~006、REQ-FORM-013 | `src/pages/monitor.astro`、`rfq-worker/src/index.ts`、`rfq-worker/src/monitor.ts`、`scripts/test-monitor.mjs` |

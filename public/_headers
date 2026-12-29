@@ -47,6 +47,10 @@
 /robots.txt
   Cache-Control: public, max-age=86400
 
+/llms.txt
+  Cache-Control: public, max-age=86400
+  Content-Type: text/plain; charset=utf-8
+
 # Sitemap - cache for 1 day
 /sitemap-index.xml
   Cache-Control: public, max-age=86400
@@ -57,3 +61,8 @@
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Private dashboard: do not cache or index any response.
+/monitor*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: private, no-store, max-age=0

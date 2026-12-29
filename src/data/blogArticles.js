@@ -1,4 +1,21 @@
 import { editorialArticles } from "./editorialArticles";
+import { performanceProducts } from "./allProducts";
+import { comparisonSpecs, specColumns } from "./fabricComparison";
+
+function fabricComparison(skus) {
+  return {
+    fabricComparison: true,
+    headers: specColumns,
+    rows: skus.map(sku => {
+      const product = performanceProducts.find(item => item.sku === sku);
+      if (!product) throw new Error("Missing comparison product " + sku);
+      const specs = comparisonSpecs(product);
+      if (specs.some(cell => cell.value === "Confirm by sample")) throw new Error("Missing comparison data for " + sku);
+      return specs.map(({ label, value }) =>
+        label === "Effect" ? { label: value, href: "/products/" + product.slug + "/" } : value);
+    }),
+  };
+}
 
 const allBlogArticles = [...editorialArticles,
   {
@@ -52,10 +69,10 @@ const allBlogArticles = [...editorialArticles,
         body: "Always ask what the denominator is. A percentage of the polyester portion is different from a percentage of the whole textile base. A finished fabric may also include a surface treatment that the fiber composition field does not describe. Do not silently convert one basis into another in a purchase specification or customer statement.\n\nHypothetical example: a textile base contains 95% polyester and 5% spandex by fiber mass, and 60% of that polyester portion has documented recycled origin. On that stated fiber-mass basis, recycled polyester accounts for 0.95 × 0.60 = 0.57, or 57% of the base's fiber mass. It is not 60% of the whole base. This example excludes any foil or other non-fiber material and does not calculate a finished-fabric or garment claim.\n\nKeep the calculation, underlying composition and supporting records together. Ask the certification body or customer program to confirm the permitted calculation and wording for the actual product before using a percentage publicly. The example explains arithmetic only; it is not a composition statement about a Nixia product or a certification labeling rule.",
       },
       {
-        heading: "3. Understand what RCS and GRS are intended to address",
-        body: "SGS's Textile Exchange Standards Certification overview describes the Recycled Claim Standard (RCS) as covering recycled input verification and chain-of-custody tracking. In the same overview, the Global Recycled Standard (GRS) includes additional chemical, environmental and social requirements. These are different scopes, so a supplier's reference to one should not be treated as evidence of the other.\n\nUse that distinction to ask better questions, not to approve an order from an acronym. Confirm the applicable standard version, the buyer's required claim and the relevant certification body's current rules. The linked SGS leaflet is dated 2023; it is a background source, not a substitute for current certification, transition or labeling instructions for your order.\n\nFor procurement, request both the evidence that identifies what the supplier is certified to supply and the records connecting the proposed fabric to the order. Also keep your end-use tests separate: a recycled-content statement does not tell the sewing team whether the selected finish meets the garment's movement, appearance or care requirements.",
+        heading: "3. Check which requirements each recycling standard covers",
+        body: "SGS's Textile Exchange Standards Certification overview describes the Recycled Claim Standard (RCS) as covering recycled input verification and chain-of-custody tracking. In the same overview, the Global Recycled Standard includes additional chemical, environmental and social requirements. These are different scopes, so a supplier's reference to one should not be treated as evidence of the other.\n\nUse that distinction to ask better questions, not to approve an order from an acronym. Confirm the applicable standard version, the buyer's required claim and the relevant certification body's current rules. The linked SGS leaflet is dated 2023; it is a background source, not a substitute for current certification, transition or labeling instructions for your order.\n\nFor procurement, request both the evidence that identifies what the supplier is certified to supply and the records connecting the proposed fabric to the order. Also keep your end-use tests separate: a recycled-content statement does not tell the sewing team whether the selected finish meets the garment's movement, appearance or care requirements.",
         links: [
-          { href: "https://www.sgs.com/-/media/sgscorp/documents/corporate/flyers-and-leaflets/leaflet-textile-exchange-standards-certification-3.cdn.en.pdf", label: "Source: SGS Textile Exchange Standards Certification overview (PDF)", description: "The 2023 leaflet compares RCS and GRS scope. Consult the certification body for the rules applicable to your purchase." },
+          { href: "https://www.sgs.com/-/media/sgscorp/documents/corporate/flyers-and-leaflets/leaflet-textile-exchange-standards-certification-3.cdn.en.pdf", label: "Source: SGS Textile Exchange Standards Certification overview (PDF)", description: "The 2023 leaflet compares the scope of the two standards. Consult the certification body for the rules applicable to your purchase." },
         ],
       },
       {
@@ -114,7 +131,7 @@ const allBlogArticles = [...editorialArticles,
     ctaText: "Share your garment use, reference construction, target recycled content and evidence requirements. We can discuss the listed foil fabrics; any recycled or certified option needs separate availability and documentation confirmation.",
     faqs: [
       { question: "Does 100% polyester mean 100% recycled polyester?", answer: "No. Polyester identifies the fiber type. Recycled origin needs separate supporting evidence, with a clear percentage and calculation basis for the material being purchased." },
-      { question: "What is the difference between RCS and GRS?", answer: "SGS's Textile Exchange certification overview describes RCS as covering recycled input verification and chain-of-custody tracking; GRS also includes chemical, environmental and social requirements. Confirm the applicable version and current claim rules with the certification body." },
+      { question: "How does the Recycled Claim Standard differ from the Global Recycled Standard?", answer: "SGS's Textile Exchange certification overview describes RCS as covering recycled input verification and chain-of-custody tracking. The Global Recycled Standard also includes chemical, environmental and social requirements. Confirm the applicable version and current claim rules with the certification body." },
       { question: "What documents should I request for recycled polyester foil fabric?", answer: "Request the precise material specification, recycled-content declaration and calculation basis, relevant scope certificate, information covering the finishing route, and the transaction certificate or other order records required by your program. Confirm applicability with the issuer." },
       { question: "Are the Nixia products linked in this guide certified recycled fabrics?", answer: "This guide does not establish recycled content or certification for those products. They are construction references based on the listed specifications. A recycled or certified offer requires separate confirmation and supporting documents." },
       { question: "Does recycled content prove foil fabric is recyclable?", answer: "No. A statement about material origin does not establish that the finished fabric can be collected and recycled through an available process. Assess the complete construction and the intended recovery route separately." },
@@ -551,7 +568,10 @@ const allBlogArticles = [...editorialArticles,
       {
         heading: "1. Define the garment and label each stage costume fabric sample",
         body: "Short answer: Mark a length on each swatch, stretch it in the direction the costume will move, then release it and measure again. Sew a panel with the planned lining and seams. Check opacity and surface appearance at working tension under show lighting from the expected audience distance.\n\nList the garment panels, fit and intended movement before comparing samples. A fitted bodysuit or sleeve may need a different stretch direction from a loose skirt panel or overlay. Label each swatch with the supplier, product code, color and date so feedback can be traced to the right fabric.\n\nAsk for the composition, usable width, weight and stretch direction for each selection. Confirm missing specifications with the supplier instead of assuming that a metallic finish identifies the base fabric.",
-        links: [{ href: "/applications/foil-fabric-for-stage-costumes/", label: "Compare stage costume fabrics for each garment panel" }],
+        links: [
+          { href: "/applications/foil-fabric-for-stage-costumes/", label: "Compare stage costume fabrics for each garment panel" },
+          { href: "/resources/sample-test-checklist/", label: "Print the foil fabric sample test checklist", description: "Use one page to record label, stretch, lighting, sewing and approval checks." },
+        ],
       },
       { heading: "2. Check stretch and recovery in the garment direction", body: "Mark a measured length on the sample, stretch it gently in the direction used by the pattern and release it. Repeat using the movement expected in the costume, then compare the released sample with its starting length. Check both directions when the garment requires stretch across and along the body.\n\nNote whether the foil surface changes, cracks or shows an unacceptable difference at working tension. This is a practical comparison, not a certified durability test; agree a formal method and acceptance limit with your customer when required." },
       { heading: "3. Review metallic and foil fabric under stage lighting", body: "View the metallic or foil fabric flat and at the intended garment tension under the lighting available for the show. Compare warm and cool light, different angles and the expected audience distance. Record whether the design needs a smooth metallic reflection, a gradient or a color-shifting effect.\n\nIf possible, photograph all samples under the same conditions and retain the physical swatches. Photographs alone can change apparent color and brightness." },
@@ -716,6 +736,7 @@ const allBlogArticles = [...editorialArticles,
   {
     title: "Hot-Stamping Foil Fabric: Process, Performance and Applications",
     slug: "hot-stamping-foil-finish-guide",
+    updatedDate: "2026-12-27",
     date: "2026-09-02",
     readTime: "9 min read",
     tags: ["Hot-Stamping", "Foil Fabric"],
@@ -736,7 +757,7 @@ const allBlogArticles = [...editorialArticles,
     ],
     quoteAngle: "Send your target color, stretch requirement and use case. We can check stock foil finishes or quote a custom hot-stamping solution.",
     intro:
-      "Hot-stamping foil fabric uses heat and pressure to transfer a metallic, laser or iridescent finish onto a prepared fabric surface. For buyers, the value is not only shine. A good foil fabric should also match the base fabric, recover after movement and keep a stable appearance through the buyer's own cutting and sewing process.",
+      "Hot stamping uses heat and pressure to transfer a thin decorative foil onto fabric. The foil creates the shine, while the base affects how a costume stretches and drapes. Before ordering for dancewear or stage costumes, sew a sample seam and check how the finish looks when the performer moves.",
     takeaways: [
       "Hot-stamping foil is a surface process, so buyers should judge both the foil layer and the base fabric.",
       "Stretch bases need sample testing because the surface can look different when relaxed, stretched and sewn.",
@@ -782,6 +803,8 @@ const allBlogArticles = [...editorialArticles,
       },
       {
         heading: "3. Base fabric matters more than the foil name",
+        table: fabricComparison(["H2013060101", "H2013120107", "H2013120106", "H2013090102"]),
+        callout: "For a side-by-side trial, start with the three 160 GSM options. Cut each panel in the same direction and sew the same seam so you can compare the finishes under tension.",
         body:
           "The base fabric decides whether the material is practical for the finished product. Spandex and milk-silk spandex bases are usually selected when the garment needs stretch, fit and a soft hand. Stretch ice-silk can feel smoother and lighter for costume and apparel uses. Knit bases may be useful when the buyer wants surface effect with a different structure or drape.\n\nA buyer comparing quotations should not compare foil appearance alone. Width, GSM, thickness, stretch direction, hand feel and MOQ all change the real production value. A lighter or narrower fabric can look cheaper while changing cutting yield and finished garment behavior.",
         bullets: [
@@ -837,6 +860,14 @@ const allBlogArticles = [...editorialArticles,
         question: "Can foil colors or patterns be customized?",
         answer:
           "Yes. Custom foil colors, printed patterns, width and backing options can be quoted based on your design and quantity requirement.",
+      },
+      {
+        question: "Can I press a seam on hot-stamped fabric?",
+        answer: "Ask for pressing instructions for the exact finish. Test the proposed temperature, pressure and contact time on an offcut. Let it cool, then compare the shine and texture with an unpressed piece before pressing garment panels.",
+      },
+      {
+        question: "How can I tell whether needle marks will show on the foil?",
+        answer: "Sew a short seam with the production needle and thread. Remove a few stitches at one end and inspect the holes under angled light. This shows what a repaired seam might look like on the finished garment.",
       },
     ],
   },
@@ -1443,6 +1474,7 @@ const allBlogArticles = [...editorialArticles,
   {
     title: "What Is Foil Fabric? A Wholesale Buyer Guide",
     slug: "what-is-foil-fabric-wholesale-buyer-guide",
+    updatedDate: "2026-12-27",
     date: "2026-09-16",
     readTime: "9 min read",
     tags: ["Stage Costume Fabric", "Buyer Checklist"],
@@ -1464,7 +1496,7 @@ const allBlogArticles = [...editorialArticles,
     quoteAngle:
       "Send the costume style, performance setting and quantity. We can suggest foil or holographic stretch fabrics for sampling.",
     intro:
-      "Foil fabric is not one single fabric construction. In wholesale sourcing, it usually refers to a textile base finished with a reflective metallic, laser, holographic or iridescent surface. The surface creates the visual effect, but the base fabric, stretch, width, weight and production route decide whether it will actually work for the finished garment.",
+      "Foil fabric is a textile with a thin reflective layer that gives it a metallic shine, a rainbow effect or a shifting color. For a wholesale order, choose the finish and base together. Check usable width, weight and minimum order quantity before requesting a sample for your garment.",
     takeaways: [
       "Foil fabric should be specified by surface effect, base fabric and end use, not by shine alone.",
       "Stretch and recovery matter when the garment is fitted, used for movement or sewn with tension.",
@@ -1550,6 +1582,8 @@ const allBlogArticles = [...editorialArticles,
       },
       {
         heading: "6. Ask commercial questions early",
+        table: fabricComparison(["H2013060106", "H2013090102", "H2013120102"]),
+        callout: "For a 50 m trial, check stock in your chosen color first. The blue-purple gradient has a 200 m minimum even though it shares the 59-inch width and 180 GSM weight of the plain iridescent style.",
         body:
           "Wholesale foil fabric sourcing should separate stock options from custom development. Stock fabric is usually better for faster sample review and smaller trial quantities. Custom development is useful when the buyer needs a specific foil color, pattern, gradient direction, width, base fabric or private-label route.\n\nA clear RFQ should include application, quantity, target effect, width or weight requirement, sample need, destination and timeline. If the buyer has testing or document requirements, mention them before quotation so the supplier can confirm whether the exact product can support the request.",
         links: [{ href: "/products/", label: "Compare foil fabrics by finish, base and weight before requesting swatches" }],
@@ -1585,6 +1619,14 @@ const allBlogArticles = [...editorialArticles,
         question: "What should I include in a wholesale foil fabric RFQ?",
         answer:
           "Include the finished product, target surface effect, base or stretch requirement, width, estimated quantity, sample need, destination, timeline and any testing or customization request.",
+      },
+      {
+        question: "Can I split a minimum order across several colors?",
+        answer: "Send the fabric code and the number of meters you need in each color. Ask the supplier to confirm stock and the minimum for each color in writing before combining quantities in your order.",
+      },
+      {
+        question: "How much fabric can I cut from the listed width?",
+        answer: "Ask for the usable finished width between the edges you must exclude. Lay your pattern pieces inside that measurement and allow for any gradient placement or one-way cutting. The listed roll width alone cannot tell you the yield.",
       },
     ],
   },
@@ -3045,6 +3087,7 @@ const allBlogArticles = [...editorialArticles,
           "Set the sample test conditions before comparing suppliers.",
           "Use the same measurement units and record meters and yards where useful.",
         ],
+        links: [{ href: "/resources/sample-test-checklist/", label: "Print the foil fabric sample test checklist", description: "Use one page to record label, stretch, lighting, sewing and approval checks." }],
       },
       {
         heading: "2. Compare appearance under controlled conditions",
@@ -3615,6 +3658,7 @@ const allBlogArticles = [...editorialArticles,
   {
     title: "Metallic vs. Iridescent vs. Holographic Fabric: How Buyers Should Choose",
     slug: "metallic-vs-iridescent-vs-holographic-fabric",
+    updatedDate: "2026-12-27",
     date: "2026-10-06",
     readTime: "10 min read",
     tags: ["Metallic Fabric", "Iridescent Fabric", "Holographic Fabric"],
@@ -3636,7 +3680,7 @@ const allBlogArticles = [...editorialArticles,
     quoteAngle:
       "Share your finished garment, target lighting and preferred visual effect. We can recommend two to four suitable fabric samples for comparison.",
     intro:
-      "Metallic, iridescent and holographic fabrics can look similar in online photos, but they are not interchangeable in production. They create different light behavior, fit different garment concepts and can respond differently when stretched, cut and sewn. For a buyer, the right choice depends on how the surface should read under light, how much movement the garment needs and whether the design requires a stable shine, a color shift or a stronger multi-color effect.",
+      "Choose metallic fabric for a bold, direct reflection, iridescent fabric for color that shifts as the wearer turns, and holographic fabric for a rainbow flash or a visible pattern. To decide between them, stretch equal-sized swatches over the same curved surface and compare them under your performance lights.",
     takeaways: [
       "Metallic fabric usually gives a more direct, solid reflective effect.",
       "Iridescent fabric changes color or tone with viewing angle and light direction.",
@@ -3656,6 +3700,8 @@ const allBlogArticles = [...editorialArticles,
     sections: [
       {
         heading: "1. Start with the visual result, not the keyword",
+        table: fabricComparison(["H2013060101", "H2015030101", "H2013120105"]),
+        callout: "Use a sleeve pattern as a viewing window. Check whether the scales still read as a pattern in that narrow space, then compare the same area in solid foil and iridescent foil.",
         body:
           "A product title may use metallic, iridescent or holographic as a shorthand, but buyers should describe the visual result they need. Do you want a clean reflective base for a full costume, a color-shifting surface that changes as the performer moves, or a more visible multi-color effect that reads strongly from a distance?\n\nThe same fabric can look calm in a flat product photo and much brighter under stage light. A stage costume viewed from the audience may need a stronger effect than a fitted dancewear panel seen at close range. The lighting, garment scale, camera use and movement all affect the final decision.",
         bullets: [
@@ -3778,6 +3824,14 @@ const allBlogArticles = [...editorialArticles,
         question: "Can I use a screen photo to approve the color?",
         answer:
           "A screen photo is useful for an initial discussion, but it should not replace a physical sample for final color and surface approval.",
+      },
+      {
+        question: "Can a metallic fabric also be iridescent?",
+        answer: "Yes. A surface can have a metallic reflection and shift color as you turn it. The mystic metallic foil in the table is one example. Tilt the swatch under a fixed light to see both effects.",
+      },
+      {
+        question: "Why do matching sleeves sometimes appear to be different colors?",
+        answer: "The sleeves may face the light at different angles, or the two panels may have been cut in opposite directions. Lay them flat with the fabric direction aligned, then turn one panel and compare again before changing the color specification.",
       },
     ],
   },

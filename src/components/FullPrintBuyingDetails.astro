@@ -63,7 +63,7 @@ const faqs = product.faqList;
     <h2>Start with a fabric sample</h2>
     <p>{sampleNote}</p>
     <p>Share your preferred color, quantity and end product. Review the sample’s appearance, stretch and sewing performance before confirming a bulk order.</p>
-    <a class="sample-button" href={`/contact/?sku=${encodeURIComponent(product.title)}`} data-rfq-open data-rfq-sku={product.title} data-rfq-intent="sample">Request Samples</a>
+    <a data-cta-location="product_buying_details_sample" class="sample-button" href={`/contact/?sku=${encodeURIComponent(product.title)}`} data-rfq-open data-rfq-sku={product.title} data-rfq-intent="sample">Request Samples</a>
   </section>
   <section class="block"><h2>Frequently asked questions</h2>{faqs.map(item => <details><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>
   <p class="color-note">Lighting and screens can affect the appearance of color and metallic shine. Please approve a physical sample before bulk production.</p>

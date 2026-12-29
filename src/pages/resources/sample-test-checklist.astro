@@ -1,0 +1,148 @@
+---
+import Layout from "@layouts/Layout.astro";
+
+const title = "Foil Fabric Sample Test Checklist";
+const description = "A printable checklist to compare foil, holographic and iridescent fabric samples: label, stretch and recovery, lighting, sewing, opacity and approval.";
+const canonical = "https://nixiafabric.com/resources/sample-test-checklist/";
+const structuredData = [
+  {
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://nixiafabric.com/" },
+      { "@type": "ListItem", position: 2, name: "Resources", item: canonical + "#resources" },
+      { "@type": "ListItem", position: 3, name: "Sample Test Checklist", item: canonical },
+    ],
+  },
+  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, url: canonical, dateModified: "2026-12-27" },
+];
+const fields = ["Supplier", "Style / SKU", "Color", "Base fabric composition", "Usable width", "GSM", "Stretch direction", "MOQ", "Stock status", "Date received"];
+const checks = [
+  {
+    label: "Stretch and recovery",
+    question: "How do I check stretch and recovery?",
+    method: "Mark a starting length in the direction the garment will stretch. Stretch the swatch to the working width of the panel, hold it, then release it. Measure again and record both lengths.",
+  },
+  {
+    label: "Stage lighting",
+    question: "How should I review foil under stage lighting?",
+    method: "Use the same light, distance and viewing angle for each sample. Rotate the swatch and the sewn panel together. Note how the color and reflection change when the fabric is flat and under tension.",
+  },
+  {
+    label: "Sewn panel",
+    question: "What should I check after sewing a panel?",
+    method: "Sew a representative panel with the planned needle, thread, stitch, seam allowance and lining. Look for puckering, skipped stitches and marks along the seam. Stretch and fold the panel, then inspect the finish again.",
+  },
+  {
+    label: "Opacity and cutting yield",
+    question: "How do I check opacity, pattern direction and cutting yield?",
+    method: "Check whether seams or underlayers show through at working tension. Mark the pattern and cutting directions, then align mirrored pieces. Lay out the pattern across the usable width to estimate fabric use.",
+  },
+];
+---
+<Layout title={title} description={description} canonical={canonical} structuredData={structuredData} footerFocus="foil">
+  <article class="container container--narrow checklist">
+    <div class="toolbar">
+      <span class="eyebrow">Nixia Fabric / Sample review</span>
+      <button type="button" class="btn btn--dark print-hide" onclick="window.print()">Print this checklist</button>
+    </div>
+    <h1>{title}</h1>
+    <p class="direct-answer" data-answer="direct">Use this checklist to compare foil, holographic and iridescent fabric samples before bulk ordering. Label each swatch, test stretch and recovery, review the surface under your lighting, sew a panel and record the result. Request free stock swatches from Nixia Fabric to start.</p>
+
+    <section>
+      <h2>What should I record for each sample?</h2>
+      <p class="print-hide">Use a separate sheet for each swatch. Type in the blanks or print a blank copy. Print before leaving this page to keep your entries.</p>
+      <div class="fields">
+        {fields.map(field => (
+          <div class="field">{field}<span contenteditable="plaintext-only" role="textbox" aria-label={field}></span></div>
+        ))}
+      </div>
+    </section>
+    {checks.map(({ question, method }) => (
+      <section>
+        <h2>{question}</h2>
+        <p>{method}</p>
+      </section>
+    ))}
+    <section>
+      <h2>How do I record the decision?</h2>
+      <table aria-label="Sample test results">
+        <thead><tr><th scope="col">Check</th><th scope="col">Result (Pass · Compare · Reject)</th><th scope="col">Notes</th></tr></thead>
+        <tbody>
+          {["Sample label and specifications", ...checks.map(check => check.label)].map((label, i) => (
+            <tr>
+              <th scope="row">{label}</th>
+              <td>
+                {["Pass", "Compare", "Reject"].map(result => (
+                  <label><input type="radio" name={"result-" + i} value={result} aria-label={label + " — " + result} /> {result}</label>
+                ))}
+              </td>
+              <td><div contenteditable="plaintext-only" role="textbox" aria-label={"Notes for " + label}></div></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p><strong>Approve the sample and request bulk-order details.</strong> Keep the labeled swatch as your reference. Confirm the selected code, color, quantity, destination and required delivery date before placing the order.</p>
+    </section>
+
+    <nav class="print-hide" id="resources" aria-label="Resources">
+      <a class="btn btn--dark" href="/contact/?sku=Sample+test+checklist" data-rfq-open data-rfq-intent="sample" data-cta-location="checklist_primary">Request free stock swatches</a>
+      <a href="/sample-policy/">Sample policy</a>
+      <a href="/products/">Browse fabrics</a>
+      <a href="/contact/">Contact us</a>
+      <a href="/blog/how-to-test-stage-costume-fabric-samples/">How to test stage costume fabric samples</a>
+      <a href="/blog/compare-foil-fabric-samples-from-different-suppliers/">Compare foil fabric samples from different suppliers</a>
+    </nav>
+  </article>
+</Layout>
+
+<style>
+  .checklist { padding-block: var(--space-2xl); }
+  .toolbar, nav { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .toolbar { justify-content: space-between; margin-bottom: 1rem; }
+  .toolbar span { color: var(--color-primary); }
+  .direct-answer { margin-top: 1rem; padding: .75rem 1rem; border-left: 3px solid var(--color-accent); background: var(--color-bg-alt); }
+  section, nav { margin-top: 1.75rem; }
+  h2 { font-size: var(--text-2xl); margin-bottom: .5rem; }
+  .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem 2rem; margin-top: 1rem; }
+  .field { display: flex; align-items: baseline; gap: .5rem; font-weight: 600; }
+  .field span { flex: 1; border-bottom: 1px solid var(--color-text-muted); }
+  [contenteditable] { display: block; min-height: 1.8em; min-width: 0; overflow-wrap: anywhere; font-weight: 400; }
+  [contenteditable]:focus { outline: 2px solid var(--color-accent-dark); }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; margin-block: 1rem; font-size: var(--text-sm); }
+  th, td { padding: .6rem; border: 1px solid var(--color-border-dark); }
+  thead { background: var(--color-primary); color: white; }
+  th:first-child { width: 27%; }
+  th:nth-child(2) { width: 39%; }
+  label { display: inline-flex; align-items: center; gap: .25rem; padding: .3rem .45rem .3rem 0; cursor: pointer; }
+  nav { padding-top: 1.5rem; border-top: 1px solid var(--color-border); }
+  nav a:not(.btn) { text-decoration: underline; color: var(--color-primary); }
+  .btn { white-space: normal; background: var(--color-primary); border-color: var(--color-primary); }
+  .btn:hover { background: var(--color-primary-dark); }
+  @media screen and (max-width: 700px) {
+    .fields { grid-template-columns: 1fr; }
+    th, td { padding: .4rem; overflow-wrap: anywhere; }
+    th:first-child { width: 30%; }
+    th:nth-child(2) { width: 38%; }
+    label { display: flex; min-height: 2.5rem; padding-right: 0; }
+  }
+  @media print {
+    @page { margin: 12mm; }
+    :global(header), :global(footer), :global(#float-contact), :global(.float-contact),
+    :global(.mobile-rfq-bar), :global(.mobile-inquiry-bar), :global(#rfq-quote-modal),
+    :global(.rfq-modal), :global(.skip-link), :global([data-rfq-open]), .print-hide, .btn { display: none !important; }
+    :global(body), .checklist, .checklist * { color: black !important; background: white !important; border-color: black !important; line-height: 1.3; }
+    .checklist { font-size: 10pt; padding: 0; max-width: none; }
+    .toolbar { margin-bottom: 4pt; }
+    .toolbar span { font-size: 8pt; }
+    h1 { font-size: 19pt; }
+    .direct-answer { padding: 0 0 0 6pt; margin-top: 5pt; }
+    section { break-inside: avoid; margin-top: 9pt; }
+    h2 { font-size: 12pt; margin-bottom: 3pt; }
+    .fields { margin-top: 0; gap: 3pt 18pt; }
+    table { font-size: 9pt; margin-block: 5pt; }
+    th, td { padding: 4pt; }
+    label { padding: 0 3pt 0 0; }
+    [contenteditable]:focus { outline: none; }
+    input { accent-color: black; }
+  }
+</style>

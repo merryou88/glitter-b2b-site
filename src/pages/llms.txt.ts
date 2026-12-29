@@ -1,0 +1,67 @@
+import type { APIRoute } from "astro";
+import { performanceProducts } from "@data/allProducts";
+import { applicationTitles } from "@data/applicationClusters";
+import { collectionPath, fabricCollections } from "@data/fabricCollections";
+import { blogArticles } from "@data/blogArticles";
+
+const guideSlugs = [
+  "how-to-choose-hot-stamping-spandex-fabric-for-dancewear-stage-costumes",
+  "metallic-vs-iridescent-vs-holographic-fabric",
+  "compare-foil-fabric-samples-from-different-suppliers",
+  "how-to-test-foil-fabric-after-sewing-stretching",
+  "what-to-include-in-a-custom-fabric-rfq",
+];
+
+export const GET: APIRoute = ({ site }) => {
+  const url = (path: string) => new URL(path, site).href;
+  const link = (name: string, path: string) => `- [${name}](${url(path)})`;
+  const lines = [
+    "# Nixia Fabric",
+    "",
+    "> Wholesale foil, holographic and iridescent stretch fabric for stage costumes, dancewear, cheerleading uniforms and swimwear. Guangzhou, China. Since 2013.",
+    "",
+    "## Key pages",
+    "",
+    link("Home", "/"),
+    link("Product catalog", "/products/"),
+    ...Object.entries(applicationTitles).map(([slug, title]) => link(title, `/applications/${slug}/`)),
+    ...fabricCollections.map(group => link(group.name, collectionPath(group))),
+    link("Sample policy", "/sample-policy/"),
+    link("Sample test checklist", "/resources/sample-test-checklist/"),
+    link("Certifications", "/certifications/"),
+    link("About Nixia Fabric", "/about/"),
+    link("Factory", "/factory/"),
+    link("Contact", "/contact/"),
+    "",
+    "## Buyer guides",
+    "",
+    ...guideSlugs.map(slug => {
+      const guide = blogArticles.find(article => article.slug === slug);
+      if (!guide) throw new Error(`Missing llms.txt guide: ${slug}`);
+      return link(guide.title, `/blog/${guide.slug}/`);
+    }),
+    "",
+    "## Products",
+    "",
+    "SKU | Name | URL | Width | Weight | Stretch | MOQ | Stock status",
+    "--- | --- | --- | --- | --- | --- | --- | ---",
+    ...performanceProducts.map(item => {
+      const stretch = item.specTable.find(row => ["Stretch", "Elasticity"].includes(row.label))?.value;
+      const fields = [item.sku, item.title, url(`/products/${item.slug}/`), item.specs.width,
+        item.specs.weight, stretch, item.specs.moq, item.stockStatus];
+      if (fields.some(value => !value || /[|\r\n]/.test(value))) throw new Error(`Invalid llms.txt row: ${item.sku}`);
+      return fields.join(" | ");
+    }),
+    "",
+    "## Ordering and samples",
+    "",
+    "- Minimum order is 50m for in-stock styles and 200m for made-to-order or custom styles.",
+    "- Standard stock swatches are free and take 1–3 working days to prepare.",
+    "- Custom samples carry a fee and take 3–5 calendar days after details are confirmed.",
+    "- Buyers pay international shipping. Transit time is separate.",
+    "- We reply by email within 24 hours.",
+    "- Bulk production takes 7–15 days.",
+    "",
+  ];
+  return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+};

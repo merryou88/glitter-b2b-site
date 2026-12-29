@@ -15,22 +15,22 @@ status: current
 
 ### REQ-SHELL-002：站点级 SEO 规则
 - 状态：active
-- 当前规则：`Layout` 负责 canonical、robots、Open Graph、Twitter Card、Organization/WebSite JSON-LD，以及首页 hero 预加载。Open Graph 图片类型需要按实际图片扩展名输出 PNG、WebP 或 JPEG MIME。明确 `noindex` 的页面不得进入 sitemap，避免 sitemap 与 robots 信号冲突。Organization 使用固定 `https://nixiafabric.com/#organization`，name/brand 为 nixiafabric，legalName 为 Guangzhou Jiahong Fabric Co., Ltd.，alternateName 仅保留英文展示别名 Nixia Fabric，不输出中文公司名；WebSite publisher、About mainEntity、Article author/publisher 引用同一机构。保留现有 Nixia Fabric 标题后缀和视觉展示别名。
+- 当前规则：`Layout` 负责 canonical、robots、Open Graph、Twitter Card、Organization/WebSite JSON-LD 及首页 hero 预加载。OG 图片按扩展名输出实际 MIME。noindex 页面不得进入 sitemap。机构标识固定为 `https://nixiafabric.com/#organization`，name 与 brand.name 为 Nixia Fabric，legalName 为 Guangzhou Jiahong Fabric Co., Ltd.，alternateName 为 [“nixiafabric”]。foundingDate 为字符串 2013，sameAs 与 SocialLinks 共用五个社交主页。销售联系点为 info@nixiafabric.com、+86-136-1689-9303，服务全球，语言为英语和中文。WebSite publisher、About mainEntity、Article author/publisher 使用同一名称和标识。保留品牌标题后缀。
 - 验收条件：页面源代码能看到完整 head 信息，产品 PNG 主图的 `og:image:type` 输出为 `image/png`，且 `thank-you`、`privacy` 和 404 页面不进入 sitemap。
 - 影响模块：`site-shell`
-- 代码路径：`src/layouts/Layout.astro`、`astro.config.mjs`
+- 代码路径：`src/layouts/Layout.astro`、`src/components/SocialLinks.astro`、`src/pages/about.astro`、`src/pages/blog/[slug].astro`、`astro.config.mjs`
 - 测试路径：`npm run build`
-- 最后变更编号：CHG-20261204-005-public-company-name-english-only
+- 最后变更编号：CHG-20261226-pinterest-social
 - 待确认事项：无
 
 ### REQ-SHELL-003：导航与浮窗一致
 - 状态：active
-- 当前规则：桌面和移动主导航保持相同页面入口，Home 不作为独立菜单项；品牌 Logo 始终链接首页。移动导航收起时必须完全隐藏菜单内容，不得在 Header 下方残留菜单项。Footer 与桌面导航展示 REQ-SHELL-033 中确认的四个社媒入口；移动展开菜单中在询盘 CTA 前展示同一组社媒入口。浮动联系入口保留 WhatsApp / WeChat 两条主要通道，当前 WeChat ID 为 `merryou`。
-- 验收条件：桌面导航不显示 Home；品牌 Logo 可回首页。桌面 CTA 左侧展示 Facebook、LinkedIn、Instagram、YouTube；移动导航展开后 CTA 上方展示同一组入口，收起状态无残留。主导航路由一致，浮窗 WeChat 展示和复制值为 `merryou`。
+- 当前规则：桌面和移动主导航保持相同页面入口，Home 不作为独立菜单项；品牌 Logo 始终链接首页。移动导航收起时必须完全隐藏菜单内容，不得在 Header 下方残留菜单项。Footer 与桌面导航展示 REQ-SHELL-033 中确认的五个社媒入口；移动展开菜单中在询盘 CTA 前展示同一组社媒入口。浮动联系入口保留 WhatsApp / WeChat 两条主要通道，当前 WeChat ID 为 `merryou`。
+- 验收条件：桌面导航不显示 Home；品牌 Logo 可回首页。桌面 CTA 左侧展示 Facebook、Pinterest、LinkedIn、Instagram、YouTube；移动导航展开后 CTA 上方展示同一组入口，收起状态无残留。主导航路由一致，浮窗 WeChat 展示和复制值为 `merryou`。
 - 影响模块：`site-shell`
 - 代码路径：`src/components/Header.astro`、`src/components/FloatingContact.astro`、`src/components/Footer.astro`
 - 测试路径：手动检查首页、联系页、产品页
-- 最后变更编号：CHG-20261216-003-header-social-navigation
+- 最后变更编号：CHG-20261226-pinterest-social
 - 待确认事项：无
 
 ### REQ-SHELL-004：首页首屏与推荐内容按当前市场重点展示
@@ -65,22 +65,23 @@ status: current
 
 ### REQ-SHELL-013：全站 SEO 构建门禁
 - 状态：active
-- 当前规则：`npm run build` 在 Astro 构建和产品校验后必须运行全站 SEO 校验，以最终生成的 HTML 和 sitemap 为准检查 title、meta description、重复元数据、canonical、H1、站内页面链接、sitemap 索引状态和图片 alt。任何错误必须使构建返回失败状态，禁止带错误部署。
+- 当前规则：`npm run build` 在 Astro 构建和产品校验后必须运行全站 SEO 校验，以最终生成的 HTML 和 sitemap 为准检查 title、meta description、重复元数据、canonical、H1、站内页面链接、sitemap 索引状态和图片 alt。随后运行 `npm run validate:schema` 解析全部 HTML 的 JSON-LD，核对产品、应用、集合、机构及 llms.txt。最后按 REQ-SHELL-044 运行 npm run validate:ai。任何错误必须使构建返回失败状态，禁止带错误部署。
 - 验收条件：title 必须存在且不超过 60 个可见字符；meta description 必须存在且不超过 160 个可见字符；sitemap 页面不得重复 title/description，必须使用唯一匹配自身 URL 的 canonical、恰好一个 H1 和 `index, follow`；所有 indexable 页面必须进入 sitemap；站内页面链接必须指向生成路由；所有 img 必须包含 alt 属性。`privacy`、`thank-you` 和 404 等 noindex 页面不得被误要求进入 sitemap。
+- 结构化数据验收：所有公开产品页（当前 24 款）各含一个 Product，SKU 非空且匹配产品目录。5 个应用页及 2 个集合页各有一个 FAQPage。首页 Organization 须包含 LinkedIn、YouTube、Facebook、Instagram 四个指定主页，允许另有 Pinterest，并提供含电话和邮箱的 ContactPoint。llms.txt 产品列包含全部公开型号。
 - 影响模块：`site-shell`、`product-catalog`、`blog-knowledge`
-- 代码路径：`scripts/validate-seo.mjs`、`package.json`、`dist/**/*.html`、`dist/sitemap-*.xml`
-- 测试路径：`npm run validate:seo`、`npm run build`
-- 最后变更编号：CHG-20261008-002-sitewide-seo-build-gate
+- 代码路径：`scripts/validate-seo.mjs`、`scripts/validate-schema.mjs`、`scripts/validate-ai-readiness.mjs`、`package.json`、`dist/**/*.html`、`dist/sitemap-*.xml`
+- 测试路径：`npm run validate:seo`、`npm run validate:schema`、`npm run validate:ai`、`npm run build`，构建副本缺失字段时应非零退出
+- 最后变更编号：CHG-20261227-018-ai-fact-validator
 - 待确认事项：门禁验证静态构建产物，不替代部署后的 HTTP 状态、Core Web Vitals 或 Google Search Console 检查
 
 ### REQ-SHELL-014：应用页作为商业主题中心
 - 状态：active
-- 当前规则：6 个公开应用页必须围绕各自采购场景提供独立的选材标准、重点产品参数对比、样品验收清单、相关采购指南和带应用上下文的 RFQ 路径。内容不得只替换关键词形成重复模板，不得声明产品数据未确认的性能；泳装应用尤其不得默认声明抗氯、UV、盐水或湿态色牢度表现。重点产品与应用页之间保持双向主题内链。
+- 当前规则：5 个公开应用页必须围绕各自采购场景提供独立的选材标准、重点产品参数对比、样品验收清单、相关采购指南和带应用上下文的 RFQ 路径。内容不得只替换关键词形成重复模板，不得声明产品数据未确认的性能；泳装应用尤其不得默认声明抗氯、UV、盐水或湿态色牢度表现。重点产品与应用页之间保持双向主题内链。
 - 采购文案分工：全息页说明 hologram spandex fabric、底布成分、伸展检查与按款确认供货。舞服页用 160 GSM 和 180 GSM 三款说明四面弹选样与批量下单前的试缝。舞台服页按观众距离比较图案，啦啦队页按裙褶和队色核样。定制页用 foil print fabric 和 metallic print fabric 说明现有样布和开发参考的区别，不承诺来料加工。
-- 验收条件：每个应用页包含 4 项独立选材标准、有效产品对比表、4 项样品检查、3 篇有效 buyer guide 和询盘入口；表格在移动端可横向滚动；所有产品和博客链接通过 SEO 构建门禁；定制开发页只展示经过筛选的代表产品。
+- 验收条件：每个应用页包含 4 项独立选材标准、有效产品对比表、4 项样品检查、3 篇有效 buyer guide 和询盘入口；表格在移动端可滚动或逐款展开；所有产品和博客链接通过 SEO 构建门禁；各页至少两个样品入口与一个报价入口。全息、啦啦队、舞台服按 productSlugs 生成选样表，列出 SKU、效果、基布、幅宽、GSM、弹力、MOQ 及供货状态，支持单款和 1–3 款选样。舞蹈服沿用三款比较。定制开发页保留代表款，首屏 Discuss Your Custom Fabric 使用 custom-development 并链接样品政策。应用选样入口以页面 slug 加 _sample_selection 标记。
 - 影响模块：`site-shell`、`product-catalog`、`blog-knowledge`
-- 代码路径：`src/pages/applications/[slug].astro`、`src/data/applicationClusters.js`
-- 测试路径：`npm run build`，检查 6 个生成应用页及其产品/博客内链
+- 代码路径：`src/pages/applications/[slug].astro`、`src/data/applicationClusters.js`、`src/components/ApplicationSampleSelector.astro`、`src/components/SampleRequest.astro`
+- 测试路径：`npm run build`，检查 5 个生成应用页及其产品/博客内链
 - 最后变更编号：CHG-20261227-021-commercial-keywords
 - 待确认事项：上线后在 Google Search Console 按应用页观察非品牌查询、展示、点击与平均排名变化
 
@@ -126,12 +127,12 @@ status: current
 
 ### REQ-SHELL-007：首页静态背景与站点主题介绍
 - 状态：active
-- 当前规则：首页使用用户提供的蓝紫色 foil 面料主题图作为静态背景，不提供自动播放、滑动切换、箭头、分页点、隐藏幻灯片或轮播脚本。H1 为 `Foil Fabrics for Stage & Dancewear`，介绍面向服装制造商的现货选款和来样定制；保留 Explore Foil Fabrics 目录入口及 Request Sample & Quote 询盘弹窗入口。当前专用背景为从 1672×941 用户提供主图居中裁切并压缩的 `public/images/home/foil-fabric-background.webp`（1440×720，quality 92），原始 PNG 归档在站点目录之外的 `../products-data/original-images/images/home/home.png`；构建时生成 480/768/1080/1440px、quality 72 的 WebP；首页通过 Layout 的 head 插槽预加载，与实际 img 的 srcset/sizes 一致；其他页面不预加载首页背景。背景必须清楚展示面料颜色、褶皱和反光；桌面遮罩集中于左侧文字区，右侧逐渐完全透明；移动端仅文字区适度压暗，上下边缘提亮，不使用整图高不透明度深色覆盖。首屏内容不依赖 JavaScript。首屏眉题使用 nixiafabric · FACTORY DIRECT，介绍明确自有工厂生产；两个按钮以 home_hero 标识纳入既有 cta_click，分别记录位置 1/2。
+- 当前规则：首页使用用户提供的蓝紫色 foil 面料主题图作为静态背景，不提供自动播放、滑动切换、箭头、分页点、隐藏幻灯片或轮播脚本。H1 为 `Foil Fabrics for Stage & Dancewear`，介绍面向服装制造商的现货选款和来样定制；保留 Explore Foil Fabrics 目录入口及 Request Sample & Quote 询盘弹窗入口。当前专用背景为从 1672×941 用户提供主图居中裁切并压缩的 `public/images/home/foil-fabric-background.webp`（1440×720，重编码后 149,538 字节），原始 PNG 归档在站点目录之外的 `../products-data/original-images/images/home/home.png`；构建时生成 480/768/1080/1440px、quality 72 的 WebP；首页通过 Layout 的 head 插槽预加载，与实际 img 的 srcset/sizes 一致；其他页面不预加载首页背景。背景必须清楚展示面料颜色、褶皱和反光；桌面遮罩集中于左侧文字区，右侧逐渐完全透明；移动端仅文字区适度压暗，上下边缘提亮，不使用整图高不透明度深色覆盖。首屏内容不依赖 JavaScript。首屏眉题使用 nixiafabric · FACTORY DIRECT，介绍明确自有工厂生产；两个按钮按 REQ-SHELL-031 分别记录为 `home_hero_primary` 和 `home_hero_rfq`。
 - 验收条件：首页仅有一个 H1 和一张首屏图片；不请求旧 slide 图片和轮播脚本；375px、390px、768px、1440px 下介绍及按钮完整可见，无水平溢出；目录链接和询盘弹窗正常；预加载只请求当前选中的一张背景图。
 - 影响模块：`site-shell`
 - 代码路径：`src/components/HomeHero.astro`、`src/pages/index.astro`、`src/layouts/Layout.astro`
 - 测试路径：`npm run build`；本地浏览器检查显示、请求与 CTA
-- 最后变更编号：CHG-20261213-002-home-hero-image-refresh
+- 最后变更编号：CHG-20261226-007-images-guides-schema
 - 待确认事项：无
 
 ### REQ-SHELL-008：全站统一加载 Google Analytics
@@ -166,14 +167,24 @@ status: current
 
 ### REQ-SHELL-031：全站行动按钮点击事件
 - 状态：active
-- 当前规则：Layout 统一监听可见行动按钮的点击，包括通用 CTA、产品卡片行动按钮、样品入口、浮动询盘与联系入口、表单提交按钮及感谢页行动按钮。每次有效点击发送 GA4 `cta_click`，包含稳定定位用的 `cta_id`、按钮文案、目标链接、页面路径、模块位置及该模块内序号；不替代既有 `rfq_open`、`whatsapp_click`、`product_cta_click` 或 `generate_lead` 等细分事件。静态首页 HomeHero 的两个按钮纳入统一选择器，data-cta-location 为 home_hero，点击各产生一条 cta_click，RFQ 继续使用现有弹窗打开与关闭流程。
-- 询价按钮覆盖：分类卡、舞台服比较表和产品移动底栏采用已有 sample-button 入口，分别标为 fabric_collection、stage_comparison、product_mobile_bar，继续保留原有各页细分事件，点击不代表提交成功。
-- 验收条件：在 Tag Assistant/GA4 DebugView 点击任一覆盖范围内的行动按钮时，可看到一条带 `cta_id`、`cta_location`、`cta_position` 的 `cta_click`；已禁用按钮不发送；同一次点击仍保留适用的细分事件。
+- 当前规则：Layout 统一监听可见行动按钮的点击，包括通用 CTA、产品卡片行动按钮、样品入口、浮动询盘与联系入口、表单提交按钮及感谢页行动按钮。每次有效点击发送 GA4 `cta_click`，包含稳定定位用的 `cta_id`、按钮文案、目标链接、页面路径、模块位置及该模块内序号；不替代既有 `rfq_open`、`whatsapp_click`、`product_cta_click` 或 `generate_lead` 等细分事件。主要按钮在最终链接或按钮上显式设置 `data-cta-location`。点击和序号计算共用选择器，保留旧类名兼容。
+- 询价按钮覆盖：首页目录和询盘分别为 `home_hero_primary` 和 `home_hero_rfq`。产品列表卡片为 `products_card_{slug}`，产品主按钮为 `product_primary`。应用首屏和选样表分别为 `{slug}_hero` 和 `{slug}_sample_selection`。集合卡片为 `collection_card_{slug}`。博客侧栏与页尾、移动栏、页头页脚和悬浮入口各自标记。位置只使用模板常量或公开目录数据。
+- 验收条件：在 Tag Assistant/GA4 DebugView 点击任一覆盖范围内的行动按钮时，可看到一条带 `cta_id`、`cta_location`、`cta_position` 的 `cta_click`；已禁用按钮不发送；实际打开共享询盘弹窗时仅发送一条同位置的 `rfq_open`。普通跳转和 WhatsApp 点击不记录弹窗打开。保留适用的细分事件。
 - 影响模块：`site-shell`、`inquiry-forms`、`product-catalog`、`company-pages`
-- 代码路径：`src/layouts/Layout.astro`
+- 代码路径：`src/layouts/Layout.astro`、`src/components/{CTAButton,RFQQuoteModal,ProductDetail,HomeHero,Header,Footer,FloatingContact,MobileInquiryBar}.astro` 和各页面模板
 - 测试路径：`npm run build`；使用 Tag Assistant 点击通用 CTA、产品询盘按钮、WhatsApp 和表单提交按钮。
-- 最后变更编号：CHG-20261224-003-rfq-click-coverage
-- 待确认事项：发布后在 GA4 将 `cta_click` 注册为自定义事件维度时，可按 `cta_id`、`cta_location`、`cta_position`、`cta_label` 和 `cta_destination` 做探索报告。
+- 最后变更编号：CHG-20261226-006-cta-locations
+- 待确认事项：发布后核对 GA4 接收与 `cta_location` 维度。跨版本比较 `rfq_open` 时须考虑新版本覆盖所有使用弹窗的页面。
+
+### REQ-SHELL-037：伪匿名实时流量监控面板
+- 状态：active
+- 当前规则：全站在尊重 `nixia_ga_optout=true` 的前提下记录 `page_view`、`product_intent`、`quote_click`、`contact_click`、表单展示和开始填写；事件默认进入浏览器本地缓冲，并在配置 `PUBLIC_MONITOR_ENDPOINT` 时发送到 Worker。`/monitor/` 使用独立无导航壳的 noindex 页面，每 10 秒刷新当天浏览器标签页会话、产品意向、询盘点击、页面、来源和最近事件流；共享汇总需要 `MONITOR_ACCESS_TOKEN`，接口不可用时自动回落到本地事件。
+- 验收条件：公开页面产生伪匿名事件，监控页可在同一浏览器即时看到；配置 Worker 后以访问密钥解锁共享事件流；页面不显示原始 IP，且 `/monitor/` 不进入搜索索引。
+- 影响模块：`site-shell`、`cloudflare-worker`
+- 代码路径：`src/layouts/Layout.astro`、`src/pages/monitor.astro`、`rfq-worker/src/index.ts`
+- 测试路径：`npm run build`；打开首页/产品页与 `/monitor/` 检查事件和 10 秒刷新
+- 最后变更编号：CHG-20261223-monitor-insights
+- 待确认事项：共享统计已受 Worker 访问密钥保护。
 
 ### REQ-SHELL-017：Products 页目录首屏与产品卡片局部优化
 - 状态：active
@@ -225,14 +236,14 @@ status: current
 - 最后变更编号：CHG-20261011-013-mobile-nav-45vh
 - 待确认事项：无
 
-### REQ-SHELL-021：首页 Hero 特点移动端两列展示
+### REQ-SHELL-021：首页 Hero 下方特点区的宽度和字号
 - 状态：active
-- 当前规则：首页 Hero 下方的 4 个特点在移动端使用两列等宽布局，每行展示 2 个特点；数值和说明文字使用响应式字号并保持在各自网格单元内，桌面端四列布局保持不变。
-- 验收条件：移动端 375px、390px 和 768px 宽度下，四个特点按两行两列展示，文字不溢出或重叠；桌面端布局不变。
-- ��响模块：`site-shell`
+- 当前规则：首页 Hero 下方的 4 个特点在移动端使用两列等宽布局，每行展示 2 个特点；数值和说明文字使用响应式字号并保持在各自网格单元内，桌面端四列布局保持不变。特点区的深蓝背景、底边和上下留白均放在页头同宽容器的内容区内，左右边缘与页头内容对齐，两侧留白。视口宽于 768px 时黄色标题使用 `--text-2xl`（1.5rem），手机端保留响应式字号。
+- 验收条件：桌面和手机的深蓝背景均与页头内容左右对齐。移动端 375px、390px 和 768px 宽度下四个特点按两行两列展示，文字不溢出或重叠。
+- 影响模块：`site-shell`
 - 代码路径：`src/pages/index.astro`
 - 测试路径：`npm run build`；手动检查首页移动端 Hero 下方特点区块
-- 最后变更编号：CHG-20261011-012-home-mobile-hero-trust-grid
+- 最后变更编号：CHG-20261226-home-trust-background
 - 待确认事项：无
 
 ### REQ-SHELL-023：首页 Hero 与特点区移动端高度优化
@@ -341,15 +352,15 @@ status: current
 - 测试路径：`npm run build`；检查 `dist/index.html` 的六组 `srcset`、旧 `-card.webp` 请求为零，并在桌面与移动视口检查卡片裁切和清晰度
 - 最后变更编号：CHG-20261210-001-home-product-image-sharpness
 - 待确认事项：线上 CDN 缓存刷新和正式域名下的真实网络清晰度需在部署后复核。
-# REQ-SHELL-033：页脚社交入口
+# REQ-SHELL-033：全站社交入口
 
 - 状态：active
-- 当前规则：共享页脚及全站桌面 Header 右侧操作区依次展示 Facebook、LinkedIn、Instagram 和 YouTube 图标入口。移动菜单展开后在询盘 CTA 上方展示同一组入口。LinkedIn 指向 `https://www.linkedin.com/company/nixia-fabric/`，Instagram 指向用户指定的 `https://www.instagram.com/ali20260603merry/`，YouTube 使用用户指定的频道 `https://www.youtube.com/channel/UC4QJQjpX5iBIM8AilP6Dq-Q`；入口沿用圆形图标样式，新标签打开并包含 `noopener noreferrer`、可访问名称和标题。社媒行允许窄屏换行。
-- 验收条件：全站 Footer、桌面 Header 和移动展开菜单均呈现四个一致的社媒入口；链接与 REQ-SHELL-033 中记录的真实主页地址一致；图标有可访问名称，SVG 对辅助技术隐藏，外链新标签安全打开。
-- 代码路径：`src/components/Footer.astro`
-- 测试路径：`npm run build`；解析生成 HTML 的页脚链接与属性。
-- 最后变更编号：CHG-20261216-003-header-social-navigation
-- 待确认事项：无；两个新增链接均由用户明确提供。
+- 当前规则：共享页脚及全站桌面 Header 右侧操作区依次展示 Facebook、Pinterest、LinkedIn、Instagram 和 YouTube 图标入口。移动菜单展开后在询盘 CTA 上方展示同一组入口。Pinterest 指向 `https://www.pinterest.com/nixiafabric/`，LinkedIn 指向 `https://www.linkedin.com/company/nixia-fabric/`，Instagram 指向用户指定的 `https://www.instagram.com/ali20260603merry/`，YouTube 使用用户指定的频道 `https://www.youtube.com/channel/UC4QJQjpX5iBIM8AilP6Dq-Q`；入口沿用圆形图标样式，新标签打开并包含 `noopener noreferrer`、可访问名称和标题。社媒行允许窄屏换行。
+- 验收条件：全站 Footer、桌面 Header 和移动展开菜单均呈现五个一致的社媒入口；链接与 REQ-SHELL-033 中记录的真实主页地址一致；图标有可访问名称，SVG 对辅助技术隐藏，外链新标签安全打开。
+- 代码路径：`src/components/SocialLinks.astro`、`src/components/Header.astro`、`src/components/Footer.astro`、`src/layouts/Layout.astro`
+- 测试路径：`npm run build`；检查桌面和手机导航、页脚链接属性及 Organization.sameAs。
+- 最后变更编号：CHG-20261226-pinterest-social
+- 待确认事项：无
 
 
 ### REQ-SHELL-035：旧地址与邮箱保护入口
@@ -359,46 +370,93 @@ status: current
 
 ### REQ-SHELL-036：第一周应用页搜索意图优化
 - 状态：active
-- 当前规则：舞台服、全息面料和舞蹈服三个应用页的公开标题、H1、首屏介绍、采购事实和主 CTA 需要分别承接 stage costume foil fabric、holographic fabric wholesale 和 wholesale dancewear fabric supplier 的采购意图。保留现有 URL、结构化数据、产品比较组件、样品路径和已确认产品事实。摘要、首屏事实与 CTA 顺序的后续调整见 REQ-SHELL-040。
-- 舞台服页首段说明 wholesale foil fabric、stage costumes、samples 和底布、幅宽、GSM、弹力、表面效果及 MOQ。主按钮 `Request Stage Costume Fabric Samples` 打开样品询盘，次按钮定位到三组面料与四款规格。
-- 全息页首段包含 holographic fabric supplier、表面效果、底布和 MOQ，回弹通过实物样品检查。主按钮与次按钮的当前顺序见 REQ-SHELL-040。
-- 舞蹈服页首段面向 dancewear brands，说明 bodysuits 和 competition costumes 的三种面料效果及验样重点。首屏 CTA 的当前组合见 REQ-SHELL-040。
+- 当前规则：舞台、全息、舞蹈服应用页分别在唯一 H1 和首段包含 stage costume fabric、holographic fabric wholesale、dancewear fabric wholesale。保留 URL、选样和产品比较。每个指定短语在 H2 与 FAQ 问句中合计最多一次，正文最多两次。FAQPage 与可见问答共用数据。
+- 舞台服页首段说明舞台灯光下的烫印效果、底布、幅宽、GSM、弹力、MOQ 和索样。FAQ 包含 costume fabric wholesale。
+- 全息页首段说明四种表面效果、底布、MOQ 和样品回弹检查。FAQ 解释 holographic spandex fabric 与 hologram fabric 的区别。
+- 舞蹈服页首段说明连体服、比赛服选样与回弹、遮蔽性检查。FAQ 覆盖 dancewear fabric suppliers、dancewear spandex fabric 和 dance costume fabric。
 - 验收条件：三个页面均有唯一 title、description 和 H1；首屏能看到应用、材质效果、关键规格或采购条件以及样品/比较入口；CTA 文字明确对应页面用途；页面不新增未经确认的性能、库存或认证声明。
 - 影响模块：`site-shell`、`product-catalog`
 - 代码路径：`src/pages/applications/[slug].astro`
 - 测试路径：`npm run build`、`npm run validate:seo`，检查生成 HTML 的 title、description、H1、首屏事实、CTA 顺序与跳转目标。
-- 最后变更编号：CHG-20261224-004-core-application-ctr
-- 待确认事项：上线后的 GSC 抓取、排名和 CTR 需要在新的 28 天窗口中复核。
+- 最后变更编号：CHG-20261226-003-quote-application-seo
+- 待确认事项：上线满两周后按 REQ-SHELL-040 对比 GSC 数据。
 
 ### REQ-SHELL-040：核心应用页搜索摘要与询盘入口优化
 - 状态：active
-- 当前规则：舞台服、全息、舞蹈服和啦啦队服四个应用页的 meta title 与 description 以已确认采购词开头，并加入可核验的索样条件；title 计入 Layout 自动追加的 ` | Nixia Fabric` 后不超过 60 字符，description 不超过 160 字符。
-- 舞台服页 meta title `Stage Costume Fabric Supplier | Free Swatches`，description 说明 wholesale foil and iridescent stretch fabric、stage costumes、foil/gradient/holographic styles、GSM、width、MOQ 和 free stock swatches。首屏事实为 `Smooth foil, gradients and scales`、`MOQ 50m stock / 200m custom`、`Free stock swatches, 1–3 days`；主按钮仍为 `Request Stage Costume Fabric Samples`，次按钮 `Compare Stage Fabrics`。
-- 全息页 meta title `Holographic Fabric Wholesale | Free Swatches`，description 说明 wholesale holographic stretch fabric、laser/gradient/snakeskin/scale、GSM、width、MOQ 和 free stock swatches。首屏事实为 `Width and GSM by fabric code`、`4-way stretch options`、`Free stock swatches, 1–3 days`；主按钮 `Request Holographic Fabric Samples` 打开样品询盘，次按钮 `Compare Holographic Effects` 定位到 `#holographic-effects`。
-- 舞蹈服页 meta title `Dancewear Fabric Wholesale | 4-Way Stretch`，description 说明 wholesale foil and iridescent stretch fabric、dancewear/bodysuits/competition costumes、recovery、opacity、GSM、MOQ 和 free stock swatches。首屏事实为 `4-way stretch`、`Stock and made-to-order fabrics`、`Free stock swatches, 1–3 days`；主按钮 `Request Samples & Quote` 打开询盘，次按钮 `Select 1–3 Dancewear Samples` 定位到 `#dancewear-samples`。
+- 当前规则：舞台服、全息、舞蹈服和啦啦队服四个应用页的 meta title 与 description 采用已确认采购词，并加入可核验的索样条件；title 计入 Layout 自动追加的 ` | Nixia Fabric` 后不超过 60 字符，description 不超过 160 字符。
+- 舞台服页 meta title `Stage Costume Foil Fabric | Free Swatches`，摘要说明 foil、gradient、holographic、4-way stretch 选项、50m 现货和 200m 定制 MOQ、免费现货布样准备期及 24 小时回复。主按钮 Request Stage Costume Fabric Samples，次按钮 Compare Stage Fabrics。
+- 全息页 meta title `Holographic Fabric Wholesale | 4 Effects`，摘要列出 laser、gradient、snakeskin、scale、四面弹选项、MOQ 和免费现货布样准备期。主按钮 Request Holographic Fabric Samples，次按钮 Compare Holographic Effects。
+- 舞蹈服页 meta title `Dancewear Fabric Wholesale | 4-Way Stretch`，摘要覆盖 recovery、opacity、GSM、MOQ 和 free stock swatches。主按钮 Request Samples & Quote，次按钮 Select 1–3 Dancewear Samples。
 - 啦啦队服页 meta title `Cheerleading Fabric Wholesale | Team Colors`，description 说明 wholesale stretch foil fabric、cheerleading uniforms/performance costumes、recovery、shine、GSM、MOQ 和 team color matching。新增首屏事实 `MOQ 50m stock / 200m custom`、`Free stock swatches, 1–3 days`、`Team color matching for bulk orders`；首屏按钮沿用默认 `Request Samples & Quote` 与 `Compare Fabrics`。
 - 四个页面首屏介绍均补充 `We reply within 24 hours.`；样品与回复时效沿用 sample-policy 和询盘弹窗已确认口径，不新增性能、库存或认证声明。
-- 验收条件：四个页面均有唯一 title、description 和 H1；title 计入品牌后缀不超过 60 字符，description 不超过 160 字符；首屏事实、按钮顺序与跳转目标与本节一致；`npm run build` 通过全站 SEO 门禁。
+- 验收条件：四个页面均有唯一 title、description 和 H1，三张测试页 metaTitle 最多 45 字符。title 计入品牌后缀不超过 60 字符，description 不超过 160 字符；首屏事实、按钮顺序与跳转目标与本节一致；`npm run build` 通过全站 SEO 门禁。
 - 影响模块：`site-shell`、`product-catalog`
 - 代码路径：`src/pages/applications/[slug].astro`
 - 测试路径：`npm run build`、`npm run validate:seo`，检查生成 HTML 的 title、description、H1、首屏事实与 CTA 顺序。
-- 最后变更编号：CHG-20261224-004-core-application-ctr
-- 待确认事项：上线后需在新的 GSC 28 天窗口中复核展示、点击与 CTR；本次未改动 H1、产品数据和表单提交逻辑。
+- 最后变更编号：CHG-20261226-003-quote-application-seo
+- 待确认事项：新旧摘要见本次变更记录。上线后满两周按 URL 对比 GSC 点击、展示、CTR 和排名。
+
+### REQ-SHELL-038：监控页面仅管理员可打开且不收录
+- 状态：active
+- 当前规则：Pages Functions 在服务器端验证 `/monitor`、其子路径、大小写/编码别名；用户名 `admin`，密码来自 Pages Secret `MONITOR_PAGE_PASSWORD`。错误密码、未配置 Secret 均返回 401 和登录挑战，绝不返回监控 HTML。通过验证的响应也使用 no-store 与 X-Robots-Tag noindex,nofollow,noarchive。保留统计接口独立访问密钥；机器人抓取规则禁止 monitor，sitemap 排除 monitor，不向 Google 提交该页。
+- 验收条件：正式域名、www、pages.dev 和新部署别名未授权均不能获得面板；正常公开页面可访问；授权可获得面板。
+- 代码路径：`functions/_middleware.js`、`public/_routes.json`、`public/_headers`、`public/robots.txt`、`astro.config.mjs`
+- 测试路径：`node scripts/test-monitor-access.mjs`；构建与部署后 HTTP 401/200 验证
+- 最后变更编号：CHG-monitor-private-access
+- 边界：这是管理员密码保护，不是 Cloudflare Access 邮箱验证；当前 OAuth 不具备 Access 管理权限。
+
+### REQ-SHELL-039：询盘趋势和搜索归因
+- 状态：active
+- 当前规则：私有面板按 UTC+8 显示今天、7/28/90 天的每日会话、表单阶段、受理、邮件服务接收/失败/超时，按渠道、来源、首次落地页、目录型号和表单统计。分子为受理会话，分母为相关会话，跨日重新去重。多选每款计入一次。基于来源识别搜索、AI 引荐与广告标记。单独展示注明日期的 GSC 审计快照，可导入日期 CSV，汇总只留本机。
+- 验收条件：首日标不完整；缺失天不补零，上期未完整不对比。离线隐藏共享趋势。监控页不加载 GA，不提交 Google，保留 REQ-SHELL-038。
+- 影响模块：site-shell
+- 代码路径：src/pages/monitor.astro、src/layouts/Layout.astro
+- 测试路径：node scripts/test-monitor.mjs、node scripts/test-monitor-conversions.mjs、npm run build、离线浏览器
+- 最后变更编号：CHG-20261223-monitor-insights
+- 待确认事项：实际邮箱送达与 GSC 自动同步不在此验收范围。
 
 ### REQ-SHELL-041：首页首屏采购事实
 - 状态：active
-- 当前规则：首页 Hero 在介绍段落与按钮之间展示三项采购事实：`Free stock swatches`、`MOQ 50m stock / 200m custom`、`Reply within 24 hours`。桌面左对齐，移动端居中换行；不改变 H1、介绍、两个按钮及 `home_hero` 追踪标识。事实口径沿用 sample-policy（标准现货布样免费，买家承担国际运费）、REQ-PRODUCT-063 和 24 小时回复说明。
+- 当前规则：首页 Hero 在介绍段落与按钮之间展示三项采购事实：`Free stock swatches`、`MOQ 50m stock / 200m custom`、`Reply within 24 hours`。桌面左对齐，移动端居中换行；保留 H1、介绍和两个按钮，按钮位置标识遵循 REQ-SHELL-031。事实口径沿用 sample-policy（标准现货布样免费，买家承担国际运费）、REQ-PRODUCT-063 和 24 小时回复说明。
 - 验收条件：`/` 首屏包含以上三项事实，桌面与移动端完整显示且无水平溢出；不新增未确认的性能、库存或认证声明。
 - 影响模块：`site-shell`
 - 代码路径：`src/components/HomeHero.astro`
 - 测试路径：`npm run build`；检查生成首页 HTML 与 375/390/768/1440 视口显示。
-- 最后变更编号：CHG-20261224-005-mobile-inquiry-bar
+- 最后变更编号：CHG-20261226-006-cta-locations
 - 待确认事项：上线后观察首页 CTA 点击与询盘变化。
 
 ### REQ-SHELL-042：站内入链与采购指南覆盖
 - 状态：active
-- 当前规则：产品目录采购路径在样品政策后依次增加舞台服、啦啦队制服、定制烫金开发入口。
-- 验收条件：/products/ 正文中 sourcingLinks 指向五个不同应用页和 /sample-policy/，另有两个独立集合入口。八个路径均对应有效生成路由。
-- 代码路径：`src/pages/products.astro`
+- 当前规则：除首页外，每个 sitemap 地址至少有两个不同的 sitemap 来源页面。仅统计站内锚点链接，排除自链，同一来源的重复链接、参数和片段只计一次。产品目录采购路径在样品政策后依次增加舞台服、啦啦队制服、定制烫金开发入口。
+- 验收条件：每款产品有至少两个具体应用页与一个集合页。每个集合页链接至少两个应用页，所链接的应用页均须回链。金属氨纶链接舞蹈服、啦啦队和舞台服，幻彩弹力还链接全息。五个应用页全部链接金属氨纶及幻彩弹力两个集合。定制开发页在采购指南导语后同时链接全息应用页。商业页之间最多三次点击可达。啦啦队贴花衬底文章有来自应用页及条纹定位文章的正文入口。/products/ 正文中 sourcingLinks 指向五个不同应用页和 /sample-policy/，另有两个独立集合入口。八个路径均对应有效生成路由。
+- 代码路径：`src/pages/products.astro`、`src/data/applicationClusters.js`、`src/data/fabricCollections.js`、`src/components/ProductDetail.astro`、`src/pages/collections/[slug].astro`、`scripts/check-internal-links.mjs`、`src/pages/applications/[slug].astro`、`src/content/blog/03-cheer-uniform-stripe-placement.md`
 - 测试路径：`npm run build` 后运行 `node scripts/check-internal-links.mjs`。
-- 最后变更编号：CHG-20261227-003-products-sourcing-links
+- 最后变更编号：CHG-20261227-019-ai-internal-links
+
+### REQ-SHELL-043：公开面料与采购信息文本索引
+- 状态：active
+- 当前规则：构建时生成 UTF-8 纯文本 /llms.txt。应用路由和索引共用 applicationTitles。产品与集合从正式目录读取，采购指南使用已发布文章。列出品牌简介、关键页面、全部在售产品八列信息、起订量、样品、运费、回复时效和批量生产交期。
+- 验收条件：含 Since 2013、五个应用、两个集合、样品测试清单和三至五篇采购指南。每款产品一行，全部 URL 为本站有效目标地址。缓存为 public, max-age=86400。
+- 代码路径：`src/pages/llms.txt.ts`、`src/data/applicationClusters.js`、`src/pages/applications/[slug].astro`、`public/_headers`
+- 测试路径：`npm run build` 后由 validate:ai 核对全部在售 SKU 和必需地址，逐行对照产品数据。
+- 最后变更编号：CHG-20261227-020-ai-sample-test-checklist
+
+### REQ-SHELL-044：构建期 AI 可读性与事实一致性校验
+- 状态：active
+- 当前规则：npm run build 在 validate:schema 后执行 validate:ai。解析 dist 静态 HTML、JSON-LD、llms.txt，与公开产品目录、应用及集合数据核对。输出统计或逐文件报错并返回非零状态。
+- 页面验收：REQ-PRODUCT-073 的十页与样品清单各有唯一直接回答，在 H1 后、首个 H2 前，按空白分词 40–60 词。应用与集合所有表格及博客多产品规格表满足 REQ-PRODUCT-075，日期符合 REQ-PRODUCT-076。文本索引遵守 REQ-SHELL-043。
+- 事实验收：全站禁用超过十五年等年限宣传、非 2013 年的成立年份、未授权认证词以及 SGS 或 REACH 已认证或批准等说法。日后确有新资质时先同步脚本与需求。首页机构名称、法定名、成立年和销售联系方式按 REQ-SHELL-002 核对，地址含 No.63 Chuangqi Road 与 Panyu District。全站手机号去除分隔符后为 8613616899303。Product 品牌及 Article 作者、发布者均为 Nixia Fabric。JSON-LD 任何层级不得含 aggregateRating、reviewCount、ratingValue、offers。
+- 商业页验收：首页、产品目录及详情、应用及集合、公司、工厂、认证和样品政策页禁止美元金额、最低价或第一名等宣传、全天服务、免费运输和退款保证表述。博客采购计算示例不属于商品报价。
+- 代码路径：`package.json`、`scripts/validate-ai-readiness.mjs`
+- 测试路径：运行 npm run build。对临时副本分别插入 SGS certified 和 $12，确认定位文件、退出码 1，恢复后通过。
+- 最后变更编号：CHG-20261227-018-ai-fact-validator
+
+### REQ-SHELL-045：可打印样品测试清单
+- 状态：active
+- 当前规则：/resources/sample-test-checklist/ 的标题与唯一 H1 为 Foil Fabric Sample Test Checklist，标题追加品牌。自规范地址进入站点地图，含直接回答、六个问题式 H2、BreadcrumbList 与 WebPage，初始 dateModified 为 2026-12-27，不输出 FAQPage、HowTo 或 Product。
+- 内容：依据舞台服样品测试及跨供应商比样指南，记录样品标识与规格、拉伸回弹、灯光、试缝、遮透和裁剪用量。五行记录表可选择 Pass、Compare 或 Reject 并填写备注。保留确认样及大货询价步骤，不设新阈值或承诺性能。填写内容仅在当前页使用。
+- 验收条件：顶部 Print this checklist 调用 window.print()。打印为白底黑字，各节避免跨页，保留表格边框，隐藏页头、页脚、浮动控件、弹窗与 CTA。询样按钮按 sample 打开 RFQ，位置为 checklist_primary，回退到带样品清单参数的联系页。正文链接样品政策、产品目录、联系页和两篇来源文章。
+- 入链：样品政策、两篇来源指南及五个应用页的验样区均提供清单入口，llms.txt 的 Key pages 也包含该页。
+- 代码路径：`src/pages/resources/sample-test-checklist.astro`、`src/pages/sample-policy.astro`、`src/data/blogArticles.js`、`src/pages/applications/[slug].astro`、`src/pages/llms.txt.ts`
+- 测试路径：npm run build、node scripts/check-internal-links.mjs，核对打印预览、询样弹窗及八个来源页。
+- 最后变更编号：CHG-20261227-020-ai-sample-test-checklist

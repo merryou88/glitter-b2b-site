@@ -1,7 +1,8 @@
 ---
 change_id: CHG-20261015-006-full-print-lead-time
 date: 2026-10-15
-status: implemented
+status: superseded
+superseded_by: CHG-20261225-001-product-decision-bar
 requirements:
   - REQ-PRODUCT-050
 modules:

@@ -30,7 +30,7 @@ This layout takes 8.20 m before end trimming or pattern matching. Two 4.10 m len
 
 ## Decide whether the short rolls are worth buying
 
-At a hypothetical USD 5 per meter, the extra 1.20 m costs USD 6. On each spliced ply, the overlap accounts for 0.20 of the 8.20 m purchased, or about 2.4%. That percentage covers only the overlap. The shapes and gaps inside the marker still affect garment yield.
+Multiply the extra 1.20 m by the quoted rate per meter to calculate the cost of the overlap. On each spliced ply, the overlap accounts for 0.20 of the 8.20 m purchased, or about 2.4%. That percentage covers only the overlap. The shapes and gaps inside the marker still affect garment yield.
 
 Compare offers by adding billed fabric cost and extra spreading labor, subtracting the value of remnants with a confirmed use, then dividing by the number of complete sets you can cut. If the invoice already includes the overlap, count it only once. A discount on roll ends can disappear when the factory has to buy another length to finish a size run.
 

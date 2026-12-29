@@ -1,5 +1,21 @@
 // These notes answer different buyer decisions instead of repeating generic feature claims.
 export const productDecisionGuides = {
+  "holographic-mirror-square-stretch-fabric": [{"title": "Plan a narrow trim", "desc": "Cut a paper window the width of your trim and count how many complete squares fit across it."}, {"title": "Align a seam", "desc": "Match the rows at the stitching line before allowing for seam turn."}],
+  "micro-square-foil-stretch-knit": [{"title": "Check the spacing", "desc": "Stretch the fabric across a cuff template and look at the gaps between rows."}, {"title": "Compare at a distance", "desc": "View a small panel from the front row and the back of the room to judge the shimmer."}],
+  "40d-metallic-foil-stretch-mesh": [{"title": "Compare linings", "desc": "Pin the same swatch over light and dark grounds to see how the openings affect the color."}, {"title": "Check the hem", "desc": "Sew a narrow rolled edge and compare the drape with an unfinished cutting."}],
+  "digital-floral-foil-chiffon": [{"title": "Choose the lining", "desc": "Compare white and blush linings behind a single layer in daylight."}, {"title": "Match the print", "desc": "Mark a prominent flower at the seam line before cutting adjoining panels."}],
+  "gold-botanical-crinkle-chiffon": [{"title": "Check transparency", "desc": "View the fabric over the planned lining and against a bright window."}, {"title": "Place the stems", "desc": "Position the vine across a sleeve template before marking the underarm seam."}],
+  "geometric-print-foil-swimwear-fabric": [{"title": "Inspect wet coverage", "desc": "Wet a lined cutting and view it against strong light at the intended fit."}, {"title": "Check recovery", "desc": "Mark a measured section and compare its length before stretching and after release."}],
+  "two-tone-snakeskin-foil-knit": [{"title": "Check knee coverage", "desc": "Bend a lined sample over the knee to inspect opacity and the spacing of the markings."}, {"title": "Pair the panels", "desc": "Lay left and right leg templates side by side to balance the brighter motifs."}],
+  "iridescent-snakeskin-foil-spandex": [{"title": "Center the scales", "desc": "Fold a cutting along the broadest scale row and lay the center front pattern over it."}, {"title": "Check wet use", "desc": "For swimwear, test the finish in the intended water conditions and inspect the stretched fabric over its lining."}],
+  "pearl-dot-foil-dancewear-fabric": [{"title": "Compare the background", "desc": "Set a black and a champagne swatch beside the same trim to judge the contrast."}, {"title": "Test the gathers", "desc": "Gather a strip to the planned waist ratio and look at how the dots reflect along the pleats."}],
+  "metallic-herringbone-stretch-mesh": [{"title": "Choose a lining", "desc": "Layer the mesh over both a matching and a contrasting lining to compare the openings."}, {"title": "Check the edge", "desc": "Sew a short section of binding and check whether the ribs stay straight when the edge relaxes."}],
+  "lightweight-leopard-foil-polyester": [{"title": "Check the print scale", "desc": "Place a paper window the size of the finished cuff over the print to count the visible spots."}, {"title": "Compare drape", "desc": "Hang the fabric from the waistline and compare a smooth panel with a gathered section under the same light."}],
+  "black-snakeskin-foil-faux-suede": [{"title": "Check the fold", "desc": "Wrap a cutting around a strap or pocket edge and inspect the scales along the bend."}, {"title": "Test the backing", "desc": "Sew the fabric to your proposed reinforcement and check the seam for puckering and needle marks."}],
+  "clear-holographic-foil-dot-nylon-spandex": [
+    { title: "Check dot spacing", desc: "Stretch the swatch to the intended sleeve width and compare the spacing with a relaxed section." },
+    { title: "Test the lining", desc: "Place the chosen lining behind the stretched fabric and check coverage in strong light." },
+  ],
   "gold-silver-metallic-foil-denim-fabric": [
     {
       title: "Match the trim",
@@ -39,10 +55,6 @@ export const productDecisionGuides = {
       title: "Test the seam direction",
       desc: "Stitch two strips cut in different directions to the same shell. Compare the seams after bending and releasing each strip.",
     },
-  ],
-  "clear-holographic-foil-dot-nylon-spandex": [
-    { title: "Check dot spacing", desc: "Stretch the swatch to the intended sleeve width and compare the spacing with a relaxed section." },
-    { title: "Test the lining", desc: "Place the chosen lining behind the stretched fabric and check coverage in strong light." },
   ],
   "holographic-foil-stretch-mesh-fabric": [
     {

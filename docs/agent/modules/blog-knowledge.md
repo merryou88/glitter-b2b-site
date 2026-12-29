@@ -49,6 +49,7 @@ requirement_docs:
 - `buyerSummary` 只有部分文章有
 - `sectionNav` 由文章 headings 派生，不是手写目录
 - 重要指南从相关应用/产品或文章获得内容区入口，补链不刷新文章日期。
+- 三篇重点采购指南通过 `fabricComparison` 复用 `src/data/fabricComparison.js` 生成八列规格表。效果列使用可点击的产品链接，移动端按款展示。
 - 可选 `sections[].links` 渲染段落相关资源链接，`imageFit: contain` 保留配图完整比例；既有图片裁剪默认不变
 - 可选 `relatedGuideSlugs` 明确指定最多 3 篇相关文章，未配置时继续自动匹配
 - 可选 `productNotes` 按产品 slug 在推荐卡展示选样用途说明
@@ -81,3 +82,5 @@ requirement_docs:
 
 ## 分类页内链
 底布比较、舞台服效果比较与三类表面效果指南通过 section.links 链接到对应的 /collections/ 选料页。保留主应用入口与原发布日期。
+
+Article 机构署名见 REQ-BLOG-015。采购算例使用报价变量与实物用量，遵守 REQ-PRODUCT-070 的全站价格规则。站内入链按 REQ-SHELL-042 检查。

@@ -45,10 +45,10 @@ requirement_docs:
 - 所有页面都通过 `Layout` 包装
 - 多数页面共用 `CTAButton`
 - `sample-policy.astro` 的可见 FAQ 与 FAQ JSON-LD 共用 faqData，样品政策和报告范围见 REQ-COMPANY-003；公司/品牌身份见 REQ-COMPANY-016
-- `thank-you` 是前端表单成功后的落地页；head 中注册 Google 转化事件，共享统计配置后立即发送，遵循统计 opt-out。
+- `thank-you` 是表单成功后的落地页，与联系表单和 RFQ 成功态共用 `InquiryNextSteps.astro`。一次性转化标记按 REQ-COMPANY-015 处理，文案见 REQ-FORM-015。
 
 ## 数据与状态
-- `privacy.astro` 有固定的 `lastUpdated = "August 2026"`
+- `privacy.astro` lastUpdated 为 December 2026，披露 GA4 和第一方伪匿名监控事件、浏览器存储、保留上限与 opt-out cookie
 - `thank-you.astro` 使用 `robots="noindex, follow"`
 - `404.astro` 使用 `robots="noindex"`
 - `factory.astro` 通过 `youtube-nocookie.com` iframe 懒加载 YouTube 视频 `O6iGHwBm80g`，保持 16:9、不自动播放，并提供常驻 YouTube 外链；旧 MP4/poster 保留但页面不再引用
@@ -80,3 +80,5 @@ requirement_docs:
 
 ## 工厂首件核对
 factory.astro 从 teamFabricChecks.js 引用四种效果的检查方法和产品链接。#foil-approval 与 #check-款号 供分类、应用及产品页定位。规格及商业条件仍由产品和报价确认。见 REQ-PRODUCT-068。
+
+- 隐私页披露表单阶段、受理、发送状态和 180 天汇总。

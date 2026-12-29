@@ -1,7 +1,8 @@
 ---
 change_id: CHG-20260923-004-remove-product-schema
 date: 2026-09-23
-status: implemented
+status: superseded
+superseded_by: CHG-20261226-001-product-json-ld
 requirements:
   - REQ-PRODUCT-016
 modules:

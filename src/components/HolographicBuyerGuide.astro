@@ -1,4 +1,5 @@
 ---
+import { comparisonSpecs, specColumns } from "@data/fabricComparison";
 import { performanceProducts } from "@data/allProducts";
 import { responsiveImage } from "../lib/responsive-image";
 const options = [
@@ -50,31 +51,34 @@ const choices = await Promise.all(options.map(async option => {
       <h2 id="holo-effects-title">Compare holographic clothing material</h2>
       <p>Smooth laser suits continuous color shift. Snakeskin and scale effects create a more defined surface pattern. Choose a gradient when you want the color to change across the garment.</p>
     </div>
-    <table class="application-fabric-table" aria-label="Holographic fabric samples by finish and garment">
-      <thead>
-        <tr>
-          <th scope="col">Product</th>
-          <th scope="col">Surface effect</th>
-          <th scope="col">Base fabric</th>
-          <th scope="col">Garment</th>
-          <th scope="col">Sample check</th>
-        </tr>
-      </thead>
-      <tbody>
-        {choices.map(({ product, effect, base, garment, check }) => (
+    <div class="spec-scroll" role="region" tabindex="0" aria-label="Holographic fabric comparison">
+      <table class="application-fabric-table" aria-label="Holographic fabric samples by finish and garment">
+        <thead>
           <tr>
-            <th scope="row">
-              <a href={`/products/${product.slug}/`}>{product.title}</a>
-              <span>{product.sku}</span>
-            </th>
-            <td data-label="Surface effect"><a href={`#finish-${product.sku}`}>{effect}</a></td>
-            <td data-label="Base fabric">{base}</td>
-            <td data-label="Garment">{garment}</td>
-            <td data-label="Sample check">{check}</td>
+            <th scope="col">Product</th>
+            {specColumns.map(label => <th scope="col">{label}</th>)}
+            <th scope="col">Garment</th>
+            <th scope="col">Sample check</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {choices.map(({ product, garment, check }) => (
+            <tr>
+              <th scope="row">
+                <a href={`/products/${product.slug}/`}>{product.title}</a>
+              </th>
+              {comparisonSpecs(product).map(({ label, value }) => (
+                <td data-label={label}>
+                  {label === "Effect" ? <a href={`#finish-${product.sku}`}>{value}</a> : value}
+                </td>
+              ))}
+              <td data-label="Garment">{garment}</td>
+              <td data-label="Sample check">{check}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
     <p class="holo-guide__link">
       “Holographic” describes the finish. Check each fabric code for fiber content and stretch. For a comparison under different lighting, read
       <a href="/blog/metallic-vs-iridescent-vs-holographic-fabric/">Metallic vs. Iridescent vs. Holographic Fabric</a>.
@@ -94,7 +98,7 @@ const choices = await Promise.all(options.map(async option => {
             <div><dt>Weight / width</dt><dd>{product.specs.weight} / {product.specs.width}</dd></div>
             <div><dt>MOQ</dt><dd>{product.specs.moq}</dd></div>
           </dl>
-          <a href={`/contact/?sku=${encodeURIComponent(product.title)}`} data-rfq-open data-rfq-sku={product.title} data-rfq-intent="sample" class="btn btn--primary" aria-label={`Request a sample of ${product.sku}`}>Request {product.sku} sample</a>
+          <a href={`/contact/?sku=${encodeURIComponent(product.title)}`} data-rfq-open data-cta-location="holographic-fabric-wholesale_guide_sample" data-rfq-sku={product.title} data-rfq-intent="sample" class="btn btn--primary" aria-label={`Request a sample of ${product.sku}`}>Request {product.sku} sample</a>
         </article>
       ))}
     </div>

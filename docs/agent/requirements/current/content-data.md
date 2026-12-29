@@ -25,12 +25,12 @@ status: current
 
 ### REQ-DATA-003：公开产品集合聚焦表演服装
 - 状态：active
-- 当前规则：`performanceProducts` 是当前公开产品集合，只包含适用于舞台服装、舞蹈服、表演服、Performance & Party Wear、舞台道具、背景布、活动装饰、泳装、cosplay、dresses、tops、formalwear、mermaid skirts、lingerie 和 Halloween costumes 的 18 个产品。其他历史产品数据保留在 `allProducts` 中供历史路由迁移参考，但不得进入公开目录、产品详情静态路由、询盘产品选择或相关推荐。
-- 验收条件：公开产品目录、详情页、首页推荐、应用页相关推荐和询盘产品数据都只使用 `performanceProducts`，并包含已确认的 H2015030102、H2015030101 和 H2015030103。
+- 当前规则：`performanceProducts` 是当前公开产品集合，只包含适用于舞台服装、舞蹈服、表演服、Performance & Party Wear、舞台道具、背景布、活动装饰、泳装、cosplay、dresses、tops、formalwear、mermaid skirts、lingerie、Halloween costumes 和服装网眼里料的 20 个产品。其他历史产品数据保留在 `allProducts` 中供历史路由迁移参考，但不得进入公开目录、产品详情静态路由、询盘产品选择或相关推荐。
+- 验收条件：公开产品目录、详情页、首页推荐、应用页相关推荐和询盘产品数据都只使用 `performanceProducts`，并包含已确认的 H2015030102、H2015030101、H2015030103、H2015030105 和 H2015030106。
 - 影响模块：`content-data`、`product-catalog`、`inquiry-forms`
 - 代码路径：`src/data/allProducts.js`、`src/pages/products/[slug].astro`、`src/components/ProductDetail.astro`、`src/components/RFQQuoteModal.astro`
 - 测试路径：`npm run validate:products`、`npm run build`
-- 最后变更编号：CHG-20261006-001-h2015030103-product-detail
+- 最后变更编号：CHG-20261226-011-black-foil-mesh
 - 待确认事项：历史产品图片和历史数据暂不删除
 
 ### REQ-DATA-004：指定产品展示图使用品牌水印
@@ -45,12 +45,12 @@ status: current
 
 ### REQ-DATA-005：线上图片目录只保留必要展示资源
 - 状态：active
-- 当前规则：`public/images` 和 `public/shots` 中已有同名 WebP 展示版本的 JPG/PNG 原图不得继续随站点部署；这些原图按原 `public` 路径结构归档到仓库根目录的 `products-data/original-images/`。站点数据、页面和组件应优先引用 WebP，只有缺少 WebP 或确有兼容需求的图片才允许保留 JPG/PNG 在 `public`。新生成或重新处理的产品展示 WebP 单张必须低于 500 KB；首页首屏移动端 hero 图应保持轻量化，避免超过当前展示所需尺寸。
-- 验收条件：构建产物不引用已归档的 JPG/PNG；公开产品图片路径校验通过；归档目录保留原路径结构，便于后续回溯源素材；本次新增或更新的产品展示 WebP 逐张检查均低于 500 KB。
+- 当前规则：`public/images` 和 `public/shots` 中已有同名 WebP 展示版本的 JPG/PNG 原图不得继续随站点部署；这些原图按原 `public` 路径结构归档到仓库根目录的 `products-data/original-images/`。站点数据、页面和组件应优先引用 WebP，只有缺少 WebP 或确有兼容需求的图片才允许保留 JPG/PNG 在 `public`。新生成或重新处理的产品展示 WebP 单张必须低于 500 KB；首页与产品页首屏图片和画廊候选不超过 150,000 字节。工厂介绍图与本次超过 200 KB 的产品细节图同样执行该上限。保持路径、尺寸、构图和颜色观感。
+- 验收条件：构建产物不引用已归档的 JPG/PNG；公开产品图片路径校验通过；归档目录保留原路径结构，便于后续回溯源素材；本次新增或更新的产品展示 WebP 逐张检查均低于 500 KB。首屏另按 150 KB 验收，检查移动、桌面实际请求和页面观感。
 - 影响模块：`content-data`、`product-catalog`、`site-shell`、`blog-knowledge`
 - 代码路径：`src/data/allProducts.js`、`src/data/blogArticles.js`、`src/data/products.json`、`src/pages/**`、`src/components/**`、`public/images/**`、`public/shots/**`、`products-data/original-images/**`
 - 测试路径：`npm run validate:products`、`npm run build`，扫描生成页面中的缺失图片引用
-- 最后变更编号：CHG-20261006-001-h2015030103-product-detail
+- 最后变更编号：CHG-20261226-007-images-guides-schema
 - 待确认事项：是否还需要为极旧浏览器保留少量 JPG/PNG fallback
 
 ### REQ-DATA-006：工厂原始视频不得随站点公开部署

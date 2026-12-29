@@ -1,3 +1,7 @@
+import { reportInquiry } from "./monitor";
+export { AnalyticsDurableObject } from "./monitor";
+import { onRequest as protectMonitorPage } from "../../functions/_middleware.js";
+
 /**
  * ============================================================
  * Nixia Fabric — Inquiry Worker
@@ -30,6 +34,10 @@ export interface Env {
   ALLOWED_ORIGINS?: string;
   /** Reserved: future Service Binding transport (self-host migration) */
   INQUIRY_API?: Fetcher;
+  /** Durable Object used by the first-party anonymous visitor monitor. */
+  ANALYTICS: DurableObjectNamespace;
+  /** Secret bearer token required to read monitor summaries. */
+  MONITOR_ACCESS_TOKEN?: string;
 }
 
 export interface EmailMessage {
@@ -209,8 +217,8 @@ export function buildRfqEmail(payload: Record<string, unknown>): EmailMessage {
 function corsHeaders(origin: string): Record<string, string> {
   return {
     "Access-Control-Allow-Origin": origin,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
   };
@@ -246,10 +254,48 @@ function validateRfq(payload: Record<string, unknown>): string | null {
 
 const CONTACT_ROUTES = new Set(["/api/contact", "/api/inquiry/contact"]);
 const RFQ_ROUTES = new Set(["/api/rfq", "/api/inquiry/rfq"]);
+const ANALYTICS_ROUTE = "/api/analytics";
+
+async function handleAnalyticsRequest(request: Request, env: Env, origin: string | null): Promise<Response> {
+  if (!env.ANALYTICS) return jsonBody(503, { success: false, message: "Analytics storage is not configured." }, origin);
+  if (request.method !== "GET" && request.method !== "POST") {
+    return jsonBody(405, { success: false, message: "Method not allowed." }, origin);
+  }
+  if (request.method === "GET") {
+    const expected = env.MONITOR_ACCESS_TOKEN;
+    const supplied = request.headers.get("Authorization")?.replace(/^Bearer\s+/i, "") ?? "";
+    if (!expected || supplied.length !== expected.length || supplied !== expected) {
+      return jsonBody(401, { success: false, message: "Monitor access is not authorized." }, origin);
+    }
+  }
+  let body: string | undefined;
+  if (request.method === "POST") {
+    if (!origin || new URL(origin).hostname !== "nixiafabric.com") return jsonBody(403, { success: false, message: "Origin required." }, null);
+    if (Number(request.headers.get("Content-Length")) > 8192) return jsonBody(413, { success: false }, origin);
+    body = await request.text();
+    if (new TextEncoder().encode(body).byteLength > 8192) return jsonBody(413, { success: false }, origin);
+  }
+  const id = env.ANALYTICS.idFromName("nixia-global-monitor");
+  const stub = env.ANALYTICS.get(id);
+  const target = new URL("https://analytics.internal/");
+  target.searchParams.set("days", new URL(request.url).searchParams.get("days") || "7");
+  const response = await stub.fetch(target.href, request.method === "POST"
+    ? { method: "POST", headers: { "Content-Type": "application/json" }, body }
+    : { method: "GET" });
+  const responseBody = response.status === 204 ? null : await response.text();
+  const headers: Record<string, string> = { "Content-Type": "application/json", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" };
+  if (origin) Object.assign(headers, corsHeaders(origin));
+  return new Response(responseBody, { status: response.status, headers });
+}
 
 async function handleRequest(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   const url = new URL(request.url);
   const origin = isAllowedOrigin(request.headers.get("Origin"), env);
+
+  // Keep the primary dashboard private even if a future Pages deployment omits Functions.
+  if (["nixiafabric.com", "www.nixiafabric.com"].includes(url.hostname) && /^\/monitor(?:\/|\.|$)/i.test(url.pathname)) {
+    return protectMonitorPage({ request, env: { MONITOR_PAGE_PASSWORD: env.MONITOR_ACCESS_TOKEN }, next: () => fetch(request) });
+  }
 
   // CORS preflight
   if (request.method === "OPTIONS") {
@@ -257,6 +303,13 @@ async function handleRequest(request: Request, env: Env, ctx: ExecutionContext):
       status: 204,
       headers: origin ? corsHeaders(origin) : { "Access-Control-Allow-Origin": "null" },
     });
+  }
+
+  if (url.pathname === ANALYTICS_ROUTE) {
+    if (!origin && request.headers.get("Origin")) {
+      return jsonBody(403, { success: false, message: "Origin not allowed." }, null);
+    }
+    return handleAnalyticsRequest(request, env, origin);
   }
 
   if (request.method !== "POST") {
@@ -313,15 +366,18 @@ async function handleRequest(request: Request, env: Env, ctx: ExecutionContext):
   // even if the email send hangs or fails.
   const successResponse = json(200, { success: true }, origin);
 
-  ctx.waitUntil(
-    (async () => {
-      try {
-        await sendEmailWithTimeout(env, email, 10_000);
-      } catch (err) {
-        console.error("[inquiry-worker] email send failed:", err);
-      }
-    })()
-  );
+  const meta = origin === "https://nixiafabric.com" ? payload.monitor as Record<string,unknown> | undefined : undefined;
+  const form = CONTACT_ROUTES.has(url.pathname) ? "contact" : meta?.form === "home" ? "home" : "rfq";
+  const id = crypto.randomUUID();
+  const record = (event: string) => reportInquiry(env.ANALYTICS, meta, id, event, form, payload.productSku);
+  ctx.waitUntil(record("inquiry_accepted"));
+  ctx.waitUntil(sendEmailWithTimeout(env, email, 10_000).then(
+    result => record(result === "ok" ? "mail_sent" : "mail_timeout"),
+    () => {
+      console.error("[inquiry-worker] email send failed");
+      return record("mail_failed");
+    },
+  ));
 
   return successResponse;
 }
@@ -330,26 +386,25 @@ async function handleRequest(request: Request, env: Env, ctx: ExecutionContext):
  * Email transport abstraction with timeout guard.
  * Prevents the Worker from hanging if EMAIL.send never resolves.
  */
-async function sendEmailWithTimeout(env: Env, email: EmailMessage, ms: number): Promise<void> {
-  const result = await Promise.race([
-    env.EMAIL.send(email).then(() => "ok" as const),
-    new Promise<"timeout">((resolve) => setTimeout(() => resolve("timeout"), ms)),
-  ]);
-  if (result === "timeout") {
-    console.error("[inquiry-worker] email send timed out after", ms, "ms");
-  }
-}
-
-/** Legacy wrapper — kept for Contact route compatibility */
-async function sendEmail(env: Env, email: EmailMessage): Promise<void> {
+async function sendEmailWithTimeout(env: Env, email: EmailMessage, ms: number) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
-    await env.EMAIL.send(email);
-  } catch (err) {
-    console.error("[inquiry-worker] email send failed:", err);
+    const result = await Promise.race([
+      env.EMAIL.send(email).then(() => "ok" as const),
+      new Promise<"timeout">(resolve => { timer = setTimeout(() => resolve("timeout"), ms); }),
+    ]);
+    if (result === "timeout") console.error("[inquiry-worker] email send timed out");
+    return result;
+  } finally {
+    clearTimeout(timer);
   }
 }
 
 function json(status: number, body: ApiResponse, origin: string | null): Response {
+  return jsonBody(status, body, origin);
+}
+
+function jsonBody(status: number, body: unknown, origin: string | null): Response {
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   if (origin) Object.assign(headers, corsHeaders(origin));
   return new Response(JSON.stringify(body), { status, headers });

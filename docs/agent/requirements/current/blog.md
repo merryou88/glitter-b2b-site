@@ -27,12 +27,12 @@ status: current
 
 ### REQ-BLOG-025：再生聚酯烫金面料采购证据指南
 - 状态：active
-- 当前规则：公开博客包含 `Recycled Polyester Foil Fabric: A Buyer's Evidence Checklist`，单独服务再生聚酯烫金面料采购证据核对意图，区分纤维组成、再生比例分母、认证范围、加工链与订单文件。RCS/GRS 基础区别须附可核查来源及其年份；实际版本、声明和文件要求由认证机构确认，不引用未核实的新规或统一阈值。
+- 当前规则：公开博客包含 `Recycled Polyester Foil Fabric: A Buyer's Evidence Checklist`，单独服务再生聚酯烫金面料采购证据核对意图，区分纤维组成、再生比例分母、认证范围、加工链与订单文件。Recycled Claim Standard 和 Global Recycled Standard 的基础区别须附可核查来源及其年份；实际版本、声明和文件要求由认证机构确认，不引用未核实的新规或统一阈值。
 - 验收条件：生成 `/blog/recycled-polyester-foil-fabric-sourcing-checklist/`，发布日期 2026-12-16；包含速答、明确标为假设且仅限底布纤维质量的 95% × 60% = 57% 示例、两张采购表、RFQ、结论和五项 FAQ；只推荐两款真实产品作为结构对照，不暗示其再生成分、认证或再生版本可供货；关联舞台服应用页，并从博客 Testing & Compliance 分组和舞台服应用页导入；元数据、Article/FAQ、sitemap 与内链有效。
 - 影响模块：`blog-knowledge`、`content-data`、`product-catalog`
 - 代码路径：`src/data/blogArticles.js`、`src/pages/blog/index.astro`、`src/pages/blog/[slug].astro`、`src/pages/applications/[slug].astro`
 - 测试路径：`npm run build`；检查生成 HTML、真实产品规格、证据链接、部署状态和正式域名
-- 最后变更编号：CHG-20261216-001-recycled-polyester-foil-sourcing
+- 最后变更编号：CHG-20261227-018-ai-fact-validator
 - 待确认事项：具体采购项目的再生供货能力、认证范围和文件由供应方及认证机构另行确认；本文不构成产品认证声明。
 
 ### REQ-BLOG-001：博客文章由静态数据生成
@@ -160,11 +160,12 @@ status: current
 - 当前规则：核心公开 Blog 文章应采用面向美国 B2B fabric buyers 的深度采购指南结构，围绕材料/工艺原理、基布差异、应用判断、样品测试、商业采购信息和真实产品承接展开；不得为了增强专业感而虚构未确认性能、认证、测试结果或贸易承诺。
 - 验收条件：`hot-stamping-foil-finish-guide`、`what-is-foil-fabric-wholesale-buyer-guide`、`metallic-vs-iridescent-vs-holographic-fabric` 和 `best-foil-fabric-for-swimwear-and-bikinis` 保持原 URL 不变；正文包含可执行的采购判断、表格或清单、真实产品回链和询盘 CTA；泳装类文章继续避免未经确认的 chlorine、UV、saltwater、colorfastness 等性能承诺。
 - 烫金面料批发采购指南在表面效果、底布和光线检查段落提供六个描述性链接，直达舞台服对比、全息效果比较、舞蹈服选样以及 H2013060105、H2013120107、H2013120106 详情。保留既有推荐卡及文章日期。
+- 上述前三篇使用 40–60 词的直接回答，通过公开 SKU 生成效果、基布、幅宽、克重及 MOQ 对比表，效果链接到对应产品。移动端逐款展示。每篇增加两条 FAQ，可见问答与同一个 FAQPage 保持一致，保留 URL、canonical、H1 和发布日期。
 - 连体衣四面弹指南 `how-to-choose-4-way-stretch-fabric-for-bodysuits` 按弹向、实际拉伸下的回弹、里布与接缝试缝、封样和订货信息组织四节。分别记录臀围横向和肩至坐部纵向的松弛、拉伸及释放后尺寸，不设未经核实的合格值。首节链接卷布弹向指南一次，第二节保留舞服选样锚点。摘要与清单对应试样任务，原有两条问答、商品推荐和询价入口保持不变。
 - 影响模块：`blog-knowledge`、`content-data`、`product-catalog`
-- 代码路径：`src/data/blogArticles.js`
+- 代码路径：`src/data/blogArticles.js`、`src/data/allProducts.js`、`src/pages/blog/[slug].astro`
 - 测试路径：`npm run build`、公开 Blog 数据检查
-- 最后变更编号：CHG-20261227-015-v2-601、CHG-20261224-001-product-swatch-links
+- 最后变更编号：CHG-20261227-015-v2-601、CHG-20261226-007-images-guides-schema
 - 待确认事项：后续可按同一结构继续升级其他薄内容文章
 
 ### REQ-BLOG-014：下一批 Blog 真实内容缺口选题
@@ -210,12 +211,12 @@ status: current
 
 ### REQ-BLOG-015：公开 Blog 统一机构署名
 - 状态：active
-- 当前规则：所有公开 Blog 文章在标题区统一显示 `Written by Nixia Fabric Editorial Team`；Article Schema 的作者继续使用真实机构 `Organization: nixiafabric`（固定机构 @id，Nixia Fabric 为展示别名）。当前不设置个人作者或独立技术审核人，不得为了 E-E-A-T 虚构姓名或审核关系。
-- 验收条件：每篇公开 Blog 页面显示一次统一机构署名；JSON-LD 的 `author.@type` 为 `Organization` 且 `author.name` 为 `nixiafabric`，author/publisher 指向 `https://nixiafabric.com/#organization`；不出现虚构的 `reviewedBy`。
+- 当前规则：公开 Blog 标题区显示 `Written by Nixia Fabric Editorial Team`。Article 作者与发布者均为 Nixia Fabric 机构，保留同一机构标识。不得虚构个人署名或审核关系。
+- 验收条件：可见署名仅一次，author 和 publisher 的 @type 为 Organization，name 为 Nixia Fabric，@id 为 `https://nixiafabric.com/#organization`。
 - 影响模块：`blog-knowledge`
 - 代码路径：`src/pages/blog/[slug].astro`
 - 测试路径：`npm run build`；检查生成 Blog 页面可见署名和 Article JSON-LD
-- 最后变更编号：CHG-20261204-003-p0-business-facts-alignment
+- 最后变更编号：CHG-20261226-003-quote-application-seo
 - 待确认事项：如未来公开真实个人作者，再单独增加 Person 资料与作者页
 
 ### REQ-BLOG-016：Blog 发布与实质更新日期

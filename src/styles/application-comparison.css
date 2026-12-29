@@ -1,3 +1,17 @@
+.spec-scroll {
+  overflow-x: auto;
+}
+
+@media (min-width: 901px) {
+  .spec-scroll .application-fabric-table {
+    min-width: 76rem;
+  }
+
+  .spec-scroll .dance-table {
+    min-width: 90rem;
+  }
+}
+
 .application-fabric-table {
   width: 100%;
   border-collapse: collapse;

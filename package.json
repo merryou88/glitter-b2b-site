@@ -5,11 +5,13 @@
   "description": "Nixia Fabric - China Stage and Performance Fabric Manufacturer B2B Website",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/inline-home-styles.mjs && npm run validate:products && npm run validate:seo",
+    "build": "astro build && node scripts/inline-home-styles.mjs && npm run validate:products && npm run validate:seo && npm run validate:schema && npm run validate:ai",
     "preview": "astro preview",
     "astro": "astro",
     "validate:products": "node scripts/validate-products.mjs",
-    "validate:seo": "node scripts/validate-seo.mjs"
+    "validate:seo": "node scripts/validate-seo.mjs",
+    "validate:schema": "node scripts/validate-schema.mjs",
+    "validate:ai": "node scripts/validate-ai-readiness.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.4.0",

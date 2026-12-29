@@ -16,13 +16,16 @@ const images = import.meta.glob<{ default: ImageMetadata }>("/public/images/prod
 const fabrics = group.styles.map(style => {
   const item = performanceProducts.find(p => p.sku === style.sku);
   const stretch = item?.specTable.find(row => ["Stretch", "Elasticity"].includes(row.label))?.value;
+  const effect = item?.specTable.find(row => ["Surface Effect", "Surface Finish", "Surface"].includes(row.label))?.value;
   const image = images["/public" + item?.mainImageWebp]?.default;
-  if (!item || !image || !stretch || !/spandex/i.test(item.specs.baseMaterial)) {
-    throw new Error("Check collection product, composition, stretch and photo for " + style.sku);
+  if (!item || !image || !stretch || !effect || !item.stockStatus || !item.specs.width ||
+      !item.specs.weight || !item.specs.moq || !/spandex/i.test(item.specs.baseMaterial)) {
+    throw new Error("Check collection specifications and photo for " + style.sku);
   }
-  return { ...style, item, stretch, image, path: "/products/" + item.slug + "/" };
+  return { ...style, item, stretch, effect, image, path: "/products/" + item.slug + "/" };
 });
 if (new Set(fabrics.map(f => f.sku)).size !== fabrics.length) throw new Error("Duplicate collection SKU");
+if (fabrics.length < 4 || group.faqs.length < 4 || !group.directAnswer?.trim()) throw new Error("Incomplete collection: " + group.slug);
 const crumbs = [
   { name: "Home", item: site + "/" },
   { name: "Products", item: site + "/products/" },
@@ -32,8 +35,12 @@ const schema = [
   { "@context": "https://schema.org", "@type": "BreadcrumbList",
     itemListElement: crumbs.map((entry,i) => ({ "@type": "ListItem", position: i + 1, ...entry })) },
   { "@context": "https://schema.org", "@type": "CollectionPage", name: group.name, url: canonical,
-    description: group.description, mainEntity: { "@type": "ItemList", numberOfItems: fabrics.length,
+    dateModified: group.updatedDate, description: group.description, mainEntity: { "@type": "ItemList", numberOfItems: fabrics.length,
       itemListElement: fabrics.map((f,i) => ({ "@type": "ListItem", position: i + 1, name: f.item.title, url: site + f.path })) } },
+  { "@context": "https://schema.org", "@type": "FAQPage", "@id": canonical + "#faq",
+    mainEntity: group.faqs.map(([question, answer]) => ({
+      "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer },
+    })) },
 ];
 const other = fabricCollections.find(entry => entry.slug !== group.slug);
 ---
@@ -43,14 +50,16 @@ const other = fabricCollections.find(entry => entry.slug !== group.slug);
     <header>
       <div>
         <span class="kicker">Wholesale fabrics</span>
-        <h1>{group.name}</h1>
+        <h1>{group.h1 ?? group.name}</h1>
         <p>{group.intro}</p>
         {group.introExtra && <p>{group.introExtra}</p>}
+        <p class="direct-answer" data-answer="direct">{group.directAnswer}</p>
+        <a data-cta-location="collection_hero" class="jump" href="#specifications">Compare specifications ↓</a>
       </div>
       <aside>
         <strong>Ordering samples</strong>
         <p>Standard stock swatches are free. Buyers pay international shipping. Custom samples carry a fee.</p>
-        <a href="/sample-policy/">Check sample timing and terms</a>
+        <a data-cta-location="collection_hero_policy" href="/sample-policy/">Check sample timing and terms</a>
       </aside>
     </header>
     <section aria-labelledby="compare">
@@ -74,13 +83,42 @@ const other = fabricCollections.find(entry => entry.slug !== group.slug);
             </dl>
             <p>{f.check}</p>
             <div class="actions">
-              <a href={f.path}>View specifications</a>
-              <a class="request sample-button" data-cta-location="fabric_collection" data-rfq-open data-rfq-sku={f.item.title} data-rfq-intent="sample-and-quote"
+              <a data-cta-location={"collection_details_" + f.item.slug} href={f.path}>View specifications</a>
+              <a class="request sample-button" data-cta-location={"collection_card_" + f.item.slug} data-rfq-open data-rfq-sku={f.item.title} data-rfq-intent="sample-and-quote"
                 aria-haspopup="dialog" aria-controls="rfq-quote-modal" aria-label={"Request sample & quote for " + f.sku}
                 href={"/contact/?sku=" + encodeURIComponent(f.sku)}>Request sample &amp; quote</a>
             </div>
           </article>
         ))}
+      </div>
+    </section>
+    <section class="specs" aria-labelledby="specifications">
+      <h2 id="specifications">Fabric specifications by SKU</h2>
+      <p class="scroll-hint">Scroll across to compare all eight columns.</p>
+      <div class="table-wrap" role="region" aria-labelledby="specifications" tabindex="0">
+        <table aria-labelledby="specifications">
+          <thead>
+            <tr>
+              {["SKU", "Effect", "Base fabric", "Width", "GSM", "Stretch", "MOQ", "Stock status"].map(label => (
+                <th scope="col">{label}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {fabrics.map(({ item, path, effect, stretch }) => (
+              <tr>
+                <th scope="row"><a href={path}>{item.sku}</a></th>
+                <td>{effect}</td>
+                <td>{item.specs.baseMaterial}</td>
+                <td>{item.specs.width}</td>
+                <td>{item.specs.weight}</td>
+                <td>{stretch}</td>
+                <td>{item.specs.moq}</td>
+                <td>{item.stockStatus}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
       <p class="terms">Confirm stock and color availability before ordering. Custom development starts at 200 m and depends on the base, foil effect, color and design.</p>
     </section>
@@ -90,15 +128,22 @@ const other = fabricCollections.find(entry => entry.slug !== group.slug);
         {group.stockParagraphs.map(text => <p>{text}</p>)}
       </section>
     )}
-    <section class="advice" aria-label="Sample checks">
-      {group.advice.map(([question,answer]) => <div><h2>{question}</h2><p>{answer}</p></div>)}
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">{group.name} FAQ</h2>
+      {group.faqs.map(([question, answer], i) => (
+        <details open={i === 0}>
+          <summary>{question}</summary>
+          <p>{answer}</p>
+        </details>
+      ))}
     </section>
     <nav class="more" aria-label="Related fabric comparisons">
-      <a href="/applications/cheerleading-performance-costume-fabric/#team-order">Estimate fabric for a cheerleading team order</a>
+      {group.applications.map(app => (
+        <a href={`/applications/${app.slug}/${app.fragment ?? ""}`}>{app.label}</a>
+      ))}
       <a href="/factory/#foil-approval">Check foil finishes before production</a>
       <a href={collectionPath(other)}>{other.name}</a>
       <a href={"/blog/" + group.guide + "/"}>{group.guideLabel}</a>
-      <a href={"/applications/" + group.application + "/"}>{group.applicationLabel}</a>
     </nav>
   </div>
 </Layout>
@@ -107,10 +152,18 @@ const other = fabricCollections.find(entry => entry.slug !== group.slug);
   nav, aside, article, .terms { font-size: .9rem; }
   .collection a { color: #174a76; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
   .collection a:hover { color: #784e06; }
-  header, .advice { display: grid; gap: 2rem; grid-template-columns: 2fr 1fr; margin-block: 1.8rem; align-items: center; }
+  header { display: grid; gap: 2rem; grid-template-columns: 2fr 1fr; margin-block: 1.8rem; align-items: center; }
+  .jump { display: inline-block; margin-top: .75rem; font-size: .9rem; }
   .kicker, .code { font-size: .78rem; letter-spacing: .1em; font-weight: 700; color: #805a12; text-transform: uppercase; }
   h1 { font-size: clamp(2rem,4vw,3.3rem); margin-block: .4rem .65rem; }
   header p { max-width: 68ch; }
+  .direct-answer {
+    margin-top: var(--space-md);
+    padding: var(--space-sm) var(--space-md);
+    border-left: 3px solid var(--color-accent);
+    background: var(--color-bg-alt);
+    overflow-wrap: anywhere;
+  }
   aside { padding: 1rem 1.25rem; background: #f5f7fb; border-left: 3px solid var(--color-accent); }
   aside p { margin: .25rem 0 .5rem; }
   h2 { font-size: 1.24rem; margin-bottom: .85rem; }
@@ -126,9 +179,42 @@ const other = fabricCollections.find(entry => entry.slug !== group.slug);
   .collection .request { text-decoration:none; padding:.75rem; border-radius:.35rem; background:var(--color-primary); color:white; }
   .collection .request:hover { background:#285082; color:white; }
   .terms { margin-top:1rem; }
-  .advice { grid-template-columns:1fr 1fr; align-items:start; background:#f5f7fb; padding:1.6rem; }
+  .specs, #faq { margin-block: 2.25rem; }
+  #specifications, #faq { scroll-margin-top: calc(var(--header-height) + 1rem); }
+  .scroll-hint { display: none; font-size: .85rem; margin-bottom: .65rem; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--color-border); border-radius: .5rem; }
+  table { width: 100%; min-width: 62rem; border-spacing: 0; font-size: .875rem; text-align: left; line-height: 1.45; }
+  th, td { padding: .9rem .75rem; }
+  thead th { background: var(--color-primary); color: white; white-space: nowrap; }
+  tbody tr { background: white; }
+  tbody tr:nth-child(even) { background: #f5f7fb; }
+  tbody th { background: inherit; }
+  th:first-child { position: sticky; left: 0; border-right: 1px solid var(--color-border); }
+  td:nth-child(5) { white-space: nowrap; }
+  details { border-bottom: 1px solid var(--color-border); }
+  summary { padding-block: .95rem; color: var(--color-primary); font-weight: 600; cursor: pointer; }
+  details p { max-width: 80ch; padding-bottom: 1rem; }
   .more { display:flex; gap:1rem 2rem; flex-wrap:wrap; }
-  @media(max-width:1050px){ .swatches { grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem 1.3rem; } }
-  @media(max-width:760px){ header,.advice { grid-template-columns:1fr; gap:1rem; margin-block:1.2rem; } .advice { padding:1rem; } }
-  @media(max-width:599px){ .swatches { grid-template-columns:1fr; } }
+  @media(max-width:1050px){
+    .swatches { grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem 1.3rem; }
+    .scroll-hint { display: block; }
+  }
+  @media(max-width:760px){ header { grid-template-columns:1fr; gap:1rem; margin-block:1.2rem; } }
+  @media(max-width:599px){
+    .collection { padding-top: var(--space-xs); }
+    header { margin-top: var(--space-xs); }
+    header > div > p { font-size: .9375rem; line-height: var(--leading-normal); }
+    .direct-answer { margin-top: var(--space-xs); padding: var(--space-xs); }
+    .swatches { grid-template-columns:1fr; }
+    table { font-size: .8rem; min-width: 49rem; }
+    th, td { padding: .8rem .35rem; }
+    th:first-child { width: 6.2rem; }
+    th:nth-child(7) { width: 5.6rem; }
+    th:last-child { width: 5.4rem; }
+  }
+  @media(max-width:374px){
+    .collection { padding-inline: .625rem; }
+    h1 { font-size: 1.375rem; margin-block: .25rem var(--space-xs); }
+    header > div > p { font-size: var(--text-sm); line-height: var(--leading-snug); }
+  }
 </style>

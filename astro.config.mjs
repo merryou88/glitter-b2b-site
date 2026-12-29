@@ -24,6 +24,7 @@ export default defineConfig({
       filter: (page) =>
         !page.includes('/thank-you') &&
         !page.includes('/privacy') &&
+        !page.includes('/monitor') &&
         !page.endsWith('/404/'),
     }),
   ],

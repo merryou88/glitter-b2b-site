@@ -7,6 +7,10 @@
  */
 import RfqQuoteForm from "@components/RfqQuoteForm.astro";
 import { performanceProducts } from "@data/allProducts";
+import { getImage } from "astro:assets";
+import logo from "../../public/logo.png";
+
+const modalLogo = await getImage({ src: logo, width: 104, format: "webp", quality: 85 });
 
 interface Props {
   floatingOnly?: boolean;
@@ -22,7 +26,7 @@ const productLookup = performanceProducts.map((p) => ({
 }));
 ---
 
-<button class="rfq-floating-trigger" type="button" data-rfq-open aria-label="Open inquiry form" title="Open inquiry form" aria-haspopup="dialog" aria-controls="rfq-quote-modal">
+<button class="rfq-floating-trigger" type="button" data-rfq-open data-cta-location="floating_rfq" aria-label="Open inquiry form" title="Open inquiry form" aria-haspopup="dialog" aria-controls="rfq-quote-modal">
   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
     <path d="M14 2H5a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
     <path d="M7 7h5M7 11h3M7 17v-3l9.5-9.5a2.12 2.12 0 0 1 3 3L10 17H7ZM15 6l3 3" />
@@ -43,7 +47,7 @@ const productLookup = performanceProducts.map((p) => ({
     <!-- Left navy sidebar -->
     <aside class="rfq-modal__side">
       <div class="rfq-modal__brand">
-        <img class="rfq-modal__brand-logo" src="/logo.png" alt="Nixia Fabric" width="76" height="76" />
+        <img class="rfq-modal__brand-logo" src={modalLogo.src} alt="Nixia Fabric" width="76" height="76" />
       </div>
 
       <h2 class="rfq-modal__title" id="rfq-modal-title">Request Sample &amp; Quote</h2>
@@ -327,18 +331,20 @@ const productLookup = performanceProducts.map((p) => ({
   const findProduct = (name) =>
     productLookup.find((p) => p.name.toLowerCase() === String(name || "").trim().toLowerCase());
 
+  const sampleGuide = document.querySelector("[data-sample-guide]");
+  const sampleCodes = new Set(Array.from(sampleGuide?.querySelectorAll("[data-sample-choice]") || [], input => input.value));
   function setSampleSelection(rawCodes) {
     let codes = [];
     try { codes = JSON.parse(rawCodes || "[]"); } catch {}
-    const allowed = ["H2013060101", "H2013120101", "H2013060102"];
     const selected = Array.isArray(codes)
-      ? [...new Set(codes)].filter(code => allowed.includes(code)).map(code => productLookup.find(p => p.sku === code)).filter(Boolean)
+      ? [...new Set(codes)].filter(code => sampleCodes.has(code)).slice(0, 3).map(code => productLookup.find(p => p.sku === code)).filter(Boolean)
       : [];
     document.getElementById("rfq-selected-products").value = JSON.stringify(selected);
     const panel = document.getElementById("rfq-sample-selection");
     panel.hidden = selected.length === 0;
     document.getElementById("rfq-sample-list").replaceChildren(...selected.map(product => {
       const item = document.createElement("li");
+      item.dataset.sku = product.sku;
       const title = document.createElement("strong");
       title.textContent = `${product.sku} — ${product.name}`;
       const terms = document.createElement("p");
@@ -348,7 +354,7 @@ const productLookup = performanceProducts.map((p) => ({
     }));
     const application = document.getElementById("rfq-application");
     if (selected.length && !application.value) {
-      application.value = "Dancewear / stage costumes";
+      application.value = sampleGuide.dataset.sampleApplication;
       application.dataset.sampleDefault = "true";
     } else if (!selected.length && application.dataset.sampleDefault === "true") {
       application.value = "";
@@ -356,7 +362,6 @@ const productLookup = performanceProducts.map((p) => ({
     }
     if (selected.length) {
       setSelectedProduct(selected.map(product => product.sku).join(", "));
-      document.getElementById("rfq-selected-name").textContent = `${selected.length} dancewear fabric${selected.length === 1 ? "" : "s"} selected`;
       document.getElementById("rfq-selected-weight").textContent = [...new Set(selected.map(p => p.weight))].join(" / ");
       document.getElementById("rfq-selected-width").textContent = [...new Set(selected.map(p => p.width))].join(" / ");
     }
@@ -420,6 +425,23 @@ const productLookup = performanceProducts.map((p) => ({
     document.body.style.overflow = "hidden";
     const urlSku = new URLSearchParams(window.location.search).get("sku") || "";
     if (urlSku && document.getElementById("rfq-selected-products").value === "[]") setSelectedProduct(urlSku);
+    const form = document.getElementById("rfq-form");
+    if (form) {
+      const value = document.getElementById("rfq-sku")?.value || "";
+      const selectedCodes = value.split(",").map(v => v.trim()).filter(code => productLookup.some(p => p.sku === code));
+      form.dataset.monitorProduct = findProduct(value)?.sku || selectedCodes.join(", ");
+      form.dispatchEvent(new Event("nixia:open"));
+    }
+    if (lastTrigger) {
+      const pageProduct = document.querySelector(".detail-hero [data-rfq-sku]")?.dataset.rfqSku;
+      window.__nixiaTrack?.("rfq_open", {
+        cta_location: lastTrigger.dataset.ctaLocation,
+        cta: lastTrigger.getAttribute("aria-label") || lastTrigger.textContent.trim() || "unknown",
+        inquiry_type: lastTrigger.dataset.rfqIntent || "sample-and-quote",
+        page_path: window.location.pathname,
+        ...(pageProduct ? { product: pageProduct, product_path: window.location.pathname } : {}),
+      });
+    }
     requestAnimationFrame(() => {
       const firstFocusable = getFocusableElements()[0];
       if (firstFocusable) firstFocusable.focus();
@@ -443,16 +465,18 @@ const productLookup = performanceProducts.map((p) => ({
   openers.forEach((element) =>
     element.addEventListener("click", (event) => {
       if (element.tagName === "A") event.preventDefault();
+      if (element.hasAttribute("disabled") || element.getAttribute("aria-disabled") === "true") return;
       if (element.classList.contains("rfq-floating-trigger")) {
         window.__nixiaTrack?.("floating_q_click", {
           interaction_location: "mobile_floating_q",
         });
       }
       setSelectedProduct(element.getAttribute("data-rfq-sku") || "");
-      const selected = setSampleSelection(element.getAttribute("data-rfq-sample-codes"));
-      if (element.hasAttribute("data-rfq-sample-codes") && !selected.length) return;
+      const rawCodes = element.dataset.rfqSelectedProducts ?? element.dataset.rfqSampleCodes;
+      const selected = setSampleSelection(rawCodes);
+      if (rawCodes && !selected.length) return;
       if (selected.length) window.__nixiaTrack?.("sample_request_open", {
-        sample_path: "dancewear", product_codes: selected.map(p => p.sku).join(","), selected_count: selected.length,
+        sample_path: sampleGuide.dataset.samplePath, product_codes: selected.map(p => p.sku).join(","), selected_count: selected.length,
       });
       setInquiryType(element.getAttribute("data-rfq-intent") || "sample-and-quote");
       openModal(element);
@@ -462,9 +486,9 @@ const productLookup = performanceProducts.map((p) => ({
   document.getElementById("rfq-edit-samples")?.addEventListener("click", () => {
     closeModal();
     requestAnimationFrame(() => {
-      const target = document.getElementById("dance-sample-heading");
+      const target = sampleGuide?.querySelector("[data-sample-heading]");
       target?.focus({ preventScroll: true });
-      target?.scrollIntoView({ block: "start" });
+      target?.scrollIntoView({ block: "start", behavior: "instant" });
     });
   });
   document.getElementById("rfq-inquiry-select")?.addEventListener("change", (event) => {

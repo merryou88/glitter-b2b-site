@@ -23,7 +23,7 @@
 
 ## 环境变量与敏感信息
 - 前端环境：`WORKER_URL`、`TURNSTILE_SITE_KEY`
-- Worker 环境：`TURNSTILE_SECRET`、`RECIPIENT_EMAIL`、`ALLOWED_ORIGINS`
+- Worker 环境：`TURNSTILE_SECRET`、`RECIPIENT_EMAIL`、`ALLOWED_ORIGINS`、`MONITOR_ACCESS_TOKEN`
 - Resend 旧端点已废弃；不要为主站新增 `RESEND_API_KEY`、`RFQ_FROM_EMAIL`、`RFQ_TO_EMAIL`
 - 真实值不要写入仓库；示例只放在 `.env.example` 和 `rfq-worker/.dev.vars.example`
 

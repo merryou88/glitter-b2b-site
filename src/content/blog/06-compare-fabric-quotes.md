@@ -12,17 +12,15 @@ For example, [shiny foil stretch knit](https://nixiafabric.com/products/shiny-fo
 
 ## Work through a hypothetical order
 
-These invented offers are unrelated to the linked products. Both cover the same delivery point and currency. Assume the buyer can use all complete sets and has no use for remnants.
+Suppose two suppliers quote the same length to the same delivery point in the same currency. Use each supplier's written total, including comparable extra charges. Assume the buyer has no use for remnants.
 
-|Cost or output|Offer A|Offer B|
+|Trial layout|Offer A|Offer B|
 |---|---:|---:|
-|100 meters at quoted rate|$600|$650|
-|Comparable extra charges|$60|$50|
-|Total fabric order|$660|$700|
-|Usable sets from trial layouts|60|70|
-|Fabric cost per set|$11|$10|
+|Complete sets available|60|70|
+|Cost per set if all are used|A total ÷ 60|B total ÷ 70|
+|Cost per set if only 60 are needed|A total ÷ 60|B total ÷ 60|
 
-Offer B wins on unit cost if you can use 70 sets. Now suppose the order is capped at 60 costumes and both vendors require the whole 100 meters. With no credit for surplus, B costs $700 divided by 60, or $11.67 per needed set. A now wins. The purchasing decision changed without a change in either rate.
+If you can use every set, B can justify a higher order total when its cost per set is lower. If you only need 60 costumes and must buy the full length either way, choose the lower comparable total. The extra sets have no value in that calculation.
 
 ## Check the exception before signing
 

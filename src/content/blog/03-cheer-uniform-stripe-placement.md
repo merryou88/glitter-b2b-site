@@ -20,6 +20,8 @@ Draw the measurement from the finished seam rather than the raw edge. Put the sa
 
 Use a [rainbow stripe foil knit](https://nixiafabric.com/products/rainbow-stripe-foil-4-way-stretch-fabric/) to investigate the direction and spacing of the printed bands. Request the distance between matching edges on the actual roll. If the repeat conflicts with several sizes, try a separately cut insert in [plain iridescent stretch fabric](https://nixiafabric.com/products/plain-iridescent-laser-spandex-4-way-stretch/). Compare the four [iridescent stretch fabrics](/collections/iridescent-stretch-fabric/) by effect and base before choosing the insert. The insert gives the pattern maker control of the band width, but adds seams that need another fitting.
 
+If the lettering crosses a stripe, [test the appliqué backing](/blog/cheer-uniform-applique-backing/) on a sewn panel. Check whether the edge of the letter pulls the stripe out of line when the athlete raises both arms.
+
 ## Send a marked decision to production
 
 Keep one front and one side photo per approved size with a ruler in view. Use a note such as “align at center front; show us the side seam before cutting if the repeat forces a shift.” Fill in an acceptable shift with the buyer. Do not leave the cutting room to choose between logo clearance and seam matching.

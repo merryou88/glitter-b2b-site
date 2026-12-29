@@ -1,7 +1,8 @@
 ---
 change_id: CHG-20261224-004-core-application-ctr
 date: 2026-12-24
-status: implemented
+status: superseded
+superseded_by: CHG-20261226-003-quote-application-seo
 requirements: [REQ-SHELL-036, REQ-SHELL-040]
 modules: [site-shell, product-catalog]
 ---

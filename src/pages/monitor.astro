@@ -1,0 +1,463 @@
+---
+import Layout from "@layouts/Layout.astro";
+
+const monitorEndpoint = (import.meta.env.PUBLIC_MONITOR_ENDPOINT ?? "").replace(/\/$/, "");
+---
+
+<Layout
+  title="Live Traffic Monitor"
+  description="Private first-party visitor activity monitor for Nixia Fabric."
+  robots="noindex, nofollow"
+  standalone
+>
+  <div class="monitor-app" data-monitor-endpoint={monitorEndpoint}>
+    <header class="monitor-header">
+      <div>
+        <p class="monitor-eyebrow">NIXIA FABRIC · PRIVATE DASHBOARD</p>
+        <h1>Live visitor monitor</h1>
+        <p class="monitor-intro">面料站访问与询盘分析 · 北京时间 · 每 10 秒自动刷新</p>
+      </div>
+      <div class="monitor-actions">
+        <span class="monitor-status" data-status><span class="monitor-status-dot"></span> Connecting</span>
+        <label class="monitor-auth"><span class="monitor-sr-only">监控访问密钥</span><input data-access-key type="password" autocomplete="current-password" placeholder="监控访问密钥" aria-label="监控访问密钥" /><button class="monitor-button monitor-button--light" type="button" data-unlock>解锁</button></label>
+        <label><input type="checkbox" data-internal /> 排除本浏览器的内部访问</label>
+        <button class="monitor-button monitor-button--light" type="button" data-refresh>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0-15.5-2M4 13a8.1 8.1 0 0 0 15.5 2"/><path d="M4 4v5h5M20 20v-5h-5"/></svg>
+          立即刷新
+        </button>
+        <button class="monitor-button monitor-button--danger" type="button" data-clear>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+          清空本机记录
+        </button>
+      </div>
+    </header>
+
+    <section class="monitor-kpis" aria-label="Traffic overview">
+      <article class="monitor-card monitor-card--green">
+        <div class="monitor-card-top"><span class="monitor-label">今日访问会话</span><span class="monitor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.5a3 3 0 0 1 0 5.8M18 14a4.5 4.5 0 0 1 3 4.25V20"/></svg></span></div>
+        <strong data-kpi="unique">—</strong><span class="monitor-kpi-caption">TODAY</span>
+        <div class="monitor-card-divider"></div><span class="monitor-card-foot">最近事件内合计 <b data-kpi="uniqueAll">—</b></span><span class="monitor-card-note" data-kpi-note="pageViews">— page views</span>
+      </article>
+      <article class="monitor-card monitor-card--sand">
+        <div class="monitor-card-top"><span class="monitor-label">今日产品意向</span><span class="monitor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h2l2 11h9l2-7H7"/><circle cx="10" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg></span></div>
+        <strong data-kpi="intent">—</strong><span class="monitor-kpi-caption">TODAY</span>
+        <div class="monitor-card-divider"></div><span class="monitor-card-foot">最近事件内合计 <b data-kpi="intentAll">—</b></span><span class="monitor-card-note" data-kpi-note="productClicks">— product clicks</span>
+      </article>
+      <article class="monitor-card monitor-card--rose">
+        <div class="monitor-card-top"><span class="monitor-label">今日询价点击</span><span class="monitor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span></div>
+        <strong data-kpi="quotes">—</strong><span class="monitor-kpi-caption">TODAY</span>
+        <div class="monitor-card-divider"></div><span class="monitor-card-foot">最近事件内合计 <b data-kpi="quotesAll">—</b></span><span class="monitor-card-note" data-kpi-note="contactClicks">— contact clicks</span>
+      </article>
+    </section>
+
+    <section class="monitor-panel insights" lang="zh-CN">
+      <div class="insight-head">
+        <div><div class="monitor-panel-title">询盘转化与趋势</div><p data-coverage>解锁共享数据后查看</p></div>
+        <div class="periods" role="group" aria-label="统计周期">
+          {[1,7,28,90].map(days => <button type="button" data-days={days} aria-pressed={days === 7 ? "true" : "false"}>{days === 1 ? "今天" : days + " 天"}</button>)}
+        </div>
+      </div>
+      <div data-insights hidden>
+        <div class="metric-grid" data-funnel></div>
+        <p data-mail role="status"></p>
+        <div class="insight-head"><b>每日趋势</b>
+          <select data-series aria-label="趋势指标"><option value="sessions">访问会话</option><option value="views">浏览量</option><option value="accepted">受理询盘</option><option value="failed">发送失败</option></select>
+        </div>
+        <div data-chart></div>
+        <details><summary>查看每日数据</summary><div class="monitor-table-wrap" data-daily></div></details>
+        <p>按北京时间统计，含未结束的今天。会话按浏览器标签页每天去重，跨天重新计数。表单进入视野或弹窗打开算展示，首次输入算开始填写。各阶段独立计数，转化率为有受理询盘的会话占比。</p>
+        <div class="insight-head"><b>询盘来自哪里</b></div>
+        <div class="rank-tabs" role="group" aria-label="归因维度">
+          {Object.entries({channels:"渠道",sources:"来源网站",landings:"首次落地页",products:"面料型号",forms:"表单入口"}).map(([key,label]) => <button type="button" data-dimension={key} aria-pressed={key==="channels"?"true":"false"}>{label}</button>)}
+        </div>
+        <div class="monitor-table-wrap" data-ranking></div>
+        <p data-ranking-note></p>
+      </div>
+    </section>
+    <section class="monitor-panel insights" lang="zh-CN">
+      <div class="insight-head"><div><div class="monitor-panel-title">Google 搜索表现</div><p>Search Console 网页搜索 · 全球所有设备 · 独立报表，未自动同步</p></div>
+        <label class="monitor-button">导入日期 CSV<input type="file" accept=".csv" data-gsc-file class="monitor-sr-only" /></label>
+      </div>
+      <div data-gsc></div><p data-gsc-info role="status"></p>
+      <details><summary>重点搜索词 · 2026 年 12 月 15 日至 21 日</summary>
+        <div class="monitor-table-wrap"><table class="rank-table"><thead><tr><th>搜索词</th><th>展示</th><th>平均排名</th></tr></thead><tbody>
+          {[["holographic fabric",10,32.9],["dancewear fabric wholesale",16,21.8],["holographic clothing material",8,29.9],["dancewear fabric suppliers",1,"20.0"],["holographic fabric material",2,"31.0"]].map(([term,count,position])=><tr><td>{term}</td><td>{count}</td><td>{position}</td></tr>)}
+        </tbody></table></div>
+      </details>
+    </section>
+    <section class="monitor-grid">
+      <article class="monitor-panel monitor-stream-panel">
+        <div class="monitor-panel-heading"><div><div class="monitor-panel-title"><span class="pulse-icon"><i></i></span> Live visitor stream</div><p>Latest pseudonymous browser events. No raw IP addresses are stored.</p></div><time data-updated>Waiting for first update</time></div>
+        <div class="monitor-table-wrap">
+          <table class="monitor-table"><thead><tr><th>WHEN</th><th>EVENT</th><th>PRODUCT / PAGE</th><th>SOURCE</th><th>DEVICE</th></tr></thead><tbody data-stream><tr><td colspan="5" class="monitor-empty">No visitor events yet. Open the public site in another tab to see activity here.</td></tr></tbody></table>
+        </div>
+      </article>
+
+      <aside class="monitor-side">
+        <article class="monitor-panel monitor-small-panel"><div class="monitor-panel-title">Top pages</div><p class="monitor-panel-subtitle">Pages receiving the most views today</p><div class="monitor-bars" data-pages><span class="monitor-empty">No page data yet.</span></div></article>
+        <article class="monitor-panel monitor-small-panel"><div class="monitor-panel-title">Traffic sources</div><p class="monitor-panel-subtitle">Sources of today’s page views</p><div class="monitor-source-list" data-sources><span class="monitor-empty">No source data yet.</span></div></article>
+      </aside>
+    </section>
+
+    <footer class="monitor-footer"><span>Daily totals use China Standard Time (UTC+8). Data is pseudonymous; raw IP addresses are not stored. 最近事件上限 5,000 条，每日汇总保留 180 天。</span><span data-source-label>Local event buffer</span></footer>
+  </div>
+
+  <script define:vars={{ monitorEndpoint }}>
+    const app = document.querySelector(".monitor-app");
+    const endpoint = monitorEndpoint || app?.dataset.monitorEndpoint || "";
+    const localKey = "nixia_monitor_events_v1";
+    const refreshButton = document.querySelector("[data-refresh]");
+    const clearButton = document.querySelector("[data-clear]");
+    const unlockButton = document.querySelector("[data-unlock]");
+    const accessKeyInput = document.querySelector("[data-access-key]");
+    const accessStorageKey = "nixia_monitor_access_key";
+    const status = document.querySelector("[data-status]");
+    const updated = document.querySelector("[data-updated]");
+    const stream = document.querySelector("[data-stream]");
+    const pages = document.querySelector("[data-pages]");
+    const sources = document.querySelector("[data-sources]");
+    const sourceLabel = document.querySelector("[data-source-label]");
+    const kpi = (name) => document.querySelector(`[data-kpi="${name}"]`);
+    const note = (name) => document.querySelector(`[data-kpi-note="${name}"]`);
+
+    const escapeHtml = (value) => String(value ?? "").replace(/[&<>'"]/g, (char) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;",
+    }[char]));
+
+    const readLocal = () => {
+      try {
+        const events = JSON.parse(localStorage.getItem(localKey) || "[]");
+        return Array.isArray(events) ? events.filter((event) => event && Number.isFinite(Date.parse(event.occurred_at))) : [];
+      } catch {
+        return [];
+      }
+    };
+
+    const eventLabel = (event) => ({
+      form_open: "看到表单", form_start: "开始填写", inquiry_accepted: "已受理询盘",
+      mail_sent: "邮件服务已接收", mail_failed: "发送失败", mail_timeout: "发送超时",
+      page_view: "Viewed page",
+      product_intent: "Product intent",
+      quote_click: "Quote click",
+      contact_click: "Contact click",
+    }[event] || event || "Activity");
+
+    const relativeTime = (value) => {
+      const diff = Math.max(0, Date.now() - new Date(value).getTime());
+      const minutes = Math.floor(diff / 60000);
+      if (minutes < 1) return "just now";
+      if (minutes < 60) return `${minutes}m ago`;
+      const hours = Math.floor(minutes / 60);
+      if (hours < 24) return `${hours}h ago`;
+      return `${Math.floor(hours / 24)}d ago`;
+    };
+
+    const chinaDateKey = (value) => {
+      const parts = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(value);
+      const part = (type) => parts.find((item) => item.type === type)?.value || "";
+      return `${part("year")}-${part("month")}-${part("day")}`;
+    };
+    const todayEvents = (events) => events.filter((event) => chinaDateKey(new Date(event.occurred_at)) === chinaDateKey(new Date()));
+
+    const buildSummary = (events) => {
+      const today = todayEvents(events);
+      const unique = (items) => new Set(items.map((event) => event.visitor_id).filter(Boolean)).size;
+      const count = (items, name) => items.filter((event) => event.event === name).length;
+      const grouped = (items, key) => items.reduce((result, event) => {
+        const value = event[key] || "Direct";
+        result[value] = (result[value] || 0) + 1;
+        return result;
+      }, Object.create(null));
+      return {
+        unique_visitors_today: unique(today),
+        unique_visitors_all_time: unique(events),
+        page_views_today: count(today, "page_view"),
+        product_intent_today: count(today, "product_intent"),
+        product_intent_all_time: count(events, "product_intent"),
+        quote_clicks_today: count(today, "quote_click"),
+        quote_clicks_all_time: count(events, "quote_click"),
+        contact_clicks_today: count(today, "contact_click"),
+        pages: grouped(today.filter((event) => event.event === "page_view"), "page_path"),
+        sources: grouped(today.filter((event) => event.event === "page_view"), "source"),
+        live_events: events.slice(-40).reverse(),
+      };
+    };
+
+    const formatBars = (target, values, suffix = "") => {
+      const rows = Object.entries(values || {}).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      if (!rows.length) {
+        target.innerHTML = '<span class="monitor-empty">No data yet.</span>';
+        return;
+      }
+      const max = Math.max(...rows.map(([, value]) => value), 1);
+      target.innerHTML = rows.map(([label, value]) => `<div class="monitor-bar-row"><div class="monitor-bar-label"><span>${escapeHtml(label === "/" ? "Home" : label)}</span><b>${value}${suffix}</b></div><div class="monitor-bar-track"><i style="width:${Math.max(8, Math.round((value / max) * 100))}%"></i></div></div>`).join("");
+    };
+
+    const render = (summary, isRemote, unauthorized = false) => {
+      renderReport(isRemote ? summary.history : null);
+      kpi("unique").textContent = summary.unique_visitors_today ?? 0;
+      kpi("uniqueAll").textContent = summary.unique_visitors_all_time ?? 0;
+      kpi("intent").textContent = summary.product_intent_today ?? 0;
+      kpi("intentAll").textContent = summary.product_intent_all_time ?? 0;
+      kpi("quotes").textContent = summary.quote_clicks_today ?? 0;
+      kpi("quotesAll").textContent = summary.quote_clicks_all_time ?? 0;
+      note("pageViews").textContent = `${summary.page_views_today ?? 0} page views`;
+      note("productClicks").textContent = `${summary.product_intent_today ?? 0} product clicks`;
+      note("contactClicks").textContent = `${summary.contact_clicks_today ?? 0} contact clicks`;
+      formatBars(pages, summary.pages);
+      formatBars(sources, summary.sources);
+      const events = Array.isArray(summary.live_events) ? summary.live_events : [];
+      stream.innerHTML = events.length ? events.slice(0, 12).map((event) => `<tr><td class="monitor-when">${escapeHtml(relativeTime(event.occurred_at))}</td><td><span class="monitor-event monitor-event--${escapeHtml(event.event)}">${escapeHtml(eventLabel(event.event))}</span></td><td class="monitor-product">${escapeHtml(event.product || event.page_path || "/")}</td><td>${escapeHtml(event.source || "Direct")}</td><td><span class="monitor-device">${escapeHtml(event.device || "Desktop")}</span></td></tr>`).join("") : '<tr><td colspan="5" class="monitor-empty">No visitor events yet. Open the public site in another tab to see activity here.</td></tr>';
+      updated.textContent = `Updated ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
+      status.innerHTML = `<span class="monitor-status-dot ${unauthorized ? "monitor-status-dot--locked" : ""}"></span> ${unauthorized ? "未解锁 · 仅本机数据" : isRemote ? "Live · Worker connected" : "仅本机数据"}`;
+      sourceLabel.textContent = isRemote ? "Cloudflare Worker · pseudonymous event store" : "本机事件缓冲";
+    };
+
+    const field = key => document.querySelector('[data-' + key + ']');
+    let period = 7, dimension = "channels", report;
+    const asPercent = (n,d) => d ? (100*n/d).toFixed(2)+"%" : "—";
+    const table = (head, rows) => '<table class="rank-table"><thead><tr>' + head.map(v=>'<th>'+escapeHtml(v)+'</th>').join("") +
+      '</tr></thead><tbody>' + rows.map(row=>'<tr>'+row.map(v=>'<td>'+escapeHtml(v)+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
+    const names = {AI:"AI 引荐",Search:"搜索引荐",Paid:"广告标记",Direct:"直接 / 来源未知",Other:"其他引荐",Unknown:"未知",home:"首页内联",contact:"联系页",rfq:"询价弹窗"};
+    function renderReport(h) {
+      report = h;
+      field("insights").hidden = !h;
+      field("coverage").textContent = !h ? "解锁共享数据后查看，离线时不展示共享统计" :
+        "从 " + h.since + " 起累计（首日不完整） · " + h.timeline.filter(d=>!d.missing).length + " / " + h.days + " 天有统计记录";
+      if (!h) return;
+      const m = h.current;
+      const labels = {sessions:"访问会话",opens:"看到表单",starts:"开始填写",converted:"询盘会话",accepted:"受理询盘数",rate:"询盘转化率"};
+      const show = (row,k) => k==="rate" ? asPercent(row.converted,row.sessions) : row[k];
+      field("funnel").innerHTML = Object.entries(labels).map(([k,title]) => {
+        const prev = h.previous;
+        const change = prev && k!=="rate" ? m[k]-prev[k] : null;
+        const compare = prev ? "上期 "+ show(prev,k) + (change ? " ("+(change>0?"+":"")+change+")" : "") : "上期数据不足";
+        return '<div><span>'+title+'</span><strong>'+show(m,k)+'</strong><small>'+compare+'</small></div>';
+      }).join("");
+      field("mail").classList.toggle("alert",!!(m.failed || m.timeouts));
+      field("mail").textContent = "邮件服务已接收 " + m.sent + " 封 · 失败 " + m.failed + " 封 · 超时 " + m.timeouts + " 封。按发送结果发生时间统计，超时结果未知，无法确认是否进入收件箱。";
+      drawTrend();
+      field("daily").innerHTML = table(["日期","会话","浏览","看到表单","填写","受理","失败","超时"], h.timeline.filter(d=>!d.missing).reverse().map(d=>[d.day,d.sessions,d.views,d.opens,d.starts,d.accepted,d.failed,d.timeouts]));
+      showRanking();
+    }
+    function drawTrend() {
+      if (!report) return;
+      const key = field("series").value;
+      const max = Math.max(1,...report.timeline.map(d=>d[key] || 0));
+      field("chart").innerHTML = report.timeline.map(d => {
+        const title = d.day + " · " + (d.missing ? "无历史记录" : d[key]);
+        return '<div class="day-bar" title="'+title+'"><span>'+ (report.days<=7 && !d.missing ? d[key] : "") +'</span><i style="height:'+ (d.missing ? 0 : Math.max(2,100*d[key]/max)) +'px"></i><small>'+ (report.days<=7 ? d.day.slice(5) : "") +'</small></div>';
+      }).join("") + (report.days>7 ? '<div class="chart-axis">'+report.timeline[0].day+" — "+report.today+'</div>' : "");
+    }
+    function showRanking() {
+      if (!report) return;
+      const rows = report[dimension];
+      field("ranking").innerHTML = rows.length ? table(["按受理数排序","会话","表单展示会话","填写会话","受理数","转化率"],rows.map(r=>[
+        Object.hasOwn(names,r.label) ? names[r.label] : r.label,r.sessions,r.opens,r.starts,r.accepted,asPercent(r.converted,r.sessions)
+      ])) : '<p>所选时段暂无可归因记录</p>';
+      field("ranking-note").textContent = ({
+        products:"按目录型号及产品详情页归因。每款按相关会话计算，多款选样会分别计入各款，总询盘只计一次。",
+        forms:"按表单相关会话计算。同一会话可能接触多个表单。",
+        landings:"按标签页首次打开的站内路径归因，不包含查询参数。",
+      })[dimension] || "按首次来源域名或 utm_source 归因。搜索与 AI 仅统计可识别引荐，无法推断无点击曝光或 AI 引用。最多显示 25 行。";
+    }
+    field("series").onchange = drawTrend;
+    for (const button of document.querySelectorAll("[data-dimension]")) button.onclick = () => {
+      dimension = button.dataset.dimension;
+      for (const other of document.querySelectorAll("[data-dimension]")) other.setAttribute("aria-pressed",String(other===button));
+      showRanking();
+    };
+    for (const button of document.querySelectorAll("[data-days]")) button.onclick = () => {
+      period = Number(button.dataset.days);
+      for (const other of document.querySelectorAll("[data-days]")) other.setAttribute("aria-pressed",String(other===button));
+      refresh();
+    };
+    const gscHead = ["报表日期","展示","点击","点击率","平均排名"];
+    const baseline = [["2026-11-24 至 12-21",968,10,"1.03%","18.0"],["2026-12-15 至 12-21",229,6,"2.62%","15.6"]];
+    function showSearch(rows) {
+      field("gsc").innerHTML = '<div class="monitor-table-wrap">'+table(gscHead,rows || baseline)+'</div>';
+      field("gsc-info").textContent = rows ? "本机导入的每日报表，按最后一个日期倒推。关键词仍使用独立的历史快照。" :
+        "历史快照取自 2026 年 12 月 23 日的站内审计。可导入 Search Console 效果报告的日期表，仅在此浏览器保存汇总。";
+    }
+    try { showSearch(JSON.parse(localStorage.getItem("nixia_gsc_summary"))); } catch { showSearch(); }
+    field("gsc-file").onchange = async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        if (file.size > 1000000) throw Error();
+        const lines = (await file.text()).trim().split(/\r?\n/);
+        const columns = line => line.replace(/"([\d,]+)"/g,(_,n)=>n.replace(/,/g,"")).split(",").map(x=>x.trim().replace(/^"|"$/g,""));
+        const head = columns(lines.shift());
+        const idx = [/^(date|日期)$/i,/^(clicks|点击次数|点击量)$/i,/^(impressions|展示次数|展示量|曝光次数)$/i,/^(position|平均排名|排名)$/i].map(re=>head.findIndex(h=>re.test(h)));
+        if (idx.includes(-1) || !lines.length) throw Error();
+        const seen = new Set();
+        const dates = lines.map(line=>{
+          const parts = columns(line);
+          const [day,c,i,p] = idx.map(n=>parts[n]);
+          if (!/^\d{4}-\d\d-\d\d$/.test(day) || new Date(day).toISOString().slice(0,10)!==day || seen.has(day) ||
+              ![c,i].every(v=>/^\d+$/.test(v)) || (+i>0 && !(+p>0 && Number.isFinite(+p)))) throw Error();
+          seen.add(day);
+          return {day,c:+c,i:+i,weight:+i ? +i*+p : 0};
+        }).sort((a,b)=>b.day.localeCompare(a.day));
+        const rows = [...new Set([7,28,90,dates.length].filter(n=>n<=dates.length && (n<=90 || dates.length>90)))].map(n=>{
+          const data = dates.slice(0,n);
+          if (Date.parse(dates[0].day)-Date.parse(data[n-1].day)!==(n-1)*86400000) throw Error();
+          const total = k => data.reduce((sum,row)=>sum+row[k],0);
+          return [data[n-1].day+" 至 "+data[0].day,total("i"),total("c"),asPercent(total("c"),total("i")),total("i")?(total("weight")/total("i")).toFixed(1):"—"];
+        });
+        localStorage.setItem("nixia_gsc_summary",JSON.stringify(rows));
+        showSearch(rows);
+      } catch { field("gsc-info").textContent = "未导入。请使用包含连续日期、点击次数、展示次数及平均排名的中英文日期 CSV。"; }
+      e.target.value="";
+    };
+    const internal = field("internal");
+    try {
+      internal.checked = localStorage.getItem("nixia_monitor_internal") === "1";
+      internal.onchange = () => localStorage.setItem("nixia_monitor_internal",internal.checked?"1":"0");
+    } catch { internal.disabled = true; }
+
+    let accessToken = "";
+    const fetchSummary = async () => {
+      if (!endpoint) return { summary: buildSummary(readLocal()), remote: false };
+      try {
+        const token = accessToken;
+        const response = await fetch(`${endpoint}?view=summary&days=${period}`, { headers: { Accept: "application/json", Authorization: `Bearer ${token}` }, cache: "no-store", signal: AbortSignal.timeout(8000) });
+        if (response.status === 401) {
+          return { summary: buildSummary(readLocal()), remote: false, unauthorized: true };
+        }
+        if (!response.ok) throw new Error("Monitor endpoint unavailable");
+        return { summary: await response.json(), remote: true };
+      } catch {
+        return { summary: buildSummary(readLocal()), remote: false };
+      }
+    };
+
+    let refreshing = false;
+    const refresh = async () => {
+      if (refreshing) return;
+      refreshing = true;
+      refreshButton?.setAttribute("aria-busy", "true");
+      const requested = period, key = accessToken;
+      try {
+        const result = await fetchSummary();
+        if (requested === period && key === accessToken) render(result.summary, result.remote, result.unauthorized);
+      } finally {
+        refreshButton?.removeAttribute("aria-busy");
+        refreshing = false;
+        if (requested !== period || key !== accessToken) refresh();
+      }
+    };
+
+    if (!endpoint) accessKeyInput?.closest(".monitor-auth")?.setAttribute("hidden", "");
+    try { accessToken = sessionStorage.getItem(accessStorageKey) || ""; } catch {}
+    unlockButton?.addEventListener("click", async () => {
+      const token = accessKeyInput?.value?.trim() || "";
+      accessToken = token;
+      accessKeyInput.value = "";
+      try { sessionStorage.setItem(accessStorageKey, token); } catch {}
+      await refresh();
+    });
+    accessKeyInput?.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") unlockButton?.click();
+    });
+    refreshButton?.addEventListener("click", refresh);
+    clearButton?.addEventListener("click", () => {
+      localStorage.removeItem(localKey);
+      localStorage.removeItem("nixia_gsc_summary");
+      showSearch();
+      refresh();
+    });
+    window.addEventListener("storage", refresh);
+    try {
+      const channel = new BroadcastChannel("nixia-monitor");
+      channel.addEventListener("message", refresh);
+    } catch {}
+    refresh();
+    window.setInterval(refresh, 10000);
+  </script>
+
+  <style is:global>
+    body.is-standalone { background: #fbfaf8; }
+    body.is-standalone main { max-width: none; margin: 0; }
+    .monitor-app { min-height: 100vh; color: #142235; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; padding: 32px clamp(20px, 5.2vw, 96px) 42px; }
+    .monitor-header { display: flex; justify-content: space-between; gap: 32px; align-items: flex-start; border-bottom: 1px solid #e4ddd3; padding-bottom: 28px; }
+    .monitor-eyebrow, .monitor-label { color: #5e7899; font-size: 12px; font-weight: 800; letter-spacing: .18em; margin: 0; }
+    h1 { color: #142235; font-family: Georgia, "Times New Roman", serif; font-size: clamp(36px, 4vw, 58px); font-weight: 500; letter-spacing: -.04em; line-height: 1; margin: 13px 0 14px; }
+    .monitor-intro { color: #5f7592; font-size: 16px; line-height: 1.7; margin: 0; max-width: 650px; }
+    .monitor-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: flex-end; padding-top: 2px; }
+    .monitor-auth[hidden] { display: none; }
+    .monitor-auth { align-items: center; display: flex; gap: 6px; }
+    .monitor-auth input { background: #fff; border: 1px solid #e2d8cb; border-radius: 12px; color: #142235; font: inherit; font-size: 13px; min-height: 46px; padding: 0 12px; width: 190px; }
+    .monitor-auth input:focus-visible { outline: 3px solid rgba(58, 108, 155, .25); outline-offset: 2px; }
+    .monitor-sr-only { clip: rect(0,0,0,0); clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
+    .monitor-status { color: #4d6a86; display: inline-flex; gap: 7px; align-items: center; font-size: 12px; font-weight: 700; margin-right: 8px; }
+    .monitor-status-dot { background: #3d9a6b; border-radius: 50%; display: inline-block; height: 8px; width: 8px; box-shadow: 0 0 0 4px rgba(61,154,107,.12); }
+    .monitor-status-dot--locked { background: #c57a42; box-shadow: 0 0 0 4px rgba(197,122,66,.12); }
+    .monitor-button { align-items: center; background: #fff; border: 1px solid #e2d8cb; border-radius: 14px; color: #142235; cursor: pointer; display: inline-flex; font: inherit; font-size: 14px; font-weight: 750; gap: 8px; min-height: 48px; padding: 0 17px; transition: transform .2s ease, box-shadow .2s ease; }
+    .monitor-button:hover { box-shadow: 0 8px 24px rgba(40,35,30,.08); transform: translateY(-1px); }
+    .monitor-button svg { fill: none; height: 19px; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; width: 19px; }
+    .monitor-button--danger { border-color: #f0c5bd; color: #bc2623; }
+    .monitor-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 48px 0; }
+    .monitor-card, .monitor-panel { background: #fff; border: 1px solid #e8dfd4; border-radius: 28px; box-shadow: 0 14px 40px rgba(56, 44, 32, .06); }
+    .monitor-card { min-height: 245px; padding: 28px 30px 26px; }
+    .monitor-card-top { align-items: center; display: flex; justify-content: space-between; }
+    .monitor-icon { align-items: center; background: #edf6f0; border-radius: 20px; color: #28734e; display: inline-flex; height: 66px; justify-content: center; width: 66px; }
+    .monitor-icon svg { fill: none; height: 30px; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; width: 30px; }
+    .monitor-card--sand .monitor-icon { background: #f7e9dc; color: #8f593e; }
+    .monitor-card--rose .monitor-icon { background: #f5e6dd; color: #87543e; }
+    .monitor-card strong { color: #111; display: block; font-family: Georgia, "Times New Roman", serif; font-size: 56px; font-weight: 500; letter-spacing: -.04em; line-height: 1; margin-top: 17px; }
+    .monitor-kpi-caption { color: #8aa1bf; display: block; font-size: 13px; font-weight: 800; letter-spacing: .17em; margin-top: 9px; }
+    .monitor-card-divider { background: #e9e1d8; height: 1px; margin: 20px 0 15px; max-width: 200px; }
+    .monitor-card-foot, .monitor-card-note { display: block; font-size: 15px; }
+    .monitor-card-foot { color: #111; }.monitor-card-foot b { font-weight: 700; }
+    .monitor-card-note { color: #5f7a9a; margin-top: 14px; }
+    .monitor-grid { align-items: start; display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr) 340px; }
+    .monitor-panel { overflow: hidden; }
+    .monitor-panel-heading { align-items: flex-start; border-bottom: 1px solid #e9e1d8; display: flex; justify-content: space-between; gap: 20px; padding: 26px 30px 23px; }
+    .monitor-panel-title { align-items: center; color: #182538; display: flex; font-family: Georgia, "Times New Roman", serif; font-size: 27px; gap: 12px; letter-spacing: -.02em; }
+    .monitor-panel-heading p, .monitor-panel-subtitle { color: #5f7a9a; font-size: 14px; line-height: 1.5; margin: 8px 0 0; }
+    .monitor-panel-heading time { color: #8298b4; font-size: 13px; white-space: nowrap; padding-top: 7px; }
+    .pulse-icon { align-items: center; color: #bc704e; display: inline-flex; height: 27px; position: relative; width: 28px; }
+    .pulse-icon::before { border-top: 2px solid currentColor; content: ""; left: 0; position: absolute; right: 0; top: 16px; transform: skew(-36deg); }
+    .pulse-icon::after { border-top: 2px solid currentColor; content: ""; height: 11px; left: 8px; position: absolute; top: 7px; transform: rotate(60deg); width: 8px; }
+    .pulse-icon i { background: currentColor; border-radius: 50%; height: 5px; left: 16px; position: absolute; top: 13px; width: 5px; }
+    .monitor-table-wrap { overflow-x: auto; }
+    .monitor-table { border-collapse: collapse; min-width: 700px; width: 100%; }
+    .monitor-table th { color: #5f7a9a; font-size: 11px; font-weight: 800; letter-spacing: .18em; padding: 18px 20px; text-align: left; }
+    .monitor-table td { border-top: 1px solid #eee8e1; color: #42617f; font-size: 14px; padding: 17px 20px; vertical-align: middle; }
+    .monitor-table td:first-child, .monitor-table th:first-child { padding-left: 30px; }.monitor-table td:last-child, .monitor-table th:last-child { padding-right: 30px; }
+    .monitor-when { color: #1b2d42 !important; white-space: nowrap; }.monitor-product { color: #537496 !important; max-width: 270px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .monitor-event { background: #eaf5ee; border-radius: 999px; color: #277552; display: inline-flex; font-size: 12px; font-weight: 750; padding: 8px 12px; white-space: nowrap; }.monitor-event--quote_click { background: #faeee5; color: #915938; }.monitor-event--contact_click { background: #f5e8df; color: #90533d; }.monitor-event--product_intent { background: #e8eef8; color: #3e648f; }
+    .monitor-device { color: #1c3046; white-space: nowrap; }.monitor-empty { color: #8a9bb0 !important; font-size: 14px; padding: 24px !important; text-align: center; }
+    .monitor-side { display: grid; gap: 24px; }.monitor-small-panel { padding: 24px 25px 28px; }.monitor-small-panel .monitor-panel-title { font-size: 23px; }.monitor-bars, .monitor-source-list { margin-top: 20px; }.monitor-bar-row + .monitor-bar-row { margin-top: 18px; }.monitor-bar-label { color: #31506f; display: flex; font-size: 13px; justify-content: space-between; gap: 10px; }.monitor-bar-label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }.monitor-bar-label b { color: #142235; }.monitor-bar-track { background: #eef1f3; border-radius: 999px; height: 7px; margin-top: 9px; overflow: hidden; }.monitor-bar-track i { background: #8aafcf; border-radius: inherit; display: block; height: 100%; }.monitor-source-list { display: grid; gap: 11px; }.monitor-source-list .monitor-bar-label { border-bottom: 1px solid #eee8e1; padding-bottom: 11px; }.monitor-footer { color: #8a9bb0; display: flex; font-size: 12px; justify-content: space-between; gap: 20px; padding-top: 22px; }
+    @media (max-width: 1050px) { .monitor-header { display: block; }.monitor-actions { justify-content: flex-start; margin-top: 24px; }.monitor-grid { grid-template-columns: 1fr; }.monitor-side { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 720px) { .monitor-app { padding: 22px 14px 28px; }.monitor-kpis { grid-template-columns: 1fr; gap: 14px; margin: 30px 0; }.monitor-card { min-height: 215px; padding: 23px; }.monitor-icon { height: 54px; width: 54px; }.monitor-card strong { font-size: 48px; }.monitor-panel-heading { display: block; padding: 22px 20px; }.monitor-panel-heading time { display: block; margin-top: 13px; }.monitor-table td:first-child, .monitor-table th:first-child { padding-left: 20px; }.monitor-table td:last-child, .monitor-table th:last-child { padding-right: 20px; }.monitor-side { grid-template-columns: 1fr; }.monitor-footer { display: block; line-height: 1.7; }.monitor-footer span { display: block; }.monitor-footer span + span { margin-top: 5px; } }
+    .insights { padding:clamp(16px,3vw,30px); margin:0 0 24px; }
+    .insight-head,.periods,.rank-tabs { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .insight-head { justify-content:space-between; gap:16px; }
+    .insights p,.metric-grid small,.metric-grid span,.day-bar small,.chart-axis { font-size:13px; line-height:1.7; color:#526880; margin:8px 0; }
+    .insights button,.insights select { color:#244660; border:1px solid #dae3e9; background:#fff; border-radius:10px; padding:9px 16px; font:inherit; font-size:14px; cursor:pointer; }
+    .insights [aria-pressed="true"] { background:#154f50; color:white; border-color:#154f50; }
+    .metric-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); margin:18px 0; gap:8px; }
+    .metric-grid>div { padding:14px; border-radius:14px; background:#eff5f5; }
+    .metric-grid strong { display:block; margin:6px 0; color:#194e50; font-size:clamp(20px,2vw,32px); font-variant-numeric:tabular-nums; }
+    .insights [data-mail] { padding:12px; background:#f6f7fa; border-radius:10px; margin-bottom:24px; }
+    .insights .alert[data-mail] { color:#993e14; background:#fff1e8; font-weight:600; }
+    [data-chart] { display:flex; gap:2px; align-items:end; margin:12px 0; min-height:150px; position:relative; padding-bottom:28px; background:repeating-linear-gradient(0deg,transparent,transparent 39px,#eef1f3 40px); }
+    .day-bar { flex:1; text-align:center; min-width:0; font-size:13px; }
+    .day-bar i { display:block; width:80%; max-width:72px; margin:6px auto; border-radius:4px 4px 0 0; background:#3b8583; }
+    .day-bar:last-of-type i { background:#bc704e; }
+    .chart-axis { position:absolute; bottom:-6px; width:100%; text-align:center; }
+    .insights details { margin:10px 0; padding:10px 0; }
+    .insights summary { cursor:pointer; color:#31506f; font-size:14px; }
+    .insights .insight-head:not(:first-child),.rank-tabs { margin-top:18px; }
+    .rank-table { width:100%; border-collapse:collapse; font-size:14px; margin-top:12px; }
+    .rank-table td,.rank-table th { padding:12px 10px; text-align:right; color:#31506f; border-bottom:1px solid #edf0f1; white-space:nowrap; }
+    .rank-table th { background:#f7f9fa; font-weight:600; }
+    .rank-table td:first-child,.rank-table th:first-child { text-align:left; min-width:125px; white-space:normal; overflow-wrap:anywhere; }
+    .monitor-actions label { font-size:14px; color:#31506f; }
+    .monitor-grid,.monitor-side { min-width:0; }
+    @media(max-width:1100px){.metric-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:720px){.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.monitor-grid,.monitor-side{grid-template-columns:minmax(0,1fr)}.day-bar small{font-size:10px}.monitor-auth input{width:160px}.insights button{padding:8px 10px}.metric-grid>div{padding:10px}}
+  </style>
+</Layout>

@@ -22,7 +22,7 @@ requirement_docs:
 # cloudflare-worker
 
 ## 职责
-处理联系和 RFQ 询盘的 Cloudflare Worker。负责路由、校验、CORS、honeypot 和邮件发送。
+处理联系和 RFQ 询盘的 Cloudflare Worker。负责路由、校验、CORS、honeypot、邮件发送，以及伪匿名实时监控事件的接收和汇总。
 
 ## 不负责的范围
 不负责前端 UI，也不负责产品/博客内容。
@@ -36,6 +36,7 @@ requirement_docs:
 - `handleRequest()` 处理 `OPTIONS`、`POST`、路由分发和 JSON 响应
 - `sendEmailWithTimeout()` 用 `ctx.waitUntil()` 异步发送邮件
 - `EMAIL.send()` 是唯一真实邮件通道
+- `/api/analytics` 将事件转发到 `AnalyticsDurableObject`；Durable Object 以 SQLite 独立行、事务和事件 ID 去重保留最近 5,000 条事件，用于监控页的当天汇总和最近事件流
 
 ## 数据与状态
 - `Env` 里有 `EMAIL`、`TURNSTILE_SECRET`、`RECIPIENT_EMAIL`、`ALLOWED_ORIGINS`、`INQUIRY_API`
@@ -60,3 +61,6 @@ requirement_docs:
 - 允许源漏写导致 403
 - 收件箱未验证导致邮件发送失败
 - 以为 TURNSTILE_SECRET 已接入，但其实当前逻辑没用到
+- 监控页显示 Local preview 时，检查主站是否配置 `PUBLIC_MONITOR_ENDPOINT`，以及 Worker 是否已部署 Durable Object migration
+
+- rfq-worker/src/monitor.ts 实现 AnalyticsDurableObject，保留 180 天日汇总。内部 inquiry 请求与公开浏览事件分离，表单原文不进入统计。

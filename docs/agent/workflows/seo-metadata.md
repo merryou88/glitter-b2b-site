@@ -9,6 +9,8 @@
 3. 页面级 JSON-LD 再追加到 `<head>`。
 4. 首页在 `index.astro` 生成静态面料背景的响应式 WebP，并通过 `Layout` 的 head 插槽预加载；srcset/sizes 与 `HomeHero` 内的图片一致。
 5. `astro.config.mjs` 生成站点级 sitemap。
+6. SEO 校验后由 `scripts/validate-schema.mjs` 解析静态 HTML 中的 JSON-LD，对照公开清单检查产品、应用、集合、首页机构与 llms.txt。
+7. `scripts/validate-ai-readiness.mjs` 对照目录与源数据校验必需回答、表头、更新日期、机构、电话、禁用表述、结构化数据和文本索引，见 REQ-SHELL-044。
 
 ## 涉及模块
 - `site-shell`

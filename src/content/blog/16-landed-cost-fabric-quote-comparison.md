@@ -22,7 +22,7 @@ Use the same approved marker and usable-width assumptions for every offer. Show 
 | Destination charges | Which items are excluded and who verifies them? |
 | Expected usable output | Does the same marker and size mix apply? |
 
-For a hypothetical comparison, assume the quoted fabric total is $640 and the separately quoted freight is $120. The comparable fabric-plus-freight subtotal is $760. If the approved marker and planned order yield 50 complete garments, that subtotal is $15.20 per garment before any excluded destination charges. These figures are illustrative only and are not a Nixia quotation. If an offer excludes a charge, keep it as an unpriced item until the responsible party confirms it.
+If the supplier quotes freight separately, add it to the fabric total. Divide that subtotal by the complete garment count from the approved marker. Label the result as fabric and freight per garment so the buyer can see which costs remain open. If an offer excludes a charge, keep it as an unpriced item until the responsible party confirms it.
 
 Landed cost per garment can be estimated as the comparable order and delivery total divided by the expected complete garments from that quantity. Keep duties, taxes, brokerage and other destination costs as buyer-verified items unless the written quote explicitly includes them. This comparison is a purchasing worksheet, not tax or customs advice.
 

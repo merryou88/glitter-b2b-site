@@ -42,3 +42,23 @@ status: current
 - 测试路径：对照示例文件和 `wrangler dev`
 - 最后变更编号：待确认
 - 待确认事项：无
+
+### REQ-WORKER-005：伪匿名实时监控事件接口
+- 状态：active
+- 当前规则：Worker 提供 `GET/POST /api/analytics`，使用 `AnalyticsDurableObject` 通过 SQLite 独立行与事务保存最近 5,000 条伪匿名事件。浏览器仅允许 `page_view`、`product_intent`、`quote_click`、`contact_click`、`form_open`、`form_start`。询盘受理与邮件结果仅允许 Worker 内部记录，字段长度受限，不保存原始 IP；GET 返回当天与保留数据范围内的汇总、页面、来源及最近事件流。GET 必须提供 `MONITOR_ACCESS_TOKEN` Bearer 密钥；POST 继续接收公开站点发来的匿名浏览器事件。
+- 验收条件：允许来源可以 POST 合法事件并以 204 返回；带有效密钥的 GET 返回 JSON 汇总；无效密钥、非法来源、事件类型或 JSON 返回稳定错误；主站未配置监控端点时页面仍使用本地事件缓冲。
+- 影响模块：`cloudflare-worker`、`site-shell`
+- 代码路径：`rfq-worker/src/index.ts`、`rfq-worker/wrangler.toml`、`.env.example`
+- 测试路径：`cd rfq-worker && npm run deploy:dry-run`；本地 Worker GET/POST `/api/analytics`
+- 最后变更编号：CHG-20261223-monitor-insights
+- 待确认事项：已配置生产 Worker secret 和 Pages production 变量；接口为 `https://nixiafabric.com/api/analytics`，GET 密钥保护、POST Origin 白名单、8 KB 上报限制、服务端时间、去重、UTC+8 汇总。Pages 变量通过官方单变量命令保存，旧配置保持不变。
+
+### REQ-WORKER-006：服务端受理、邮件结果和独立日汇总
+- 状态：active
+- 当前规则：同一 Worker 接收正式站 /api/contact 和 /api/rfq。校验及蜜罐通过后仅对携带有效监控上下文的正式站请求异步计数。邮件服务返回成功、失败、10 秒超时分别记录，不能推断收件箱送达。目录白名单映射型号。原始记录滚动 5000 条，日汇总 180 天，次日活动时清除前日会话去重表。
+- 验收条件：公共统计 POST 不能写入受理和邮件事件。统计异常不阻止发信。日汇总不受原始记录滚动淘汰影响。
+- 影响模块：cloudflare-worker
+- 代码路径：rfq-worker/src/{index,monitor}.ts、rfq-worker/wrangler.toml
+- 测试路径：node scripts/test-monitor.mjs、node scripts/test-monitor-conversions.mjs、npm run build、离线浏览器
+- 最后变更编号：CHG-20261223-monitor-insights
+- 待确认事项：实际邮箱送达与 GSC 自动同步不在此验收范围。

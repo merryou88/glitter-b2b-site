@@ -3,7 +3,10 @@
  * Application landing pages for search-led B2B fabric sourcing.
  * Each page has one clear buying use case and links to relevant products.
  */
+import { comparisonSpecs, specColumns, productMoq } from "@data/fabricComparison";
 import Layout from "@layouts/Layout.astro";
+import ApplicationSampleSelector from "@components/ApplicationSampleSelector.astro";
+import { applicationTitles } from "@data/applicationClusters";
 import DancewearSampleGuide from "@components/DancewearSampleGuide.astro";
 import HolographicBuyerGuide from "@components/HolographicBuyerGuide.astro";
 import CheerleadingBuyerGuide from "@components/CheerleadingBuyerGuide.astro";
@@ -16,13 +19,16 @@ import "../../styles/application-comparison.css";
 const applicationPages = [
   {
     slug: "foil-fabric-for-stage-costumes",
-    title: "Stage Costume Foil Fabric Supplier",
-    metaTitle: "Stage Costume Fabric Supplier | Free Swatches",
+    updatedDate: "2026-12-27",
+    title: "Stage Costume Fabric with Foil Finishes",
+    metaTitle: "Stage Costume Foil Fabric | Free Swatches",
     keywords: "stage costume fabric supplier, foil fabric for stage costumes, dancewear fabric wholesale, performance costume fabric",
     description:
-      "Wholesale foil and iridescent stretch fabric for stage costumes. Compare foil, gradient and holographic styles by GSM, width and MOQ. Free stock swatches.",
+      "Foil, gradient and holographic stretch fabrics. 4-way stretch options. MOQ 50m stock / 200m custom. Free stock swatches in 1–3 days. Reply within 24 hours.",
     intro:
-      "Source wholesale foil fabric for stage costumes. Compare base fabric, width, GSM, stretch, surface effect and MOQ, then request free stock swatches to check the finish under your stage lights. We reply within 24 hours.",
+      "Choose stage costume fabric by comparing foil finishes under your stage lights. Check the base, width, GSM, stretch and MOQ, then request free stock swatches. We reply within 24 hours.",
+    directAnswer:
+      "Nixia Fabric supplies wholesale foil, gradient and holographic stretch fabrics for stage costumes and performance outfits. MOQ is 50m for in-stock styles and 200m for custom or made-to-order styles. Standard stock swatches are free and prepared in 1–3 working days. We reply within 24 hours.",
     heroFacts: ["Smooth foil, gradients and scales", "MOQ 50m stock / 200m custom", "Free stock swatches, 1–3 days"],
     heroActions: [
       { label: "Request Stage Costume Fabric Samples", href: "/contact/", intent: "sample" },
@@ -104,27 +110,33 @@ const applicationPages = [
       {
         question: "How do I choose stretch fabric for performance costumes?",
         answer:
-          "Match stretch direction and recovery to the garment pattern, then test a physical sample at the intended working tension. Review the foil surface under stage lighting and after stretching and sewing.",
+          "Match stretch direction and recovery to the garment pattern, then test a physical sample at the intended working tension. Review the foil surface under stage lighting and after stretching and sewing. Standard stock swatches are free and take 1–3 working days to prepare.",
       },
       {
-        question: "What should I include in a wholesale stage costume fabric inquiry?",
+        question: "What details should I send when ordering costume fabric wholesale?",
         answer:
-          "Share the product name or code, garment use, color, estimated quantity, delivery destination and required date. MOQ, sample availability and lead time can be confirmed for the selected fabric.",
+          "Share the product name or code, garment use, color, estimated quantity, delivery destination and required date. We can confirm the MOQ, sample availability and lead time for your chosen fabric. Minimum orders start at 50m for in-stock styles and 200m for made-to-order or custom styles.",
       },
       {
         question: "Which fabric finish works best under stage lights?",
         answer:
-          "Iridescent laser and gradient foil finishes shift with light and viewing angle. The best choice depends on the costume distance, lighting and desired surface effect.",
+          "The best finish depends on how far the audience is from the costume, the stage lighting and the surface effect you want. Iridescent laser and gradient foil finishes shift with light and viewing angle. Compare swatches under the same lighting from the intended viewing distance.",
       },
       {
         question: "Can you match a costume color or reference?",
         answer:
-          "Custom color matching can be discussed for bulk orders. Send a Pantone reference, photo or physical swatch together with the required quantity.",
+          "Custom color matching can be discussed for bulk orders. Send a Pantone reference, photo or physical swatch together with the required quantity. Custom development starts at 200m. Custom samples carry a fee and take 3–5 calendar days to prepare after confirmation.",
+      },
+      {
+        question: "Can I mix foil finishes in one stage costume?",
+        answer:
+          "Yes, you can shortlist different finishes for different parts of a costume, such as a smooth foil bodice and a gradient skirt. List the fabric code and color for each part, then request one swatch per code so you can compare them under the same stage lighting.",
       },
     ],
   },
   {
     slug: "custom-foil-fabric-development",
+    updatedDate: "2026-12-27",
     title: "Custom Foil Fabric Development",
     metaTitle: "Custom Foil Fabric Development | Nixia Fabric",
     keywords: "custom foil fabric manufacturer, custom stretch fabric supplier, custom holographic fabric, OEM foil fabric",
@@ -132,6 +144,12 @@ const applicationPages = [
       "Develop custom foil, iridescent and stretch fabrics for stage costumes, dancewear, performance wear and party apparel.",
     intro:
       "When a stock color or standard finish is not enough, we can review your target appearance and end product before confirming a development route. Custom scope, sample timing and quotation are based on the actual requirement.",
+    directAnswer:
+      "Nixia Fabric develops custom foil and holographic stretch fabrics from your target appearance and end product. Custom development starts at 200m and depends on the base fabric, foil effect, color and design. Custom samples carry a fee and take 3–5 calendar days after confirmation. We reply within 24 hours.",
+    heroActions: [
+      { label: "Discuss Your Custom Fabric", href: "/contact/", intent: "custom-development" },
+      { label: "Request a Custom Sample", href: "/sample-policy/", intent: "sample" },
+    ],
     image: "/images/process/hot_stamping_foil_transfer.webp",
     imageAlt: "Hot-stamping foil fabric production and custom finishing",
     tags: [],
@@ -186,24 +204,37 @@ const applicationPages = [
       {
         question: "What information is needed for a custom fabric quote?",
         answer:
-          "Share the end product, target appearance, base material, width, thickness, approximate quantity, destination and any reference image or physical sample.",
+          "Share the end product, target appearance, base material, width, thickness, approximate quantity, destination and any reference image or physical sample. These details help us confirm how to develop the fabric, when samples can be ready and what to quote. We reply within 24 hours.",
       },
       {
         question: "Do custom fabrics require a separate sample approval?",
         answer:
-          "Yes. Custom colors, patterns or finishes should be reviewed on a physical approval sample before bulk production is confirmed.",
+          "Yes, custom colors, patterns or finishes should be reviewed on a physical approval sample before bulk production is confirmed. Compare the sample with your reference before approving the order. Custom samples carry a fee and take 3–5 calendar days to prepare after confirmation.",
+      },
+      {
+        question: "What is the minimum order for custom foil fabric?",
+        answer:
+          "Custom development starts at 200m and depends on the base fabric, foil effect, color and design. The final minimum is confirmed after we review your reference and target appearance. Custom samples carry a fee and take 3–5 calendar days after confirmation, and we reply within 24 hours.",
+      },
+      {
+        question: "How do I start a custom foil fabric development?",
+        answer:
+          "Send your target appearance, reference image or physical sample, end product, estimated quantity and destination. We review the base, foil effect, color and design before confirming a development route, sample timing and quotation. Custom samples carry a fee and take 3–5 calendar days after confirmation. We reply within 24 hours.",
       },
     ],
   },
   {
     slug: "holographic-fabric-wholesale",
+    updatedDate: "2026-12-27",
     title: "Holographic Fabric Wholesale for Dancewear & Stage Costumes",
-    metaTitle: "Holographic Fabric Wholesale | Free Swatches",
+    metaTitle: "Holographic Fabric Wholesale | 4 Effects",
     keywords: "holographic fabric wholesale, holographic fabric supplier, holographic spandex fabric, holographic stretch fabric supplier, holographic costume fabric",
     description:
-      "Wholesale holographic stretch fabric for dancewear and stage costumes. Compare laser, gradient, snakeskin and scale by GSM, width and MOQ. Free stock swatches.",
+      "Compare laser, gradient, snakeskin and scale finishes. Check 4-way stretch options and MOQ by fabric code. Request free stock swatches prepared in 1–3 days.",
     intro:
-      "As a holographic fabric supplier, we offer smooth laser, gradient, snakeskin and scale finishes. Compare surface effect, base fabric and MOQ, then check stretch recovery on a free stock swatch. We reply within 24 hours.",
+      "When buying holographic fabric wholesale, compare laser, gradient, snakeskin and scale finishes under the same light. Check the base fabric and MOQ for each code, then test recovery on a free stock swatch. We reply within 24 hours.",
+    directAnswer:
+      "Nixia Fabric supplies holographic fabric wholesale for dancewear and stage costumes. Choose laser, gradient, snakeskin or scale finishes. MOQ is 50m for stock styles and 200m for custom or made-to-order styles. Free stock swatches take 1–3 working days. We reply within 24 hours.",
     heroFacts: ["Width and GSM by fabric code", "4-way stretch options", "Free stock swatches, 1–3 days"],
     heroActions: [
       { label: "Request Holographic Fabric Samples", href: "/contact/", intent: "sample" },
@@ -254,14 +285,19 @@ const applicationPages = [
     },
     faqs: [
       {
+        question: "What is the difference between holographic spandex fabric and hologram fabric?",
+        answer:
+          "Spandex identifies a fiber in the base, while the hologram effect describes how the surface reflects light. The plain laser fabric H2013090102 has 4-way stretch, while the snakeskin fabric H2013090101 has slight stretch. Check the fabric code and test a swatch at the tension your pattern requires.",
+      },
+      {
         question: "Is holographic fabric suitable for fitted dancewear?",
         answer:
-          "Yes, when it uses a stretch base with suitable recovery. Test a physical sample for movement, sewing and surface appearance before bulk production.",
+          "Yes, holographic fabric can suit fitted dancewear when the stretch base has suitable recovery. Test a physical sample for movement, sewing and surface appearance before bulk production. Standard stock swatches are free and take 1–3 working days to prepare. The buyer pays for international shipping.",
       },
       {
         question: "Can holographic colors or effects be customized?",
         answer:
-          "Custom foil colors, gradients and related surface effects can be discussed for bulk orders based on the reference and required quantity.",
+          "Custom foil colors, gradients and related surface effects can be discussed for bulk orders based on your reference and required quantity. Custom development starts at 200m and depends on the base fabric, foil effect, color and design. We reply within 24 hours.",
       },
       {
         question: "What is holographic clothing material?",
@@ -277,13 +313,16 @@ const applicationPages = [
   },
   {
     slug: "dancewear-fabric-supplier",
-    title: "Wholesale Dancewear Fabric Supplier for Stretch Foil",
+    updatedDate: "2026-12-27",
+    title: "Dancewear Fabric Wholesale for Bodysuits and Costumes",
     metaTitle: "Dancewear Fabric Wholesale | 4-Way Stretch",
     keywords: "dancewear fabric supplier, dancewear fabric wholesale, 4-way stretch fabric for dancewear, foil spandex fabric, iridescent spandex fabric",
     description:
-      "Wholesale foil and iridescent stretch fabric for dancewear, bodysuits and competition costumes. Check recovery, opacity, GSM and MOQ. Free stock swatches.",
+      "Source dancewear fabric wholesale for bodysuits and competition costumes. Compare recovery, opacity, GSM and MOQ. Request free stock swatches.",
     intro:
-      "We supply wholesale stretch foil fabrics to dancewear brands making bodysuits and competition costumes. Compare metallic shine, rainbow iridescence and stripes, then choose 1–3 free stock swatches to check recovery and opacity. We reply within 24 hours.",
+      "If you buy dancewear fabric wholesale, compare metallic foil, rainbow iridescence and stripes for your bodysuits or competition costumes. Select 1–3 samples to check recovery and opacity. Standard stock swatches are free. We reply within 24 hours.",
+    directAnswer:
+      "Nixia Fabric supplies dancewear fabric wholesale for bodysuits and competition costumes. Choose metallic foil, rainbow or striped fabrics with 4-way stretch options. MOQ is 50m for stock styles and 200m for made-to-order styles. Free stock swatches take 1–3 working days.",
     heroActions: [
       { label: "Request Samples & Quote", href: "/contact/", intent: "sample-and-quote" },
       { label: "Select 1–3 Dancewear Samples", href: "#dancewear-samples" },
@@ -334,19 +373,19 @@ const applicationPages = [
     },
     faqs: [
       {
-        question: "What fabric works best for dancewear and bodysuits?",
+        question: "How do I choose dancewear spandex fabric for a fitted bodysuit?",
         answer:
-          "A 4-way stretch fabric with reliable recovery is usually the practical starting point. The final choice should also match the garment pattern, opacity, hand feel and required shine.",
+          "A 4-way stretch fabric with reliable recovery is usually the practical starting point. The final choice should also match the garment pattern, opacity, hand feel and required shine. Standard stock swatches are free and take 1–3 working days to prepare.",
       },
       {
-        question: "Are dancewear fabric samples free, and how long do they take?",
+        question: "What should I ask dancewear fabric suppliers about sample fees and timing?",
         answer:
-          "Standard stock swatches are free, with 1–3 working days for preparation. Custom samples carry a fee and take 3–5 calendar days to prepare; H2013060102 follows this made-to-order sample route. International shipping is paid by the buyer and transit is additional. We confirm the selected colors, sample dimensions and charges before proceeding.",
+          "Ask which colors are in stock, what samples cost and who pays shipping. Standard stock swatches are free and take 1–3 working days to prepare. Custom samples carry a fee and take 3–5 calendar days after confirmation. H2013060102 follows this made-to-order route. Buyers pay international shipping. Allow additional transit time. We confirm colors, sample dimensions and charges before proceeding.",
       },
       {
-        question: "Can I test dancewear fabric before placing a bulk order?",
+        question: "How can I test dance costume fabric before placing a bulk order?",
         answer:
-          "Yes. Select 1–3 fabrics above and request your samples. Their fabric codes and names are included automatically. Test stretch, recovery, opacity, sewing and the foil effect under your performance lighting before approving production.",
+          "Test stretch, recovery, opacity, sewing and the foil effect under your performance lighting before approving production. Select 1–3 fabrics above and request your samples. Their fabric codes and names are included automatically. Standard stock swatches are free and take 1–3 working days to prepare.",
       },
       {
         question: "What is the minimum order for dancewear fabric?",
@@ -364,6 +403,8 @@ const applicationPages = [
       "Source iridescent, holographic and metallic stretch fabrics for swimwear and bikinis. Review stretch, recovery, width, samples and MOQ before bulk production.",
     intro:
       "Swimwear buyers need more than a reflective surface. Compare the stretch base, recovery, hand feel, opacity, sewing behavior and surface appearance under real lighting before approving a fabric for bikinis, fitted swimwear or performance swimwear.",
+    directAnswer:
+      "Nixia Fabric supplies iridescent and holographic stretch fabrics for swimwear and bikinis. MOQ is 50m for in-stock styles and 200m for custom or made-to-order styles. Standard stock swatches are free and prepared in 1–3 working days. We reply within 24 hours.",
     image: "/images/products/H2015030101/main/iridescent-mystic-metallic-foil-nylon-spandex-fabric-main-1.webp",
     imageAlt: "Iridescent mystic metallic stretch fabric shown in a swimwear application",
     tags: ["swimwear", "stretch"],
@@ -430,6 +471,7 @@ const applicationPages = [
   },
   {
     slug: "cheerleading-performance-costume-fabric",
+    updatedDate: "2026-12-27",
     title: "Cheerleading & Performance Costume Fabric",
     metaTitle: "Cheerleading Fabric Wholesale | Team Colors",
     keywords: "cheerleading fabric wholesale, cheerleading uniform fabric supplier, performance costume fabric, stretch foil fabric",
@@ -437,6 +479,8 @@ const applicationPages = [
       "Wholesale stretch foil fabric for cheerleading uniforms and performance costumes. Compare recovery, shine, GSM, MOQ and team color matching. Free swatches.",
     intro:
       "Cheerleading and team performance costumes need consistent color, strong recovery and a surface that keeps its visual effect through movement. Review free stock swatches and commercial specifications before confirming a team or collection order. We reply within 24 hours.",
+    directAnswer:
+      "Nixia Fabric supplies stretch fabrics for cheerleading uniforms and team costumes. Choose plain iridescent, full-print foil, stripe or gradient finishes. MOQ is 50m for stock styles and 200m for made-to-order styles. Free stock swatches take 1–3 working days. We reply within 24 hours.",
     heroFacts: ["MOQ 50m stock / 200m custom", "Free stock swatches, 1–3 days", "Team color matching for bulk orders"],
     image: "/images/products/H2013120107/application/iridescent-laser-hot-stamping-stretch-ice-silk-application-1.webp",
     imageAlt: "Stretch foil fabric for cheerleading and performance costumes",
@@ -484,6 +528,7 @@ const applicationPages = [
     ],
     blogSlugs: [
       "best-fabric-for-cheerleading-and-performance-costumes",
+      "cheer-uniform-applique-backing",
       "stretch-recovery-vs-stretch-amount-fabric-buyers",
       "pre-shipment-quality-control-checklist-foil-stretch-fabric",
       "foil-fabric-colorfastness",
@@ -502,29 +547,34 @@ const applicationPages = [
       {
         question: "What should buyers check for cheerleading fabric?",
         answer:
-          "Check stretch direction, recovery, opacity, hand feel, sewing behavior and whether the surface keeps its appearance after repeated movement.",
+          "Check stretch direction, recovery, opacity, hand feel, sewing behavior and whether the surface keeps its appearance after repeated movement. Standard stock swatches are free and take 1–3 working days to prepare. Custom samples carry a fee and take 3–5 calendar days after confirmation.",
       },
       {
         question: "Can team colors be matched for performance costumes?",
         answer:
-          "Custom color development can be discussed for bulk orders. Send a Pantone reference, approved swatch or clear color target with the estimated quantity.",
+          "Custom color development can be discussed for bulk orders. Send a Pantone reference, approved swatch or clear color target with the estimated quantity. Custom development starts at 200m and depends on the base fabric, foil effect, color and design. We reply within 24 hours.",
+      },
+      {
+        question: "What is the minimum order for cheerleading uniform fabric?",
+        answer:
+          "MOQ is 50m for in-stock styles and 200m for made-to-order styles. Among the four shortlisted cheerleading options, plain iridescent and full-print foil are in stock from 50m. Stripe and blue-purple gradient are made to order from 200m each. Confirm color splits before combining quantities.",
+      },
+      {
+        question: "Can you match team colors for cheerleading uniforms?",
+        answer:
+          "Team color matching is available for bulk orders. Send the target colors, the fabric codes you are comparing and the estimated quantity per color. Confirm stock or made-to-order status and color splits before combining quantities into one order. We reply within 24 hours.",
       },
     ],
   },
 ];
 
 export function getStaticPaths() {
-  return [
-    "foil-fabric-for-stage-costumes",
-    "custom-foil-fabric-development",
-    "holographic-fabric-wholesale",
-    "dancewear-fabric-supplier",
-    "cheerleading-performance-costume-fabric",
-  ].map((slug) => ({ params: { slug } }));
+  return Object.keys(applicationTitles).map((slug) => ({ params: { slug } }));
 }
 
 const page = applicationPages.find((item) => item.slug === Astro.params.slug);
 if (!page) throw new Error(`Unknown application page: ${Astro.params.slug}`);
+if (!page.directAnswer?.trim()) throw new Error(`Missing direct answer: ${page.slug}`);
 const heroImage = await responsiveImage(page.image);
 const heroSizes = "(max-width: 640px) calc(100vw - 32px), (max-width: 728px) calc(100vw - 48px), (max-width: 900px) 680px, (max-width: 1280px) calc(46vw - 51.52px), 537.28px";
 const relatedProducts = page.productSlugs?.length
@@ -535,6 +585,9 @@ const relatedProducts = page.productSlugs?.length
     ? performanceProducts
     : performanceProducts.filter((product) => page.tags.some((tag) => product.tags.includes(tag)));
 const isDancewear = page.slug === "dancewear-fabric-supplier";
+const isCustom = page.slug === "custom-foil-fabric-development";
+const hasSelector = !isDancewear && !isCustom;
+const ctaLocation = page.slug + "_sample_selection";
 const heroActions = page.heroActions ?? [
   { label: "Request Samples & Quote", href: "/contact/", intent: "sample-and-quote" },
   { label: "Compare Fabrics", href: page.slug === "cheerleading-performance-costume-fabric" ? "#cheerleading-shortlist" : "#recommended-materials" },
@@ -547,7 +600,7 @@ const stageFinishes = await Promise.all((page.stageFinishes ?? []).map(async (fi
   }));
   return { ...finish, products };
 }));
-const displayProducts = relatedProducts;
+if (relatedProducts.length !== page.productSlugs.length) throw new Error("Unknown product on " + page.slug);
 const shortlistProducts = page.shortlist.map((item) => ({
   ...item,
   product: performanceProducts.find((product) => product.slug === item.slug),
@@ -555,17 +608,6 @@ const shortlistProducts = page.shortlist.map((item) => ({
 const relatedGuides = page.blogSlugs
   .map((slug) => blogArticles.find((article) => article.slug === slug))
   .filter(Boolean);
-const findRowValue = (rows, labels) => {
-  const normalizedLabels = labels.map((label) => label.toLowerCase());
-  return rows?.find((row) => normalizedLabels.includes(row.label.toLowerCase()))?.value;
-};
-const productField = (product, labels, fallback = "Confirm by sample") =>
-  findRowValue(product.specTable, labels) || fallback;
-const productMoq = (product) =>
-  findRowValue(product.specTable, ["MOQ"]) ||
-  findRowValue(product.b2bTable, ["MOQ"]) ||
-  product.specs.moq;
-
 const breadcrumbData = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -579,6 +621,7 @@ const breadcrumbData = {
 const pageSchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
+  dateModified: page.updatedDate,
   name: page.title,
   description: page.description,
   url: `https://nixiafabric.com/applications/${page.slug}/`,
@@ -612,6 +655,7 @@ const faqSchema = {
         <span class="eyebrow">B2B APPLICATION GUIDE</span>
         <h1>{page.title}</h1>
         <p>{page.intro}</p>
+        <p class="direct-answer" data-answer="direct">{page.directAnswer}</p>
         {page.heroFacts?.length && (
           <ul class="application-hero__facts" aria-label="Key sourcing options">
             {page.heroFacts.map((fact) => <li>{fact}</li>)}
@@ -623,10 +667,18 @@ const faqSchema = {
               href={action.href}
               data-rfq-open={action.intent ? true : undefined}
               data-rfq-intent={action.intent}
+              data-cta-location={page.slug + (index === 0 ? "_hero" : "_hero_secondary")}
               class:list={["btn", "btn--lg", index === 0 ? "btn--primary" : "btn--outline"]}
             >{action.label}</a>
           ))}
         </div>
+        {hasSelector && <a data-cta-location={page.slug + "_hero_selection"} class="sample-jump" href="#application-samples">Select up to 3 samples ↓</a>}
+        {isCustom && (
+          <p class="custom-samples">
+            Custom samples carry a fee and take 3–5 calendar days after confirmation.
+            See our <a data-cta-location={page.slug + "_hero_policy"} href="/sample-policy/">sample policy</a> for preparation and shipping details.
+          </p>
+        )}
       </div>
       <picture class="application-hero__image">
         <img src={heroImage.src} srcset={heroImage.srcSet.attribute} sizes={heroSizes} alt={page.imageAlt} width="1200" height="800" fetchpriority="high" />
@@ -634,7 +686,7 @@ const faqSchema = {
     </div>
   </section>
 
-  {isDancewear && <DancewearSampleGuide />}
+  {isDancewear && <DancewearSampleGuide slug={page.slug} />}
   {page.slug === "cheerleading-performance-costume-fabric" && <CheerleadingBuyerGuide />}
   {page.slug === "holographic-fabric-wholesale" && <HolographicBuyerGuide />}
 
@@ -642,7 +694,7 @@ const faqSchema = {
     <section class="section stage-shortlist" id="stage-costume-fabric-comparison" aria-labelledby="stage-heading">
       <div class="container">
         <div class="section-header section-header--left">
-          <h2 id="stage-heading">Compare stage costume fabrics</h2>
+          <h2 id="stage-heading">How do stage costume fabrics compare?</h2>
           <p>Choose a finish for each part of the costume, then compare specifications and request a sample by fabric code.</p>
         </div>
         <div class="stage-product-grid">
@@ -671,45 +723,39 @@ const faqSchema = {
             </article>
           ))}
         </div>
-        <table class="application-fabric-table" aria-label="Stage costume fabric specifications and sample requests">
-          <thead>
-            <tr>
-              <th scope="col">Product</th>
-              <th scope="col">Surface effect</th>
-              <th scope="col">Base fabric</th>
-              <th scope="col">Width / GSM</th>
-              <th scope="col">Stretch</th>
-              <th scope="col">MOQ / samples</th>
-            </tr>
-          </thead>
-          <tbody>
-            {stageFinishes.flatMap(({ products }) => products).map(({ product }) => (
-              <tr id={`stage-${product.sku}`}>
-                <th scope="row">
-                  <a href={`/products/${product.slug}/`}>{product.title}</a>
-                  <span>{product.sku}</span>
-                </th>
-                <td data-label="Surface effect">{productField(product, ["Surface Effect", "Surface Finish", "Surface"])}</td>
-                <td data-label="Base fabric">{product.specs.baseMaterial}</td>
-                <td data-label="Width / GSM">{product.specs.width} / {product.specs.weight}</td>
-                <td data-label="Stretch">{productField(product, ["Stretch"])}</td>
-                <td data-label="MOQ / samples">
-                  <div>
-                    {productMoq(product)}
-                    <a
-                      href={`/contact/?sku=${encodeURIComponent(product.title)}`}
-                      data-rfq-open
-                      data-rfq-sku={product.title}
-                      data-rfq-intent="sample-and-quote"
-                      aria-label={`Request sample and quote for ${product.sku}`}
-                      class="stage-request sample-button" data-cta-location="stage_comparison"
-                    >Request sample &amp; quote</a>
-                  </div>
-                </td>
+        <div class="spec-scroll" role="region" tabindex="0" aria-label="Stage costume fabric comparison">
+          <table class="application-fabric-table" aria-label="Stage costume fabric specifications and sample requests">
+            <thead>
+              <tr>
+                <th scope="col">Product</th>
+                {specColumns.map(label => <th scope="col">{label}</th>)}
+                <th scope="col">Samples</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {stageFinishes.flatMap(({ products }) => products).map(({ product }) => (
+                <tr id={`stage-${product.sku}`}>
+                  <th scope="row">
+                    <a href={`/products/${product.slug}/`}>{product.title}</a>
+                  </th>
+                  {comparisonSpecs(product).map(({ label, value }) => <td data-label={label}>{value}</td>)}
+                  <td data-label="Samples">
+                    <div>
+                      <a
+                        href={`/contact/?sku=${encodeURIComponent(product.title)}`}
+                        data-rfq-open
+                        data-rfq-sku={product.title}
+                        data-rfq-intent="sample-and-quote"
+                        aria-label={`Request sample and quote for ${product.sku}`}
+                        class="stage-request sample-button" data-cta-location={page.slug + "_comparison"}
+                      >Request sample &amp; quote</a>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
   )}
@@ -719,15 +765,16 @@ const faqSchema = {
       <div class="container application-content stage-uses">
         <div>
           <span class="eyebrow">FABRIC FOR PERFORMANCE COSTUMES</span>
-          <h2>Match the fabric to the costume</h2>
+          <h2>Which fabric fits each part of the costume?</h2>
           <p>For a fitted bodysuit, mark the relaxed width on a swatch. Stretch it to the width needed for a full reach, then measure it again after release. Compare <a href="/applications/dancewear-fabric-supplier/">dancewear fabrics for fitted costumes</a> if recovery is critical.</p>
           <p>For a flowing cape or skirt, hang a folded sample under the planned lights. If the design needs a visible motif from the back row, compare <a href="/applications/holographic-fabric-wholesale/">smooth, snakeskin and scale holographic fabrics</a> at that distance.</p>
+          <p>For a solid metallic surface instead of a color-shifting effect, compare <a href="/collections/metallic-spandex-fabric/">metallic spandex fabrics</a> by base, weight and finish.</p>
         </div>
         <aside class="application-note">
           <span class="eyebrow">WHOLESALE SOURCING</span>
-          <h2>Request samples or a quote</h2>
+          <h2>How do I request samples or a quote?</h2>
           <p>Send the product code, intended garment, color, estimated quantity, destination and required date. Ask us to confirm sample availability, MOQ and lead time for each selection.</p>
-          <a href="/contact/" data-rfq-open class="btn btn--primary">Request Samples &amp; Quote</a>
+          <a href="/contact/" data-rfq-open data-rfq-intent="sample-and-quote" data-cta-location={page.slug + "_comparison_cta"} class="btn btn--primary">Request Samples &amp; Quote</a>
         </aside>
       </div>
     </section>
@@ -739,7 +786,7 @@ const faqSchema = {
     <div class="container application-content">
       <div>
         <span class="eyebrow">WHAT BUYERS REVIEW</span>
-        <h2>Choose the right material for your production</h2>
+        <h2>What do buyers review before ordering?</h2>
         <p>
           A fabric that looks right in a photo still needs to work in cutting, sewing,
           bonding, packaging and shipment. We help buyers compare the practical details
@@ -751,7 +798,7 @@ const faqSchema = {
       </div>
       <aside class="application-note">
         <span class="eyebrow">RFQ CHECKLIST</span>
-        <h2>Share these details for a faster reply</h2>
+        <h2>What details help us reply faster?</h2>
         <ul>
           <li>End product and application</li>
           <li>Approximate quantity</li>
@@ -809,7 +856,7 @@ const faqSchema = {
     <div class="container">
       <div class="section-header section-header--left">
         <span class="eyebrow">BUYER SHORTLIST</span>
-        <h2>{page.slug === "foil-fabric-for-stage-costumes" ? "Compare stage costume fabrics" : "Compare practical starting points"}</h2>
+        <h2>How do the shortlisted fabrics compare?</h2>
         <p>These products represent different surface and construction routes. Final approval should be based on a physical sample and the requirements of your project.</p>
       </div>
       <div class="comparison-table" tabindex="0" role="region" aria-label={`Product comparison for ${page.title}`}>
@@ -817,11 +864,7 @@ const faqSchema = {
           <thead>
             <tr>
               <th scope="col">Product</th>
-              <th scope="col">Surface</th>
-              <th scope="col">Base</th>
-              <th scope="col">Stretch</th>
-              <th scope="col">Weight</th>
-              <th scope="col">MOQ</th>
+              {specColumns.map(label => <th scope="col">{label}</th>)}
               <th scope="col">Why shortlist it</th>
             </tr>
           </thead>
@@ -829,11 +872,7 @@ const faqSchema = {
             {shortlistProducts.map(({ product, fit }) => (
               <tr>
                 <th scope="row"><a href={`/products/${product.slug}/`}>{product.title}</a></th>
-                <td>{productField(product, ["Surface Effect", "Surface Finish", "Surface"])}</td>
-                <td>{productField(product, ["Base Fabric", "Base Material", "Material"], product.specs.baseMaterial || "Confirm by sample")}</td>
-                <td>{productField(product, ["Stretch"])}</td>
-                <td>{productField(product, ["Weight"], product.specs.weight || "Confirm by sample")}</td>
-                <td>{productMoq(product)}</td>
+                {comparisonSpecs(product).map(({ label, value }) => <td data-label={label}>{value}</td>)}
                 <td>{fit}</td>
               </tr>
             ))}
@@ -844,16 +883,24 @@ const faqSchema = {
   </section>
   )}
 
-  {!isDancewear && page.slug !== "cheerleading-performance-costume-fabric" && (
+  {hasSelector && (
+    <section class="section section--alt" id="application-samples" aria-labelledby="sample-heading">
+      <div class="container">
+        <ApplicationSampleSelector slug={page.slug} application={page.applications[0]} products={relatedProducts} />
+      </div>
+    </section>
+  )}
+
+  {isCustom && (
   <section class="section section--alt">
     <div class="container">
       <div class="section-header section-header--left">
         <span class="eyebrow">MORE FABRIC OPTIONS</span>
-        <h2>Compare more fabrics for your project</h2>
+        <h2>Which other fabrics can I compare?</h2>
         <p>Review the specifications and request a sample or quotation for the material closest to your project.</p>
       </div>
       <div class="application-products">
-        {displayProducts.map((product) => (
+        {relatedProducts.map((product) => (
           <article class="application-product">
             <a href={`/products/${product.slug}/`} class="application-product__image">
               <img src={product.mainImageUrl} alt={product.mainImageAlt} width="800" height="800" loading="lazy" />
@@ -867,6 +914,8 @@ const faqSchema = {
                 <span>{product.stockStatus}</span>
               </div>
               <a href={`/products/${product.slug}/`} class="application-product__link">View product specifications</a>
+              <a href={`/contact/?sku=${product.sku}`} data-rfq-open data-rfq-sku={product.title}
+                data-rfq-intent="sample" data-cta-location={ctaLocation} class="btn btn--outline">Request a reference sample</a>
             </div>
           </article>
         ))}
@@ -879,19 +928,23 @@ const faqSchema = {
     <div class="container approval-grid">
       <div>
         <span class="eyebrow">SAMPLE APPROVAL</span>
-        <h2>Checks to complete before bulk production</h2>
+        <h2>What should I check before bulk production?</h2>
         <p class="approval-intro">Record the approved sample and test it in the intended garment construction so the quotation, sample and production standard stay aligned.</p>
+        <p>Use the <a class="text-link" href="/resources/sample-test-checklist/">printable sample test checklist</a> to record each check.</p>
         <ol class="sample-checks">
           {page.sampleChecks.map((item) => <li>{item}</li>)}
         </ol>
       </div>
       <aside class="commercial-path">
         <span class="eyebrow">PROJECT RFQ</span>
-        <h2>Move from shortlist to quotation</h2>
+        <h2>What should I send for a quotation?</h2>
         <p>{isDancewear ? "Select your samples above. Your fabric codes and names will be included automatically; add colors, quantity and delivery details if you have them." : "Send the product links you are comparing together with your application, quantity, target color, destination and required test standards. We will confirm the relevant sample and quotation route."}</p>
         <div class="commercial-path__actions">
-          <a href={isDancewear ? "#dancewear-samples" : "/contact/"} data-rfq-open={isDancewear ? undefined : true} class="btn btn--primary">{isDancewear ? "Choose 1–3 samples" : "Request Samples & Quote"}</a>
-          <a href="/sample-policy/" class="text-link">Review sample policy</a>
+          <a href={isDancewear ? "#dancewear-samples" : "/contact/"} data-rfq-open={isDancewear ? undefined : true}
+            data-rfq-intent={isDancewear ? undefined : "sample-and-quote"} data-cta-location={page.slug + "_final_cta"}
+            class="btn btn--primary">{isDancewear ? "Choose 1–3 samples" : "Request Samples & Quote"}</a>
+          <a href="/contact/" data-rfq-open data-rfq-intent="quote" data-cta-location={page.slug + "_final_quote"} class="text-link sample-button">Request a bulk quote</a>
+          <a data-cta-location={page.slug + "_final_policy"} href="/sample-policy/" class="text-link">Review sample policy</a>
         </div>
       </aside>
     </div>
@@ -901,8 +954,28 @@ const faqSchema = {
     <div class="container">
       <div class="section-header section-header--left">
         <span class="eyebrow">RELATED BUYER GUIDES</span>
-        <h2>Plan the next sourcing decision</h2>
-        <p>Use these guides to prepare sample comparisons, testing questions and a clearer RFQ.</p>
+        <h2>Which buyer guides should I read next?</h2>
+        {isDancewear || page.slug === "holographic-fabric-wholesale" ? (
+          <p>
+            Compare how <a class="text-link" href="/collections/iridescent-stretch-fabric/">iridescent stretch fabrics</a> shift
+            color in motion and how <a class="text-link" href="/collections/metallic-spandex-fabric/">metallic spandex fabrics</a> reflect
+            light across a fitted panel.
+          </p>
+        ) : page.slug === "foil-fabric-for-stage-costumes" ? (
+          <p>
+            Compare <a class="text-link" href="/collections/iridescent-stretch-fabric/">iridescent stretch fabrics</a>
+            {' '}to see how a gradient or a shifting reflection will look under stage lights.
+          </p>
+        ) : (
+          <p>Use these guides to prepare sample comparisons, testing questions and a clearer RFQ.</p>
+        )}
+        {isCustom && (
+          <p>
+            Compare how <a class="text-link" href="/collections/metallic-spandex-fabric/">metallic spandex fabrics</a> reflect light
+            and how <a class="text-link" href="/collections/iridescent-stretch-fabric/">iridescent stretch fabrics</a> shift color,
+            or review <a class="text-link" href="/applications/holographic-fabric-wholesale/">holographic fabric wholesale</a> for patterned finishes.
+          </p>
+        )}
       </div>
       <div class="guide-grid">
         {relatedGuides.map((guide) => (
@@ -973,6 +1046,14 @@ const faqSchema = {
     line-height: 1.7;
   }
 
+  .application-hero__copy > .direct-answer {
+    margin-top: var(--space-md);
+    padding: var(--space-sm) var(--space-md);
+    border-left: 3px solid var(--color-accent);
+    background: var(--color-white);
+    overflow-wrap: anywhere;
+  }
+
   .application-hero__facts {
     display: flex;
     flex-wrap: wrap;
@@ -993,6 +1074,10 @@ const faqSchema = {
     line-height: 1.2;
   }
 
+  #application-samples { scroll-margin-top: var(--header-height); }
+  .sample-jump, .custom-samples a { color: var(--color-primary); text-decoration: underline; font-weight: 600; }
+  .sample-jump { display: inline-block; margin-top: 1rem; }
+  .application-hero__copy .custom-samples { font-size: .9rem; margin-top: 1rem; }
   .application-hero__actions {
     display: flex;
     flex-wrap: wrap;
@@ -1228,7 +1313,7 @@ const faqSchema = {
 
   .comparison-table table {
     width: 100%;
-    min-width: 1120px;
+    min-width: 80rem;
     border-collapse: collapse;
     font-size: var(--text-sm);
     text-align: left;
@@ -1346,6 +1431,8 @@ const faqSchema = {
     color: var(--color-text-muted);
     font-size: var(--text-xs);
   }
+
+  .application-product__body .btn { margin-top: 1rem; white-space: normal; padding-inline: .65rem; }
 
   .application-product__link {
     margin-top: var(--space-md);
@@ -1606,16 +1693,21 @@ const faqSchema = {
 
   @media (max-width: 600px) {
     .application-hero {
-      padding-block: var(--space-2xl);
+      padding-block: var(--space-md);
     }
 
-    .application-hero--samples {
-      padding-block: var(--space-lg);
+    .application-hero .eyebrow {
+      margin-bottom: 0;
     }
 
-    .application-hero--samples .application-hero__copy > p {
-      font-size: var(--text-base);
-      line-height: 1.55;
+    .application-hero__copy > p {
+      font-size: 0.9375rem;
+      line-height: var(--leading-normal);
+    }
+
+    .application-hero__copy > .direct-answer {
+      margin-top: var(--space-xs);
+      padding: var(--space-xs);
     }
 
     .application-hero--samples .application-hero__actions {
@@ -1659,6 +1751,18 @@ const faqSchema = {
 
     .commercial-path__actions .btn {
       width: 100%;
+    }
+  }
+
+  @media (max-width: 374px) {
+    .application-hero h1 {
+      font-size: 1.375rem;
+      margin-block: 0.25rem var(--space-xs);
+    }
+
+    .application-hero__copy > p {
+      font-size: var(--text-sm);
+      line-height: var(--leading-snug);
     }
   }
 </style>

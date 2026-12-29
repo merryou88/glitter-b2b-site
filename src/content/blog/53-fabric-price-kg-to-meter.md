@@ -10,13 +10,13 @@ Keep separate rows for constructions such as [rainbow dot foil knit](https://nix
 
 ## Work one meter in both directions
 
-Suppose a finished roll is 1.50 m wide, weighs 200 GSM and is offered at USD 12/kg. One linear meter contains 1.50 square meters, so it weighs 300 g, or 0.30 kg. The estimated price is **USD 3.60 per linear meter**. As a cross-check, one kilogram gives about 3.33 linear meters. Divide USD 12 by the unrounded meters-per-kilogram value to recover the same result.
+Suppose a finished roll is 1.50 m wide and weighs 200 GSM. One linear meter contains 1.50 square meters, so it weighs 300 g, or 0.30 kg. Multiply the quoted rate per kilogram by 0.30 to get the **price per linear meter**. As a cross-check, one kilogram gives about 3.33 linear meters. Divide the quoted rate by the unrounded meters-per-kilogram value to recover the same result.
 
 If the cutter can use only 1.42 m across the width, purchasing still pays for the 1.50 m supplied. Substituting 1.42 m into the weight formula would understate the bill. Instead, give 1.42 m to the cutter and request a marker at that width. Use the resulting garment count in the [cost per usable costume set comparison](/blog/compare-fabric-quotes/).
 
 ## Check the order estimate against a roll ticket
 
-Imagine a ticket gives 48 linear meters and 15 kg of **net fabric**. That roll works out to 0.3125 kg/m, or USD 3.75/m at the same rate. Keep both the nominal estimate and the ticket-based result. Ask which figures will govern invoicing and whether the difference comes from actual width, finished weight or length measurement before revising the budget.
+Imagine a ticket gives 48 linear meters and 15 kg of **net fabric**. That roll works out to 0.3125 kg/m. Multiply the quoted rate per kilogram by 0.3125 for the roll-specific estimate. Keep both the nominal estimate and the ticket-based result. Ask which figures will govern invoicing and whether the difference comes from actual width, finished weight or length measurement before revising the budget.
 
 For [dancewear fabric sourcing](https://nixiafabric.com/applications/dancewear-fabric-supplier/), [send the quotation units and roll details](https://nixiafabric.com/contact/#inquiry) with the required color and cutting width.
 

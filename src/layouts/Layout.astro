@@ -13,6 +13,7 @@
  * - Font preconnect + preload
  * - Skip link for accessibility
  */
+import { socialProfiles } from "@components/SocialLinks.astro";
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
 import FloatingContact from "@components/FloatingContact.astro";
@@ -34,6 +35,8 @@ export interface Props {
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
   /** Robots meta: default "index, follow" */
   robots?: string;
+  /** Render a focused page without the public site shell (for private tools). */
+  standalone?: boolean;
   /** LCP image preloads: { href, type, media?, fetchpriority? } */
   preloadImages?: Array<{
     href: string;
@@ -54,6 +57,7 @@ const {
   ogType = "website",
   structuredData,
   robots = "index, follow",
+  standalone = false,
   preloadImages = [],
   footerFocus = "default",
   loadAnalyticsImmediately = false,
@@ -82,17 +86,28 @@ const getImageMimeType = (src = "") => {
   return "image/jpeg";
 };
 const ogImageType = getImageMimeType(ogImageUrl);
+const monitorEndpoint = (import.meta.env.PUBLIC_MONITOR_ENDPOINT ?? "").replace(/\/$/, "");
 
 // Organization structured data
 const orgStructuredData = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "@id": `${siteUrl}/#organization`,
-  name: "nixiafabric",
+  name: siteName,
   legalName: "Guangzhou Jiahong Fabric Co., Ltd.",
-  alternateName: ["Nixia Fabric"],
-  brand: { "@type": "Brand", name: "nixiafabric" },
-  description: "Guangzhou Jiahong Fabric Co., Ltd. manufactures foil and performance fabrics under the nixiafabric brand, with its own production facility, ready-stock styles and custom development support.",
+  alternateName: ["nixiafabric"],
+  sameAs: Object.values(socialProfiles),
+  foundingDate: "2013",
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    email: "info@nixiafabric.com",
+    telephone: "+86-136-1689-9303",
+    areaServed: "Worldwide",
+    availableLanguage: ["English", "Chinese"],
+  },
+  brand: { "@type": "Brand", name: siteName },
+  description: "Guangzhou Jiahong Fabric Co., Ltd. manufactures foil and performance fabrics under the Nixia Fabric brand, with its own production facility, ready-stock styles and custom development support.",
   url: siteUrl,
   logo: `${siteUrl}/logo.png`,
   address: {
@@ -124,7 +139,7 @@ const websiteStructuredData = {
   publisher: {
     "@type": "Organization",
     "@id": `${siteUrl}/#organization`,
-    name: "nixiafabric",
+    name: siteName,
   },
 };
 
@@ -205,15 +220,15 @@ const allStructuredData = structuredData
     <meta name="view-transition" content="same-origin" />
     <slot name="head" />
   </head>
-  <body>
+  <body class:list={{ "is-standalone": standalone }}>
     <a href="#main" class="skip-link">Skip to content</a>
-    <Header />
+    {!standalone && <Header />}
     <main id="main">
       <slot />
     </main>
-    <Footer focus={footerFocus} />
-    <RFQQuoteModal floatingOnly={isHomePage} />
-    <FloatingContact />
+    {!standalone && <Footer focus={footerFocus} />}
+    {!standalone && <RFQQuoteModal floatingOnly={isHomePage} />}
+    {!standalone && <FloatingContact />}
 
     <style>
       .skip-link {
@@ -233,11 +248,92 @@ const allStructuredData = structuredData
       }
     </style>
     <!-- Google tag (gtag.js), delayed by default; conversion pages can load immediately -->
-    <script is:inline data-load-immediately={loadAnalyticsImmediately ? "true" : undefined}>
+    <script is:inline data-load-immediately={loadAnalyticsImmediately ? "true" : undefined} data-monitor-endpoint={monitorEndpoint} data-standalone={standalone ? "true" : undefined}>
       (function () {
+        if (document.currentScript.getAttribute("data-standalone") === "true") return;
         window.dataLayer = window.dataLayer || [];
         window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
         window.__nixiaAnalyticsReadyCallbacks = window.__nixiaAnalyticsReadyCallbacks || [];
+        var monitorEndpoint = document.currentScript.getAttribute("data-monitor-endpoint") || "";
+        var monitorStorageKey = "nixia_monitor_events_v1";
+        var monitorChannel = null;
+        var fallbackVisitorId = "v-" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+        try { monitorChannel = new BroadcastChannel("nixia-monitor"); } catch (error) {}
+
+        function monitorVisitorId() {
+          try {
+            var existing = window.sessionStorage.getItem("nixia_monitor_visitor");
+            if (existing) return existing;
+            var generated = window.crypto && crypto.randomUUID
+              ? crypto.randomUUID()
+              : "v-" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+            window.sessionStorage.setItem("nixia_monitor_visitor", generated);
+            return generated;
+          } catch (error) {
+            return fallbackVisitorId;
+          }
+        }
+
+        function monitorExcluded() {
+          if (document.cookie.split("; ").includes("nixia_ga_optout=true") || window.__nixiaAnalyticsDebug) return true;
+          if (monitorEndpoint && location.hostname !== "nixiafabric.com") return true;
+          try { return localStorage.getItem("nixia_monitor_internal") === "1"; } catch { return false; }
+        }
+
+        window.__nixiaMonitorContext = function (form) {
+          if (monitorExcluded()) return undefined;
+          var path = /^\/[a-z0-9/_-]{0,239}$/i.test(location.pathname) ? location.pathname : "/unknown/";
+          var landing = path, source = "Direct", paid = false;
+          try {
+            var query = new URLSearchParams(location.search);
+            var referrer = document.referrer ? new URL(document.referrer) : null;
+            var referringHost = referrer && referrer.hostname.replace(/^www\./, "");
+            var first = sessionStorage.getItem("nixia_monitor_source");
+            paid = first ? sessionStorage.getItem("nixia_monitor_paid") === "1" :
+              query.has("gclid") || query.has("msclkid") || /^(cpc|ppc|paid|paidsearch|paid_social)$/i.test(query.get("utm_medium") || "");
+            source = first || query.get("utm_source") || (query.has("gclid") && "google") || (query.has("msclkid") && "bing") ||
+              (referringHost && referringHost !== "nixiafabric.com" ? referringHost : "Direct");
+            if (!/^[a-z0-9_. -]{1,80}$/i.test(source)) source = "Other";
+            landing = sessionStorage.getItem("nixia_monitor_landing") || path;
+            sessionStorage.setItem("nixia_monitor_source", source);
+            sessionStorage.setItem("nixia_monitor_landing", landing);
+            sessionStorage.setItem("nixia_monitor_paid", paid ? "1" : "0");
+          } catch {}
+          return { visitor_id: monitorVisitorId(), page_path: path, landing: landing, source: source,
+            paid: paid, form: form, device: /Mobi|Android/i.test(navigator.userAgent) ? "Mobile" : "Desktop" };
+        };
+
+        function saveLocalMonitorEvent(event) {
+          try {
+            var records = JSON.parse(window.localStorage.getItem(monitorStorageKey) || "[]");
+            records.push(event);
+            window.localStorage.setItem(monitorStorageKey, JSON.stringify(records.slice(-500)));
+            if (monitorChannel) monitorChannel.postMessage(event);
+          } catch (error) {}
+        }
+
+        window.__nixiaMonitorTrack = function (eventName, details) {
+          var context = window.__nixiaMonitorContext(details?.form);
+          if (!context) return;
+          var event = Object.assign(context, {
+            id: "e-" + Math.random().toString(36).slice(2) + Date.now().toString(36),
+            event: eventName,
+            occurred_at: new Date().toISOString(),
+            product: details?.product || "",
+          });
+          saveLocalMonitorEvent(event);
+          if (monitorEndpoint) {
+            try {
+              fetch(monitorEndpoint, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(event),
+                keepalive: true,
+              }).catch(function () {});
+            } catch (error) {}
+          }
+        };
+
         window.__nixiaTrack = window.__nixiaTrack || function (eventName, params) {
           var eventParams = params || {};
           if (window.__nixiaAnalyticsDebug) {
@@ -264,21 +360,24 @@ const allStructuredData = structuredData
           return "page_content";
         }
 
+        var monitorCtaSelector = [
+          "a.btn",
+          "a.home-hero__button",
+          "button.btn",
+          "a.product-card__btn",
+          "a.sample-button",
+          "a.buyer-resource-button",
+          "a.thank-you-card__btn",
+          ".float-contact__btn",
+          ".rfq-floating-trigger",
+          ".rfq-form__submit",
+          ".form-submit",
+          ".rfq-inline-form__submit"
+        ].join(",");
+        var ctaSelector = "[data-cta-location]," + monitorCtaSelector;
+
         function ctaPosition(element, location) {
-          var allCtas = Array.prototype.slice.call(document.querySelectorAll([
-            "a.btn",
-            "a.home-hero__button",
-            "button.btn",
-            "a.product-card__btn",
-            "a.sample-button",
-            "a.buyer-resource-button",
-            "a.thank-you-card__btn",
-            ".float-contact__btn",
-            ".rfq-floating-trigger",
-            ".rfq-form__submit",
-            ".form-submit",
-            ".rfq-inline-form__submit"
-          ].join(",")));
+          var allCtas = Array.prototype.slice.call(document.querySelectorAll(ctaSelector));
           var sameLocation = allCtas.filter(function (item) { return ctaLocation(item) === location; });
           return sameLocation.indexOf(element) + 1;
         }
@@ -286,20 +385,7 @@ const allStructuredData = structuredData
         document.addEventListener("click", function (event) {
           var target = event.target;
           if (!(target instanceof Element)) return;
-          var cta = target.closest([
-            "a.btn",
-            "a.home-hero__button",
-            "button.btn",
-            "a.product-card__btn",
-            "a.sample-button",
-            "a.buyer-resource-button",
-            "a.thank-you-card__btn",
-            ".float-contact__btn",
-            ".rfq-floating-trigger",
-            ".rfq-form__submit",
-            ".form-submit",
-            ".rfq-inline-form__submit"
-          ].join(","));
+          var cta = target.closest(ctaSelector);
           if (!cta || cta.hasAttribute("disabled") || cta.getAttribute("aria-disabled") === "true") return;
 
           var location = ctaLocation(cta);
@@ -313,6 +399,32 @@ const allStructuredData = structuredData
             cta_position: position,
             page_path: window.location.pathname,
             transport_type: "beacon",
+          });
+
+          // Keep the independent visitor monitor on its existing set of actions.
+          if (!cta.matches(monitorCtaSelector)) return;
+          var normalizedLabel = label.toLowerCase();
+          var product = cta.getAttribute("data-rfq-sku") ||
+            (cta.closest(".product-card") && (cta.closest(".product-card").querySelector(".product-card__title") || {}).textContent) ||
+            (window.location.pathname.indexOf("/products/") === 0 && document.querySelector("h1") || {}).textContent || "";
+          if (normalizedLabel.indexOf("sample") !== -1 || normalizedLabel.indexOf("quote") !== -1 || normalizedLabel.indexOf("inquir") !== -1) {
+            window.__nixiaMonitorTrack("quote_click", { product: String(product).replace(/\s+/g, " ").trim().slice(0, 160) });
+          } else if (normalizedLabel.indexOf("whatsapp") !== -1 || normalizedLabel.indexOf("contact") !== -1) {
+            window.__nixiaMonitorTrack("contact_click", { product: String(product).replace(/\s+/g, " ").trim().slice(0, 160) });
+          } else if (cta.closest(".product-card") || window.location.pathname.indexOf("/products/") === 0) {
+            window.__nixiaMonitorTrack("product_intent", { product: String(product).replace(/\s+/g, " ").trim().slice(0, 160) });
+          }
+        });
+
+        document.addEventListener("click", function (event) {
+          var target = event.target;
+          if (!(target instanceof Element)) return;
+          var link = target.closest("a.product-card__link, a.product-card__title-link, a.product-card__details-link");
+          if (!link) return;
+          var card = link.closest(".product-card");
+          var title = card && card.querySelector(".product-card__title");
+          window.__nixiaMonitorTrack("product_intent", {
+            product: String((title && title.textContent) || link.getAttribute("aria-label") || "Product").replace(/\s+/g, " ").trim().slice(0, 160),
           });
         });
 
@@ -349,6 +461,38 @@ const allStructuredData = structuredData
         if (document.cookie.split("; ").indexOf(analyticsOptOutCookie) !== -1) {
           return;
         }
+
+        if (window.location.pathname !== "/monitor/" && window.location.pathname !== "/monitor") {
+          window.__nixiaMonitorTrack("page_view");
+        }
+
+        // Visibility is the open signal for inline forms. Never read buyer-entered values.
+        var formNames = { "contact-form": "contact", "rfq-inline-form": "home", "rfq-form": "rfq" };
+        document.querySelectorAll("#contact-form,#rfq-inline-form,#rfq-form").forEach(function (form) {
+          var opened = false, started = false;
+          var kind = formNames[form.id];
+          function track(phase) {
+            window.__nixiaMonitorTrack(phase, { form: kind, product: form.dataset.monitorProduct || "" });
+          }
+          function open() {
+            if (!opened) track("form_open");
+            opened = true;
+          }
+          if (kind === "rfq") {
+            form.addEventListener("nixia:open", function () { opened = started = false; open(); });
+          } else if ("IntersectionObserver" in window) {
+            var observer = new IntersectionObserver(function (entries) {
+              if (entries.some(function (entry) { return entry.isIntersecting; })) { open(); observer.disconnect(); }
+            });
+            observer.observe(form);
+          }
+          form.addEventListener("input", function (event) {
+            if (started || event.target.name === "website" || event.target.type === "hidden") return;
+            open();
+            track("form_start");
+            started = true;
+          });
+        });
 
         function loadAnalytics() {
           if (window.__nixiaAnalyticsLoaded) return;

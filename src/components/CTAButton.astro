@@ -5,6 +5,7 @@
  */
 export interface Props {
   href: string;
+  "data-cta-location": string;
   variant?: "primary" | "secondary" | "outline" | "dark";
   size?: "default" | "lg";
   block?: boolean;
@@ -15,6 +16,7 @@ export interface Props {
 
 const {
   href,
+  "data-cta-location": ctaLocation,
   variant = "primary",
   size = "default",
   block = false,
@@ -34,6 +36,6 @@ const classes = [
   .join(" ");
 ---
 
-<a href={href} class={classes} data-rfq-open={rfq ? true : undefined} data-rfq-sku={rfqSku || undefined}>
+<a href={href} class={classes} data-cta-location={ctaLocation} data-rfq-open={rfq ? true : undefined} data-rfq-sku={rfqSku || undefined}>
   <slot />
 </a>

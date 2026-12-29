@@ -25,23 +25,33 @@ status: current
 
 ### REQ-COMPANY-003：样品与认证文案必须贴合当前事实
 - 状态：active
-- 当前规则：`sample-policy` 明确现货标准布样免费、准备 1–3 个工作日；定制样收定制费、准备 3–5 个自然日；国际运费买家承担，运输时间另计，样品尺寸与可提供范围按所选产品确认。可见 FAQ 与 FAQ JSON-LD 从同一数组生成。`certifications` 明确已有适用报告可提供，按款号、检测项目和目的地确认覆盖范围；额外 SGS / REACH / buyer-specific testing 可另行安排。不得将已有报告扩张为全产品认证、每票成分/纯度必测或从原料到交付的完整追溯保证。样品页四步流程后提供舞蹈服选样、舞台服比较和全息效果比较三个入口。
-- 验收条件：政策页、目录/应用页入口、产品页与文章无笼统全免费或 3–7 天承诺；不再统一承诺仅两种底布；报告说明区分已有适用资料与需新增检测。样品页三个入口分别定位到 dancewear-samples、stage-costume-fabric-comparison 和 holographic-effects。
+- 当前规则：`sample-policy` 明确现货标准布样免费、准备 1–3 个工作日；定制样收定制费、准备 3–5 个自然日；国际运费买家承担，运输时间另计，样品尺寸与可提供范围按所选产品确认。可见 FAQ 与 FAQ JSON-LD 从同一数组生成。`certifications` 明确已有适用报告可提供，按款号、检测项目和目的地确认覆盖范围；额外 SGS / REACH / buyer-specific testing 可另行安排。不得将已有报告扩张为全产品认证、每票成分/纯度必测或从原料到交付的完整追溯保证。样品页四步流程后提供舞蹈服选样、舞台服比较和全息效果比较三个选样入口，另有可打印样品测试清单。
+- 验收条件：政策页、目录/应用页入口、产品页与文章无笼统全免费或 3–7 天承诺；不再统一承诺仅两种底布；报告说明区分已有适用资料与需新增检测。样品页三个入口分别定位到 dancewear-samples、stage-costume-fabric-comparison 和 holographic-effects，清单入口指向 /resources/sample-test-checklist/。
 - 影响模块：`company-pages`
 - 代码路径：`src/pages/sample-policy.astro`、`src/pages/certifications.astro`
 - 测试路径：手动打开对应页面
-- 最后变更编号：CHG-20261223-002-week1-sourcing-links
+- 最后变更编号：CHG-20261227-020-ai-sample-test-checklist
 - 待确认事项：无
 
 ### REQ-COMPANY-004：隐私页记录当前代码里可见的处理事实
 - 状态：active
-- 当前规则：`/privacy/` 记录当前收集项、用途、保留期和跨境传输说明；页面里写到 aggregate analytics/security monitoring，但仓库中没有独立分析脚本。
-- 验收条件：隐私页内容与当前代码和页面结构一致。
+- 当前规则：`/privacy/` 记录表单收集项、用途、保留期、跨境传输，以及 GA4 和第一方伪匿名监控实际收集的事件。监控包含随机会话 ID、页面及首次落地路径、产品意向、询盘/联系点击、渠道/付费标志、设备类别、表单展示和开始、受理与邮件服务结果，不在事件记录中保存原始 IP；Worker 最多保留 5,000 条事件，浏览器缓冲最多保留 500 条。每日汇总保存 180 天，会话去重表次日有活动时清除。
+- 验收条件：隐私页内容与当前代码和数据保留规则一致。
 - 影响模块：`company-pages`
 - 代码路径：`src/pages/privacy.astro`
 - 测试路径：手动打开 `/privacy/`
-- 最后变更编号：待确认
-- 待确认事项：分析能力是否真的上线，仍需单独确认
+- 最后变更编号：CHG-20261223-monitor-insights
+- 待确认事项：生产端点部署并启用后，复核当地适用的同意要求和实际 Cloudflare/Google 数据处理文档。
+
+### REQ-COMPANY-019：隐私页披露实时监控与 GA4
+- 状态：active
+- 当前规则：`/privacy/` 说明浏览器 sessionStorage/localStorage 的用途、访问分析事件、来源与设备类别、服务器/本地事件保留上限、opt-out cookie，以及正常托管连接中 Cloudflare 可能处理的网络信息。
+- 验收条件：隐私描述不把伪匿名事件称为完全匿名，不声称事件数据包含或不包含未经核实的额外信息；数字与实现保留上限一致。
+- 影响模块：`company-pages`、`site-shell`、`cloudflare-worker`
+- 代码路径：`src/pages/privacy.astro`、`src/layouts/Layout.astro`、`rfq-worker/src/index.ts`
+- 测试路径：`npm run build`；核对隐私页正文与监控实现
+- 最后变更编号：CHG-20261223-monitor-insights
+- 待确认事项：正式启用前由站点运营方复核适用法域的通知与同意要求
 
 ### REQ-COMPANY-005：Factory 页面不展示 glitter 专属内容
 - 状态：active
@@ -153,11 +163,11 @@ status: current
 
 ### REQ-COMPANY-016：统一工厂与品牌身份
 - 状态：active
-- 当前规则：工厂为广州家红布艺有限公司，英文为 Guangzhou Jiahong Fabric Co., Ltd.，面料品牌为 nixiafabric。首页、About、Factory、页脚和隐私页明确公司与品牌关系，以自有生产设施为主，不再用笼统 production partners 作为生产主体。英文站公开正文、元数据与结构化数据仅使用英文公司名 Guangzhou Jiahong Fabric Co., Ltd. 和品牌 nixiafabric（展示别名 Nixia Fabric）；不得输出中文公司名。中文名称仅用于内部业务与需求记录。
+- 当前规则：工厂为广州家红布艺有限公司，英文为 Guangzhou Jiahong Fabric Co., Ltd.，面料品牌为 Nixia Fabric。首页、About、Factory、页脚和隐私页明确公司与品牌关系，以自有生产设施为主，不再用笼统 production partners 作为生产主体。英文站公开正文、元数据与结构化数据仅使用英文公司名 Guangzhou Jiahong Fabric Co., Ltd. 和品牌 Nixia Fabric（别名 nixiafabric）；不得输出中文公司名。中文名称仅用于内部业务与需求记录。
 - 验收条件：可见身份与 Organization JSON-LD 一致；所有生成 HTML（含 About、Factory、Privacy 与 Organization alternateName）无中文公司名；不虚构产能、人数、设备和检测覆盖。
 - 代码路径：`src/pages/index.astro`、`src/pages/about.astro`、`src/pages/factory.astro`、`src/pages/privacy.astro`、`src/components/Footer.astro`、`src/layouts/Layout.astro`
 - 测试路径：`npm run build`，生成 HTML 正文与 JSON-LD 核对
-- 最后变更编号：CHG-20261204-005-public-company-name-english-only
+- 最后变更编号：CHG-20261226-003-quote-application-seo
 - 待确认事项：无；具体报告覆盖范围按款号与买家要求确认，不推断测试结果。
 
 ### REQ-COMPANY-017：采购证据说明
@@ -175,3 +185,11 @@ status: current
 - 测试路径：`npm run build`、`npm run validate:seo`；检查生成 HTML 的 title、description、H1、报告范围和 CTA
 - 最后变更编号：CHG-20261223-001-dancewear-testing
 - 待确认事项：具体报告编号、日期和覆盖产品仍按实际文件确认后公开。
+
+### REQ-COMPANY-020：感谢页持续展示下一步提示
+- 状态：active
+- 当前规则：`/thank-you/` 在 H1 后使用 `InquiryNextSteps.astro` 展示 REQ-FORM-015 的三句提示和 WhatsApp 链接。继续遵循 REQ-COMPANY-015 的事件与索引规则。
+- 验收条件：跳转或刷新后均可阅读提示，手机和桌面均可见，电话号码完整显示。
+- 代码路径：`src/pages/thank-you.astro`、`src/components/InquiryNextSteps.astro`
+- 测试路径：`npm run build` 和浏览器检查。
+- 最后变更编号：CHG-20261226-002-inquiry-next-steps

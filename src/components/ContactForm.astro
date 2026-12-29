@@ -8,10 +8,11 @@
  */
 
 import MoqAvailability from "@components/MoqAvailability.astro";
+import InquiryNextSteps from "@components/InquiryNextSteps.astro";
 // Backend endpoint comes from environment — NEVER hard-code the domain.
 // Set WORKER_URL in .env (dev) / .env.production (prod) or as a build var.
 const WORKER_URL = (import.meta.env.WORKER_URL ?? "").replace(/\/$/, "");
-const CONTACT_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/contact` : "https://nixia-fabric-inquiry.sales-8db.workers.dev/api/contact";
+const CONTACT_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/contact` : "https://nixiafabric.com/api/contact";
 ---
 
 <div class="contact-form">
@@ -76,7 +77,7 @@ const CONTACT_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/contact` : "https://nix
       <input type="text" id="company-website" name="website" tabindex="-1" autocomplete="off" />
     </div>
 
-    <button type="submit" class="form-submit" id="form-submit-btn" disabled>
+    <button data-cta-location="contact_form_submit" type="submit" class="form-submit" id="form-submit-btn" disabled>
       <span class="form-submit__text">Send Inquiry</span>
       <span class="form-submit__spinner" hidden>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -98,12 +99,17 @@ const CONTACT_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/contact` : "https://nix
 
     <p class="form-disclaimer">By submitting, you agree to be contacted by Nixia Fabric regarding your inquiry. We do not share your information with third parties.</p>
   </form>
+  <div id="contact-success" role="status" aria-atomic="true" hidden>
+    <InquiryNextSteps />
+  </div>
 </div>
 
 <script define:vars={{ CONTACT_ENDPOINT }}>
 (function () {
   // NOTE: define:vars scripts are inlined without TS compilation — plain JS only.
   const form = document.getElementById("contact-form");
+  const success = document.getElementById("contact-success");
+  window.addEventListener("pageshow", () => { success.hidden = true; });
   const submitBtn = document.getElementById("form-submit-btn");
   const submitText = submitBtn ? submitBtn.querySelector(".form-submit__text") : null;
   const submitSpinner = submitBtn ? submitBtn.querySelector(".form-submit__spinner") : null;
@@ -225,6 +231,7 @@ const CONTACT_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/contact` : "https://nix
 
     const formData = new FormData(form);
     const payload = {
+      monitor: window.__nixiaMonitorContext?.("contact"),
       name: String(formData.get("name") || "").trim(),
       company: String(formData.get("company") || "").trim(),
       email: String(formData.get("email") || "").trim(),
@@ -265,6 +272,8 @@ const CONTACT_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/contact` : "https://nix
       }
 
       if (res.ok && data.success) {
+        success.hidden = false;
+        success.scrollIntoView({ block: "center", behavior: "instant" });
         redirectAfterSuccessfulLead({
           form: "contact",
           product: payload.productSku,
@@ -286,6 +295,8 @@ const CONTACT_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/contact` : "https://nix
 </script>
 
 <style>
+  .contact-form__inner:has(+ #contact-success:not([hidden])) { display: none; }
+
   /* Honeypot — visually and accessibly hidden */
   .hp-field {
     position: absolute;

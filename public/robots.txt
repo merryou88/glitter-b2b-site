@@ -4,6 +4,8 @@
 User-agent: *
 Allow: /
 Disallow: /cdn-cgi/l/email-protection
+Disallow: /monitor
+Disallow: /api/analytics
 
 # Sitemap
 Sitemap: https://nixiafabric.com/sitemap-index.xml
