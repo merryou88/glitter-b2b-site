@@ -23,6 +23,15 @@ const heroImage = await getImage({
   quality: 72,
   fit: "cover",
 });
+const heroImageAvif = await getImage({
+  src: heroFabric,
+  width: 1440,
+  height: 720,
+  widths: [480, 768, 1080, 1440],
+  format: "avif",
+  quality: 58,
+  fit: "cover",
+});
 const heroSizes = "(max-width: 768px) 100vw, (max-width: 1280px) calc(100vw - 48px), 1232px";
 
 // WebPage structured data for SEO
@@ -226,9 +235,9 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
   structuredData={[webPageData]}
   footerFocus="foil"
 >
-  <link slot="head" rel="preload" as="image" href={heroImage.src} imagesrcset={heroImage.srcSet.attribute} imagesizes={heroSizes} type="image/webp" fetchpriority="high" />
+  <link slot="head" rel="preload" as="image" href={heroImageAvif.src} imagesrcset={heroImageAvif.srcSet.attribute} imagesizes={heroSizes} type="image/avif" fetchpriority="high" />
   <!-- ==================== STATIC HERO ==================== -->
-  <HomeHero image={heroImage} sizes={heroSizes} />
+  <HomeHero image={heroImage} avifImage={heroImageAvif} sizes={heroSizes} />
 
   <!-- ==================== HERO TRUST BAR ==================== -->
   <section class="hero-trust" aria-label="Business advantages">

@@ -468,7 +468,23 @@ const allStructuredData = structuredData
         }
 
         if (window.location.pathname !== "/monitor/" && window.location.pathname !== "/monitor") {
-          window.__nixiaMonitorTrack("page_view");
+          // Keep the page-view beacon off the critical request path. CTA and form
+          // events still track immediately when the visitor interacts.
+          var sendPageView = function () { window.__nixiaMonitorTrack("page_view"); };
+          var schedulePageView = function () {
+            window.setTimeout(function () {
+              if ("requestIdleCallback" in window) {
+                window.requestIdleCallback(sendPageView, { timeout: 2000 });
+              } else {
+                sendPageView();
+              }
+            }, 3000);
+          };
+          if (document.readyState === "complete") {
+            schedulePageView();
+          } else {
+            window.addEventListener("load", schedulePageView, { once: true });
+          }
         }
 
         // Visibility is the open signal for inline forms. Never read buyer-entered values.

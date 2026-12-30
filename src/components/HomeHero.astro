@@ -1,26 +1,30 @@
 ---
 interface Props {
   image: { src: string; srcSet: { attribute: string } };
+  avifImage: { src: string; srcSet: { attribute: string } };
   sizes: string;
 }
 
-const { image, sizes } = Astro.props;
+const { image, avifImage, sizes } = Astro.props;
 ---
 
 <div class="home-hero-wrap">
   <section class="home-hero" aria-labelledby="home-hero-title">
-    <img
-      class="home-hero__background"
-      src={image.src}
-      srcset={image.srcSet.attribute}
-      sizes={sizes}
-      width="1440"
-      height="720"
-      alt=""
-      loading="eager"
-      fetchpriority="high"
-      decoding="async"
-    />
+    <picture class="home-hero__media">
+      <source type="image/avif" srcset={avifImage.srcSet.attribute} sizes={sizes} />
+      <img
+        class="home-hero__background"
+        src={image.src}
+        srcset={image.srcSet.attribute}
+        sizes={sizes}
+        width="1440"
+        height="720"
+        alt=""
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
     <div class="home-hero__content">
       <p class="home-hero__eyebrow">nixiafabric · FACTORY DIRECT</p>
       <h1 id="home-hero-title">Foil Fabrics for<br />Stage &amp; Dancewear</h1>
@@ -56,10 +60,15 @@ const { image, sizes } = Astro.props;
     background: var(--color-primary-dark);
   }
 
-  .home-hero__background {
+  .home-hero__media {
     position: absolute;
     inset: 0;
     z-index: -2;
+    display: block;
+  }
+
+  .home-hero__background {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
