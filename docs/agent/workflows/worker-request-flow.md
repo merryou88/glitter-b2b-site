@@ -10,7 +10,7 @@
 4. 解析 JSON。
 5. 检查 honeypot `website`。
 6. 按路由分发到 contact 或 RFQ 验证。
-7. 构建邮件并通过 `ctx.waitUntil()` 异步发送。同时异步记录符合条件的询盘受理与邮件服务结果。
+7. 构建邮件并通过 `ctx.waitUntil()` 异步发送。仅对未排除且有有效监控上下文的正式站请求异步记录受理与邮件服务结果。
 
 ## 涉及模块
 - `cloudflare-worker`

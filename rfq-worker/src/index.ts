@@ -256,6 +256,12 @@ const CONTACT_ROUTES = new Set(["/api/contact", "/api/inquiry/contact"]);
 const RFQ_ROUTES = new Set(["/api/rfq", "/api/inquiry/rfq"]);
 const ANALYTICS_ROUTE = "/api/analytics";
 
+function monitorExcluded(request: Request): boolean {
+  return (request.headers.get("Cookie") || "").split(";").some(part =>
+    part.trim() === "nixia_monitor_internal=1" || part.trim() === "nixia_ga_optout=true"
+  );
+}
+
 async function handleAnalyticsRequest(request: Request, env: Env, origin: string | null): Promise<Response> {
   if (!env.ANALYTICS) return jsonBody(503, { success: false, message: "Analytics storage is not configured." }, origin);
   if (request.method !== "GET" && request.method !== "POST") {
@@ -274,6 +280,10 @@ async function handleAnalyticsRequest(request: Request, env: Env, origin: string
     if (Number(request.headers.get("Content-Length")) > 8192) return jsonBody(413, { success: false }, origin);
     body = await request.text();
     if (new TextEncoder().encode(body).byteLength > 8192) return jsonBody(413, { success: false }, origin);
+    // Even a page loaded before opt-out can still POST. Never forward these events to storage.
+    if (monitorExcluded(request)) {
+      return new Response(null, { status: 204, headers: { ...corsHeaders(origin), "Cache-Control": "no-store" } });
+    }
   }
   const id = env.ANALYTICS.idFromName("nixia-global-monitor");
   const stub = env.ANALYTICS.get(id);
@@ -309,7 +319,13 @@ async function handleRequest(request: Request, env: Env, ctx: ExecutionContext):
     if (!origin && request.headers.get("Origin")) {
       return jsonBody(403, { success: false, message: "Origin not allowed." }, null);
     }
-    return handleAnalyticsRequest(request, env, origin);
+    const response = await handleAnalyticsRequest(request, env, origin);
+    if (request.method === "GET" && (response.ok || response.status === 401)) {
+      // Confirm only this request's preference. Summary data still requires authentication.
+      response.headers.set("X-Monitor-Excluded", monitorExcluded(request) ? "1" : "0");
+      response.headers.set("Cache-Control", "no-store");
+    }
+    return response;
   }
 
   if (request.method !== "POST") {
@@ -366,7 +382,8 @@ async function handleRequest(request: Request, env: Env, ctx: ExecutionContext):
   // even if the email send hangs or fails.
   const successResponse = json(200, { success: true }, origin);
 
-  const meta = origin === "https://nixiafabric.com" ? payload.monitor as Record<string,unknown> | undefined : undefined;
+  const meta = origin === "https://nixiafabric.com" && !monitorExcluded(request)
+    ? payload.monitor as Record<string,unknown> | undefined : undefined;
   const form = CONTACT_ROUTES.has(url.pathname) ? "contact" : meta?.form === "home" ? "home" : "rfq";
   const id = crypto.randomUUID();
   const record = (event: string) => reportInquiry(env.ANALYTICS, meta, id, event, form, payload.productSku);

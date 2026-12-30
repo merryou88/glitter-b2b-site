@@ -20,7 +20,7 @@ const monitorEndpoint = (import.meta.env.PUBLIC_MONITOR_ENDPOINT ?? "").replace(
       <div class="monitor-actions">
         <span class="monitor-status" data-status><span class="monitor-status-dot"></span> Connecting</span>
         <label class="monitor-auth"><span class="monitor-sr-only">监控访问密钥</span><input data-access-key type="password" autocomplete="current-password" placeholder="监控访问密钥" aria-label="监控访问密钥" /><button class="monitor-button monitor-button--light" type="button" data-unlock>解锁</button></label>
-        <label><input type="checkbox" data-internal /> 排除本浏览器的内部访问</label>
+        <label><input type="checkbox" autocomplete="off" aria-describedby="internal-status" data-internal /> 排除本浏览器的内部访问</label>
         <button class="monitor-button monitor-button--light" type="button" data-refresh>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0-15.5-2M4 13a8.1 8.1 0 0 0 15.5 2"/><path d="M4 4v5h5M20 20v-5h-5"/></svg>
           立即刷新
@@ -29,6 +29,7 @@ const monitorEndpoint = (import.meta.env.PUBLIC_MONITOR_ENDPOINT ?? "").replace(
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
           清空本机记录
         </button>
+        <div id="internal-status" data-internal-status role="status">正在检查本浏览器的排除状态…</div>
       </div>
     </header>
 
@@ -87,7 +88,7 @@ const monitorEndpoint = (import.meta.env.PUBLIC_MONITOR_ENDPOINT ?? "").replace(
     </section>
     <section class="monitor-grid">
       <article class="monitor-panel monitor-stream-panel">
-        <div class="monitor-panel-heading"><div><div class="monitor-panel-title"><span class="pulse-icon"><i></i></span> Live visitor stream</div><p>Latest pseudonymous browser events. No raw IP addresses are stored.</p></div><time data-updated>Waiting for first update</time></div>
+        <div class="monitor-panel-heading"><div><div class="monitor-panel-title"><span class="pulse-icon"><i></i></span> Live visitor stream</div><p>北京时间，精确到秒。“本浏览器”表示与本地缓存的事件编号匹配。排除后保留历史记录。</p></div><time data-updated>Waiting for first update</time></div>
         <div class="monitor-table-wrap">
           <table class="monitor-table"><thead><tr><th>WHEN</th><th>EVENT</th><th>PRODUCT / PAGE</th><th>SOURCE</th><th>DEVICE</th></tr></thead><tbody data-stream><tr><td colspan="5" class="monitor-empty">No visitor events yet. Open the public site in another tab to see activity here.</td></tr></tbody></table>
         </div>
@@ -142,15 +143,10 @@ const monitorEndpoint = (import.meta.env.PUBLIC_MONITOR_ENDPOINT ?? "").replace(
       contact_click: "Contact click",
     }[event] || event || "Activity");
 
-    const relativeTime = (value) => {
-      const diff = Math.max(0, Date.now() - new Date(value).getTime());
-      const minutes = Math.floor(diff / 60000);
-      if (minutes < 1) return "just now";
-      if (minutes < 60) return `${minutes}m ago`;
-      const hours = Math.floor(minutes / 60);
-      if (hours < 24) return `${hours}h ago`;
-      return `${Math.floor(hours / 24)}d ago`;
-    };
+    const eventTime = new Intl.DateTimeFormat("zh-CN", {
+      timeZone: "Asia/Shanghai", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
+    });
 
     const chinaDateKey = (value) => {
       const parts = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(value);
@@ -207,7 +203,8 @@ const monitorEndpoint = (import.meta.env.PUBLIC_MONITOR_ENDPOINT ?? "").replace(
       formatBars(pages, summary.pages);
       formatBars(sources, summary.sources);
       const events = Array.isArray(summary.live_events) ? summary.live_events : [];
-      stream.innerHTML = events.length ? events.slice(0, 12).map((event) => `<tr><td class="monitor-when">${escapeHtml(relativeTime(event.occurred_at))}</td><td><span class="monitor-event monitor-event--${escapeHtml(event.event)}">${escapeHtml(eventLabel(event.event))}</span></td><td class="monitor-product">${escapeHtml(event.product || event.page_path || "/")}</td><td>${escapeHtml(event.source || "Direct")}</td><td><span class="monitor-device">${escapeHtml(event.device || "Desktop")}</span></td></tr>`).join("") : '<tr><td colspan="5" class="monitor-empty">No visitor events yet. Open the public site in another tab to see activity here.</td></tr>';
+      const localIds = new Set(readLocal().map(event => event.id).filter(Boolean));
+      stream.innerHTML = events.length ? events.slice(0, 12).map((event) => `<tr><td class="monitor-when">${escapeHtml(eventTime.format(new Date(event.occurred_at)))}${localIds.has(event.id) ? "<small>本浏览器</small>" : ""}</td><td><span class="monitor-event monitor-event--${escapeHtml(event.event)}">${escapeHtml(eventLabel(event.event))}</span></td><td class="monitor-product">${escapeHtml(event.product || event.page_path || "/")}</td><td>${escapeHtml(event.source || "Direct")}</td><td><span class="monitor-device">${escapeHtml(event.device || "Desktop")}</span></td></tr>`).join("") : '<tr><td colspan="5" class="monitor-empty">No visitor events yet. Open the public site in another tab to see activity here.</td></tr>';
       updated.textContent = `Updated ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
       status.innerHTML = `<span class="monitor-status-dot ${unauthorized ? "monitor-status-dot--locked" : ""}"></span> ${unauthorized ? "未解锁 · 仅本机数据" : isRemote ? "Live · Worker connected" : "仅本机数据"}`;
       sourceLabel.textContent = isRemote ? "Cloudflare Worker · pseudonymous event store" : "本机事件缓冲";
@@ -311,10 +308,50 @@ const monitorEndpoint = (import.meta.env.PUBLIC_MONITOR_ENDPOINT ?? "").replace(
       e.target.value="";
     };
     const internal = field("internal");
-    try {
-      internal.checked = localStorage.getItem("nixia_monitor_internal") === "1";
-      internal.onchange = () => localStorage.setItem("nixia_monitor_internal",internal.checked?"1":"0");
-    } catch { internal.disabled = true; }
+    const internalStatus = field("internal-status");
+    const internalKey = "nixia_monitor_internal";
+    const hasCookie = value => {
+      try { return document.cookie.split(";").some(item => item.trim() === value); }
+      catch { return false; }
+    };
+    const savedInternal = () => {
+      try { return localStorage.getItem(internalKey) === "1"; } catch { return false; }
+    };
+    function setInternalCookie(enabled) {
+      try {
+        document.cookie = internalKey + "=1; Path=/; SameSite=Lax; Secure; Max-Age=" + (enabled ? 31536000 : 0);
+      } catch { /* Show the actual state after reading both settings back. */ }
+    }
+    function showExclusion(serverFlag) {
+      const optedOut = hasCookie("nixia_ga_optout=true");
+      internal.checked = savedInternal() || hasCookie(internalKey + "=1");
+      const excluded = internal.checked || optedOut;
+      const confirmed = serverFlag === "1" && excluded;
+      internalStatus.classList.toggle("confirmed", confirmed);
+      internalStatus.textContent = location.hostname !== "nixiafabric.com"
+        ? "此处的设置仅适用于当前域名。请在 nixiafabric.com/monitor/ 设置正式站排除。"
+        : !excluded
+          ? (serverFlag === "1" ? "服务器仍收到排除标记，请检查站点 Cookie。" : "本浏览器未排除，访问公开页面会计入统计。")
+          : (optedOut ? "已启用统计退出。 " : "") + (confirmed
+            ? "服务器已确认排除本浏览器。历史记录保留。"
+            : serverFlag === "0"
+              ? "仅浏览器端排除，服务器未收到标记。请允许本站 Cookie 后刷新。"
+              : "浏览器已排除，尚未收到服务器确认。");
+    }
+    // Upgrade the existing checkbox preference without requiring another click.
+    if (savedInternal()) setInternalCookie(true);
+    showExclusion();
+    internal.onchange = () => {
+      const enabled = internal.checked;
+      try { localStorage.setItem(internalKey, enabled ? "1" : "0"); } catch {}
+      setInternalCookie(enabled);
+      showExclusion();
+      if (enabled !== internal.checked) {
+        internalStatus.textContent = "排除设置未保存，请检查浏览器是否允许本站存储数据。";
+        return;
+      }
+      refresh();
+    };
 
     let accessToken = "";
     const fetchSummary = async () => {
@@ -322,11 +359,12 @@ const monitorEndpoint = (import.meta.env.PUBLIC_MONITOR_ENDPOINT ?? "").replace(
       try {
         const token = accessToken;
         const response = await fetch(`${endpoint}?view=summary&days=${period}`, { headers: { Accept: "application/json", Authorization: `Bearer ${token}` }, cache: "no-store", signal: AbortSignal.timeout(8000) });
+        const serverFlag = response.headers.get("X-Monitor-Excluded");
         if (response.status === 401) {
-          return { summary: buildSummary(readLocal()), remote: false, unauthorized: true };
+          return { summary: buildSummary(readLocal()), remote: false, unauthorized: true, serverFlag };
         }
         if (!response.ok) throw new Error("Monitor endpoint unavailable");
-        return { summary: await response.json(), remote: true };
+        return { summary: await response.json(), remote: true, serverFlag };
       } catch {
         return { summary: buildSummary(readLocal()), remote: false };
       }
@@ -337,14 +375,17 @@ const monitorEndpoint = (import.meta.env.PUBLIC_MONITOR_ENDPOINT ?? "").replace(
       if (refreshing) return;
       refreshing = true;
       refreshButton?.setAttribute("aria-busy", "true");
-      const requested = period, key = accessToken;
+      const requested = period, key = accessToken, wasInternal = internal.checked;
       try {
         const result = await fetchSummary();
-        if (requested === period && key === accessToken) render(result.summary, result.remote, result.unauthorized);
+        if (requested === period && key === accessToken && wasInternal === internal.checked) {
+          showExclusion(result.serverFlag);
+          render(result.summary, result.remote, result.unauthorized);
+        }
       } finally {
         refreshButton?.removeAttribute("aria-busy");
         refreshing = false;
-        if (requested !== period || key !== accessToken) refresh();
+        if (requested !== period || key !== accessToken || wasInternal !== internal.checked) refresh();
       }
     };
 
@@ -367,7 +408,10 @@ const monitorEndpoint = (import.meta.env.PUBLIC_MONITOR_ENDPOINT ?? "").replace(
       showSearch();
       refresh();
     });
-    window.addEventListener("storage", refresh);
+    window.addEventListener("storage", event => {
+      if (!event.key || event.key === internalKey) showExclusion();
+      refresh();
+    });
     try {
       const channel = new BroadcastChannel("nixia-monitor");
       channel.addEventListener("message", refresh);
@@ -385,6 +429,10 @@ const monitorEndpoint = (import.meta.env.PUBLIC_MONITOR_ENDPOINT ?? "").replace(
     h1 { color: #142235; font-family: Georgia, "Times New Roman", serif; font-size: clamp(36px, 4vw, 58px); font-weight: 500; letter-spacing: -.04em; line-height: 1; margin: 13px 0 14px; }
     .monitor-intro { color: #5f7592; font-size: 16px; line-height: 1.7; margin: 0; max-width: 650px; }
     .monitor-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: flex-end; padding-top: 2px; }
+    #internal-status { flex-basis: 100%; text-align: right; color: #864716; font-size: 14px; line-height: 1.6; }
+    #internal-status.confirmed { color: #216446; }
+    .monitor-when small { display: block; color: #216446; font-weight: 700; }
+    @media (max-width: 1050px) { #internal-status { text-align: left; } }
     .monitor-auth[hidden] { display: none; }
     .monitor-auth { align-items: center; display: flex; gap: 6px; }
     .monitor-auth input { background: #fff; border: 1px solid #e2d8cb; border-radius: 12px; color: #142235; font: inherit; font-size: 13px; min-height: 46px; padding: 0 12px; width: 190px; }

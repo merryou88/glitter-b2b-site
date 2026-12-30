@@ -275,7 +275,12 @@ const allStructuredData = structuredData
         }
 
         function monitorExcluded() {
-          if (document.cookie.split("; ").includes("nixia_ga_optout=true") || window.__nixiaAnalyticsDebug) return true;
+          if (window.__nixiaAnalyticsDebug) return true;
+          try {
+            if (document.cookie.split(";").some(function (part) {
+              return part.trim() === "nixia_monitor_internal=1" || part.trim() === "nixia_ga_optout=true";
+            })) return true;
+          } catch { /* Still check the saved browser preference. */ }
           if (monitorEndpoint && location.hostname !== "nixiafabric.com") return true;
           try { return localStorage.getItem("nixia_monitor_internal") === "1"; } catch { return false; }
         }

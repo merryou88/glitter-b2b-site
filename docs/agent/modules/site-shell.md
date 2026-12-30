@@ -60,7 +60,7 @@ requirement_docs:
 - 默认 `description`、`keywords`、`og:image`、`robots`
 - 首页通过 head 插槽预加载静态面料背景图；生产构建通过 `scripts/inline-home-styles.mjs` 内联全部静态 HTML 本地样式。页头/页脚 Logo 和 favicon 由 Astro 生成适配尺寸。首页、应用/文章页和全部公开产品画廊使用匹配的响应式首图预加载；scripts/audit-performance.mjs 记录全站桌面分数，并严格区分线上站点与本地构建。Analytics 无交互时在 load 后等待至少 10 秒再调度。Layout 还通过事件委托为全站行动按钮发送 `cta_click`，并保留已有业务细分事件。页面及共享组件把 `data-cta-location` 写在最终交互元素上。首页目录和询盘分别使用 `home_hero_primary`、`home_hero_rfq`。独立访问监控沿用原选择器。
 - 移动菜单和桌面菜单共享同一组路由语义
-- Layout 的伪匿名监控事件在 opt-out cookie 存在时跳过；事件优先写入本地缓冲，并可通过 `PUBLIC_MONITOR_ENDPOINT` 发送到 Worker
+- Layout 的伪匿名监控事件在 opt-out Cookie、内部排除 Cookie 或本地排除设置生效时跳过，面板通过同域 GET 确认后端状态；事件优先写入本地缓冲，并可通过 `PUBLIC_MONITOR_ENDPOINT` 发送到 Worker
 
 ## 外部依赖
 - `astro.config.mjs` 的 `site`、`trailingSlash` 和 `@astrojs/sitemap`

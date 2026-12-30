@@ -24,8 +24,20 @@ try{
  assert.equal((await post({event:'invalid'})).status,400);
  assert.equal((await post({...makeEvent(0),product:'x'.repeat(9000)})).status,413);
  assert.equal((await post({...makeEvent(0),page_path:'/monitor/'})).status,400);
- let response=await post(makeEvent(1));assert.equal(response.status,204);assert.equal(await response.text(),'');
+ const excluded = {Cookie:'other=value; nixia_monitor_internal=1; extra=1'};
+ const locked = await mf.dispatchFetch(base,{headers:excluded});
+ assert.equal(locked.status,401);
+ assert.equal(locked.headers.get('X-Monitor-Excluded'),'1');
+ assert.equal((await read()).headers.get('X-Monitor-Excluded'),'0');
+ for (const cookie of [excluded.Cookie,'nixia_ga_optout=true']) {
+   for (const name of ['page_view','product_intent','quote_click','contact_click','form_open','form_start']) {
+     assert.equal((await post({...makeEvent(name,name),form:'rfq'},{Cookie:cookie})).status,204);
+   }
+ }
+ assert.equal((await (await read()).json()).retained,0);
+ let response=await post(makeEvent(1),{Cookie:'not_nixia_monitor_internal=1; nixia_monitor_internal=10'});assert.equal(response.status,204);assert.equal(await response.text(),'');
  assert.equal(response.headers.get('Access-Control-Allow-Origin'),origin);
+ assert.equal((await (await read()).json()).retained,1);
  await post(makeEvent(1));
  let summary=await (await read()).json();assert.equal(summary.page_views_today,1);assert.equal(summary.unique_visitors_today,1);
  await post(makeEvent(2,'quote_click'));
@@ -45,15 +57,23 @@ try{
 // Execute the actual inline tracker with controlled browser stubs.
 const layout=readFileSync(new URL('../src/layouts/Layout.astro',import.meta.url),'utf8');
 const script=layout.match(/<script is:inline data-load-immediately[^>]*>([\s\S]*?)<\/script>/)[1];
-function tracker({optout=false,standalone=false}={}){
+function tracker({optout=false,standalone=false,internal=false,cookie=''}={}){
  const items=new Map();let sends=0;
+ if(internal) items.set('nixia_monitor_internal','1');
  const storage={getItem:k=>items.get(k)||null,setItem:(k,v)=>items.set(k,v),removeItem:k=>items.delete(k)};
  const document={cookie:optout?'nixia_ga_optout=true':'',currentScript:{getAttribute:k=>k==='data-standalone'&&standalone?'true':k==='data-monitor-endpoint'?'https://worker.test/api/analytics':null},referrer:'https://www.google.com/search?q=fabric',title:'Fabric',addEventListener(){},querySelectorAll:()=>[]};
+ if(cookie) document.cookie=cookie;
  const location={pathname:'/products/',hostname:'nixiafabric.com',search:'',href:origin+'/products/'};
  const context={document,location,URL,URLSearchParams,Date,Math,Element:class{},navigator:{userAgent:'Desktop'},fetch:()=>{sends++;return Promise.resolve({ok:true})},sessionStorage:storage,localStorage:storage,addEventListener(){},setTimeout(){}};context.window=context;
  vm.runInNewContext(script,context);
  if(!standalone)context.__nixiaMonitorTrack('quote_click');
- return {sends,items};
+ return {sends,items,meta:context.__nixiaMonitorContext?.('rfq')};
+}
+for(const settings of [{internal:true},{cookie:'other=x; nixia_monitor_internal=1'}]){
+ const result=tracker(settings);
+ assert.equal(result.sends,0);
+ assert.equal(result.items.has('nixia_monitor_events_v1'),false);
+ assert.equal(result.meta,undefined);
 }
 assert.equal(tracker({optout:true}).sends,0);assert.equal(tracker({standalone:true}).sends,0);
 const active=tracker();assert.equal(active.sends,2);assert.equal(JSON.parse(active.items.get('nixia_monitor_events_v1'))[0].source,'google.com');

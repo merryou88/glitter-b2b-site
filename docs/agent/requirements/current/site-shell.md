@@ -179,11 +179,12 @@ status: current
 ### REQ-SHELL-037：伪匿名实时流量监控面板
 - 状态：active
 - 当前规则：全站在尊重 `nixia_ga_optout=true` 的前提下记录 `page_view`、`product_intent`、`quote_click`、`contact_click`、表单展示和开始填写；事件默认进入浏览器本地缓冲，并在配置 `PUBLIC_MONITOR_ENDPOINT` 时发送到 Worker。`/monitor/` 使用独立无导航壳的 noindex 页面，每 10 秒刷新当天浏览器标签页会话、产品意向、询盘点击、页面、来源和最近事件流；共享汇总需要 `MONITOR_ACCESS_TOKEN`，接口不可用时自动回落到本地事件。
+- 内部访问：主站面板的排除勾选保存在 localStorage 并同步为同主机 Secure Cookie，兼容旧勾选。任一标记有效时公开页不写本地事件、不上报、不附询盘监控上下文。面板用同域请求回执区分浏览器排除与服务端确认，按北京时间显示到秒，用本地事件 ID 标识能匹配的本浏览器记录。取消后恢复采集，独立 GA 退出设置优先。
 - 验收条件：公开页面产生伪匿名事件，监控页可在同一浏览器即时看到；配置 Worker 后以访问密钥解锁共享事件流；页面不显示原始 IP，且 `/monitor/` 不进入搜索索引。
 - 影响模块：`site-shell`、`cloudflare-worker`
 - 代码路径：`src/layouts/Layout.astro`、`src/pages/monitor.astro`、`rfq-worker/src/index.ts`
 - 测试路径：`npm run build`；打开首页/产品页与 `/monitor/` 检查事件和 10 秒刷新
-- 最后变更编号：CHG-20261223-monitor-insights
+- 最后变更编号：CHG-20261230-001-monitor-browser-exclusion
 - 待确认事项：共享统计已受 Worker 访问密钥保护。
 
 ### REQ-SHELL-017：Products 页目录首屏与产品卡片局部优化

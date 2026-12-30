@@ -20,10 +20,19 @@ const env = {
 };
 const pending = [];
 const ctx = {waitUntil:promise=>pending.push(promise)};
-const post = (path,body) => worker.fetch(new Request(origin+path,{method:"POST",headers:{Origin:origin},body:JSON.stringify(body)}),env,ctx);
+const post = (path,body,headers={}) => worker.fetch(new Request(origin+path,{method:"POST",headers:{Origin:origin,...headers},body:JSON.stringify(body)}),env,ctx);
 const get = async (days=7)=>(await worker.fetch(new Request(origin+"/api/analytics?days="+days,{headers:{Authorization:"Bearer local-only"}}),env,ctx)).json();
 const monitor={visitor_id:"one-session-1",form:"rfq",landing:"/blog/article/",page_path:"/products/",source:"chatgpt.com",device:"Mobile"};
 const data={name:"Test Buyer",email:"test@example.com",message:"private test text",productSku:"H2013060102, H2013120101",monitor};
+let sent=0;
+env.EMAIL.send=async()=>{sent++};
+for(const route of ["/api/contact","/api/rfq"]){
+  const res=await post(route,data,{Cookie:"nixia_monitor_internal=1"});
+  assert.deepEqual(await res.json(),{success:true});
+}
+await Promise.all(pending.splice(0));
+assert.equal(sent,2);
+assert.equal((await get()).retained,0);
 const event={...monitor,id:"test-browser-event",occurred_at:new Date().toISOString()};
 for(const type of ["inquiry_accepted","mail_sent","mail_failed","mail_timeout"]) assert.equal((await post("/api/analytics",{...event,event:type})).status,400);
 for(const type of ["form_open","form_start","form_start"]) assert.equal((await post("/api/analytics",{...event,event:type,id:crypto.randomUUID()})).status,204);

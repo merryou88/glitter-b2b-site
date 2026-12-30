@@ -36,7 +36,7 @@ requirement_docs:
 - `handleRequest()` 处理 `OPTIONS`、`POST`、路由分发和 JSON 响应
 - `sendEmailWithTimeout()` 用 `ctx.waitUntil()` 异步发送邮件
 - `EMAIL.send()` 是唯一真实邮件通道
-- `/api/analytics` 将事件转发到 `AnalyticsDurableObject`；Durable Object 以 SQLite 独立行、事务和事件 ID 去重保留最近 5,000 条事件，用于监控页的当天汇总和最近事件流
+- `/api/analytics` 跳过标记为内部或已退出的浏览器事件，GET 响应确认排除状态，其余事件转发到 `AnalyticsDurableObject`；Durable Object 以 SQLite 独立行、事务和事件 ID 去重保留最近 5,000 条事件，用于监控页的当天汇总和最近事件流
 
 ## 数据与状态
 - `Env` 里有 `EMAIL`、`TURNSTILE_SECRET`、`RECIPIENT_EMAIL`、`ALLOWED_ORIGINS`、`INQUIRY_API`
