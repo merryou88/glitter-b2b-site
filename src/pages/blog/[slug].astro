@@ -1,4 +1,5 @@
 ---
+import SaveFabricButton from "../../components/SaveFabricButton.astro";
 /**
  * Blog Article Page — /blog/[slug]
  * Static buyer guides with product recommendations and RFQ CTAs.
@@ -7,6 +8,7 @@ import Layout from "@layouts/Layout.astro";
 import CTAButton from "@components/CTAButton.astro";
 import MobileInquiryBar from "@components/MobileInquiryBar.astro";
 import { blogArticles } from "@data/blogArticles";
+import { guideFabricNotes } from "@data/guideFabricNotes";
 import { performanceProducts } from "@data/allProducts";
 import { responsiveImage } from "../../lib/responsive-image";
 
@@ -31,6 +33,17 @@ const relatedProducts = article.focusProducts
   .map((slug) => performanceProducts.find((product) => product.slug === slug))
   .filter(Boolean)
   .slice(0, 4);
+const notes = guideFabricNotes[article.slug] ?? {};
+for (const sku of Object.keys(notes)) {
+  if (relatedProducts.some(product => product.sku === sku)) continue;
+  const extra = performanceProducts.find(product => product.sku === sku);
+  if (!extra) throw new Error(`Unknown fabric ${sku} in ${article.slug}`);
+  relatedProducts.push(extra);
+}
+const reasonFor = product => article.productNotes?.[product.slug] ?? notes[product.sku];
+if (relatedProducts.length > 4 || relatedProducts.some(product => !reasonFor(product))) {
+  throw new Error(`Check fabric recommendations for ${article.slug}`);
+}
 const automaticRelatedGuides = blogArticles
   .filter((item) => item.slug !== article.slug)
   .map((item) => {
@@ -194,6 +207,7 @@ const faqSchema = {
           <span class="eyebrow">{article.category}</span>
           <h1>{article.title}</h1>
           <p class="article-hero__intro">{article.intro}</p>
+          {relatedProducts.length > 0 && <a href="#guide-fabrics" class="text-link guide-jump" data-cta-location="blog_guide_fabrics">View recommended fabrics ({relatedProducts.length}) ↓</a>}
           <div class="article-meta">
             <span>Written by Nixia Fabric Editorial Team</span>
             <span aria-hidden="true">·</span>
@@ -217,8 +231,8 @@ const faqSchema = {
 
     <div class="container article-layout">
       <aside class="article-aside">
-        <div class="article-aside__block article-aside__block--toc">
-          <span class="eyebrow">In This Guide</span>
+        <details open class="article-aside__block article-aside__block--toc">
+          <summary>In this guide ({sectionNav.length} sections)</summary>
           <nav class="article-toc" aria-label="Article sections">
             {sectionNav.map((item) => (
               <a href={`#${item.id}`}>
@@ -227,7 +241,7 @@ const faqSchema = {
               </a>
             ))}
           </nav>
-        </div>
+        </details>
         {article.takeaways?.length > 0 && <div class="article-aside__block">
           <span class="eyebrow">Key Takeaways</span>
           <ul>
@@ -324,6 +338,35 @@ const faqSchema = {
           </ul>
         </section>}
 
+        {relatedProducts.length > 0 && <section class="related-section" id="guide-fabrics">
+          <div class="related-section__heading">
+            <div>
+              <span class="eyebrow">Recommended Products</span>
+              <h2>Shortlist for your next sample request</h2>
+            </div>
+            <a href="/products/" class="text-link">View all products →</a>
+          </div>
+          <div class="related-products">
+            {relatedProducts.map((product) => (
+              <div class="related-product">
+                <a href={`/products/${product.slug}/`} data-cta-location="blog_recommended_product">
+                <picture>
+                  {product.mainImageWebp && <source srcset={product.mainImageWebp} type="image/webp" />}
+                  <img src={product.mainImageUrl} alt={product.mainImageAlt} loading="lazy" width="720" height="405" />
+                </picture>
+                <span class="related-product__body">
+                  <strong>{product.title}</strong>
+                  <span class="guide-product-reason">{reasonFor(product)}</span>
+                  <small>{product.sku} · {product.specs.weight}</small>
+                  <small>{product.specs.width} · MOQ {productMoq(product)} · {product.stockStatus}</small>
+                </span>
+                </a>
+                <SaveFabricButton sku={product.sku} />
+              </div>
+            ))}
+          </div>
+        </section>}
+
         <section class="sourcing-next">
           <span class="eyebrow">Sample &amp; RFQ Next Steps</span>
           <h2>Turn this guide into a usable supplier request</h2>
@@ -362,31 +405,6 @@ const faqSchema = {
             </div>
           </section>
         )}
-
-        <section class="related-section">
-          <div class="related-section__heading">
-            <div>
-              <span class="eyebrow">Recommended Products</span>
-              <h2>Shortlist for your next sample request</h2>
-            </div>
-            <a href="/products/" class="text-link">View all products →</a>
-          </div>
-          <div class="related-products">
-            {relatedProducts.map((product) => (
-              <a href={`/products/${product.slug}/`} class="related-product">
-                <picture>
-                  {product.mainImageWebp && <source srcset={product.mainImageWebp} type="image/webp" />}
-                  <img src={product.mainImageUrl} alt={product.mainImageAlt} loading="lazy" width="720" height="405" />
-                </picture>
-                <span class="related-product__body">
-                  <strong>{product.title}</strong>
-                  <small>{product.specs.width} · MOQ {productMoq(product)} · {product.stockStatus}</small>
-                  {article.productNotes?.[product.slug] && <span>{article.productNotes[product.slug]}</span>}
-                </span>
-              </a>
-            ))}
-          </div>
-        </section>
 
         {relatedGuides.length > 0 && (
           <section class="related-guides">
@@ -595,6 +613,12 @@ const faqSchema = {
     background: var(--color-bg-alt);
   }
 
+  .article-aside__block--toc summary {
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--color-primary);
+    padding-block: .65rem;
+  }
   .article-toc {
     display: grid;
     gap: var(--space-xs);
@@ -994,7 +1018,12 @@ const faqSchema = {
     gap: var(--space-md);
   }
 
+  #guide-fabrics { scroll-margin-top: calc(var(--header-height) + 1rem); }
+  .guide-jump { display: inline-block; margin-bottom: 1rem; }
+  .related-product :global([data-save-fabric]) { margin: auto var(--space-md) var(--space-md); }
   .related-product {
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
@@ -1029,6 +1058,8 @@ const faqSchema = {
     font-size: var(--text-sm);
     line-height: 1.35;
   }
+
+  .guide-product-reason { color: var(--color-text); font-size: .95rem; line-height: 1.55; }
 
   .related-product small {
     color: var(--color-text-muted);
@@ -1110,8 +1141,12 @@ const faqSchema = {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .article-layout { gap: 1.5rem; padding-block: 1.5rem; }
+    .article-aside { gap: 1rem; }
+    .article-aside__block { padding-bottom: 1rem; }
     .article-aside__block--toc {
       grid-column: 1 / -1;
+      padding-bottom: .4rem;
     }
 
     .article-final-cta .container {
@@ -1146,3 +1181,11 @@ const faqSchema = {
     }
   }
 </style>
+
+
+<script>
+  const contents = document.querySelector<HTMLDetailsElement>(".article-aside__block--toc");
+  if (contents && matchMedia("(max-width: 900px)").matches && !contents.querySelector(":target")) {
+    contents.open = false;
+  }
+</script>

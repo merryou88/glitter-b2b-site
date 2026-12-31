@@ -1,7 +1,7 @@
 ---
 change_id: CHG-20261012-003-rfq-optional-fields-collapse
 date: 2026-10-12
-status: implemented
+status: superseded
 requirements:
   - REQ-FORM-007
 modules:
@@ -28,3 +28,5 @@ modules:
 构建包含产品和 SEO 校验；本地浏览确认默认折叠、点击展开和提交按钮独立显示。未发送真实询盘。
 ## 来源
 用户要求前四项展开、第五项起默认折叠、居中加号展开且底部提交按钮不折叠。
+
+有关选填字段或清单存储范围的规则已由 CHG-20261231-004-shared-samples 替代。

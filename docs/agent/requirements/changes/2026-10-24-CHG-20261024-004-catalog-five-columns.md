@@ -1,7 +1,7 @@
 ---
 change_id: CHG-20261024-004-catalog-five-columns
 date: 2026-10-24
-status: implemented
+status: superseded
 requirements:
   - REQ-PRODUCT-022
 modules:
@@ -28,3 +28,5 @@ src/pages/products.astro
 `npm run build`通过（18产品、59页面、56 sitemap URL及内链）。本地Chrome检查390/800/1024/1280/1440/1920px，实际列数1/2/3/5/5/5；各尺寸无横向溢出，搜索、效果筛选、清除、空结果、索样与报价弹窗正常，无页面脚本错误。已视觉检查1440px五列截图。`git diff --check`通过。未发布或真实提交询盘。
 ## 来源
 用户当前五列与标题字号调整要求。
+
+目录布局和筛选部分已由 CHG-20261231-003-catalog-filters 替代，其他记录保留。

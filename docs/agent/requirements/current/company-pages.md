@@ -36,11 +36,12 @@ status: current
 ### REQ-COMPANY-004：隐私页记录当前代码里可见的处理事实
 - 状态：active
 - 当前规则：`/privacy/` 记录表单收集项、用途、保留期、跨境传输，以及 GA4 和第一方伪匿名监控实际收集的事件。监控包含随机会话 ID、页面及首次落地路径、产品意向、询盘/联系点击、渠道/付费标志、设备类别、表单展示和开始、受理与邮件服务结果，不在事件记录中保存原始 IP；Worker 最多保留 5,000 条事件，浏览器缓冲最多保留 500 条。每日汇总保存 180 天，会话去重表次日有活动时清除。
+- 披露浏览器样品清单的用途、字段、移除及清除方式。
 - 验收条件：隐私页内容与当前代码和数据保留规则一致。
 - 影响模块：`company-pages`
 - 代码路径：`src/pages/privacy.astro`
 - 测试路径：手动打开 `/privacy/`
-- 最后变更编号：CHG-20261223-monitor-insights
+- 最后变更编号：CHG-20261231-004-shared-samples
 - 待确认事项：生产端点部署并启用后，复核当地适用的同意要求和实际 Cloudflare/Google 数据处理文档。
 
 ### REQ-COMPANY-019：隐私页披露实时监控与 GA4
@@ -193,3 +194,19 @@ status: current
 - 代码路径：`src/pages/thank-you.astro`、`src/components/InquiryNextSteps.astro`
 - 测试路径：`npm run build` 和浏览器检查。
 - 最后变更编号：CHG-20261226-002-inquiry-next-steps
+
+### REQ-COMPANY-021：工厂审核与样品条件
+- 状态：active
+- 当前规则及验收条件：工厂页首屏可跳到视频、工序、样品确认、质量和定制环节，提供检测与订单条件链接。四款审核示例可选样。视频和到厂预约分别预填主题。样品政策页区分免费标准现货样与收费定制样，展示备样时间、运费承担、运输另计和大货起订量。标准大货生产为 7–15 天，现货发货日期及最终排期按订单确认。
+- 影响模块：company-pages
+- 代码路径：src/pages/factory.astro、src/pages/sample-policy.astro
+- 测试路径：npm run build、node scripts/check-internal-links.mjs，浏览器验证工厂预约、政策页入口和模拟提交。
+- 最后变更编号：CHG-20261231-006-sourcing-terms
+
+### REQ-COMPANY-022：采购监控披露
+- 状态：active
+- 当前规则及验收条件：隐私页披露筛选结果、选样、对比、随机询盘编号、审核状态与 180 天保留范围。保留退出监控说明。
+- 影响模块：company-pages
+- 代码路径：src/pages/privacy.astro
+- 测试路径：npm run build、node scripts/test-monitor-conversions.mjs、node scripts/test-buyer-monitor.cjs
+- 最后变更编号：CHG-20261231-011-buyer-monitor

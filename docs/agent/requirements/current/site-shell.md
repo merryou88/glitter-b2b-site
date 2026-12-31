@@ -26,11 +26,12 @@ status: current
 ### REQ-SHELL-003：导航与浮窗一致
 - 状态：active
 - 当前规则：桌面和移动主导航保持相同页面入口，Home 不作为独立菜单项；品牌 Logo 始终链接首页。移动导航收起时必须完全隐藏菜单内容，不得在 Header 下方残留菜单项。Footer 与桌面导航展示 REQ-SHELL-033 中确认的五个社媒入口；移动展开菜单中在询盘 CTA 前展示同一组社媒入口。浮动联系入口保留 WhatsApp / WeChat 两条主要通道，当前 WeChat ID 为 `merryou`。
+- 有已选样品时，页头显示 My samples 和件数，可打开清单。
 - 验收条件：桌面导航不显示 Home；品牌 Logo 可回首页。桌面 CTA 左侧展示 Facebook、Pinterest、LinkedIn、Instagram、YouTube；移动导航展开后 CTA 上方展示同一组入口，收起状态无残留。主导航路由一致，浮窗 WeChat 展示和复制值为 `merryou`。
 - 影响模块：`site-shell`
 - 代码路径：`src/components/Header.astro`、`src/components/FloatingContact.astro`、`src/components/Footer.astro`
 - 测试路径：手动检查首页、联系页、产品页
-- 最后变更编号：CHG-20261226-pinterest-social
+- 最后变更编号：CHG-20261231-004-shared-samples
 - 待确认事项：无
 
 ### REQ-SHELL-004：首页首屏与推荐内容按当前市场重点展示
@@ -87,12 +88,12 @@ status: current
 
 ### REQ-SHELL-015：应用页常见采购场景
 - 状态：active
-- 当前规则：6 个公开应用页分别展示与该应用匹配的常见采购场景，说明买方需求、判断路径和 RFQ 准备方式。场景基于重复出现的采购需求总���，不得描述为具名客户案例，不得加入虚构成交结果、订单数据、客户评价或产品性能结果。
+- 当前规则：5 个公开应用页（原 6 页范围 superseded，泳装页未公开）分别展示与该应用匹配的常见采购场景，说明买方需求、判断路径和 RFQ 准备方式。场景基于重复出现的采购需求总结，不得描述为具名客户案例，不得加入虚构成交结果、订单数据、客户评价或产品性能结果。
 - 验收条件：每个应用页包含一个独立场景、3 项决策步骤和 RFQ 提示；页面明确显示场景不是具名客户案例或性能声明；泳装场景继续要求按具体材料确认湿态与色牢度标准。
 - 影响模块：`site-shell`、`product-catalog`
 - 代码路径：`src/pages/applications/[slug].astro`
-- 测试路径：`npm run build`；检查 6 个应用页场景内容和免责声明
-- 最后变更编号：CHG-20261008-008-common-sourcing-scenarios
+- 测试路径：`npm run build`；检查 5 个应用页场景内容和免责声明
+- 最后变更编号：CHG-20261231-009-scenario-selection
 - 待确认事项：无
 
 ### REQ-SHELL-016：全站 Applications 导航入口
@@ -461,3 +462,43 @@ status: current
 - 代码路径：`src/pages/resources/sample-test-checklist.astro`、`src/pages/sample-policy.astro`、`src/data/blogArticles.js`、`src/pages/applications/[slug].astro`、`src/pages/llms.txt.ts`
 - 测试路径：npm run build、node scripts/check-internal-links.mjs，核对打印预览、询样弹窗及八个来源页。
 - 最后变更编号：CHG-20261227-020-ai-sample-test-checklist
+
+### REQ-SHELL-046：首页和主导航采购入口
+- 状态：active
+- 当前规则及验收条件：首页信任条提供精选款、现货、定制和用途链接。桌面及移动端保留 Products 和 Applications 原链接，旁边的独立展开控件展示系列、现货、样品政策和五个应用页。支持键盘、Escape 和外部点击关闭。
+- 影响模块：site-shell
+- 代码路径：src/components/Header.astro、src/pages/index.astro
+- 测试路径：npm run build、node scripts/check-internal-links.mjs，桌面及手机验证跳转和选样。
+- 最后变更编号：CHG-20261231-005-buyer-paths
+
+### REQ-SHELL-047：首页采购阅读顺序与页内导航
+- 状态：active
+- 当前规则及验收条件：信任条后依次展示六款精选、应用和询盘，保留原产品、舞台服和采购链接。精选区在窄屏允许链接换行，可直达表单。图片不添加调色滤镜。采购支持细节用原生 details，保留静态正文。普通页面页脚可返回主内容，键���聚焦保留滚动间距，尊重减少动态效果设置。
+- 影响模块：site-shell
+- 代码路径：src/pages/index.astro、src/components/Footer.astro、src/styles/global.css
+- 测试路径：npm run build、node scripts/check-internal-links.mjs，浏览器检查宽度、锚点和模拟询盘。
+- 最后变更编号：CHG-20261231-007-reading-flow
+
+### REQ-SHELL-048：移动采购入口与列表图片
+- 状态：active
+- 当前规则及验收条件：产品、应用和文章页在 768px 及以下保留一行询盘、WhatsApp 和更多联系方式。短屏联系弹层限高并允许内滚。应用列表使用响应式 WebP，首张正常加载、其余懒加载。
+- 影响模块：site-shell
+- 代码路径：src/styles/global.css、src/components/FloatingContact.astro、src/pages/applications/index.astro
+- 测试路径：npm run build、node scripts/check-internal-links.mjs、node scripts/test-mobile-buyer.cjs，检��列表图片请求。
+- 最后变更编号：CHG-20261231-008-mobile-buyer
+
+### REQ-SHELL-049：应用页按采购任务导航
+- 状态：active
+- 当前规则及验收条件：5 个公开应用页展示采购场景、选材标准、款号推荐、规格对比、验样、起订条件与询盘。保留原专用表、选样入口、FAQ 和锚点，舞蹈页同样展示场景。
+- 影响模块：site-shell
+- 代码路径：src/pages/applications/[slug].astro、src/pages/applications/index.astro
+- 测试路径：npm run build、node scripts/check-buyer-paths.mjs、node scripts/check-internal-links.mjs
+- 最后变更编号：CHG-20261231-009-scenario-selection
+
+### REQ-SHELL-050：采购转化监控
+- 状态：active
+- 当前规则及验收条件：私有监控按今日、7、28、90 天展示采购阶段和九项比率，分自然搜索、AI、直接、未知、付费和其他。按日会话独立统计，详情与表单完成要求两事件共现。率显示分母及零分母占位。目录搜索防抖 500ms，不记录输入；只记录新增选样和打开两款以上的对比。
+- 影响模块：site-shell
+- 代码路径：src/pages/monitor.astro、src/layouts/Layout.astro、src/lib/{catalog,sampleList}.ts
+- 测试路径：npm run build、node scripts/test-monitor-conversions.mjs、node scripts/test-buyer-monitor.cjs
+- 最后变更编号：CHG-20261231-011-buyer-monitor

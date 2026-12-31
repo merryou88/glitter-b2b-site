@@ -326,8 +326,8 @@ const articleSettings = {
     category: "Compliance Guide",
     tags: ["Seam Grin in Stretch Fabric", "Seam Opening Under Extension"],
     application: "cheerleading-performance-costume-fabric",
-    metaTitle: "Diagnose Seam Grin in Foil Stretch Fabric | Nixia Fabric",
-    metaDesc: "Separate a gap at the stitch line from foil ground showing through the panel and compare seam samples at the garment's intended extension.",
+    metaTitle: "What Is Seam Grin? Checks for Foil Knits | Nixia Fabric",
+    metaDesc: "Learn how to spot seam grinning on a foil stretch uniform, distinguish it from seam allowance show-through and compare two sewn samples in motion.",
     date: "2026-12-18",
   },
   "31-foil-fabric-spec-sheet.md": {

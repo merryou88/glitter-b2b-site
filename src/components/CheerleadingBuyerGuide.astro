@@ -1,4 +1,5 @@
 ---
+import SaveFabricButton from "./SaveFabricButton.astro";
 import { comparisonSpecs, specColumns } from "@data/fabricComparison";
 import { teamFabricChecks as choices } from "@data/teamFabricChecks";
 ---
@@ -47,6 +48,7 @@ import { teamFabricChecks as choices } from "@data/teamFabricChecks";
             <a href={`/contact/?sku=${encodeURIComponent(product.sku)}`} data-rfq-open data-cta-location="cheerleading-performance-costume-fabric_guide_sample" data-rfq-sku={product.title} data-rfq-intent="sample" data-cheer-rfq data-fabric-code={product.sku} class="btn btn--primary" aria-label={`Request a sample of ${product.sku}`}>Request this sample</a>
             <a href={`/contact/?sku=${encodeURIComponent(product.sku)}`} data-rfq-open data-cta-location="cheerleading-performance-costume-fabric_guide_quote" data-rfq-sku={product.title} data-rfq-intent="quote" data-cheer-rfq data-fabric-code={product.sku} class="btn btn--outline" aria-label={`Request bulk pricing for ${product.sku}`}>Get bulk quote</a>
           </div>
+          <SaveFabricButton sku={product.sku} />
         </article>
       ))}
     </div>

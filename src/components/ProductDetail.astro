@@ -10,6 +10,7 @@
  *
  * The route passes buildProductSchema() to Layout with the other page schemas.
  */
+import { productAnswer } from "../data/productAnswer";
 import { teamFabricChecks } from "../data/teamFabricChecks";
 import { comparisonCollectionsFor, collectionPath } from "../data/fabricCollections";
 import FullPrintBuyingDetails from "./FullPrintBuyingDetails.astro";
@@ -474,7 +475,7 @@ const heroVideo = product.video
 </div>
 
 <!-- Hero Section -->
-<section class:list={["detail-hero", { "detail-hero--full-print": isFullPrintHotStampingMilkSilk }]}>
+<section id="fabric-overview" class:list={["detail-hero", { "detail-hero--full-print": isFullPrintHotStampingMilkSilk }]}>
   <div class="container">
     <div class="detail-layout">
       <div class="detail-summary">
@@ -515,9 +516,7 @@ const heroVideo = product.video
             <span>Reply within 24 hours</span>
           </p>
         </div>
-        {product.directAnswer?.trim() && (
-          <p class="detail-info__desc direct-answer" data-answer="direct">{product.directAnswer}</p>
-        )}
+        <p class="detail-info__desc direct-answer" data-answer="direct">{productAnswer(product)}</p>
         {quoteQuantities.length > 0 && (
           <div class="detail-pricing">
             <p>Pricing depends on stock vs custom route, color, quantity and shipping. Send your quantity and destination for a quote within 24 hours.</p>
@@ -563,6 +562,25 @@ const heroVideo = product.video
             WhatsApp
           </a>
         </div>
+        <div class="sample-tools">
+          <span>SKU <strong>{product.sku}</strong></span>
+          <button hidden type="button" data-save-fabric={product.sku}>+ Add to sample list</button>
+        </div>
+        {!product.heroHighlights?.length && <dl class="quick-specs">
+          <div><dt>Weight</dt><dd>{productWeight}</dd></div>
+          <div><dt>Width</dt><dd>{productWidth}</dd></div>
+          <div><dt>Composition / Base</dt><dd>{product.specs.baseMaterial}</dd></div>
+          <div><dt>Stretch</dt><dd>{findRowValue(product.specTable, ["Stretch", "Elasticity"]) || "Confirm by sample"}</dd></div>
+        </dl>}
+        <nav class="detail-jumps" aria-label="Fabric buying information">
+          <a href={isFullPrintHotStampingMilkSilk ? "#ordering" : "#specifications"}>Specifications</a>
+          {productDetailImages.length > 0 && <a href="#product-details">Photos</a>}
+          {!isFullPrintHotStampingMilkSilk && product.skuImages.length > 0 && <a href="#sku-colors">Colors</a>}
+          {product.applications.length > 0 && <a href={isFullPrintHotStampingMilkSilk ? "#material-use" : "#applications"}>Uses</a>}
+          <a href={isFullPrintHotStampingMilkSilk ? "#full-print-samples" : "#buying-terms"}>Samples &amp; MOQ</a>
+          {!isFullPrintHotStampingMilkSilk && <a href="#testing-buyer-documentation">Testing</a>}
+          {product.faqList.length > 0 && <a href="#faq">FAQ</a>}
+        </nav>
       </div>
 
       <div class="p-hero-gallery" id="p-hero-gallery">
@@ -669,6 +687,8 @@ const heroVideo = product.video
         </div>
         {product.heroHighlights && product.heroHighlights.length > 0 && (
           <div class="detail-highlights">
+            {!product.heroHighlights.some(item => /stretch|elastic|confirm by sample/i.test(item)) &&
+              <div class="detail-highlights__item">Stretch · {findRowValue(product.specTable, ["Stretch", "Elasticity"]) || "Confirm by sample"}</div>}
             {product.heroHighlights.map((item) => (
               <div class="detail-highlights__item">{item}</div>
             ))}
@@ -712,7 +732,7 @@ const heroVideo = product.video
 
         {!isFullPrintHotStampingMilkSilk && (<>
         <!-- B2B Buying Details -->
-        <div class="detail-buying">
+        <div class="detail-buying" id="buying-terms">
           <div class="detail-buying__card">
             <h2 class="detail-buying__title">B2B Buying Information</h2>
             <div class="detail-buying__grid">
@@ -737,8 +757,8 @@ const heroVideo = product.video
         </div>
 
         <!-- Quote Information Tips -->
-        <div class="detail-quote-tips">
-          <h3 class="detail-quote-tips__title">For an Accurate Quote, Please Share</h3>
+        <details class="detail-quote-tips">
+          <summary class="detail-quote-tips__title">What to include in your quote request</summary>
           <div class="detail-quote-tips__grid">
             <div class="detail-quote-tips__item">Target quantity(Meters)</div>
             <div class="detail-quote-tips__item">Destination country</div>
@@ -749,7 +769,7 @@ const heroVideo = product.video
             <div class="detail-quote-tips__item">Color and sample requirement</div>
             <div class="detail-quote-tips__item">Preferred shipping method</div>
           </div>
-        </div>
+        </details>
 
         </>)}
         {isFullPrintHotStampingMilkSilk && <p class="full-print-inquiry-note">For a quote, share your preferred color, estimated quantity and delivery country.</p>}
@@ -1097,8 +1117,8 @@ const heroVideo = product.video
         </div>
       )}
 
-      <div class="detail-body__section" id="buyer-confirm">
-        <h2 class="section-title-with-icon">
+      <details class="buying-fold detail-body__section" id="buyer-confirm">
+        <summary><h2 class="section-title-with-icon">
           <span class="section-title-with-icon__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9" />
@@ -1106,7 +1126,7 @@ const heroVideo = product.video
             </svg>
           </span>
           <span>Buyer Confirmation Checklist</span>
-        </h2>
+        </h2></summary>
         <p class="detail-section-intro">Confirm these points with your team before approving a bulk order.</p>
         <div class="buyer-confirm-grid">
           {buyerConfirmationItems.map((item) => (
@@ -1123,10 +1143,10 @@ const heroVideo = product.video
             </div>
           ))}
         </div>
-      </div>
+      </details>
 
-      <div class="detail-body__section detail-sample-policy" id="sample-review-workflow">
-        <h2 class="section-title-with-icon">
+      <details class="buying-fold detail-body__section detail-sample-policy" id="sample-review-workflow">
+        <summary><h2 class="section-title-with-icon">
           <span class="section-title-with-icon__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
               <path d="M6 3h12v18H6z" />
@@ -1136,7 +1156,7 @@ const heroVideo = product.video
             </svg>
           </span>
           <span>Sample Review &amp; Approval</span>
-        </h2>
+        </h2></summary>
         <div class="sample-workflow">
           <div class="sample-workflow__step">
             <span class="sample-workflow__number">1</span>
@@ -1161,7 +1181,7 @@ const heroVideo = product.video
             <a data-cta-location="product_reference_whatsapp" href={referenceWhatsappHref} data-product-contact="reference-whatsapp" class="btn detail-cta__btn detail-cta__btn--wa" target="_blank" rel="noopener noreferrer">WhatsApp Reference</a>
           </div>
         </div>
-      </div>
+      </details>
 
       <div class="detail-body__section" id="testing-buyer-documentation">
         <h2 class="section-title-with-icon">
@@ -1295,8 +1315,8 @@ const heroVideo = product.video
       )}
 
       <!-- OEM / ODM Service -->
-      <div class="detail-body__section detail-body__section--full" id="oem-manufacturing">
-        <h2 class="section-title-with-icon">
+      <details class="buying-fold detail-body__section detail-body__section--full" id="oem-manufacturing">
+        <summary><h2 class="section-title-with-icon">
           <span class="section-title-with-icon__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 20h18" />
@@ -1305,7 +1325,7 @@ const heroVideo = product.video
             </svg>
           </span>
           <span>OEM &amp; ODM Manufacturing Service</span>
-        </h2>
+        </h2></summary>
         <p class="oem-intro">Factory support for custom development, sample approval, quality control and export packing.</p>
         <div class="oem-grid">
           <div class="oem-card">
@@ -1337,7 +1357,7 @@ const heroVideo = product.video
             <p>Roll packing with paper tube inside and plastic bag outside, plus commercial invoice and packing list support for export shipments.</p>
           </div>
         </div>
-      </div>
+      </details>
 
       <!-- SKU Color Gallery -->
       {product.skuImages.length > 0 && (
@@ -2485,11 +2505,11 @@ const heroVideo = product.video
   }
 
   .detail-body--plain #b2b-specifications {
-    order: 20;
+    order: 25;
   }
 
   .detail-body--plain #specifications {
-    order: 30;
+    order: 20;
   }
 
   .detail-body--plain #applications {
@@ -2497,7 +2517,7 @@ const heroVideo = product.video
   }
 
   .detail-body--plain #buyer-confirm {
-    order: 45;
+    order: 60;
   }
 
   .detail-body--plain #sustainability-certifications {
@@ -2517,11 +2537,11 @@ const heroVideo = product.video
   }
 
   .detail-body--plain #sku-colors {
-    order: 90;
+    order: 35;
   }
 
   .detail-body--plain #product-details {
-    order: 51;
+    order: 30;
   }
 
   .detail-body--plain #product-video {
@@ -2530,6 +2550,35 @@ const heroVideo = product.video
 
   .detail-body--plain .detail-sample-policy {
     order: 80;
+  }
+
+  .detail-body--plain #sample-review-workflow {order:61}
+  .detail-body--plain #oem-manufacturing {order:62}
+  .detail-body--plain > .buying-fold {margin-bottom:12px;border:1px solid #dae2ec;border-radius:10px;padding:0 18px;background:white}
+  .buying-fold summary, .detail-quote-tips summary {cursor:pointer}
+  .detail-body--plain :is(summary,button,a), .sample-tools button, .detail-jumps a {
+    scroll-margin-block:calc(var(--header-height) + 16px) calc(var(--inquiry-clearance, 0px) + 16px);
+  }
+  .buying-fold summary {display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;padding:15px 0}
+  .buying-fold summary::-webkit-details-marker {display:none}
+  .buying-fold summary::after {content:"+";font-size:22px;color:var(--color-primary)}
+  .buying-fold[open] summary::after {content:"−"}
+  .buying-fold[open] {padding-bottom:18px}
+  .detail-body--plain .buying-fold summary h2 {margin:0;border:0;padding:0;font-size:17px}
+  .sample-tools, .detail-jumps {display:flex;align-items:center;flex-wrap:wrap;gap:4px 15px;color:var(--color-primary);font-size:14px}
+  .sample-tools {justify-content:space-between}
+  .sample-tools button {border:1px solid #b9c8da;background:#fff;color:var(--color-primary);font-weight:600;border-radius:6px;min-height:42px;padding:6px 12px;cursor:pointer}
+  .sample-tools button[aria-pressed=true] {background:#edf5ef;color:#205638;border-color:#a2c5ac}
+  .quick-specs {display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;padding:14px;background:#f4f7fb;border-radius:8px}
+  .quick-specs dt {font-size:12px;color:#53647b}
+  .quick-specs dd {font-size:14px;font-weight:650;color:var(--color-primary);line-height:1.4;margin-top:2px}
+  .detail-jumps a {font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
+  .detail-jumps a:hover {color:#896916}
+  .detail-body__section[id], #buying-terms {scroll-margin-top:calc(var(--header-height) + 14px)}
+  @media(max-width:480px) {
+    .sample-tools {font-size:13px}
+    .sample-tools button {padding:5px 8px}
+    .detail-jumps {font-size:13px}
   }
 
   /* ===== Buyer Important Notice (collapsible) ===== */
@@ -3366,15 +3415,7 @@ const heroVideo = product.video
       height: 22px;
     }
 
-    :global(body:has(.mobile-inquiry-bar)) {
-      --inquiry-clearance: calc(76px + env(safe-area-inset-bottom));
-      padding-bottom: var(--inquiry-clearance);
-    }
 
-    :global(body:has(.mobile-inquiry-bar) .rfq-floating-trigger),
-    :global(body:has(.mobile-inquiry-bar) #float-contact) {
-      bottom: var(--inquiry-clearance);
-    }
   }
 
   @media (max-width: 640px) {
@@ -3416,10 +3457,10 @@ const heroVideo = product.video
       line-height: 1.4;
     }
 
-    /* Keep the secondary actions between the two floating controls on small screens. */
+    /* Keep secondary actions aligned with the main inquiry button. */
     .detail-summary .detail-cta {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      padding-inline: 3.5rem;
+      padding-inline: 0;
     }
 
     .detail-summary .detail-cta .detail-cta__btn {
@@ -3428,7 +3469,7 @@ const heroVideo = product.video
     }
 
     .detail-summary .detail-cta__btn--gold {
-      margin-inline: -3.5rem;
+      margin-inline: 0;
     }
 
     .detail-summary .detail-cta__btn:not(.detail-cta__btn--gold) .detail-cta__icon {

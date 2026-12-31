@@ -1,0 +1,24 @@
+---
+interface Props { sku: string }
+const { sku } = Astro.props;
+---
+<button type="button" hidden data-save-fabric={sku} aria-description={sku}>+ Add to sample list</button>
+<style>
+  button[hidden] { display: none }
+  button {
+    display: block;
+    margin-top: .65rem;
+    padding: .5rem .65rem;
+    min-height: 42px;
+    border: 1px solid #bdcad9;
+    border-radius: var(--radius-sm);
+    color: var(--color-primary);
+    background: #fff;
+    line-height: 1.35;
+    font-family: inherit;
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:hover, button[aria-pressed="true"] { background: #edf3fa; border-color: var(--color-primary) }
+</style>

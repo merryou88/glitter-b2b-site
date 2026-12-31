@@ -1,10 +1,13 @@
 <aside class="moq-availability" aria-label="MOQ & Availability">
   <h3>MOQ &amp; Availability</h3>
-  <ul>
-    <li>In-stock products: MOQ 50m.</li>
-    <li>Custom development: MOQ 200m, subject to fabric base, foil effect, color and design requirements.</li>
-    <li>Final stock availability and color options are confirmed before quotation.</li>
-  </ul>
+  <p data-bulk-terms>In stock <strong>50m</strong> · Made to order or custom <strong>200m</strong></p>
+  <p data-order-note>We confirm colors and stock before quoting.</p>
+  <details>
+    <summary>Sample fees, shipping &amp; lead times</summary>
+    <p>Standard stock swatches are free and take 1–3 working days to prepare. Custom samples carry a fee and take 3–5 calendar days after confirmation.</p>
+    <p>Buyers pay international sample shipping. Transit time is separate.</p>
+    <p>Allow 7–15 days for standard bulk production. We confirm stock dispatch or production dates in the quote. Custom orders depend on the base fabric, foil effect, color and design.</p>
+  </details>
 </aside>
 
 <style>
@@ -26,10 +29,7 @@
     font-weight: 700;
   }
 
-  .moq-availability ul {
-    display: grid;
-    gap: 0.25rem;
-    margin: 0;
-    padding-left: 1.1rem;
-  }
+  .moq-availability p { margin: 0; color: inherit; font-size: inherit; line-height: inherit; }
+  .moq-availability summary { cursor: pointer; font-weight: 600; color: var(--color-primary); padding-top: .35rem; }
+  .moq-availability details p { margin-top: .5rem; }
 </style>

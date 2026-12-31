@@ -12,6 +12,7 @@ export interface Props {
   class?: string;
   rfq?: boolean;
   rfqSku?: string;
+  rfqIntent?: "sample" | "quote" | "sample-and-quote" | "custom-development";
 }
 
 const {
@@ -23,6 +24,7 @@ const {
   class: className = "",
   rfq = false,
   rfqSku = "",
+  rfqIntent,
 } = Astro.props;
 
 const classes = [
@@ -36,6 +38,6 @@ const classes = [
   .join(" ");
 ---
 
-<a href={href} class={classes} data-cta-location={ctaLocation} data-rfq-open={rfq ? true : undefined} data-rfq-sku={rfqSku || undefined}>
+<a href={href} class={classes} data-cta-location={ctaLocation} data-rfq-open={rfq ? true : undefined} data-rfq-sku={rfqSku || undefined} data-rfq-intent={rfq ? rfqIntent : undefined}>
   <slot />
 </a>

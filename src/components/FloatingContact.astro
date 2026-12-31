@@ -213,7 +213,10 @@
     visibility: hidden;
     transform: translateY(12px) scale(0.96);
     transition: opacity var(--transition-base), transform var(--transition-base), visibility var(--transition-base);
-    overflow: hidden;
+    max-height: calc(100vh - 108px);
+    max-height: calc(100dvh - 108px - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .float-contact.is-open .float-contact__popup {
@@ -418,8 +421,8 @@
   /* ---- Responsive ---- */
   @media (max-width: 640px) {
     .float-contact {
-      bottom: 16px;
-      right: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      right: max(16px, env(safe-area-inset-right));
     }
 
     .float-contact__trigger {
@@ -440,6 +443,34 @@
     }
   }
 
+  /* The mobile action bar reserves its right-hand slot for this contact menu. */
+  @media (max-width: 768px) {
+    :global(body:has(.mobile-inquiry-bar, .mobile-rfq-bar)) .float-contact {
+      bottom: calc(10px + env(safe-area-inset-bottom));
+      right: calc(12px + env(safe-area-inset-right));
+    }
+    :global(body:has(.mobile-inquiry-bar, .mobile-rfq-bar)) .float-contact__trigger {
+      width: 48px;
+      height: 46px;
+      border-radius: var(--radius-sm);
+      background: var(--color-primary);
+      box-shadow: none;
+    }
+    :global(body:has(.mobile-inquiry-bar, .mobile-rfq-bar)) .float-contact__trigger::before,
+    :global(body:has(.mobile-inquiry-bar, .mobile-rfq-bar)) .float-contact__icon-chat {
+      display: none;
+    }
+    :global(body:has(.mobile-inquiry-bar, .mobile-rfq-bar)) .float-contact:not(.is-open) .float-contact__trigger::after {
+      content: "•••";
+      animation: none;
+      opacity: 1;
+      position: static;
+      border: none;
+      width: auto;
+      height: auto;
+      letter-spacing: 2px;
+    }
+  }
   /* Respect reduced motion */
   @media (prefers-reduced-motion: reduce) {
     .float-contact__trigger,
@@ -472,9 +503,12 @@
     floatContact?.classList.add("is-open");
     trigger?.setAttribute("aria-expanded", "true");
     popup?.setAttribute("aria-hidden", "false");
+    if (popup) popup.scrollTop = 0;
+    closeBtn?.focus({ preventScroll: true });
   }
 
   function closePopup() {
+    if (popup?.contains(document.activeElement)) trigger?.focus({ preventScroll: true });
     floatContact?.classList.remove("is-open");
     trigger?.setAttribute("aria-expanded", "false");
     popup?.setAttribute("aria-hidden", "true");
@@ -540,6 +574,10 @@
       copyBtn.classList.remove("is-copied");
       if (textEl) textEl.textContent = "Copy";
     }, 2000);
+  });
+
+  document.addEventListener("focusin", (event) => {
+    if (floatContact?.classList.contains("is-open") && !floatContact.contains(event.target as Node)) closePopup();
   });
 
   // Close on Escape

@@ -6,7 +6,7 @@ const { slug } = Astro.props;
 <div class="dance-request" id={slug === "dancewear-fabric-supplier" ? "dance-request" : "sample-request"} data-sample-enhanced hidden>
   <div>
     <span class="eyebrow">YOUR SAMPLE REQUEST</span>
-    <h3 id="dance-selection-count" aria-live="polite" aria-atomic="true">Select 1–3 fabrics above</h3>
+    <h3 id="dance-selection-count" tabindex="-1" aria-live="polite" aria-atomic="true">Select 1–3 fabrics above</h3>
     <ul id="dance-selection-list" aria-label="Selected fabric codes"></ul>
     <p id="dance-selection-policy">Select a fabric to review its sample terms.</p>
     <p>International shipping is paid by the buyer. Transit time is separate. We will confirm sample dimensions, the selected colors and any charges before proceeding.</p>
@@ -18,50 +18,9 @@ const { slug } = Astro.props;
   </div>
 </div>
 
-<script>
-  for (const guide of document.querySelectorAll<HTMLElement>("[data-sample-guide]")) {
-    const inputs = [...guide.querySelectorAll<HTMLInputElement>("[data-sample-choice]")];
-    const request = guide.querySelector<HTMLButtonElement>("#dance-sample-request")!;
-    const clear = guide.querySelector<HTMLButtonElement>("#dance-sample-clear")!;
-    const count = guide.querySelector<HTMLElement>("#dance-selection-count")!;
-    const list = guide.querySelector<HTMLElement>("#dance-selection-list")!;
-    const policy = guide.querySelector<HTMLElement>("#dance-selection-policy")!;
-    function update(trackChange = false) {
-      const checked = inputs.filter(input => input.checked).slice(0, 3);
-      const selected = checked.map(input => input.value);
-      for (const input of inputs) {
-        input.checked = checked.includes(input);
-        input.disabled = !input.checked && checked.length >= 3;
-      }
-      request.dataset.rfqSku = selected.join(", ");
-      request.dataset.rfqSelectedProducts = request.dataset.rfqSampleCodes = JSON.stringify(selected);
-      request.disabled = clear.disabled = selected.length === 0;
-      count.textContent = selected.length ? `${selected.length} fabric${selected.length === 1 ? "" : "s"} selected` : "Select 1–3 fabrics above";
-      list.replaceChildren(...selected.map(sku => { const li = document.createElement("li"); li.textContent = sku; return li; }));
-      const custom = checked.filter(input => input.dataset.stock !== "true").map(input => input.value);
-      const stock = checked.some(input => input.dataset.stock === "true");
-      policy.textContent = selected.length ? [
-        stock ? "Standard stock swatches are free and take 1–3 working days to prepare. Custom samples carry a fee." : "",
-        custom.length ? "Custom samples for " + custom.join(", ") + " carry a fee and take 3–5 calendar days after confirmation." : "",
-        selected.length === 3 ? "To choose another fabric, remove one first." : "",
-      ].filter(Boolean).join(" ") : "Select a fabric to review its sample terms.";
-      inputs.forEach(input => input.closest("tr")?.classList.toggle("is-selected", input.checked));
-      if (trackChange) (window as any).__nixiaTrack?.("sample_selection_change", { sample_path: guide.dataset.samplePath, product_codes: selected.join(","), selected_count: selected.length });
-    }
-    guide.querySelectorAll<HTMLElement>("[data-sample-enhanced]").forEach(el => el.hidden = false);
-    inputs.forEach(input => input.addEventListener("change", () => update(true)));
-    clear.addEventListener("click", () => { inputs.forEach(input => input.checked = false); update(true); inputs[0]?.focus(); });
-    document.getElementById("rfq-edit-samples")?.addEventListener("click", () => {
-      const codes = Array.from(document.querySelectorAll<HTMLElement>("#rfq-sample-list [data-sku]"), el => el.dataset.sku);
-      inputs.forEach(input => input.checked = codes.includes(input.value));
-      update();
-    });
-    window.addEventListener("pageshow", () => update());
-    update();
-  }
-</script>
-
 <style>
+  #dance-selection-count {scroll-margin-top:calc(var(--header-height) + 16px)}
+  #dance-selection-list :global(button) {font-size:13px;color:inherit;cursor:pointer;text-decoration:underline;border:none;background:none;min-height:36px}
   [hidden] { display: none !important; }
   .dance-request { scroll-margin-top: calc(var(--header-height) + var(--space-md)); }
   .dance-request :is(button, a) { scroll-margin-block: calc(var(--header-height) + 1rem) calc(var(--inquiry-clearance, 76px) + 1rem); }

@@ -59,16 +59,17 @@ const faqs = product.faqList;
     <table><tbody>{rows.map(row => <tr><th scope="row">{row.label}</th><td>{row.value}</td></tr>)}</tbody></table>
   </section>
   {images.length > 0 && <section class="block" id="product-details"><h2>Product Details</h2><div class="detail-images">{images.map((img, index) => <picture class:list={{wide:index === 0}}>{img.webp && <source srcset={img.webp} type="image/webp" />}<img src={img.src} alt={img.alt} width="1200" height="1200" loading="lazy" decoding="async" /></picture>)}</div></section>}
-  <section class="block sample-section">
+  <section class="block sample-section" id="full-print-samples">
     <h2>Start with a fabric sample</h2>
     <p>{sampleNote}</p>
     <p>Share your preferred color, quantity and end product. Review the sample’s appearance, stretch and sewing performance before confirming a bulk order.</p>
     <a data-cta-location="product_buying_details_sample" class="sample-button" href={`/contact/?sku=${encodeURIComponent(product.title)}`} data-rfq-open data-rfq-sku={product.title} data-rfq-intent="sample">Request Samples</a>
   </section>
-  <section class="block"><h2>Frequently asked questions</h2>{faqs.map(item => <details><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>
+  <section class="block" id="faq"><h2>Frequently asked questions</h2>{faqs.map(item => <details><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>
   <p class="color-note">Lighting and screens can affect the appearance of color and metallic shine. Please approve a physical sample before bulk production.</p>
 </section>
 <style>
+  [id] {scroll-margin-top:calc(var(--header-height) + 14px)}
   .application-guides { padding-left: 1.25rem; margin-top: 0.5rem; }
   .application-guides a { text-decoration: underline; text-underline-offset: 3px; }
   .application-guides li + li { margin-top: 0.5rem; }

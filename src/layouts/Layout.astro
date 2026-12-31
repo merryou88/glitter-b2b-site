@@ -288,7 +288,7 @@ const allStructuredData = structuredData
         window.__nixiaMonitorContext = function (form) {
           if (monitorExcluded()) return undefined;
           var path = /^\/[a-z0-9/_-]{0,239}$/i.test(location.pathname) ? location.pathname : "/unknown/";
-          var landing = path, source = "Direct", paid = false;
+          var landing = path, source = "Unknown", paid = false;
           try {
             var query = new URLSearchParams(location.search);
             var referrer = document.referrer ? new URL(document.referrer) : null;
@@ -297,8 +297,8 @@ const allStructuredData = structuredData
             paid = first ? sessionStorage.getItem("nixia_monitor_paid") === "1" :
               query.has("gclid") || query.has("msclkid") || /^(cpc|ppc|paid|paidsearch|paid_social)$/i.test(query.get("utm_medium") || "");
             source = first || query.get("utm_source") || (query.has("gclid") && "google") || (query.has("msclkid") && "bing") ||
-              (referringHost && referringHost !== "nixiafabric.com" ? referringHost : "Direct");
-            if (!/^[a-z0-9_. -]{1,80}$/i.test(source)) source = "Other";
+              (referringHost ? (referringHost === location.hostname ? "Unknown" : referringHost) : query.has("utm_medium") ? "Unknown" : "Direct");
+            if (!/^[a-z0-9_. -]{1,80}$/i.test(source)) source = "Unknown";
             landing = sessionStorage.getItem("nixia_monitor_landing") || path;
             sessionStorage.setItem("nixia_monitor_source", source);
             sessionStorage.setItem("nixia_monitor_landing", landing);
@@ -318,6 +318,7 @@ const allStructuredData = structuredData
         }
 
         window.__nixiaMonitorTrack = function (eventName, details) {
+          if (eventName !== "page_view" && sendPageView) sendPageView();
           var context = window.__nixiaMonitorContext(details?.form);
           if (!context) return;
           var event = Object.assign(context, {
@@ -325,6 +326,7 @@ const allStructuredData = structuredData
             event: eventName,
             occurred_at: new Date().toISOString(),
             product: details?.product || "",
+            selected_count: eventName === "sample_add" ? details?.selected_count : undefined,
           });
           saveLocalMonitorEvent(event);
           if (monitorEndpoint) {
@@ -470,7 +472,13 @@ const allStructuredData = structuredData
         if (window.location.pathname !== "/monitor/" && window.location.pathname !== "/monitor") {
           // Keep the page-view beacon off the critical request path. CTA and form
           // events still track immediately when the visitor interacts.
-          var sendPageView = function () { window.__nixiaMonitorTrack("page_view"); };
+          var viewed = false;
+          var sendPageView = function () {
+            if (viewed) return;
+            viewed = true;
+            window.__nixiaMonitorTrack("page_view");
+          };
+          window.addEventListener("pagehide", sendPageView, { once: true });
           var schedulePageView = function () {
             window.setTimeout(function () {
               if ("requestIdleCallback" in window) {

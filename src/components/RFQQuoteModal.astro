@@ -5,6 +5,8 @@
  * Opens via [data-rfq-open], closes via [data-rfq-close] / backdrop / Esc.
  * Sidebar shows inquiry context; the form retains its Contact Info heading.
  */
+import { productMoq } from "@data/fabricComparison";
+import SampleList from "./SampleList.astro";
 import RfqQuoteForm from "@components/RfqQuoteForm.astro";
 import { performanceProducts } from "@data/allProducts";
 import { getImage } from "astro:assets";
@@ -20,6 +22,9 @@ const { floatingOnly = false } = Astro.props;
 const productLookup = performanceProducts.map((p) => ({
   name: p.title,
   sku: p.sku,
+  slug: p.slug,
+  stock: p.inStock,
+  moq: productMoq(p),
   sampleNote: p.sampleNote,
   weight: p.specs.weight,
   width: p.specs.width,
@@ -133,6 +138,7 @@ const productLookup = performanceProducts.map((p) => ({
     display: flex;
     width: min(880px, calc(100vw - 2rem));
     max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
     margin: 1rem auto;
     border-radius: 12px;
     overflow: hidden;
@@ -160,6 +166,7 @@ const productLookup = performanceProducts.map((p) => ({
   /* ===== Left navy sidebar ===== */
   .rfq-modal__side {
     flex: 0 0 322px;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     background: #0a2040;
@@ -221,6 +228,8 @@ const productLookup = performanceProducts.map((p) => ({
     margin: 0 0 0.7rem;
   }
 
+  .rfq-modal__product-meta[hidden] { display: none; }
+
   .rfq-modal__product-meta {
     display: flex;
     flex-wrap: wrap;
@@ -259,7 +268,7 @@ const productLookup = performanceProducts.map((p) => ({
     color: #98a2b3;
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 768px) {
     .rfq-modal__close {
       position: fixed;
       top: 0.875rem;
@@ -277,6 +286,8 @@ const productLookup = performanceProducts.map((p) => ({
       flex-direction: column;
       width: calc(100vw - 1rem);
       max-height: calc(100vh - 1rem);
+      max-height: calc(100dvh - 1rem);
+      overscroll-behavior: contain;
       margin: 0.5rem auto;
       border-radius: 10px;
       overflow-y: auto;
@@ -285,7 +296,24 @@ const productLookup = performanceProducts.map((p) => ({
     .rfq-modal__side {
       flex: 0 0 auto;
       width: 100%;
-      padding: 1.25rem 1.25rem 1rem;
+      padding: 1rem;
+      overflow: visible;
+    }
+
+    .rfq-modal__title {
+      font-size: 1.35rem;
+      padding-right: 3rem;
+      margin-bottom: .5rem;
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+    }
+
+    .rfq-modal__desc { margin-bottom: .5rem; }
+    .rfq-modal__product-box { padding: .5rem .75rem; }
+    .rfq-modal__product-name { overflow-wrap: anywhere; }
+    .rfq-modal__main :global(:is(input, textarea, select)) {
+      font-size: 1rem;
     }
 
     .rfq-modal__main {
@@ -293,27 +321,24 @@ const productLookup = performanceProducts.map((p) => ({
       padding: 1.5rem 1.25rem 1.5rem;
     }
 
-    .rfq-modal__brand {
-      margin-bottom: 1.5rem;
-    }
-
-    .rfq-modal__brand-logo {
-      width: 52px;
-      height: 52px;
-    }
+    .rfq-modal__brand { display: none; }
 
   }
 </style>
 
-<script define:vars={{ productLookup, floatingOnly }}>
+<script is:inline type="application/json" id="rfq-products" set:html={JSON.stringify(productLookup).replaceAll("<", "\\u003c")} />
+<SampleList />
+<script define:vars={{ floatingOnly }}>
+  const productLookup = JSON.parse(document.getElementById("rfq-products").textContent);
   const modal = document.getElementById("rfq-quote-modal");
   const floatingTrigger = document.querySelector(".rfq-floating-trigger");
   const modalWrap = modal?.querySelector(".rfq-modal__wrap");
-  const openers = Array.from(document.querySelectorAll(floatingOnly ? ".rfq-floating-trigger, [data-rfq-home-open]" : "[data-rfq-open]"));
+  const openers = Array.from(document.querySelectorAll(floatingOnly ? ".rfq-floating-trigger, [data-rfq-home-open], #list-request" : "[data-rfq-open]"));
   const closers = Array.from(document.querySelectorAll("[data-rfq-close]"));
   const focusableSelector = [
     "a[href]",
     "area[href]",
+    "summary",
     "button:not([disabled])",
     "input:not([disabled])",
     "select:not([disabled])",
@@ -325,15 +350,17 @@ const productLookup = performanceProducts.map((p) => ({
 
   const getFocusableElements = () =>
     Array.from(modalWrap?.querySelectorAll(focusableSelector) || []).filter(
-      (element) => !element.hasAttribute("hidden") && element.offsetParent !== null
+      (element) => element.tabIndex >= 0 && element.getClientRects().length && getComputedStyle(element).visibility === "visible"
     );
 
   const findProduct = (name) =>
-    productLookup.find((p) => p.name.toLowerCase() === String(name || "").trim().toLowerCase());
+    productLookup.find((p) => p.sku === name || p.name.toLowerCase() === String(name || "").trim().toLowerCase());
 
   const sampleGuide = document.querySelector("[data-sample-guide]");
-  const sampleCodes = new Set(Array.from(sampleGuide?.querySelectorAll("[data-sample-choice]") || [], input => input.value));
-  function setSampleSelection(rawCodes) {
+  const pageCodes = new Set(Array.from(sampleGuide?.querySelectorAll("[data-sample-choice]") || [], input => input.value));
+  const publicCodes = new Set(productLookup.map(p => p.sku));
+  function setSampleSelection(rawCodes, shared) {
+    const sampleCodes = shared ? publicCodes : pageCodes;
     let codes = [];
     try { codes = JSON.parse(rawCodes || "[]"); } catch {}
     const selected = Array.isArray(codes)
@@ -348,20 +375,21 @@ const productLookup = performanceProducts.map((p) => ({
       const title = document.createElement("strong");
       title.textContent = `${product.sku} — ${product.name}`;
       const terms = document.createElement("p");
-      terms.textContent = product.sampleNote;
+      terms.textContent = "Bulk MOQ " + product.moq + " · " + product.sampleNote;
       item.append(title, terms);
       return item;
     }));
     const application = document.getElementById("rfq-application");
-    if (selected.length && !application.value) {
+    if (selected.length && sampleGuide?.dataset.sampleApplication && selected.every(p => pageCodes.has(p.sku)) && (!application.value || application.dataset.sampleDefault === "true")) {
       application.value = sampleGuide.dataset.sampleApplication;
       application.dataset.sampleDefault = "true";
-    } else if (!selected.length && application.dataset.sampleDefault === "true") {
+    } else if (application.dataset.sampleDefault === "true") {
       application.value = "";
       delete application.dataset.sampleDefault;
     }
     if (selected.length) {
       setSelectedProduct(selected.map(product => product.sku).join(", "));
+      modal.querySelector(".rfq-modal__product-meta").hidden = false;
       document.getElementById("rfq-selected-weight").textContent = [...new Set(selected.map(p => p.weight))].join(" / ");
       document.getElementById("rfq-selected-width").textContent = [...new Set(selected.map(p => p.width))].join(" / ");
     }
@@ -372,25 +400,54 @@ const productLookup = performanceProducts.map((p) => ({
     delete event.target.dataset.sampleDefault;
   });
 
+  const bulkTerms = document.querySelector("#rfq-form [data-bulk-terms]");
+  const orderNote = document.querySelector("#rfq-form [data-order-note]");
+  const defaultTerms = bulkTerms.cloneNode(true);
+  const defaultNote = orderNote.textContent;
+  function updateOrderTerms() {
+    const intent = document.getElementById("rfq-inquiry-select").value;
+    const product = findProduct(document.getElementById("rfq-sku").value);
+    const hasList = document.getElementById("rfq-selected-products").value !== "[]";
+    if (intent === "custom-development") {
+      bulkTerms.textContent = "Custom bulk orders · MOQ 200m";
+      orderNote.textContent = "Custom samples carry a fee. Allow 3–5 calendar days after confirmation, plus transit. Buyers pay international shipping.";
+      return;
+    }
+    if (product) bulkTerms.textContent = product.sku + " · Bulk MOQ " + product.moq;
+    else bulkTerms.replaceChildren(...defaultTerms.cloneNode(true).childNodes);
+    orderNote.textContent = intent === "sample" && !hasList
+      ? product?.sampleNote || "Standard stock swatches are free. Custom samples carry a fee. Buyers pay international shipping."
+      : defaultNote;
+  }
+
   function setSelectedProduct(skuValue) {
     const name = String(skuValue || "").trim();
     const skuInput = document.getElementById("rfq-sku");
-    if (skuInput) skuInput.value = name;
-
     const rec = findProduct(name);
+    if (skuInput) {
+      skuInput.value = rec?.name || name;
+      skuInput.dataset.code = rec?.sku || "";
+    }
     const nameEl = document.getElementById("rfq-selected-name");
-    if (nameEl) nameEl.textContent = name || "General fabric inquiry";
+    modal.querySelector(".rfq-modal__product").hidden = !name;
+    modal.querySelector(".rfq-modal__product-meta").hidden = !rec;
+    if (nameEl) nameEl.textContent = rec ? rec.sku + " · " + rec.name : name || "General fabric inquiry";
     const weightEl = document.getElementById("rfq-selected-weight");
     if (weightEl) weightEl.textContent = rec?.weight || "—";
     const widthEl = document.getElementById("rfq-selected-width");
     if (widthEl) widthEl.textContent = rec?.width || "—";
+    updateOrderTerms();
   }
 
   function setInquiryType(type) {
     const select = document.getElementById("rfq-inquiry-select");
     const allowed = ["sample-and-quote", "sample", "quote", "custom-development"];
     const value = allowed.includes(type) ? type : "sample-and-quote";
-    if (select) select.value = value;
+    if (select) {
+      select.value = value;
+      updateOrderTerms();
+      select.dispatchEvent(new Event("nixia:intent"));
+    }
 
     const titleEl = document.getElementById("rfq-modal-title");
     const descEl = document.getElementById("rfq-modal-desc");
@@ -424,7 +481,7 @@ const productLookup = performanceProducts.map((p) => ({
     if (floatingTrigger) floatingTrigger.hidden = true;
     document.body.style.overflow = "hidden";
     const urlSku = new URLSearchParams(window.location.search).get("sku") || "";
-    if (urlSku && document.getElementById("rfq-selected-products").value === "[]") setSelectedProduct(urlSku);
+    if (urlSku && !lastTrigger?.dataset.rfqSku && document.getElementById("rfq-selected-products").value === "[]") setSelectedProduct(urlSku);
     const form = document.getElementById("rfq-form");
     if (form) {
       const value = document.getElementById("rfq-sku")?.value || "";
@@ -443,9 +500,11 @@ const productLookup = performanceProducts.map((p) => ({
       });
     }
     requestAnimationFrame(() => {
-      const firstFocusable = getFocusableElements()[0];
-      if (firstFocusable) firstFocusable.focus();
-      else modalWrap?.focus();
+      if (!modal.classList.contains("is-open")) return;
+      for (const region of modal.querySelectorAll(".rfq-modal__wrap, .rfq-modal__main, .rfq-modal__side")) {
+        region.scrollTop = 0;
+      }
+      modal.querySelector(".rfq-modal__close").focus({ preventScroll: true });
     });
   };
 
@@ -458,7 +517,8 @@ const productLookup = performanceProducts.map((p) => ({
     if (floatingTrigger) floatingTrigger.hidden = false;
     document.body.style.overflow = "";
     requestAnimationFrame(() => {
-      if (triggerToRestore?.isConnected) triggerToRestore.focus();
+      if (triggerToRestore?.id === "list-request") document.getElementById("open-list")?.focus({preventScroll:true});
+      else if (triggerToRestore?.isConnected) triggerToRestore.focus();
     });
   };
 
@@ -473,10 +533,10 @@ const productLookup = performanceProducts.map((p) => ({
       }
       setSelectedProduct(element.getAttribute("data-rfq-sku") || "");
       const rawCodes = element.dataset.rfqSelectedProducts ?? element.dataset.rfqSampleCodes;
-      const selected = setSampleSelection(rawCodes);
+      const selected = setSampleSelection(rawCodes, ["list-request", "request-set", "dance-sample-request"].includes(element.id));
       if (rawCodes && !selected.length) return;
       if (selected.length) window.__nixiaTrack?.("sample_request_open", {
-        sample_path: sampleGuide.dataset.samplePath, product_codes: selected.map(p => p.sku).join(","), selected_count: selected.length,
+        sample_path: sampleGuide?.dataset.samplePath || "sample-list", product_codes: selected.map(p => p.sku).join(","), selected_count: selected.length,
       });
       setInquiryType(element.getAttribute("data-rfq-intent") || "sample-and-quote");
       openModal(element);
@@ -484,9 +544,16 @@ const productLookup = performanceProducts.map((p) => ({
   );
   closers.forEach((button) => button.addEventListener("click", closeModal));
   document.getElementById("rfq-edit-samples")?.addEventListener("click", () => {
+    const lastSelectionIsShared = lastTrigger?.id === "dance-sample-request";
+    const editList = lastTrigger?.id === "list-request";
     closeModal();
     requestAnimationFrame(() => {
-      const target = sampleGuide?.querySelector("[data-sample-heading]");
+      if (editList) {
+        document.getElementById("sample-list").showModal();
+        return;
+      }
+      const target = document.getElementById("dance-sample-request") && lastSelectionIsShared
+        ? document.getElementById("dance-selection-count") : sampleGuide?.querySelector("[data-sample-heading]");
       target?.focus({ preventScroll: true });
       target?.scrollIntoView({ block: "start", behavior: "instant" });
     });

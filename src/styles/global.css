@@ -576,3 +576,48 @@ p {
     margin-bottom: var(--space-2xl);
   }
 }
+
+html:has(#main:target) { scroll-behavior: auto; }
+
+/* Keep keyboard navigation clear of the sticky header and floating contact buttons. */
+:where(#main, main :focus-visible) {
+  scroll-margin-top: calc(var(--header-height) + .75rem);
+}
+@media (max-width: 768px) {
+  :where(main :focus-visible, footer a) { scroll-margin-bottom: 5.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Product, application and guide pages share one mobile inquiry row. */
+@media (max-width: 768px) {
+  body:has(.mobile-inquiry-bar, .mobile-rfq-bar) {
+    --inquiry-clearance: calc(80px + env(safe-area-inset-bottom));
+    padding-bottom: var(--inquiry-clearance);
+  }
+  body:has(.mobile-inquiry-bar, .mobile-rfq-bar) .rfq-floating-trigger { display: none; }
+  #main :is(.mobile-inquiry-bar, .mobile-rfq-bar) {
+    padding-right: calc(68px + env(safe-area-inset-right));
+    align-items: center;
+  }
+  #main :is(.mobile-inquiry-bar__primary, .mobile-rfq-bar__primary) {
+    min-width: 0;
+    padding: .45rem .35rem;
+    text-align: center;
+    line-height: 1.25;
+    background: #e5bf56;
+    color: #102344;
+  }
+  #main :is(.mobile-inquiry-bar__whatsapp, .mobile-rfq-bar__whatsapp) { background: #087d49; }
+}
+@media (max-width: 360px) {
+  #main :is(.mobile-inquiry-bar__primary, .mobile-rfq-bar__primary) svg { display: none; }
+}
+
+@media (max-width: 768px) {
+  /* Keep the active form clear when a mobile keyboard reduces the viewport. */
+  body:has(:is(#contact-form, #rfq-inline-form) :is(input, textarea):focus) :is(#float-contact, .rfq-floating-trigger) {
+    visibility: hidden;
+  }
+}

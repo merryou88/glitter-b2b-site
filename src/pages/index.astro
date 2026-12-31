@@ -1,10 +1,10 @@
 ---
+import SaveFabricButton from "../components/SaveFabricButton.astro";
 /**
  * index.astro — Nixia Fabric Home Page
  * Solution-oriented narrative (inspired by ecowoodplate.com)
  *
- * Module order: Hero → Our Main Fabric Series → Why Choose Nixia Fabric →
- *               Our Factory → Factory Trust → Final CTA
+ * Buyer path: featured fabrics → applications → inquiry → sourcing and factory information
  */
 import Layout from "@layouts/Layout.astro";
 import HomeHero from "@components/HomeHero.astro";
@@ -149,24 +149,28 @@ const whyNixiaBenefits = [
 const applications = [
   {
     title: "Stage Costumes",
+    linkLabel: "Compare stage fabrics",
     desc: "Stage costumes and show outfits that need strong shine and visual impact.",
     href: "/applications/foil-fabric-for-stage-costumes/",
     featured: true,
   },
   {
     title: "Performance Wear",
+    linkLabel: "See cheerleading fabrics",
     desc: "Performance garments designed for movement, lighting and visual effects.",
     href: "/applications/cheerleading-performance-costume-fabric/",
     featured: true,
   },
   {
     title: "Dancewear",
+    linkLabel: "Select dancewear samples",
     desc: "Stretch foil fabrics for dance costumes, competition wear and performance outfits.",
     href: "/applications/dancewear-fabric-supplier/",
     featured: true,
   },
   {
     title: "Show Costumes",
+    linkLabel: "Compare holographic effects",
     desc: "Distinctive fabrics for entertainment, show and event costume production.",
     href: "/applications/holographic-fabric-wholesale/",
   },
@@ -246,25 +250,167 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
         <div class="hero-trust__item">
           <span class="hero-trust__value">10+ Years</span>
           <span class="hero-trust__label">Foil Fabric Experience</span>
+          <a href="#main-fabric-series" data-cta-location="home_quick_featured">Featured fabrics →</a>
         </div>
         <div class="hero-trust__item">
           <span class="hero-trust__value">Ready Stock</span>
           <span class="hero-trust__label">Selected Styles & Colors</span>
+          <a href="/products/#in-stock" data-cta-location="home_quick_stock">Browse stock →</a>
         </div>
         <div class="hero-trust__item">
           <span class="hero-trust__value">Custom</span>
           <span class="hero-trust__label">Sample & Photo Matching</span>
+          <a href="/applications/custom-foil-fabric-development/" data-cta-location="home_quick_custom">Develop a fabric →</a>
         </div>
         <div class="hero-trust__item">
           <span class="hero-trust__value">B2B Supply</span>
           <span class="hero-trust__label">For Apparel Manufacturers</span>
+          <a href="#applications" data-cta-location="home_quick_use">Browse by use →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== OUR MAIN FABRIC SERIES ==================== -->
+  <section class="section" id="main-fabric-series">
+    <div class="container">
+      <div class="section-header section-header--row">
+        <div>
+          <h2>Featured Foil Fabrics</h2>
+          <p>Compare foil fabrics for stage costumes, performance wear, dancewear and party apparel. Save up to three for samples.</p>
+        </div>
+        <div class="section-header__links">
+          <a data-cta-location="home_view_products" href="/products/" class="view-all-link">All fabrics →</a>
+          <a data-cta-location="home_explore_applications" href="#applications" class="view-all-link">By use ↓</a>
+          <a href="#rfq-buyer-resource" data-cta-location="home_featured_inquiry" class="view-all-link">Find a match ↓</a>
+        </div>
+      </div>
+
+      <div class="grid fabric-series-grid">
+          {popularProducts.map((item) => {
+            const product = productMap.get(item.slug);
+            const image = popularProductImages.get(item.slug);
+            return (
+            <article class="fabric-card fabric-card--split">
+              <div class="fabric-card__visual">
+                {product && image && (
+                  <picture>
+                    <img
+                      src={image.src}
+                      srcset={image.srcSet.attribute}
+                      alt={product.mainImageAlt}
+                      width={image.attributes.width}
+                      height={image.attributes.height}
+                      loading="lazy"
+                      decoding="async"
+                      sizes={homeImageSizes}
+                    />
+                  </picture>
+                )}
+              </div>
+              <div class="fabric-card__body">
+                <span class="fabric-card__tag fabric-card__tag--inline">{item.badge}</span>
+                <h3><a href={item.href} data-cta-location={"home_featured_" + item.slug}>{item.title}</a></h3>
+                <p>{item.description}</p>
+                <div class="fabric-card__meta">
+                  <span>{product?.sku}</span>
+                  <span>{`MOQ ${product?.specs.moq || "To be confirmed"}`}</span>
+                  <span>View Details →</span>
+                </div>
+                {product && <SaveFabricButton sku={product.sku} />}
+              </div>
+            </article>
+            );
+          })}
+        </div>
+    </div>
+  </section>
+
+  <!-- ==================== APPLICATIONS ==================== -->
+  <section class="section section--alt" id="applications">
+    <div class="container">
+      <div class="section-header section-header--center section-header--compact">
+        <h2>Find foil fabrics by application</h2>
+        <p>Foil fabrics for costumes and garments designed to stand out on stage, at events and in performance settings.</p>
+      </div>
+
+      <div class="applications-grid" aria-label="Foil fabric applications">
+        {applications.map((item) => (
+          <article class:list={["application-card", { "application-card--featured": item.featured }]}>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+            <a href={item.href} data-cta-location="home_applications">{item.linkLabel} →</a>
+          </article>
+        ))}
+      </div>
+      <nav class="application-links" aria-label="More sourcing options">
+        <a data-cta-location="home_stage_costume_foil" href="/applications/foil-fabric-for-stage-costumes/" class="view-all-link">Stage Costume Foil Fabric →</a>
+        <a href="/applications/" class="view-all-link">All application guides →</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ==================== RFQ & BUYER RESOURCE ==================== -->
+  <section class="section section--alt" id="rfq-buyer-resource">
+    <div class="container">
+      <div class="rfq-grid">
+        <div class="rfq-card rfq-card--dark">
+          <div class="rfq-card__main">
+            <span class="rfq-card__eyebrow">SAMPLE &amp; QUOTE</span>
+            <h2>Looking for a Specific Foil Effect?</h2>
+            <p class="rfq-card__desc">Describe your sample, photo or design reference and tell us the garment and quantity. We’ll help match the effect for your production.</p>
+
+            <form class="rfq-inline-form" id="rfq-inline-form" novalidate>
+            <div class="rfq-inline-form__row">
+              <div class="rfq-inline-form__field">
+                <label for="rfq-inline-name">Name *</label>
+                <input type="text" id="rfq-inline-name" name="name" placeholder="Your name" autocomplete="name" required />
+              </div>
+              <div class="rfq-inline-form__field">
+                <label for="rfq-inline-email">E-mail *</label>
+                <input type="email" id="rfq-inline-email" name="email" placeholder="you@company.com" autocomplete="email" required />
+              </div>
+            </div>
+            <div class="rfq-inline-form__field">
+              <label for="rfq-inline-message">Message *</label>
+              <textarea id="rfq-inline-message" name="message" rows="3" placeholder="Fabric requirements, quantity and target application..." required></textarea>
+            </div>
+            <!-- Honeypot: hidden from humans, bots fill it and get rejected server-side -->
+            <div class="rfq-inline-hp" aria-hidden="true">
+              <label for="rfq-inline-website">Website</label>
+              <input type="text" id="rfq-inline-website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="rfq-inline-form__error" id="rfq-inline-error" role="alert" hidden></div>
+            <button data-cta-location="home_inline_submit" type="submit" class="btn btn--primary btn--lg rfq-inline-form__submit">
+              <span class="rfq-inline-form__submit-text">Send Your Sample / Request a Quote</span>
+              <span class="rfq-inline-form__spinner" hidden>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>
+              </span>
+            </button>
+          </form>
+          </div>
+        </div>
+
+        <div class="rfq-card rfq-card--light">
+          <span class="rfq-card__eyebrow rfq-card__eyebrow--warm">BUYER RESOURCE</span>
+          <h2>Request Foil Fabric Suggestions</h2>
+          <p>Use the catalog request to receive foil fabric suggestions, sample guidance and recommended existing styles for your application.</p>
+
+          <ul class="buyer-resource-list" aria-label="Buyer resources">
+            <li>Foil fabric product range</li>
+            <li>Ready-stock style suggestions</li>
+            <li>Sample and MOQ guidance</li>
+            <li>Custom development options</li>
+          </ul>
+
+          <a data-cta-location="home_catalog_request" class="buyer-resource-button" href="/contact/?subject=catalog-request">Request Catalog via Email</a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ==================== VALUE PROPOSITION ==================== -->
-  <section class="section section--alt" id="foil-value">
+  <section class="section" id="foil-value">
     <div class="container">
       <div class="section-header section-header--center section-header--compact">
         <span class="eyebrow">FOIL FABRIC SUPPLY</span>
@@ -327,83 +473,6 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
             <p>Send us your fabric sample, photo or design reference for matching and custom development.</p>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== OUR MAIN FABRIC SERIES ==================== -->
-  <section class="section" id="main-fabric-series">
-    <div class="container">
-      <div class="section-header section-header--row">
-        <div>
-          <span class="eyebrow">FEATURED PRODUCTS</span>
-          <h2>Featured Foil Fabrics</h2>
-        <p>Selected foil fabrics developed for stage costumes, performance wear, dancewear and party apparel.</p>
-        </div>
-        <div class="section-header__links">
-          <a data-cta-location="home_explore_applications" href="#applications" class="view-all-link">Explore Applications →</a>
-          <a data-cta-location="home_view_products" href="/products/" class="view-all-link">View All Foil Fabrics →</a>
-        </div>
-      </div>
-
-      <div class="grid fabric-series-grid">
-          {popularProducts.map((item, index) => {
-            const product = productMap.get(item.slug);
-            const image = popularProductImages.get(item.slug);
-            return (
-            <a href={item.href} data-cta-location={"home_featured_" + item.slug} class="fabric-card fabric-card--split">
-              <div class="fabric-card__visual">
-                {product && image && (
-                  <picture>
-                    <img
-                      src={image.src}
-                      srcset={image.srcSet.attribute}
-                      alt={product.mainImageAlt}
-                      width={image.attributes.width}
-                      height={image.attributes.height}
-                      loading="lazy"
-                      decoding="async"
-                      sizes={homeImageSizes}
-                    />
-                  </picture>
-                )}
-              </div>
-              <div class="fabric-card__body">
-                <span class="fabric-card__tag fabric-card__tag--inline">{item.badge}</span>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-                <div class="fabric-card__meta">
-                  <span>{`MOQ ${product?.specs.moq || "To be confirmed"}`}</span>
-                  <span>View Details</span>
-                </div>
-                {index < 3 && (
-                  <span class="fabric-card__mobile-details">View Details →</span>
-                )}
-              </div>
-            </a>
-            );
-          })}
-        </div>
-    </div>
-  </section>
-
-  <!-- ==================== APPLICATIONS ==================== -->
-  <section class="section section--alt" id="applications">
-    <div class="container">
-      <div class="section-header section-header--center section-header--compact">
-        <span class="eyebrow">APPLICATIONS</span>
-        <h2>Applications</h2>
-        <p>Foil fabrics for costumes and garments designed to stand out on stage, at events and in performance settings.</p>
-      </div>
-
-      <div class="applications-grid" aria-label="Foil fabric applications">
-        {applications.map((item) => (
-          <article class:list={["application-card", { "application-card--featured": item.featured }]}>
-            <h3>{item.title}</h3>
-            <p>{item.desc}</p>
-            <a href={item.href} data-cta-location="home_applications">{item.linkLabel || "View sourcing options"}</a>
-          </article>
-        ))}
       </div>
     </div>
   </section>
@@ -554,69 +623,6 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
     </div>
   </section>
 
-  <!-- ==================== RFQ & BUYER RESOURCE ==================== -->
-  <section class="section section--alt" id="rfq-buyer-resource">
-    <div class="container">
-      <div class="rfq-grid">
-        <div class="rfq-card rfq-card--dark">
-          <div class="rfq-card__main">
-            <span class="rfq-card__eyebrow">SAMPLE &amp; QUOTE</span>
-            <h2>Looking for a Specific Foil Effect?</h2>
-            <p class="rfq-card__desc">Send us your fabric sample, photo or design reference. We can help match the effect and develop a suitable fabric for your production.</p>
-
-            <form class="rfq-inline-form" id="rfq-inline-form" novalidate>
-            <div class="rfq-inline-form__row">
-              <div class="rfq-inline-form__field">
-                <label for="rfq-inline-name">Name *</label>
-                <input type="text" id="rfq-inline-name" name="name" placeholder="Your name" autocomplete="name" required />
-              </div>
-              <div class="rfq-inline-form__field">
-                <label for="rfq-inline-email">E-mail *</label>
-                <input type="email" id="rfq-inline-email" name="email" placeholder="you@company.com" autocomplete="email" required />
-              </div>
-            </div>
-            <div class="rfq-inline-form__field">
-              <label for="rfq-inline-message">Message *</label>
-              <textarea id="rfq-inline-message" name="message" rows="3" placeholder="Fabric requirements, quantity and target application..." required></textarea>
-            </div>
-            <!-- Honeypot: hidden from humans, bots fill it and get rejected server-side -->
-            <div class="rfq-inline-hp" aria-hidden="true">
-              <label for="rfq-inline-website">Website</label>
-              <input type="text" id="rfq-inline-website" name="website" tabindex="-1" autocomplete="off" />
-            </div>
-            <div class="rfq-inline-form__error" id="rfq-inline-error" role="alert" hidden></div>
-            <button data-cta-location="home_inline_submit" type="submit" class="btn btn--primary btn--lg rfq-inline-form__submit">
-              <span class="rfq-inline-form__submit-text">Send Your Sample / Request a Quote</span>
-              <span class="rfq-inline-form__spinner" hidden>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>
-              </span>
-            </button>
-          </form>
-          </div>
-          <figure class="rfq-card__quote">
-            <blockquote>Tell us your fabric requirements, quantity and target application.</blockquote>
-            <figcaption>For stage costumes, performance wear, dancewear and party apparel.</figcaption>
-          </figure>
-        </div>
-
-        <div class="rfq-card rfq-card--light">
-          <span class="rfq-card__eyebrow rfq-card__eyebrow--warm">BUYER RESOURCE</span>
-          <h2>Request Foil Fabric Suggestions</h2>
-          <p>Use the catalog request to receive foil fabric suggestions, sample guidance and recommended existing styles for your application.</p>
-
-          <ul class="buyer-resource-list" aria-label="Buyer resources">
-            <li>Foil fabric product range</li>
-            <li>Ready-stock style suggestions</li>
-            <li>Sample and MOQ guidance</li>
-            <li>Custom development options</li>
-          </ul>
-
-          <a data-cta-location="home_catalog_request" class="buyer-resource-button" href="/contact/?subject=catalog-request">Request Catalog via Email</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ==================== SOURCING WORKFLOW ==================== -->
   <section class="section" id="sourcing-workflow">
     <div class="container">
@@ -647,39 +653,41 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
         <p>We keep the buying process focused on product fit, sample confirmation and production requirements.</p>
       </div>
 
-      <div class="support-grid grid grid--4">
-        <article class="support-card">
-          <span class="support-card__eyebrow">ENTITY</span>
-          <h3>Business Communication</h3>
-          <p>Clear product, sample and order information for fabric buyers and manufacturers.</p>
-        </article>
-        <article class="support-card">
-          <span class="support-card__eyebrow">SAMPLE</span>
-          <h3>Sample Confirmation</h3>
-          <p>Review color, surface effect, stretch and hand-feel before bulk production.</p>
-        </article>
-        <article class="support-card">
-          <span class="support-card__eyebrow">QC</span>
-          <h3>Quality Review</h3>
-          <p>Foil effect, fabric condition and order requirements are reviewed before dispatch.</p>
-        </article>
-        <article class="support-card">
-          <span class="support-card__eyebrow">EXPORT</span>
-          <h3>Order Coordination</h3>
-          <p>Specifications, quantity, packing and delivery requirements are confirmed by order.</p>
-        </article>
-      </div>
+      <details class="support-details">
+        <summary>How we review samples, orders and shipments</summary>
+        <div class="support-grid grid grid--4">
+          <article class="support-card">
+            <span class="support-card__eyebrow">ENTITY</span>
+            <h3>Business Communication</h3>
+            <p>Clear product, sample and order information for fabric buyers and manufacturers.</p>
+          </article>
+          <article class="support-card">
+            <span class="support-card__eyebrow">SAMPLE</span>
+            <h3>Sample Confirmation</h3>
+            <p>Review color, surface effect, stretch and hand-feel before bulk production.</p>
+          </article>
+          <article class="support-card">
+            <span class="support-card__eyebrow">QC</span>
+            <h3>Quality Review</h3>
+            <p>Foil effect, fabric condition and order requirements are reviewed before dispatch.</p>
+          </article>
+          <article class="support-card">
+            <span class="support-card__eyebrow">EXPORT</span>
+            <h3>Order Coordination</h3>
+            <p>Specifications, quantity, packing and delivery requirements are confirmed by order.</p>
+          </article>
+        </div>
 
-      <div class="vf-process" aria-label="Quality assurance process">
-        <ol class="vf-process__track">
-          <li>Sample Approval</li>
-          <li>Effect Matching</li>
-          <li>Specification Check</li>
-          <li>Order Review</li>
-          <li>Shipment Confirmation</li>
-        </ol>
-      </div>
-
+        <div class="vf-process" aria-label="Quality assurance process">
+          <ol class="vf-process__track">
+            <li>Sample Approval</li>
+            <li>Effect Matching</li>
+            <li>Specification Check</li>
+            <li>Order Review</li>
+            <li>Shipment Confirmation</li>
+          </ol>
+        </div>
+      </details>
       <div class="credential-cta">
         <CTAButton data-cta-location="home_manufacturing" href="/factory/" variant="outline" size="lg">
           View Full Manufacturing Page →
@@ -693,8 +701,8 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
     <div class="container">
       <div class="final-cta__inner">
         <span class="eyebrow final-cta__eyebrow">FOIL FABRIC SOURCING</span>
-        <h2 class="final-cta__title">Looking for a Specific Foil Effect?</h2>
-        <p class="final-cta__text">Send us your fabric sample, photo or design reference. We can help match the effect and develop a suitable fabric for your production.</p>
+        <h2 class="final-cta__title">Ready to request samples?</h2>
+        <p class="final-cta__text">Share the fabric code, preferred color and destination. We’ll confirm availability and shipping options.</p>
         <div class="final-cta__tags" aria-label="Foil fabric sourcing support">
           <span class="final-cta__tag">Ready-stock foil fabrics</span>
           <span class="final-cta__tag">Sample matching support</span>
@@ -714,28 +722,35 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
 </Layout>
 
 <style>
+  .section { padding-block: clamp(2rem, 4vw, 3.5rem); }
+  .section[id] { scroll-margin-top: var(--header-height); }
+  .section-header { margin-bottom: clamp(1.25rem, 2.4vw, 2rem); }
+  .section-header h2 { margin-bottom: .6rem; text-wrap: balance; }
+  .section-header p { font-size: 1rem; line-height: 1.55; }
+  .support-details { max-width: 100%; border-block: 1px solid var(--color-border); }
+  .support-details summary { cursor: pointer; color: var(--color-primary); font-weight: 600; padding-block: 1rem; }
+  .support-details[open] { padding-bottom: 1rem; }
   /* ==================== Fabric Series ==================== */
   .section-header--row {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
+    gap: 1rem;
     justify-content: space-between;
     max-width: 100%;
     margin-inline: 0;
   }
 
   .section-header--row > div {
-    max-width: 720px;
-    text-align: center;
-    margin: 0 auto;
+    max-width: 640px;
+    text-align: left;
+    margin: 0;
   }
 
   .view-all-link {
-    flex-shrink: 0;
-    color: var(--color-accent-dark);
+    color: var(--color-primary);
     font-weight: 700;
     font-size: var(--text-sm);
-    white-space: nowrap;
-    padding-bottom: 0.2em;
+    padding-block: .55rem;
     transition: color 0.2s;
   }
 
@@ -743,19 +758,33 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
     color: var(--color-accent);
   }
 
-  .section-header__links {
+  .section-header__links, .application-links {
     display: flex;
-    flex-shrink: 0;
     align-items: center;
-    gap: var(--space-md);
+    justify-content: center;
+    gap: .2rem 1.1rem;
+    flex-wrap: wrap;
+  }
+  .application-links { margin-top: 1rem; }
+  .section-header__links a:first-child {
+    background: var(--color-primary);
+    color: white;
+    padding-inline: 1rem;
+    border-radius: var(--radius-sm);
   }
 
   .fabric-series-grid {
-    gap: var(--space-3xl) var(--space-2xl);
+    gap: clamp(1rem, 2vw, 1.75rem);
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .hero-trust__item a { color: white; font-size: .875rem; margin-top: auto; padding: .5rem .2rem; }
+  .hero-trust__item a:hover { text-decoration: underline; }
+  .fabric-card h3 a { color: inherit; }
+  .fabric-card h3 a::after { content: ""; position: absolute; inset: 0; }
+  .fabric-card :global([data-save-fabric]) { position: relative; align-self: flex-start; }
   .fabric-card {
+    position: relative;
     display: block;
     text-decoration: none;
     color: inherit;
@@ -801,7 +830,7 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
     height: 100%;
     object-fit: cover;
     display: block;
-    filter: sepia(0.08) saturate(0.95) contrast(1.02) brightness(1.02) hue-rotate(5deg);
+
   }
 
   .fabric-card__tag {
@@ -827,6 +856,8 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
 
   .fabric-card__tag--inline {
     width: fit-content;
+    color: #614705;
+    background: #faf1d8;
   }
 
   .fabric-card__visual img {
@@ -849,7 +880,8 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: var(--space-xl);
+    padding: clamp(1rem, 1.6vw, 1.5rem);
+    min-width: 0;
     text-align: left;
   }
 
@@ -884,15 +916,13 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
     margin-top: auto;
   }
 
+  .fabric-card__meta span:last-child { color: var(--color-primary); font-weight: 700; }
   .fabric-card__meta span {
     padding: 0.35rem 0.55rem;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
   }
 
-  .fabric-card__mobile-details {
-    display: none;
-  }
 
   .fabric-card__cta {
     display: inline-flex;
@@ -1174,7 +1204,7 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
   }
 
   .application-card a {
-    color: var(--color-accent-dark);
+    color: var(--color-primary);
     font-size: var(--text-sm);
     font-weight: 700;
   }
@@ -1246,52 +1276,6 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
 
   .rfq-card__desc {
     color: rgba(245, 238, 226, 0.85);
-  }
-
-  /* RFQ card: testimonial beside form on desktop, above form on mobile */
-  .rfq-card--dark {
-    display: grid;
-    align-items: center;
-  }
-
-  .rfq-card__quote {
-    margin: 0;
-    padding: 1rem 1.1rem;
-    border-left: 2px solid var(--color-accent);
-    align-self: center;
-  }
-
-  .rfq-card__quote blockquote {
-    margin: 0;
-    font-style: italic;
-    font-size: var(--text-sm);
-    color: rgba(245, 238, 226, 0.9);
-    line-height: 1.6;
-  }
-
-  .rfq-card__quote figcaption {
-    margin-top: 0.4rem;
-    font-style: normal;
-    font-size: var(--text-xs);
-    color: rgba(245, 238, 226, 0.6);
-  }
-
-  @media (min-width: 900px) {
-    .rfq-card--dark {
-      grid-template-columns: 1.55fr 1fr;
-      column-gap: 2rem;
-    }
-  }
-
-  @media (max-width: 899px) {
-    .rfq-card__main {
-      order: 2;
-    }
-
-    .rfq-card__quote {
-      order: 1;
-      margin-bottom: var(--space-lg);
-    }
   }
 
   /* Inline RFQ form */
@@ -1890,7 +1874,7 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
   /* ==================== Final CTA ==================== */
   .final-cta {
     background: #1e2b3e;
-    padding-block: var(--space-5xl);
+    padding-block: clamp(2rem, 4vw, 4rem);
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -1919,7 +1903,7 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
     color: var(--color-white);
     font-size: var(--text-4xl);
     line-height: 1.1;
-    white-space: nowrap;
+    text-wrap: balance;
     margin-bottom: var(--space-md);
   }
 
@@ -1980,7 +1964,7 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
   /* ==================== Hero Trust Bar ==================== */
   .hero-trust__grid {
     background-color: var(--color-primary-dark);
-    padding-block: var(--space-2xl);
+    padding-block: 1.5rem;
     border-bottom: 1px solid rgba(196, 160, 53, 0.1);
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -2009,6 +1993,13 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
     letter-spacing: 0.02em;
   }
 
+  @media (max-width: 1100px) {
+    .section-header--row { flex-direction: column; }
+    .section-header--row > div { text-align: center; }
+  }
+  @media (min-width: 769px) and (max-width: 968px) {
+    .fabric-series-grid.grid { grid-template-columns: 1fr; }
+  }
   /* ==================== Responsive ==================== */
   @media (max-width: 968px) {
     .workflow-timelines {
@@ -2136,6 +2127,20 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
   }
 
   @media (max-width: 768px) {
+    .fabric-card--split .fabric-card__body { padding: 1rem; }
+    .capability-bar, .applications-grid, .sample-process-grid, .support-grid { gap: .75rem; }
+    .capability-item { padding: 1rem .65rem; }
+    .capability-item__icon { width: 36px; height: 36px; margin-bottom: .5rem; }
+    .capability-item p { font-size: .84rem; }
+    .application-card, .sample-process-step, .support-card { padding: 1rem; box-shadow: none; }
+    .sample-process-step { display: grid; grid-template-columns: auto 1fr; gap: .25rem .75rem; align-items: start; }
+    .sample-process-step__number { grid-row: span 2; margin: 0; }
+    .sample-process-step h3 { margin: 0; }
+    .sample-process-step p { grid-column: 2; }
+    .section-header__links { gap: .25rem clamp(.5rem, 3vw, .9rem); }
+    .section-header__links a { min-height: 44px; display: inline-flex; align-items: center; }
+    .section-header__links a:first-child { padding-inline: .7rem; }
+    .final-cta__tags { gap: .5rem; }
     /* Homepage Popular Products cards only: stack image above text on mobile. */
     .fabric-card--split {
       width: 100%;
@@ -2158,7 +2163,6 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
 
     .fabric-card--split .fabric-card__body {
       flex: 0 0 auto;
-      padding: var(--space-lg);
     }
 
     .fabric-card--split .fabric-card__body h3 {
@@ -2210,14 +2214,6 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
       grid-template-columns: 1fr;
     }
 
-    .fabric-card__mobile-details {
-      display: inline-flex;
-      align-items: center;
-      margin-top: var(--space-sm);
-      color: var(--color-accent-dark);
-      font-size: var(--text-sm);
-      font-weight: 700;
-    }
 
     .workflow-timeline--path-b .workflow-timeline__track {
       grid-template-columns: repeat(7, minmax(120px, 1fr));
@@ -2279,8 +2275,9 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
   }
 
   @media (max-width: 640px) {
+    .hero-trust__item { gap: .1rem; }
     .hero-trust__grid {
-      padding-block: 0.8rem;
+      padding-block: 0.65rem;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.55rem 0.25rem;
     }
@@ -2377,19 +2374,6 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
       border-radius: 20px;
     }
 
-    .section-header--row {
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    .section-header--row > div {
-      max-width: 100%;
-    }
-
-    .section-header__links {
-      margin-top: var(--space-md);
-    }
   }
 </style>
 

@@ -1,4 +1,5 @@
 ---
+import SaveFabricButton from "./SaveFabricButton.astro";
 import { comparisonSpecs, specColumns } from "@data/fabricComparison";
 import { performanceProducts } from "@data/allProducts";
 import { responsiveImage } from "../lib/responsive-image";
@@ -49,7 +50,7 @@ const choices = await Promise.all(options.map(async option => {
   <div class="container">
     <div class="section-header">
       <h2 id="holo-effects-title">Compare holographic clothing material</h2>
-      <p>Smooth laser suits continuous color shift. Snakeskin and scale effects create a more defined surface pattern. Choose a gradient when you want the color to change across the garment.</p>
+      <p>If your brief says “holographic lycra fabric,” specify how the garment needs to stretch. For a fitted bodysuit, compare the smooth laser and blue-purple gradient swatches at full reach. Check that each stretches both lengthwise and across the body. For a loose panel, compare the size of the snakeskin and scale patterns at stage distance.</p>
     </div>
     <div class="spec-scroll" role="region" tabindex="0" aria-label="Holographic fabric comparison">
       <table class="application-fabric-table" aria-label="Holographic fabric samples by finish and garment">
@@ -99,6 +100,7 @@ const choices = await Promise.all(options.map(async option => {
             <div><dt>MOQ</dt><dd>{product.specs.moq}</dd></div>
           </dl>
           <a href={`/contact/?sku=${encodeURIComponent(product.title)}`} data-rfq-open data-cta-location="holographic-fabric-wholesale_guide_sample" data-rfq-sku={product.title} data-rfq-intent="sample" class="btn btn--primary" aria-label={`Request a sample of ${product.sku}`}>Request {product.sku} sample</a>
+          <SaveFabricButton sku={product.sku} />
         </article>
       ))}
     </div>
@@ -112,7 +114,7 @@ const choices = await Promise.all(options.map(async option => {
     <div class="holo-meaning">
       <h2>What does holographic fabric mean?</h2>
       <p>Holographic fabric describes a surface finish that shifts color or reflection as the light or viewing angle changes. It is a finish, not a fiber: the base fabric, weight, stretch and MOQ are listed by fabric code. In this range, holographic spandex fabric and foil finishes are available on polyester-spandex stretch bases for dancewear and stage costumes.</p>
-      <p>If your brief calls for “hologram spandex fabric,” start with the same four finishes. For a fitted bodysuit, compare the smooth laser and blue-purple gradient swatches at full reach. The snakeskin style has only slight stretch.</p>
+      <p>When ordering samples of hologram spandex fabric, include the fabric code, garment panel and stretch direction. If you need a specific fiber brand, ask for documentation for that code before ordering.</p>
     </div>
   </div>
 </section>

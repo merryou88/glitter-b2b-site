@@ -100,14 +100,5 @@ const {
       height: 22px;
     }
 
-    :global(body:has(.mobile-rfq-bar)) {
-      --inquiry-clearance: calc(76px + env(safe-area-inset-bottom));
-      padding-bottom: var(--inquiry-clearance);
-    }
-
-    :global(body:has(.mobile-rfq-bar) .rfq-floating-trigger),
-    :global(body:has(.mobile-rfq-bar) #float-contact) {
-      bottom: var(--inquiry-clearance);
-    }
   }
 </style>

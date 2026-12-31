@@ -2,9 +2,10 @@
 /**
  * Products Listing Page — /products
  * Product-led catalog with responsive purchasing controls and finish shortcuts.
- * Filtering and sorting are implemented client-side on the static-rendered grid.
+ * The static grid shows new releases first. Client-side controls filter or re-sort it.
  */
 import { fabricCollections, collectionPath, collectionsFor } from "@data/fabricCollections";
+import { buildCatalog, catalogStretch, catalogUses } from "@data/fabricTaxonomy";
 import Layout from "@layouts/Layout.astro";
 import { performanceProducts } from "@data/allProducts";
 import { Image, getImage } from "astro:assets";
@@ -17,33 +18,46 @@ const catalogImages = import.meta.glob<{ default: ImageMetadata }>(
   "/public/images/products/**/main/*-main-1.webp",
   { eager: true },
 );
-const catalogImageSizes = "(max-width: 640px) calc(100vw - 34px), (max-width: 768px) calc(100vw - 50px), (max-width: 968px) calc((100vw - 74px) / 2), (max-width: 1279px) calc((100vw - 100px) / 3), 232px";
+const catalogImageSizes = "(max-width: 640px) calc(100vw - 34px), (max-width: 768px) calc(100vw - 50px), (max-width: 968px) calc((100vw - 66px) / 2), (max-width: 1120px) calc((100vw - 312px) / 2), (max-width: 1279px) calc((100vw - 328px) / 3), 234px";
 
-const catalogProducts = performanceProducts;
-
-const recommendedProductOrder = [
-  "iridescent-gradient-laser-ice-silk",
-  "iridescent-laser-hot-stamping-stretch-ice-silk",
-  "rainbow-iridescent-laser-foil-nylon-spandex-fabric",
-  "gradient-rainbow-dot-foil-knit-fabric",
-  "rainbow-fingerprint-dot-foil-ice-silk-fabric",
-  "holographic-mermaid-scale-milk-silk-stretch-fabric",
-  "shiny-foil-4-way-stretch-knit-fabric",
-  "blue-purple-gradient-laser-foil-spandex-fabric",
-  "rainbow-dot-laser-foil-knit-fabric",
-  "full-print-hot-stamping-spandex-milk-silk",
-  "plain-iridescent-laser-spandex-4-way-stretch",
-  "dense-dot-foil-suede-look-fabric",
+// Append a batch once, at first publication. Editing a product never changes
+// its position. Batches are chronological, SKUs within a batch keep input order.
+// Early groups use first catalog appearances where no release log survives.
+const launchBatches = [
+  // September 2026
+  ["H2013090102", "H2013060101", "H2013120107", "H2013120106"],
+  ["H2013060105"],
+  ["H2013090104", "H2013120102"],
+  ["H2013060104"],
+  ["H2013060102"],
+  ["H2013060106", "H2013090101"],
+  ["H2013120101", "H2013120103", "H2013120104", "H2013120105"],
+  // October 2026
+  ["H2015030102", "H2015030101"],
+  ["H2015030103"],
+  // December 26–27
+  ["H2015030105"],
+  ["H2015030106"],
+  ["H2015030107", "H2015030108", "H2015030109"],
+  ["H2015030110"],
+  ["H2015030111", "H2015030112", "H2015030113", "H2015030114", "H2015030115"],
+  ["H2015030116", "H2015030117", "H2015030118", "H2015030119", "H2015030120", "H2015030121", "H2015030122"],
+  // December 30
+  ["H2015030123"],
+  // December 31
+  ["H2015030124", "H2015030125", "H2015030126", "H2015030127", "H2015030128",
+   "H2015030129", "H2015030130", "H2015030131", "H2015030132"],
+  ["H2015030133", "H2015030134", "H2015030135", "H2015030136", "H2015030137", "H2015030138"],
 ];
-
-const productOrderMap = new Map(recommendedProductOrder.map((slug, index) => [slug, index]));
-const sortedProducts = [...catalogProducts].sort((a, b) => {
-  const aOrder = productOrderMap.get(a.slug) ?? Number.MAX_SAFE_INTEGER;
-  const bOrder = productOrderMap.get(b.slug) ?? Number.MAX_SAFE_INTEGER;
-
-  if (aOrder !== bOrder) return aOrder - bOrder;
-  return catalogProducts.indexOf(a) - catalogProducts.indexOf(b);
-});
+const newestFirst = [...launchBatches].reverse().flat();
+const launchOrder = new Map(newestFirst.map((sku, index) => [sku, index]));
+if (launchOrder.size !== newestFirst.length) throw new Error("Duplicate SKU in launchBatches");
+for (const { sku } of performanceProducts) {
+  if (!launchOrder.has(sku)) throw new Error(`Add ${sku} to its first publication batch in products.astro`);
+}
+const sortedProducts = [...performanceProducts].sort(
+  (a, b) => launchOrder.get(a.sku)! - launchOrder.get(b.sku)!
+);
 
 const catalogImageOptions = (source: ImageMetadata) => ({
   // Keep descriptors honest for the one source smaller than 720px.
@@ -58,52 +72,9 @@ const firstImage = firstImageSource
   ? await getImage({ src: firstImageSource, ...catalogImageOptions(firstImageSource) })
   : null;
 
-const findRowValue = (rows, labels) =>
-  rows?.find((row) => labels.includes(row.label))?.value;
-
+const { applications, facets, rows } = buildCatalog(sortedProducts);
 const productMoqDisplay = (product) => product.specs?.moq || "To be confirmed";
-
-const effectOptions = [
-  { value: "all", label: "All Fabrics" },
-  { value: "foil", label: "Foil" },
-  { value: "metallic", label: "Metallic" },
-  { value: "holographic", label: "Holographic" },
-  { value: "iridescent", label: "Iridescent" },
-];
-
 const catalogTitle = (product) => product.title.split(/ for /i)[0];
-const catalogStretch = (product) =>
-  findRowValue(product.specTable, ["Stretch", "Elasticity"]) || "Check sample";
-
-const stretchGroup = (item) => {
-  const stretch = catalogStretch(item);
-  return /4-way stretch/i.test(stretch) ? "4-Way Stretch" : stretch;
-};
-const applicationKey = (value: string) => value.trim().toLowerCase().replaceAll("-", " ");
-const applications = new Map<string, string>();
-for (const item of sortedProducts) {
-  for (const name of item.applications || []) {
-    const key = applicationKey(name);
-    if (!applications.has(key)) applications.set(key, name);
-  }
-}
-const applicationKeys = (item) => [...new Set(
-  [...(item.applications || []), ...(item.tags || [])].map(applicationKey).filter(key => applications.has(key))
-)];
-const filterGroups = [
-  { key: "effect", label: "Effect", options: effectOptions },
-  { key: "supply", label: "Supply", options: [
-    { value: "all", label: "All" }, { value: "in-stock", label: "In stock" }, { value: "made-to-order", label: "Made to order" },
-  ] },
-  { key: "stretch", label: "Stretch", options: [
-    { value: "all", label: "All" },
-    ...[...new Set(sortedProducts.map(stretchGroup))].sort().map(label => ({ value: label, label })),
-  ] },
-  { key: "application", label: "Application", options: [
-    { value: "all", label: "All" },
-    ...Array.from(applications, ([value, label]) => ({ value, label })),
-  ] },
-];
 
 const breadcrumbData = {
   "@context": "https://schema.org",
@@ -191,37 +162,69 @@ const sourcingLinks = [
   </section>
 
   <!-- Catalog: search, effect shortcuts and product grid -->
-  <section class="section" id="catalog">
-    <div class="container">
-      <div class="catalog-toolbar">
+  <section class="section" id="catalog" data-sample-guide data-sample-path="products" data-sample-application="">
+    <div class="container" id="in-stock" style="scroll-margin-top: calc(var(--header-height) + 1rem)">
+      <div class="catalog-toolbar" hidden>
         <label class="catalog-search">
           <span class="sr-only">Search fabrics</span>
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-          <input id="catalog-search" type="search" placeholder="Search" autocomplete="off" />
+          <input id="catalog-search" type="search" placeholder="Search by SKU, fabric or use" autocomplete="off" />
         </label>
         <label class="catalog-sort">
           <span>Sort by</span>
           <select id="catalog-sort">
-            <option value="default">Default</option>
+            <option value="default">Newest first</option>
             <option value="stock">In stock first</option>
             <option value="moq">Lowest MOQ first</option>
           </select>
         </label>
-        <button type="button" id="catalog-reset" class="catalog-reset" hidden>Clear filters</button>
-        {filterGroups.map(({ key, label, options }) => (
-          <div role="group" aria-label={label} class="catalog-group" data-filter-group={key}>
-            <strong>{label}</strong>
-            <div class="catalog-effect-filters">
-              {options.map(option => (
-                <button type="button" class="catalog-effect-filter" data-filter={key} data-value={option.value}
-                  data-effect={key === "effect" ? option.value : undefined}
-                  aria-pressed={option.value === "all" ? "true" : "false"}>{option.label}</button>
-              ))}
-            </div>
-          </div>
-        ))}
+        <button id="open-filters" aria-haspopup="dialog" aria-controls="filter-drawer">Filters</button>
+        <span id="catalog-result-status" role="status" aria-live="polite">{sortedProducts.length} fabrics found</span>
       </div>
-      <p id="catalog-result-status" class="sr-only" role="status" aria-live="polite">{sortedProducts.length} fabrics found</p>
+      <div id="active-filters" hidden>
+        <div id="filter-chips"></div>
+        <button id="catalog-reset" class="catalog-reset">Clear filters</button>
+      </div>
+      <dialog id="filter-drawer" aria-label="Filter fabrics">
+        <div class="drawer-head"><strong>Filters</strong><button id="close-filters" aria-label="Close filters">✕</button></div>
+        <div id="drawer-body"></div>
+        <div class="drawer-foot"><button id="drawer-reset" class="catalog-reset">Clear filters</button><button id="show-results">View results</button></div>
+      </dialog>
+      <div id="selection" data-sample-heading tabindex="-1" hidden>
+        <span id="selection-count" aria-live="polite"></span>
+        <button id="compare" aria-haspopup="dialog">Compare</button>
+        <button id="request-set" data-rfq-open data-rfq-intent="sample" data-rfq-selected-products="[]" data-cta-location="products_sample_selection" aria-haspopup="dialog" aria-controls="rfq-quote-modal">Request samples</button>
+      </div>
+      <dialog id="comparison" aria-label="Compare selected fabrics">
+        <div class="drawer-head"><strong>Selected fabrics</strong><button id="close-compare" aria-label="Close comparison">✕</button></div>
+        <p id="compare-hint" hidden>Swipe sideways to compare all selected fabrics →</p>
+        <div class="comparison-scroll" tabindex="0" aria-label="Fabric specifications" role="region"><table id="comparison-table"></table></div>
+        <div class="drawer-foot"><button id="clear-set" class="catalog-reset">Clear selection</button><button id="compare-request">Request samples</button></div>
+      </dialog>
+      <div class="catalog-layout">
+        <aside id="desktop-filters" hidden>
+          <div id="filter-panel">
+            <details open>
+              <summary>Application</summary>
+              {applications.map(group => (
+                <div class="use-group">
+                  <label><input type="checkbox" name="application" value={group.name}/>{group.name}<small></small></label>
+                  <details>
+                    <summary aria-label={`Specific uses for ${group.name}`}></summary>
+                    {group.options.map(value => <label><input type="checkbox" name="application" value={value}/>{value}<small></small></label>)}
+                  </details>
+                </div>
+              ))}
+            </details>
+            {facets.map(({id, label, options}) => (
+              <details open={["effect","supply"].includes(id)}>
+                <summary>{label}</summary>
+                {options.map(value => <label><input type="checkbox" name={id} value={value}/>{value}<small></small></label>)}
+              </details>
+            ))}
+          </div>
+        </aside>
+        <div class="results">
       <nav class="compare-finishes" aria-label="Wholesale fabric collections">
         <strong>Compare styles</strong>
         {fabricCollections.map(group => <a href={collectionPath(group)}>{group.name}</a>)}
@@ -233,10 +236,16 @@ const sourcingLinks = [
               class="product-card"
               data-id={item.slug}
               data-supply={item.inStock ? "in-stock" : "made-to-order"}
-              data-stretch={stretchGroup(item)}
-              data-applications={JSON.stringify(applicationKeys(item))}
+              data-facets={JSON.stringify(rows[index])}
+              data-sku={item.sku}
+              data-compare={JSON.stringify({
+                Name: catalogTitle(item), Width: item.specs.width, Weight: item.specs.weight,
+                "Composition / Base": item.specs.baseMaterial, Stretch: catalogStretch(item),
+                MOQ: productMoqDisplay(item), Supply: item.stockStatus, Colors: item.availableColors,
+                Samples: item.sampleNote,
+              })}
               data-moq={parseFloat(productMoqDisplay(item)) || undefined}
-              data-search={[item.title, item.sku, ...collectionsFor(item.sku).map(group => group.name), item.shortIntro, item.specs.baseMaterial, ...(item.tags || []), ...(item.applications || [])].join(" ").toLowerCase()}
+              data-search={[item.title, item.sku, ...collectionsFor(item.sku).map(group => group.name), item.shortIntro, item.specs.baseMaterial, item.specs.weight, item.specs.width, catalogStretch(item), ...(item.tags || []), ...catalogUses(item.applications)].join(" ").toLowerCase()}
             >
               <a href={`/products/${item.slug}/`} class="product-card__link" aria-label={`View ${item.title}`}>
                 <div class="product-card__image-wrap">
@@ -270,6 +279,7 @@ const sourcingLinks = [
               </a>
 
               <div class="product-card__body">
+                <div class="card-head"><span>{item.sku}</span><label hidden><input type="checkbox" data-sample-choice value={item.sku} aria-label={`Select ${item.sku} for comparison or samples`}/> Select</label></div>
                 <a href={`/products/${item.slug}/`} class="product-card__title-link">
                   <h2 class="product-card__title" title={catalogTitle(item)}>{catalogTitle(item)}</h2>
                 </a>
@@ -292,9 +302,9 @@ const sourcingLinks = [
                   {item.stockStatus?.toLowerCase().includes("in-stock") && (
                     <span class="product-card__swatch-note">✅ Free swatch card available</span>
                   )}
-                  <span>{item.badge}</span>
+                  <span>{item.availableColors || item.badge}</span>
                 </div>
-                <p class="product-card__applications"><strong>Applications:</strong> {(item.applications || []).slice(0, 4).join(" · ")}</p>
+                <p class="product-card__applications"><strong>Applications:</strong> {catalogUses(item.applications).slice(0, 4).join(" · ")}</p>
 
                 <div class="product-card__actions">
                   <a data-cta-location={"products_card_" + item.slug} href={`/contact/?sku=${encodeURIComponent(item.title)}`} data-rfq-open data-rfq-sku={item.title} class="product-card__btn product-card__btn--primary">Request Sample / Quote</a>
@@ -306,7 +316,9 @@ const sourcingLinks = [
         }
       </div>
 
-      <p class="catalog-empty" id="catalog-empty" hidden>No products match this filter.</p>
+      <p class="catalog-empty" id="catalog-empty" hidden>No matching fabrics. Try fewer filters or a different fabric code. <button class="catalog-reset" id="empty-reset">Show all fabrics</button></p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -504,7 +516,7 @@ const sourcingLinks = [
     box-shadow: 0 4px 16px rgba(22, 41, 77, 0.05);
   }
 
-  .catalog-sort, .catalog-group {
+  .catalog-sort {
     display: flex;
     gap: .75rem;
     align-items: center;
@@ -521,9 +533,6 @@ const sourcingLinks = [
     color: var(--color-primary);
     font: inherit;
   }
-  .catalog-group { grid-column: 1 / -1; }
-  .catalog-group strong { flex: 0 0 5.5rem; }
-  .catalog-effect-filter:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -3px; }
   .catalog-search {
     position: relative;
     display: block;
@@ -598,12 +607,6 @@ const sourcingLinks = [
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: var(--space-lg);
-  }
-
-  .product-grid.is-list {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-md);
   }
 
   /* ==================== Product Card ==================== */
@@ -855,88 +858,9 @@ const sourcingLinks = [
     border-color: var(--color-accent-dark);
   }
 
-  .product-grid.is-list .product-card {
-    display: grid;
-    grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
-    align-items: stretch;
-  }
-
-  .product-grid.is-list .product-card:hover {
-    transform: translateY(-1px);
-  }
-
-  .product-grid.is-list .product-card__image-wrap {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    height: 100%;
-    min-height: 180px;
-  }
-
-  .product-grid.is-list .product-card__body {
-    min-width: 0;
-    display: grid;
-    grid-template-columns: minmax(180px, 1.2fr) minmax(260px, 1.4fr) minmax(180px, 0.8fr);
-    gap: var(--space-md);
-    align-items: center;
-  }
-
-  .product-grid.is-list .product-card__title-link,
-  .product-grid.is-list .product-card__desc {
-    grid-column: 1;
-  }
-
-  .product-grid.is-list .product-card__desc {
-    -webkit-line-clamp: 3;
-  }
-
-  .product-grid.is-list .product-card__spec-grid {
-    grid-column: 2;
-    grid-row: 1 / span 3;
-    margin-top: 0;
-    padding: 0;
-    border-top: 0;
-  }
-
-  .product-grid.is-list .product-card__meta,
-  .product-grid.is-list .product-card__applications,
-  .product-grid.is-list .product-card__actions {
-    grid-column: 3;
-  }
-
-  .product-grid.is-list .product-card__applications {
-    min-height: 0;
-  }
-
-  .product-grid.is-list .product-card__actions {
-    grid-template-columns: 1fr;
-  }
-
-  /* ==================== Responsive ==================== */
   @media (max-width: 968px) {
-    .product-grid { grid-template-columns: repeat(2, 1fr); }
     .sourcing-paths { grid-template-columns: 1fr; }
-    .product-grid.is-list .product-card {
-      grid-template-columns: 150px minmax(0, 1fr);
-    }
-    .product-grid.is-list .product-card__body {
-      grid-template-columns: 1fr;
-      align-items: start;
-    }
-    .product-grid.is-list .product-card__title-link,
-    .product-grid.is-list .product-card__desc,
-    .product-grid.is-list .product-card__spec-grid,
-    .product-grid.is-list .product-card__meta,
-    .product-grid.is-list .product-card__applications,
-    .product-grid.is-list .product-card__actions {
-      grid-column: auto;
-      grid-row: auto;
-    }
-    .product-grid.is-list .product-card__spec-grid {
-      padding-top: 0.7rem;
-      border-top: 1px solid var(--color-border);
-    }
   }
-
   @media (max-width: 768px) {
     .product-grid { grid-template-columns: 1fr; }
 
@@ -967,8 +891,6 @@ const sourcingLinks = [
       gap: 0.35rem 0.65rem;
       font-size: var(--text-xs);
     }
-    .product-grid.is-list .product-card { grid-template-columns: 1fr; }
-    .product-grid.is-list .product-card__image-wrap { min-height: auto; }
     .product-card__actions { grid-template-columns: 1fr; }
 
     .product-card__spec-grid div:nth-child(3) strong {
@@ -996,106 +918,94 @@ const sourcingLinks = [
     }
   }
 
-  .catalog-effect-filters { display: flex; flex: 1 1 0; min-width: 0; gap: 0.5rem; overflow-x: auto; align-items: center; }
-  .catalog-effect-filter {
-    flex: 0 0 auto; white-space: nowrap;
-    min-height: 44px; padding: 0.45rem 0.8rem; border: 1px solid var(--color-border);
-    border-radius: 999px; background: var(--color-white); color: var(--color-primary);
-    font: inherit; font-size: var(--text-xs); font-weight: 700; cursor: pointer;
+  .product-card__meta span:last-child {grid-column:1/-1;font-weight:500}
+  .product-card__meta span:first-child {grid-column:1/-1}
+  @media(max-width:768px) {.product-card__meta span:first-child {grid-column:auto}}
+  #catalog [hidden] {display:none!important}
+  #catalog {scroll-margin-top:var(--header-height)}
+  .catalog-layout {display:grid; grid-template-columns:236px minmax(0,1fr); gap:24px}
+  .catalog-layout:has(aside[hidden]) {grid-template-columns:minmax(0,1fr)}
+  .results {min-width:0}
+  #catalog-result-status, .card-head {color:var(--color-primary); font-size:.85rem; font-weight:600}
+  .product-grid {gap:16px; grid-template-columns:repeat(4,minmax(0,1fr))}
+  .product-card__body {padding:12px}
+  .product-card__actions {margin-top:auto; grid-template-columns:1fr}
+  .product-card__btn {font-size:13px;padding-inline:4px}
+  .product-card__title {white-space:normal;min-height:2.8em}
+  .product-card:has(input:checked) {border-color:var(--color-primary);box-shadow:0 0 0 1px var(--color-primary)}
+  .card-head, .drawer-head, .drawer-foot, #selection, #active-filters, #filter-chips {display:flex;align-items:center;gap:8px}
+  .card-head, .drawer-head, .drawer-foot {justify-content:space-between}
+  .card-head {font-size:.79rem;letter-spacing:.02em}
+  .card-head label, #filter-panel label {display:flex;align-items:center;gap:7px;min-height:36px;cursor:pointer}
+  #catalog input[type=checkbox] {width:16px;height:16px;flex:none;accent-color:var(--color-primary);cursor:pointer}
+  #desktop-filters {align-self:start;position:sticky;top:calc(var(--header-height) + 10px);max-height:calc(100dvh - var(--header-height) - 24px);overflow:auto;scrollbar-width:thin}
+  #filter-panel {font-size:13px;color:var(--color-primary);padding-right:6px}
+  #filter-panel > details {border-top:1px solid var(--color-border);padding-block:4px}
+  #filter-panel summary {display:flex;align-items:center;justify-content:space-between;min-height:42px;font-size:15px;font-weight:bold;cursor:pointer}
+  #filter-panel summary::-webkit-details-marker {display:none}
+  #filter-panel summary:after {content:"+";font-size:18px;font-weight:400}
+  #filter-panel details[open] > summary:after {content:"−"}
+  #filter-panel small {margin-left:auto;color:#53647a;font-size:12px}
+  #filter-panel label:has(:disabled), .card-head label:has(:disabled) {opacity:.52;cursor:default}
+  .use-group {position:relative}
+  .use-group > label {margin-right:32px}
+  .use-group summary {position:absolute;right:0;top:0;width:30px;min-height:36px!important;justify-content:center!important}
+  .use-group details[open] {padding-left:18px;background:#f4f7fb}
+  #catalog button {border:none;background:transparent;cursor:pointer;color:var(--color-primary);font-size:14px;font-weight:600;min-height:40px;padding:0 10px;border-radius:6px}
+  #catalog button:hover {text-decoration:underline}
+  #catalog #open-filters, #catalog #compare {border:1px solid currentColor}
+  #catalog #open-filters {display:none}
+  #active-filters, #filter-chips {flex-wrap:wrap}
+  #active-filters {margin-bottom:12px}
+  #filter-chips :global(button) {background:#e8eef7;padding:6px 10px;border:0;color:var(--color-primary);cursor:pointer;border-radius:5px;font-size:13px}
+  #selection {position:sticky;top:var(--header-height);z-index:5;padding:8px 12px;margin-bottom:14px;background:var(--color-primary);border-radius:7px;color:white;font-size:14px;scroll-margin-top:calc(var(--header-height) + 12px)}
+  #selection-count {margin-right:auto}
+  #catalog #compare {color:white}
+  #catalog #request-set {background:#efd278}
+  #catalog #show-results, #catalog #compare-request {background:var(--color-primary);color:white}
+  dialog {color:var(--color-primary);border:0;max-height:90dvh;border-radius:12px;margin:auto;width:min(820px,96vw);max-width:100vw}
+  dialog[open] {display:flex;flex-direction:column}
+  dialog::backdrop {background:#07152d88}
+  :global(html:has(#catalog dialog[open])) {overflow:hidden}
+  .drawer-head, .drawer-foot {padding:10px 16px;flex:none;background:#f4f7fb}
+  #filter-drawer {width:min(375px,100vw);height:100dvh;max-height:100dvh;margin:0 0 0 auto;border-radius:0}
+  #drawer-body,.comparison-scroll {overflow:auto;overscroll-behavior:contain}
+  #drawer-body {padding:0 16px;flex:1}
+  #drawer-body label {min-height:44px}
+  #drawer-body .use-group summary {min-height:44px!important}
+  #compare-hint {font-size:12px;padding:6px 12px;background:#fff8dd}
+  #comparison-table {width:100%;border-collapse:collapse;font-size:14px}
+  #comparison-table :global(:is(th,td)) {text-align:left;min-width:145px;padding:10px;border:1px solid #e0e5ed;vertical-align:top}
+  #comparison-table :global(th:first-child) {position:sticky;left:0;min-width:96px;background:#f4f7fb}
+  #comparison-table :global(img) {width:100%;height:92px;object-fit:cover;margin-bottom:6px}
+  #comparison-table :global(button) {display:block;background:none;border:0;text-decoration:underline;font-size:13px;cursor:pointer;min-height:36px}
+  @media(max-width:1279px) {.product-grid {grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:1120px) {.product-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:968px) {
+    #catalog #open-filters {display:block}
+    .catalog-toolbar {grid-template-columns:minmax(0,1fr) auto auto auto}
+    .catalog-layout {grid-template-columns:minmax(0,1fr)}
   }
-  .catalog-effect-filter[aria-pressed="true"] {
-    background: var(--color-primary); color: white; border-color: var(--color-primary);
+  @media(max-width:768px) {
+    .product-grid {grid-template-columns:minmax(0,1fr)}
+    .product-card__image-wrap {aspect-ratio:16/9}
+    .product-card__title {min-height:0;font-size:16px}
+    .catalog-toolbar {grid-template-columns:1fr auto;gap:8px}
+    .catalog-search {grid-column:1/-1}
+    .catalog-search input {font-size:16px}
+    .catalog-sort {grid-column:2;grid-row:2}
+    .catalog-sort span {position:absolute;clip-path:inset(50%)}
+    .catalog-sort select {font-size:13px;padding-inline:6px;max-width:42vw}
+    #catalog-result-status {grid-column:1/-1}
+    .compare-finishes {font-size:13px;gap:0 14px}
+    .compare-finishes strong {width:100%}
+    .card-head label {min-height:44px;padding-right:6px}
+    #selection {padding:6px;gap:5px;font-size:12px}
+    #catalog #selection button {font-size:12px;padding:0 6px}
+    .drawer-foot {padding:10px 8px calc(10px + env(safe-area-inset-bottom))}
   }
-  .product-card__actions { margin-top: auto; }
-  @media (max-width: 768px) {
-    .catalog-toolbar { grid-template-columns: minmax(0, 1fr) auto; }
-    .catalog-sort span { position: absolute; clip-path: inset(50%); }
-    .catalog-sort select { width: 8.4rem; font-size: .78rem; padding-inline: .2rem; }
-    .catalog-group { gap: .25rem; font-size: .75rem; }
-    .catalog-group strong { flex-basis: 4.6rem; }
-    .catalog-search input { padding-right: 0.4rem; font-size: 12px; }
-    .catalog-reset { grid-column: 1 / -1; order: 1; font-size: .8rem; }
-    .catalog-effect-filters { flex-wrap: nowrap; overflow-x: auto; }
-    .catalog-effect-filter { flex: 0 0 auto; }
-    .product-card__image-wrap { aspect-ratio: 16 / 9; }
-  }
-
-  @media (min-width: 1280px) {
-    .product-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
-    .product-card__body { padding: 0.75rem; }
-    .product-card__title { font-size: 13px; }
-    .product-card__actions { grid-template-columns: 1fr; }
-    .product-card__btn { padding-inline: 0.4rem; font-size: 12px; }
-    .product-card__details-link { font-size: 12px; }
-  }
-
 </style>
 
 <script>
-  (function () {
-    const grid = document.getElementById("product-grid");
-    const searchInput = document.getElementById("catalog-search") as HTMLInputElement;
-    const resetButton = document.getElementById("catalog-reset");
-    const emptyEl = document.getElementById("catalog-empty");
-    const resultStatus = document.getElementById("catalog-result-status");
-    const sort = document.querySelector<HTMLSelectElement>("#catalog-sort")!;
-    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>("#catalog [data-filter]"));
-    if (!grid) return;
-    const cards = Array.from(grid.querySelectorAll<HTMLElement>(".product-card"), card => ({
-      card, search: card.dataset.search, stretch: card.dataset.stretch,
-      supply: card.dataset.supply, moq: Number(card.dataset.moq ?? Infinity),
-      applications: JSON.parse(card.dataset.applications || "[]") as string[],
-    }));
-    const initial = { effect: "all", supply: "all", stretch: "all", application: "all" };
-    const filters: Record<string, string> = { ...initial };
-    let currentSort = "default";
-
-    function applyFilters() {
-      const search = searchInput.value.trim().toLowerCase();
-      const { effect, supply, stretch, application } = filters;
-      if (currentSort !== sort.value) {
-        currentSort = sort.value;
-        const rank = (item: typeof cards[number]) => currentSort === "stock" ? Number(item.supply !== "in-stock")
-          : currentSort === "moq" ? item.moq : 0;
-        // Stable sort from the original array keeps the recommended order for ties.
-        const ordered = [...cards].sort((a, b) => rank(a) - rank(b));
-        grid!.append(...ordered.map(item => item.card));
-      }
-      let visible = 0;
-      for (const item of cards) {
-        const text = item.search || "";
-        const show = text.includes(search) && (effect === "all" || text.includes(effect))
-          && (supply === "all" || supply === item.supply)
-          && (stretch === "all" || stretch === item.stretch)
-          && (application === "all" || item.applications.includes(application));
-        item.card.classList.toggle("is-hidden", !show);
-        if (show) visible++;
-      }
-      if (emptyEl) emptyEl.hidden = visible !== 0;
-      if (resultStatus) resultStatus.textContent = visible + (visible === 1 ? " fabric found" : " fabrics found");
-      if (resetButton) resetButton.hidden = !search && currentSort === "default" && Object.values(filters).every(value => value === "all");
-      for (const button of buttons) {
-        button.setAttribute("aria-pressed", String(filters[button.dataset.filter!] === button.dataset.value));
-      }
-    }
-
-    for (const button of buttons) {
-      button.addEventListener("click", () => {
-        filters[button.dataset.filter!] = button.dataset.value!;
-        applyFilters();
-      });
-    }
-    searchInput.addEventListener("input", applyFilters);
-    sort.addEventListener("change", applyFilters);
-    resetButton?.addEventListener("click", () => {
-      searchInput.value = "";
-      sort.value = "default";
-      Object.assign(filters, initial);
-      document.querySelectorAll(".catalog-effect-filters").forEach(row => row.scrollLeft = 0);
-      applyFilters();
-      searchInput.focus({ preventScroll: true });
-    });
-    window.addEventListener("pageshow", applyFilters);
-    applyFilters();
-  })();
+  import "../lib/catalog";
 </script>

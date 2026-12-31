@@ -1,6 +1,7 @@
+import { BuyerFunnel } from "./buyerFunnel";
 import { performanceProducts } from "../../src/data/allProducts.js";
 
-const browserEvents = ["page_view", "product_intent", "quote_click", "contact_click", "form_open", "form_start"];
+const browserEvents = ["catalog_filter", "catalog_empty", "sample_add", "sample_compare", "page_view", "product_intent", "quote_click", "contact_click", "form_open", "form_start"];
 const workerEvents = ["inquiry_accepted", "mail_sent", "mail_failed", "mail_timeout"];
 const forms = ["contact", "rfq", "home"];
 const dayMs = 86_400_000;
@@ -27,6 +28,7 @@ function codes(input: unknown, path: string) {
 
 function channel(source: string, paid: boolean) {
   if (paid) return "Paid";
+  if (/^(unknown|other|none|not set)$/i.test(source)) return "Unknown";
   if (/(^|\.)(chatgpt(\.com)?|chat\.openai\.com|perplexity(\.ai)?|claude(\.ai)?|gemini\.google\.com|copilot\.microsoft\.com|deepseek\.com|grok\.com|you\.com)$/i.test(source)) return "AI";
   if (/(^|\.)(google(\.[a-z]{2,3}){0,2}|bing(\.com)?|duckduckgo(\.com)?|baidu\.com|yahoo\.com|yandex\.(ru|com))$/i.test(source)) return "Search";
   return source === "Direct" ? "Direct" : "Other";
@@ -36,7 +38,11 @@ function clean(p: any, internal: boolean) {
   if (!p || !validId(p.id) || !validId(p.visitor_id) || !pathOf(p.page_path) ||
       !(internal ? workerEvents : browserEvents).includes(p.event) ||
       !Number.isFinite(Date.parse(p.occurred_at))) return null;
-  const source = typeof p.source === "string" && /^[a-z0-9_. -]{1,80}$/i.test(p.source) ? p.source : "Direct";
+  const source = typeof p.source === "string" && /^[a-z0-9_. -]{1,80}$/i.test(p.source) ? p.source : "Unknown";
+  const product = codes(p.product, p.page_path);
+  if ((p.event.startsWith("catalog_") || p.event === "sample_compare") && p.page_path.replace(/\/$/, "") !== "/products") return null;
+  if (p.event === "sample_compare" && product.split(", ").length < 2) return null;
+  if (p.event === "sample_add" && (!codes(p.product, "") || ![1,2,3].includes(p.selected_count))) return null;
   const form = forms.includes(p.form) ? p.form : "";
   if ((internal || p.event.startsWith("form_")) && !form) return null;
   return {
@@ -44,7 +50,7 @@ function clean(p: any, internal: boolean) {
     occurred_at: new Date().toISOString(), page_path: pathOf(p.page_path),
     landing: pathOf(p.landing) || "Unknown", source, form,
     channel: channel(source, p.paid === true),
-    product: codes(p.product, p.page_path), device: p.device === "Mobile" ? "Mobile" : "Desktop",
+    product, selected_count: p.event === "sample_add" ? p.selected_count : 0, device: p.device === "Mobile" ? "Mobile" : "Desktop",
   };
 }
 type EventRow = NonNullable<ReturnType<typeof clean>>;
@@ -73,8 +79,10 @@ const empty = () => Object.fromEntries(metrics.map(name => [name, 0]));
 
 export class AnalyticsDurableObject {
   private sql: SqlStorage;
+  private buyer: BuyerFunnel;
   constructor(private readonly state: DurableObjectState) {
     this.sql = state.storage.sql;
+    this.buyer = new BuyerFunnel(this.sql);
     this.sql.exec("CREATE TABLE IF NOT EXISTS monitor_events (seq INTEGER PRIMARY KEY AUTOINCREMENT, event_id TEXT UNIQUE NOT NULL, payload TEXT NOT NULL)");
     this.sql.exec("CREATE TABLE IF NOT EXISTS monitor_seen (day TEXT, kind TEXT, label TEXT, visitor TEXT, flags INTEGER, PRIMARY KEY(day,kind,label,visitor))");
     this.sql.exec("CREATE TABLE IF NOT EXISTS monitor_daily (day TEXT, kind TEXT, label TEXT, " +
@@ -118,11 +126,12 @@ export class AnalyticsDurableObject {
         if (event) this.add({...event, occurred_at: old.occurred_at});
       }
     }
+    this.buyer.maintain(today,chinaDay(now - 179 * dayMs));
     this.sql.exec("DELETE FROM monitor_seen WHERE day < ?", today);
     this.sql.exec("DELETE FROM monitor_daily WHERE day < ?", chinaDay(now - 179 * dayMs));
   }
 
-  private report(now: number, days: number) {
+  private report(now: number, days: number, offset:number) {
     const today = chinaDay(now);
     const since = this.sql.exec<{day:string}>("SELECT day FROM monitor_start").one().day;
     const start = chinaDay(now - (days - 1) * dayMs);
@@ -146,7 +155,7 @@ export class AnalyticsDurableObject {
       contact_clicks_today: current.contacts, retained: counts.retained, live_events: recent,
       pages: Object.fromEntries(this.sql.exec("SELECT label,views FROM monitor_daily WHERE day=? AND kind='page' ORDER BY views DESC LIMIT 10",today).toArray().map(r=>[r.label,r.views])),
       sources: Object.fromEntries(this.sql.exec("SELECT label,views FROM monitor_daily WHERE day=? AND kind='source' AND views>0 ORDER BY views DESC LIMIT 10",today).toArray().map(r=>[r.label,r.views])),
-      history: {since, days, today, timeline, current:totals(start,today),
+      history: {buyer:this.buyer.report(start,offset), since, days, today, timeline, current:totals(start,today),
         previous:previous > since ? totals(previous,chinaDay(now - days * dayMs)) : null,
         products:ranks("product"), forms:ranks("form"), sources:ranks("source"), landings:ranks("landing"), channels:ranks("channel")},
     };
@@ -158,16 +167,21 @@ export class AnalyticsDurableObject {
       const days = Number(url.searchParams.get("days"));
       const now = Date.now();
       this.state.storage.transactionSync(() => this.maintain(now));
-      return Response.json(this.report(now, [1,7,28,90].includes(days) ? days : 7), {headers:{"Cache-Control":"no-store"}});
+      return Response.json(this.report(now, [1,7,28,90].includes(days) ? days : 7, Math.max(0,Number(url.searchParams.get("offset")) | 0)), {headers:{"Cache-Control":"no-store"}});
     }
     if (request.method !== "POST") return new Response(null,{status:405});
-    const event = clean(await request.json().catch(()=>null),url.pathname === "/inquiry");
+    const payload = await request.json().catch(()=>null);
+    if (url.pathname === "/review") return this.buyer.review(payload);
+    const event = clean(payload,url.pathname === "/inquiry");
     if (!event) return new Response("Invalid analytics event.", {status:400});
     this.state.storage.transactionSync(() => {
       this.maintain(Date.parse(event.occurred_at));
       const inserted = this.sql.exec("INSERT OR IGNORE INTO monitor_events(event_id,payload) VALUES(?,?) RETURNING seq", event.id, JSON.stringify(event)).toArray();
       if (!inserted.length) return;
       this.add(event);
+      const path = event.page_path.replace(/\/$/, "");
+      this.buyer.add(event, chinaDay(Date.parse(event.occurred_at)), path === "/products",
+        event.event === "page_view" && byPath.has(path));
       this.sql.exec("DELETE FROM monitor_events WHERE seq <= (SELECT seq FROM monitor_events ORDER BY seq DESC LIMIT 1 OFFSET 5000)");
     });
     return new Response(null,{status:204});

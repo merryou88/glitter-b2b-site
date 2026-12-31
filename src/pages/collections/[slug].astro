@@ -84,6 +84,7 @@ const other = fabricCollections.find(entry => entry.slug !== group.slug);
             <p>{f.check}</p>
             <div class="actions">
               <a data-cta-location={"collection_details_" + f.item.slug} href={f.path}>View specifications</a>
+              <button class="save-fabric" data-save-fabric={f.sku} type="button" hidden>+ Add to sample list</button>
               <a class="request sample-button" data-cta-location={"collection_card_" + f.item.slug} data-rfq-open data-rfq-sku={f.item.title} data-rfq-intent="sample-and-quote"
                 aria-haspopup="dialog" aria-controls="rfq-quote-modal" aria-label={"Request sample & quote for " + f.sku}
                 href={"/contact/?sku=" + encodeURIComponent(f.sku)}>Request sample &amp; quote</a>
@@ -217,4 +218,5 @@ const other = fabricCollections.find(entry => entry.slug !== group.slug);
     h1 { font-size: 1.375rem; margin-block: .25rem var(--space-xs); }
     header > div > p { font-size: var(--text-sm); line-height: var(--leading-snug); }
   }
+  .save-fabric {border:0;background:none;color:var(--color-primary);min-height:42px;text-decoration:underline;cursor:pointer;font-size:14px;font-weight:600}
 </style>

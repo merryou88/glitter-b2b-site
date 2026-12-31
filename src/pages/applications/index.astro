@@ -1,43 +1,47 @@
 ---
+import { responsiveImage } from "../../lib/responsive-image";
 import Layout from "@layouts/Layout.astro";
 
 const applications = [
   {
     href: "/applications/foil-fabric-for-stage-costumes/",
     title: "Foil Fabric for Stage & Dancewear",
-    description: "Hot-stamping foil and iridescent stretch fabrics for stage costumes, dancewear and performance outfits.",
+    description: "Hot-stamping foil and iridescent stretch fabrics for stage costumes, dancewear and performance outfits. Match finishes to panels and check glare under stage lights.",
     image: "/shots/application-costume-foil.webp",
     alt: "Foil fabric for stage costumes",
   },
   {
     href: "/applications/custom-foil-fabric-development/",
     title: "Custom Foil Fabric Development",
-    description: "Custom development for foil, iridescent and stretch fabrics for costume production.",
+    description: "Custom development for foil, iridescent and stretch fabrics for costume production. Compare your swatch with reference fabrics before requesting a quote.",
     image: "/images/process/hot_stamping_foil_transfer.webp",
     alt: "Custom hot-stamping foil fabric manufacturing",
   },
   {
     href: "/applications/holographic-fabric-wholesale/",
     title: "Holographic Fabric Wholesale",
-    description: "Holographic stretch and foil fabrics for dancewear, stage costumes and performance apparel buyers.",
+    description: "Holographic stretch and foil fabrics for dancewear, stage costumes and performance apparel buyers. Compare motif size and color shift across your wholesale range.",
     image: "/images/products/H2013090102/application/plain-iridescent-laser-spandex-4-way-stretch-application-2.webp",
     alt: "Wholesale holographic stretch fabric",
   },
   {
     href: "/applications/dancewear-fabric-supplier/",
     title: "Dancewear Fabric Supplier",
-    description: "4-way stretch foil, iridescent and holographic fabrics for bodysuits and competition costumes.",
+    description: "4-way stretch foil, iridescent and holographic fabrics for bodysuits and competition costumes. Check coverage and recovery in motion.",
     image: "/images/products/H2013120101/main/rainbow-iridescent-laser-foil-nylon-spandex-fabric-main-1.webp",
     alt: "Rainbow iridescent stretch fabric shown in a dancewear application",
   },
   {
     href: "/applications/cheerleading-performance-costume-fabric/",
     title: "Cheerleading & Performance Costume Fabric",
-    description: "Stretch foil fabrics for cheerleading uniforms, team costumes and performance collections.",
+    description: "Stretch foil fabrics for cheerleading uniforms, team costumes and performance collections. Plan stripe placement, team colors and repeat orders.",
     image: "/images/products/H2013120107/application/iridescent-laser-hot-stamping-stretch-ice-silk-application-1.webp",
     alt: "Foil fabric for cheerleading and performance costumes",
   },
 ];
+
+const covers = await Promise.all(applications.map(item => responsiveImage(item.image)));
+const coverSizes = "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(50vw - 32px), (max-width: 1280px) calc(33.33vw - 32px), 395px";
 
 const pageSchema = {
   "@context": "https://schema.org",
@@ -80,10 +84,11 @@ const breadcrumbData = {
   <section class="section">
     <div class="container">
       <div class="applications-index-grid">
-        {applications.map((application) => (
+        {applications.map((application, index) => (
           <a href={application.href} class="applications-index-card">
             <div class="applications-index-card__image">
-              <img src={application.image} alt={application.alt} width="1200" height="800" loading="lazy" />
+              <img src={application.image} srcset={covers[index].srcSet.attribute} sizes={coverSizes}
+                alt={application.alt} width="1200" height="800" loading={index === 0 ? "eager" : "lazy"} decoding="async" />
             </div>
             <div class="applications-index-card__body">
               <h2>{application.title}</h2>

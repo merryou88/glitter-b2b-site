@@ -1,7 +1,8 @@
 ---
 change_id: CHG-20261021-006-gradient-product-first
 date: 2026-10-21
-status: implemented
+status: superseded
+superseded_by: CHG-20261231-001-newest-foil-batch
 requirements:
   - REQ-PRODUCT-051
 modules:

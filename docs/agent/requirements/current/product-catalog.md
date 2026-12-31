@@ -6,7 +6,7 @@ status: current
 ### REQ-PRODUCT-001：产品列表页仅展示当前定位相关产品
 - 状态：active
 - 当前规则：`/products/` 只展示 `performanceProducts` 中适用于 foil、holographic、iridescent、stretch、舞台服装、舞蹈服、表演服、Performance & Party Wear、舞台道具、背景布、活动装饰、泳装、cosplay、dresses、tops、formalwear、lingerie、mermaid skirts、Halloween costumes 和服装网眼里料的产品；glitter leather、PU accessory、鞋材、手袋、工艺、玩具等退出定位产品不得出现在产品卡片、推荐排序、产品总数、场景入口、筛选结果或询盘选择中。产品列表页不再展示应用场景入口，场景导航由独立应用页面承担。
-- 验收条件：当前目录页展示 20 个公开产品；筛选、排序和总数均基于这 20 个产品；页面不出现鞋材、手袋、工艺或玩具等退出行业产品入口。
+- 验收条件：当前目录页展示 52 个公开产品；筛选、排序和总数均基于这 52 个产品；页面不出现鞋材、手袋、工艺或玩具等退出行业产品入口。
 - 影响模块：`product-catalog`
 - 代码路径：`src/data/allProducts.js`、`src/pages/products.astro`
 - 测试路径：`npm run build`，手动检查 `/products/`
@@ -26,11 +26,11 @@ status: current
 ### REQ-PRODUCT-003：询盘入口必须带着产品上下文
 - 状态：active
 - 当前规则：产品卡片和详情页的询盘入口要把产品名或 SKU 传给询盘流程，方便 Worker 和表单保留上下文。
-- 验收条件：从产品页按款发起询盘时，表单里能带上当前产品信息。移动端详情页固定询样报价栏和 WhatsApp 链接可独立点击，通用询盘与联系浮钮位于栏上方。
+- 验收条件：从产品页按款发起询盘时，表单里能带上当前产品信息。移动端详情页固定询样报价栏和 WhatsApp 链接可独立点击，更多联系方式位于底栏右侧，隐藏通用询盘浮钮（原上移规则 superseded，见 REQ-SHELL-048）。
 - 影响模块：`product-catalog`、`inquiry-forms`
 - 代码路径：`src/pages/products.astro`、`src/components/ProductDetail.astro`
 - 测试路径：手动从产品页打开询盘弹窗并提交
-- 最后变更编号：CHG-20261224-001-product-swatch-links
+- 最后变更编号：CHG-20261231-008-mobile-buyer
 - 待确认事项：无
 
 ### REQ-PRODUCT-004：指定产品图片按原始高度自然展示
@@ -177,12 +177,12 @@ status: current
 
 ### REQ-PRODUCT-022：产品列表 B2B 采购比较布局
 - 状态：active
-- 当前规则：目录首屏按烫金及金属光泽产品特性定位。全端仅保留同一行的搜索、面料效果快捷标签和 Clear filters；移除 Finish/Stretch/Application/Stock/Sort 和 More filters，无 Grid/List 切换。产品卡片图片桌面 16:10、移动 16:9；宽屏≥1280px每行5张、969–1279px每行3张、769–968px每行2张、≤768px每行1张；标题宽屏13px、其他14px，单行省略并提供完整title提示；标题去除 for 后用途尾缀，省略重复简介，直接显示真实幅宽、克重、Composition / Base、Stretch、MOQ、库存、颜色及用途。材料文字可换行；弹力优先读取 specTable 的 Stretch/Elasticity，缺失时显示 Check sample。询盘按钮及详情链接顺序和现有 RFQ 上下文不变。
-- 验收条件：20 个产品默认全部可见；搜索、特性快捷入口及清除可组合操作，默认推荐顺序不变；375/390/768/1024/1440px 无横向溢出，材料与弹力可读；quote/sample 意图及产品上下文保留；既有响应式图片和预加载保留。
+- 当前规则：卡片展示正式 SKU、完整短标题、幅宽、克重、成分、原始弹力、MOQ、供货、颜色和用途。≥1280px 四列，1121–1279px 三列，769–1120px 两列，其余单列。保留单款询盘和静态详情链接。目录可勾选 1–3 个公开款号，查看对比表并复用 RFQ 选样入口。My samples 在同源 localStorage 中仅保存最多三个公开 SKU，目录、详情、系列和应用页共享并按选择顺序对比。可从有清单的公共页头查看、移除、索样。仅当选中款式均在当前应用表内时自动预填该用途。单款入口不自动带入清单。提交失败保留，受理后只移除本次已提交的选样。
+- 验收条件：52 个产品默认全部可见；搜索、分组筛选及清除可组合操作，默认按首次上线批次从新到旧排列，同批按提交顺序展示；375/390/768/1024/1440px 无横向溢出，材料与弹力可读；quote/sample 意图及产品上下文保留；既有响应式图片和预加载保留。
 - 影响模块：`product-catalog`
-- 代码路径：`src/pages/products.astro`
+- 代码路径：src/data/fabricTaxonomy.ts、src/lib/catalog.ts、`src/pages/products.astro`
 - 测试路径：`npm run build`、`git diff --check`、本地浏览器响应式/筛选/RFQ 检查。
-- 最后变更编号：CHG-20261024-004-catalog-five-columns
+- 最后变更编号：CHG-20261231-004-shared-samples
 - 待确认事项：尚未部署；线上广告效果需发布后观察。
 
 ### REQ-PRODUCT-023：产品列表 List 视图图片与内容不得重叠
@@ -248,7 +248,7 @@ status: current
 ### REQ-PRODUCT-029：产品页统一展示生产交期
 - 状态：active
 - 当前规则：所有产品详情页在 REQ-PRODUCT-069 决策条中显示 `LEAD TIME` 和 `7-15 days production`。B2B 表的 `Lead Time` 明确为生产 7–15 天，现货款另有 `Stock Dispatch` 3–5 天（订单与库存确认后）。Full-Print 精简正文和产品 FAQ 同步区分现货发货、按需生产及另计的运输时间。现货标准布样免费、准备 1–3 工作日；定制样收费、准备 3–5 自然日。
-- 验收条件：20 款产品按上述规则展示；现货发货 3–5 天与生产 7–15 天不再写作工作日，不保留 ≤500m 的 1–3 工作日特例；定制样明确 calendar days；库存状态、URL、MOQ 与贸易条款保持。
+- 验收条件：52 款产品按上述规则展示；现货发货 3–5 天与生产 7–15 天不再写作工作日，不保留 ≤500m 的 1–3 工作日特例；定制样明确 calendar days；库存状态、URL、MOQ 与贸易条款保持。
 - 影响模块：`product-catalog`、`content-data`
 - 代码路径：`src/components/ProductDetail.astro`、`src/data/allProducts.js`、`src/pages/products.astro`
 - 测试路径：`npm run validate:products`、`npm run build`，抽查待确认库存和现货产品详情页及 `/products/`
@@ -398,12 +398,12 @@ status: current
 
 ### REQ-PRODUCT-040：产品目录全端特性筛选
 - 状态：active
-- 当前规则：全端默认展示全部 20 个产品，移动端不预设用途；增加 All Fabrics/Foil/Metallic/Holographic/Iridescent 快捷入口，基于现有标题、简介、底材和标签的特性文字匹配，不编造分类或性能。搜索与效果、供货、弹力、应用四组选项取交集。现货包括 In-Stock 和 In-Stock Color Options。明确四面弹的规格合并为 4-Way Stretch，其他弹力沿用目录原文。按实际用途生成列表，标签匹配已有用途。各组独立横向滚动并使用 aria-pressed。默认保留推荐顺序，可切换现货优先或最低 MOQ 优先，同值按原序。计数与空态同步，Clear filters 清除搜索和筛选并恢复默认排序。
-- 验收条件：20 个产品默认全部可见；搜索、四类筛选及排序可组合操作，默认推荐顺序不变；375/390/768/1024/1440px 无横向溢出，材料与弹力可读；quote/sample 意图及产品上下文保留；既有响应式图片和预加载保留。
+- 当前规则：默认按首次上架批次倒序展示全部产品，可按现货或最低 MOQ 优先排列。同组多选取并集，组间与多词搜索取交集。用途分八组并可展开细项，另有表面效果、供货、弹力、克重、纤维、底布。只依据已知规格分类，不推断弹性或换算未标明面积的盎司。≤968px 使用筛选抽屉。计数、移除条件及零结果恢复同步。清空筛选恢复默认排序，保留选样。不生成筛选 URL。
+- 验收条件：52 个产品默认全部可见；搜索、七类筛选及排序可组合操作，默认按首次上线批次从新到旧排列，同批按提交顺序展示；375/390/768/1024/1440px 无横向溢出，材料与弹力可读；quote/sample 意图及产品上下文保留；既有响应式图片和预加载保留。
 - 影响模块：`product-catalog`
-- 代码路径：`src/pages/products.astro`
+- 代码路径：src/data/fabricTaxonomy.ts、src/lib/catalog.ts、`src/pages/products.astro`
 - 测试路径：`npm run build`、`git diff --check`、本地浏览器响应式/筛选/RFQ 检查。
-- 最后变更编号：CHG-20261226-005-catalog-samples-llms
+- 最后变更编号：CHG-20261231-003-catalog-filters
 - 待确认事项：尚未部署；线上广告效果需发布后观察。
 
 ### REQ-PRODUCT-041：公开产品 Weight 单位统一使用 GSM
@@ -419,7 +419,7 @@ status: current
 ### REQ-PRODUCT-042：全站 MOQ 按库存状态使用米数
 - 状态：active
 - 当前规则：以现有 `inStock` 状态为准：有现货且支持定制的产品详情参数、描述、FAQ 与 SEO 使用 `50m Stock / 200m Custom`；无现货/按需生产产品使用 `200m`。首页、列表和相关产品卡显示现货 `50m`、无现货 `200m`。特殊定制项目根据底布、烫印效果、颜色和图案开发要求单独确认；不得增加未经确认的颜色或图案维度起订门槛。博客产品引用、旧版摘要与询盘示例同步；不改变库存状态，不再自动换算为 yd。最新用户指令覆盖原始产品表的旧 MOQ，原始表不修改。
-- 验收条件：20 款产品中 9 款现货、11 款无现货；参数、描述、B2B 表、FAQ、元数据及推荐内容无旧 MOQ 冲突；非 MOQ 的宽度、卷长和数量换算不受影响。
+- 验收条件：52 款产品中 10 款现货、42 款无现货；参数、描述、B2B 表、FAQ、元数据及推荐内容无旧 MOQ 冲突；非 MOQ 的宽度、卷长和数量换算不受影响。
 - 影响模块：`product-catalog`、`content-data`
 - 代码路径：`src/data/allProducts.js`、`src/data/products.json`、`src/data/productDecisionGuides.js`、`src/data/blogArticles.js`、`src/pages/index.astro`、`src/pages/products.astro`、`src/components/ProductDetail.astro`、`src/components/ContactForm.astro`、`src/components/RfqQuoteForm.astro`
 - 测试路径：定向文本扫描、`npm run validate:products`、`npm run build`
@@ -459,7 +459,7 @@ status: current
 ### REQ-PRODUCT-046：B2B MOQ 与库存规则一致
 - 状态：active
 - 当前规则：所有产品详情页 B2B Specifications Table 的 MOQ 行与产品规格一致：有现货 `50m Stock / 200m Custom`，无现货 `200m`；不再用定制 MOQ 待确认文案覆盖已确认门槛。
-- 验收条件：20 个详情页的 B2B MOQ 与产品参数一致。
+- 验收条件：52 个详情页的 B2B MOQ 与产品参数一致。
 - 影响模块：`product-catalog`
 - 代码路径：`src/components/ProductDetail.astro`
 - 测试路径：`npm run validate:products`、`npm run build`，检查生成的产品详情页 HTML
@@ -506,13 +506,13 @@ status: current
 - 最后变更编号：CHG-20261225-001-product-decision-bar
 - 待确认事项：工作区缺少产品数据工作簿，本次以当前代码及用户明确确认的泳衣/泳帽用途和护理要求为依据，不编造参数。
 
-### REQ-PRODUCT-051：产品目录首位推荐产品
+### REQ-PRODUCT-051：产品目录按首次上线时间倒序展示
 - 状态：active
-- 当前规则：`/products/` 默认推荐排序第一位为 `iridescent-gradient-laser-ice-silk`（Iridescent Gradient Foil Stretch Fabric for Dancewear & Costumes），原首位产品顺延至第二位，其余相对顺序保留。桌面和移动端一致。
-- 验收条件：生成的产品网格首卡为指定产品，手动选择其他排序方式仍使用原有逻辑。
-- 代码路径：`src/pages/products.astro`
-- 测试路径：`npm run build`；产物首卡检查
-- 最后变更编号：CHG-20261021-006-gradient-product-first
+- 当前规则：桌面和移动端的 /products/ 默认使用 Newest first。按首次上线批次由新到旧排列，同批按用户提交顺序排列。编辑旧产品不改变其位置。早期缺少发布时间记录的产品按目录首次出现的先后顺序分组。
+- 验收条件：最新一批位于全部旧产品之前，预加载图片与首卡一致。筛选保留排序，现货优先和最低 MOQ 优先在同值时保留上线顺序。Clear filters 恢复默认顺序。新增公开 SKU 必须登记首次上线批次，重复或缺失时构建失败。
+- 代码路径：src/pages/products.astro 的 launchBatches、sortedProducts、applyFilters
+- 测试路径：npm run build，检查目录卡片顺序和图片预加载，测试两种手动排序、搜索及清除。
+- 最后变更编号：CHG-20261231-001-newest-foil-batch
 
 ### REQ-PRODUCT-052：移除目录视图切换及空操作行
 - 状态：active
@@ -526,7 +526,7 @@ status: current
 - 状态：active
 - 当前规则：仅 /products/ 使用 H1 Wholesale Foil & Metallic Fabrics；简介为 Compare stretch foil fabric for dancewear and stage costumes. Filter by stretch and stock status, then choose a holographic, iridescent or metallic finish. 保留已确认 Stock MOQ from 50m 和 Custom MOQ from 200m，另外两项为 Fabric Swatches Available、Custom Colors Available。不统一承诺四面弹。保留金色 Request Samples 在左、描边 Request Bulk Quote 在右，继续复用现有 quote/sample RFQ。首屏下全端按特性筛选，默认不限制应用；产品卡缩短图片并提前展示真实规格。其他页面、产品原始数据、RFQ 提交流程不变。
 - 目录末尾的询价说明区分批量采购四面弹面料与定制烫金图案。前者提示款号、颜色、数量和目的地，后者提示花型尺寸、表面效果及参考样。
-- 验收条件：目录内全部公开产品默认可见；搜索、特性快捷入口及清除可组合操作，默认推荐顺序不变；375/390/768/1024/1440px 无横向溢出，材料与弹力可读；quote/sample 意图及产品上下文保留；既有响应式图片和预加载保留。
+- 验收条件：目录内全部公开产品默认可见；搜索、特性快捷入口及清除可组合操作，默认按首次上线批次从新到旧排列，同批按提交顺序展示；375/390/768/1024/1440px 无横向溢出，材料与弹力可读；quote/sample 意图及产品上下文保留；既有响应式图片和预加载保留。
 - 影响模块：`product-catalog`
 - 代码路径：`src/pages/products.astro`
 - 测试路径：`npm run build`、`git diff --check`、本地浏览器响应式/筛选/RFQ 检查。
@@ -535,7 +535,7 @@ status: current
 
 ### REQ-PRODUCT-054：产品目录移动端加载速度
 - 状态：active
-- 当前规则：`/products/` 使用 Astro 构建期图片优化，将符合 `main/*-main-1.webp` 命名的目录主图生成 360/540/720px、质量 72 的 WebP，按实际容器宽度通过 `srcset/sizes` 供浏览器选择；不改产品详情原图。不符合命名约定的图片保留原图回退和加载失败占位。默认推荐首卡图片在 head 使用匹配的 `imagesrcset/imagesizes` 预加载，并使用 `loading="eager"` 和 `fetchpriority="high"`，其余卡片懒加载。生产构建内联目录本地样式。性能优化保留；当前目录文案和筛选按 REQ-PRODUCT-022/040/053 展示，集合、推荐排序和 RFQ 逻辑不变。
+- 当前规则：`/products/` 使用 Astro 构建期图片优化，将符合 `main/*-main-1.webp` 命名的目录主图生成 360/540/720px、质量 72 的 WebP，按实际容器宽度通过 `srcset/sizes` 供浏览器选择；不改产品详情原图。不符合命名约定的图片保留原图回退和加载失败占位。最新批次首卡图片在 head 使用匹配的 `imagesrcset/imagesizes` 预加载，并使用 `loading="eager"` 和 `fetchpriority="high"`，其余卡片懒加载。生产构建内联目录本地样式。性能优化保留；当前目录文案和筛选按 REQ-PRODUCT-022/040/053 展示，排序按 REQ-PRODUCT-051 执行，集合和 RFQ 逻辑不变。
 - 验收条件：20 张目录图片均有响应式输出，首卡预加载与最终图片候选一致，不重复下载原图；生产 HTML 无本地外部 stylesheet；375/390/768/1024/1440px 无横向溢出，全端特性筛选、搜索/排序和 quote/sample 弹窗正常；构建与产品/SEO 校验通过。
 - 影响模块：`product-catalog`、`site-shell`
 - 代码路径：`src/pages/products.astro`、`scripts/inline-home-styles.mjs`
@@ -565,8 +565,8 @@ status: current
 
 ### REQ-PRODUCT-057：全部产品详情页画廊优化
 - 状态：active
-- 当前规则：20 个公开产品页均由动态路由生成 160px 缩略图和响应式主图。480、720、1080px 中只生成不超过源图宽度 80% 的候选，最大档直接使用源 WebP。首图预加载匹配实际 srcset 与 sizes。首屏图片和画廊候选均不超过 150,000 字节。
-- 验收条件：20 个公开产品图库在手机和桌面均可切换并返回首图；首图无重复下载，不主动下载视频，无横向溢出，RFQ 正常；逐页实测记录与本地/线上环境明确区分。
+- 当前规则：52 个公开产品页均由动态路由生成 160px 缩略图和响应式主图。480、720、1080px 中只生成不超过源图宽度 80% 的候选，最大档直接使用源 WebP。首图预加载匹配实际 srcset 与 sizes。首屏图片和画廊候选均不超过 150,000 字节。
+- 验收条件：52 个公开产品图库在手机和桌面均可切换并返回首图；首图无重复下载，不主动下载视频，无横向溢出，RFQ 正常；逐页实测记录与本地/线上环境明确区分。
 - 代码路径：src/pages/products/[slug].astro；复用 src/components/ProductDetail.astro
 - 测试路径：npm run build；官方 Lighthouse desktop 逐页复测；390/1350px 图库与 RFQ 检查
 - 最后变更编号：CHG-20261226-007-images-guides-schema
@@ -606,7 +606,7 @@ status: current
 ### REQ-PRODUCT-061：经确认的跨页产品事实与正式型号
 - 状态：active
 - 当前规则：用户最新确认 H2013090102 为 `92% Polyester, 8% Spandex`；H2013060106 和 H2013120106 均为 `95% Polyester, 5% Spandex`。三款的 specs.baseMaterial 与规格表统一使用上述英文成分；全息及啦啦队应用页不再显示 H2013090102 成分比例待确认。此确认优先于原始产品表的旧比例或缺失信息，不改变面料外观、弹力、库存与其他性能描述。H2013120101 在规格及选材建议统一为 92% Polyester 8% Spandex，旧 slug 与素材路径保留；H2013090101 为 92% Polyester 8% Spandex、Slight stretch、58 英寸、160 GSM，文章不得写成 nylon。H2015030103 为 22 种可选色、按需生产，不能承诺现货色。按需生产页标题使用 Made-to-Order & Custom Development。P0002 对应 H2013060101、P0005 对应 H2013120106；公开 sku 使用正式型号，legacySkus 只保留内部对应关系，不新增 URL/表单别名解析。样品和交期按 REQ-PRODUCT-029，幅宽正文/Meta/FAQ 也遵守 inch-only。
-- 验收条件：20 款、9 现货/11 按需生产；无错成分、颜色库存、旧码公开展示和厘米残留；FAQ 与正文、应用对比同源。
+- 验收条件：52 款、10 现货/42 按需生产；无错成分、颜色库存、旧码公开展示和厘米残留；FAQ 与正文、应用对比同源。
 - 代码路径：`src/data/allProducts.js`、`src/data/productDecisionGuides.js`、`src/components/ProductDetail.astro`、`src/components/FullPrintBuyingDetails.astro`、`src/components/CheerleadingBuyerGuide.astro`、`src/pages/products.astro`、`src/data/products.json`、`src/components/HolographicBuyerGuide.astro`
 - 测试路径：`npm run build`，生成 HTML 正文与 JSON-LD 核对
 - 最后变更编号：CHG-20261211-001-confirm-three-fabric-compositions
@@ -628,18 +628,19 @@ status: current
 - 验收条件：联系表单与 RFQ 表单均显示同一说明；首页、产品目录、详情页、应用页与文章推荐卡从产品数据展示 MOQ；现货产品显示 50m 现货 / 200m 定制，按需生产产品显示 200m；任何说明不暗示颜色/图案维度的额外起订。
 - 影响模块：`product-catalog`、`inquiry-forms`
 - 代码路径：`src/components/MoqAvailability.astro`、`src/components/ContactForm.astro`、`src/components/RfqQuoteForm.astro`、`src/data/allProducts.js`、`src/data/products.json`、`src/pages/index.astro`、`src/pages/products.astro`、`src/pages/factory.astro`
-- 测试路径：`npm run build`、`npm run validate:products`；核对 20 个产品与生成的 SEO/结构化数据。
+- 测试路径：`npm run build`、`npm run validate:products`；核对 52 个产品与生成的 SEO/结构化数据。
 - 最后变更编号：CHG-20261213-001-sitewide-moq-availability
 - 待确认事项：无
 
 ### REQ-PRODUCT-064：产品关联推荐与应用页入口
 - 状态：active
 - 当前规则：产品详情的 Compare Related Fabrics 从 `productRecommendations.js` 的正式 SKU 配置读取最多三款相关比较对象，按真实用途、底布和表面效果人工选择；不按目录顺序截取，不以热卖或共同购买记录宣传推荐。仅渲染当前公开产品，排除自身和重复目标；新产品需审核推荐配置，未配置时不自动塞入不相关产品。`applicationClusters.js` 统一维护产品到应用页的链接；Full-Print 独立版式也展示对应入口，三款 H2015030101/02/03 按已确认用途链接舞蹈服应用页。
-- 验收条件：当前 20 款产品均有三款有效比较对象，20 款均被其他产品至少推荐一次；目录重排不影响推荐。20 个产品详情均有具体应用页入口，Full-Print 有泳帽采购指南链接。删除/退出公开产品不生成悬空推荐。不改变 SKU、URL、产品规格或采购条件。
+- 每款详情至少链接两篇应用指南和一处面料系列对比。compareFrom 仅补充对比入口，不改变系列成员。
+- 验收条件：当前 52 款产品均有三款有效比较对象，52 款均被其他产品至少推荐一次；目录重排不影响推荐。52 个产品详情均有具体应用页入口，Full-Print 有泳帽采购指南链接。删除/退出公开产品不生成悬空推荐。不改变 SKU、URL、产品规格或采购条件。
 - 影响模块：`product-catalog`、`blog-knowledge`
 - 代码路径：`src/data/productRecommendations.js`、`src/data/applicationClusters.js`、`src/components/ProductDetail.astro`、`src/components/FullPrintBuyingDetails.astro`
 - 测试路径：`npm run build`；推荐映射有效性/顺序独立性检查；生成 HTML 的应用页链接与产品推荐入链覆盖统计
-- 最后变更编号：CHG-20261217-003-internal-link-coverage
+- 最后变更编号：CHG-20261231-003-catalog-filters
 - 待确认事项：上线后的抓取与流量效果需另行观察，覆盖率不等于排名保证。
 
 ### REQ-PRODUCT-065：采购证据说明
@@ -681,10 +682,11 @@ status: current
 - 状态：active
 - 当前规则：H1 下方、产品亮点和主询盘按钮之前展示采购决策条。桌面四列依次显示原始库存状态徽标、MOQ、样品摘要和生产交期，手机换为两列。下方通栏显示 `Reply within 24 hours`。缺失的产品字段不显示对应格。
 - 样品摘要：现货款显示 `Free stock swatch · 1–3 working days`，按需生产款显示 `Custom sample · 3–5 days after details confirmed`。完整样品政策沿用原详情，国际运费由买家承担，定制样收费且按自然日计算。
-- 验收条件：20 款的状态、MOQ、样品路线和生产交期与 `allProducts.js` 一致。375×667 和 1440×900 初次打开时 H1、完整决策条及主 CTA 同屏可见。桌面 H1 和图库保持原尺寸，原询盘意向与产品上下文不变。
+- 普通页和满版页在主操作后提供款号、加入清单及按实际章节生成的静态跳转链接。普通页规格、实拍、色卡和用途优先，确认清单、样品审核、代工支持及报价提示用原生 details，全文保留。手机底栏保留产品询盘、WhatsApp 和更多联系方式。
+- 验收条件：52 款的状态、MOQ、样品路线和生产交期与 `allProducts.js` 一致。375×667 和 1440×900 初次打开时 H1、完整决策条及主 CTA 同屏可见。桌面 H1 和图库保持原尺寸，原询盘意向与产品上下文不变。
 - 代码路径：`src/components/ProductDetail.astro`
 - 测试路径：`npm run build`，在两种视口逐页检查生成结果和主 CTA 可见性。
-- 最后变更编号：CHG-20261225-001-product-decision-bar
+- 最后变更编号：CHG-20261231-004-shared-samples
 
 ### REQ-PRODUCT-070：按产品 MOQ 询价，商业页不展示金额
 - 状态：active
@@ -710,15 +712,15 @@ status: current
 - 测试路径：`npm run build`、`node scripts/check-internal-links.mjs`、正式站详情、目录和询价弹窗。
 - 最后变更编号：CHG-20261226-011-black-foil-mesh
 
-### REQ-PRODUCT-073：应用页、集合页与重点产品页的直接回答
+### REQ-PRODUCT-073：应用页、集合页与全部产品页的直接回答
 - 状态：active
-- 当前规则：5 个公开应用页、2 个集合页及 H2013120107、H2013120106、H2013060101 三款产品的首屏各展示一个英文段落，按空白分词为 40–60 词。段落使用 `class="direct-answer"` 和 `data-answer="direct"`，位于唯一 H1 与正文第一个 H2 之间。使用浅色背景和左侧强调色边框，沿用所在区域的正文字号与行高，不加图标和链接，手机单列无横向溢出。
-- 位置：`applicationPages` 与 `fabricCollections` 的 `directAnswer` 为必填字符串。应用页保留 `intro` 为原样首段，紧接答案，再显示已有的 `heroFacts` 或按钮。集合页在 `introExtra` 后、`Compare specifications ↓` 前显示。产品字段可选，非空时在 `.detail-decision` 后、`.detail-pricing` 或无报价说明时的 `.detail-cta` 前显示，保留 `detail-info__desc` 类。
+- 当前规则：5 个公开应用页、2 个集合页及 全部公开产品的首屏各展示一个英文段落，按空白分词为 40–60 词。段落使用 `class="direct-answer"` 和 `data-answer="direct"`，位于唯一 H1 与正文第一个 H2 之间。使用浅色背景和左侧强调色边框，沿用所在区域的正文字号与行高，不加图标和链接，手机单列无横向溢出。
+- 位置：`applicationPages` 与 `fabricCollections` 的 `directAnswer` 为必填字符串。应用页保留 `intro` 为原样首段，紧接答案，再显示已有的 `heroFacts` 或按钮。集合页在 `introExtra` 后、`Compare specifications ↓` 前显示。产品优先读取编辑答案，其余由 productAnswer 根据款号、品名、用途、成分、门幅、克重和供货状态生成。缺失的成分和克重明确要求确认。答案在 `.detail-decision` 后、`.detail-pricing` 或无报价说明时的 `.detail-cta` 前显示，保留 `detail-info__desc` 类。
 - 事实口径：说明面料及用途、起订量和样品条件。规格、效果、库存和 MOQ 以 `allProducts.js` 为准，现货 50m 起，定制或按需生产 200m 起。现货标准布样免费，准备需 1–3 个工作日，国际运费由买家承担。定制样收费，确认后需 3–5 个自然日。回复时限为 24 小时。H2013120106 的渐变沿幅宽方向，不推断四面弹。
-- 验收条件：上述 10 个商业页各有一处标记，其他产品页均无标记。另有 REQ-SHELL-045 清单页使用同样的回答标记。泳装应用仍不生成。原导语、标题、描述、H1、采购事实、产品介绍、CTA、FAQ 和 JSON-LD 不变。
-- 代码路径：`src/pages/applications/[slug].astro`、`src/data/fabricCollections.js`、`src/pages/collections/[slug].astro`、`src/data/allProducts.js`、`src/components/ProductDetail.astro`
+- 验收条件：全部公开应用、集合和产品详情页各有一处标记（旧版仅三款产品的范围 superseded）。另有 REQ-SHELL-045 清单页使用同样的回答标记。泳装应用仍不生成。原导语、标题、描述、H1、采购事实、产品介绍、CTA、FAQ 和 JSON-LD 不变。
+- 代码路径：`src/pages/applications/[slug].astro`、`src/data/fabricCollections.js`、`src/pages/collections/[slug].astro`、`src/data/allProducts.js`、`src/components/ProductDetail.astro`、`src/data/productAnswer.js`、`scripts/validate-ai-readiness.mjs`
 - 测试路径：运行 `npm run build` 与 `node scripts/check-internal-links.mjs`，检查 `dist` 中标记的分布、词数和相邻元素，对照改前首段，复核桌面和移动端布局。
-- 最后变更编号：CHG-20261227-020-ai-sample-test-checklist
+- 最后变更编号：CHG-20261231-010-product-answers
 
 ### REQ-PRODUCT-074：应用页问题式标题与 FAQ 答案标准
 - 状态：active
@@ -753,3 +755,49 @@ status: current
 - 代码路径：`src/data/fabricCollections.js`、`src/data/allProducts.js`、`src/components/ProductDetail.astro`
 - 测试路径：npm run build、node scripts/check-internal-links.mjs、npm run validate:schema、生成页面正文与浏览器检查。
 - 最后变更编号：CHG-20261227-021-commercial-keywords
+
+### REQ-PRODUCT-078：新增密方块烫金弹力布并裁除来源标签
+- 状态：active
+- 当前规则：公开目录新增 H2015030123 Rainbow Square Foil Stretch Fabric。登记为 95% Polyester / 5% Spandex、160 GSM、约 61 / 58 in（来源为 155/148 cm），经向微弹且横向弹力更明显，颜色按色卡确认，200m 起订。可用幅宽和弹力方向应在样品阶段确认。H2015030112 珍珠丝圆点布的公开幅宽使用 57 in。
+- 图片规则：下载素材中含标签、中文、品牌、工厂或供应商信息的画面不得直接公开，需裁剪至仅含面料主体。新增首图使用彩虹方格实拍，所有新增 WebP 小于 150,000 bytes。
+- 验收条件：目录、详情、询价、llms.txt、结构化数据和 Excel 中的 Product ID、规格与链接一致。公开页面不出现 1688 地址、来源型号、供应商名称或中文宣传图。
+- 影响模块：product-catalog、content-data、site-shell
+- 代码路径：src/data/allProducts.js、src/data/applicationClusters.js、src/data/productDecisionGuides.js、src/data/productRecommendations.js、src/data/fabricCollections.js、scripts/validate-schema.mjs、public/images/products/H2015030123/、products-data/original-images/H2015030123/、products-data/面料独立站产品数据.xlsx
+- 测试路径：npm run build、node scripts/check-internal-links.mjs、本地与正式站商品页、目录、询价和图片请求核对。
+- 最后变更编号：CHG-20261230-002-square-foil-product
+
+### REQ-PRODUCT-079：新增九款镜面、抽条、罗纹及幻彩烫金弹力布
+- 状态：active
+- 当前规则：按提交顺序上架 H2015030124 至 H2015030132，底布为 95% Polyester / 5% Spandex，按需生产，200m 起订。公开幅宽以英寸展示，登记表保留厘米。
+- 规格：0124 大小块、0125 斑马纹、0131 豹纹为 200 GSM、144 cm。0126 抽条指纹点为 160 GSM、145 cm。0128 大地图、0129 青蛙皮纹、0130 小沼泽纹、0132 小水坑水波纹为 160 GSM、148 cm。0127 水序罗纹为 148 cm，标题与规格资料不一致，克重显示 To be confirmed。
+- 验收条件：每款有 4 张主图和 1 张细节图，遵循 REQ-DATA-007。目录、产品页、询价入口、结构化数据、站点地图、llms.txt 与产品表中对应的 SKU、链接及规格保持一致。来源链接仅供内部登记。
+- 影响模块：product-catalog、content-data
+- 代码路径：src/pages/products.astro、src/data/allProducts.js、src/data/applicationClusters.js、src/data/fabricCollections.js、src/data/productDecisionGuides.js、src/data/productRecommendations.js、scripts/validate-schema.mjs、public/images/products/、products-data/面料独立站产品数据.xlsx
+- 测试路径：npm run build、node scripts/check-internal-links.mjs、核对产品表与线上页面和图片。
+- 最后变更编号：CHG-20261231-001-newest-foil-batch
+
+### REQ-PRODUCT-080：上架麂皮绒、星点网纱、三色网纱、罗纹、玻璃片三角和七彩蛇皮纹
+- 状态：active
+- 当前规则：H2015030133 至 H2015030138 按提交顺序组成一个新批次。按 REQ-PRODUCT-051 显示。沿用按需生产 200m 起订，独立站以英寸显示幅宽，来源表保留厘米和来源起批量。
+- 规格：0133 变色麂皮绒为全涤、118 GSM。0134 星点网纱和 0135 三色网纱为全锦纶、20 GSM。0136 单面满版烫金罗纹为 94% 涤纶、6% 氨纶、170 GSM。0137 玻璃片三角为 95% 涤纶、5% 氨纶、160 GSM。0138 七彩蛇皮纹为全涤、90 GSM。0136 门幅 148 cm，其余 145 cm。0133 与 0138 无弹，其他四款经向微弹、横向弹力较强。
+- 验收条件：每款 4 张主图和 1 张细节图按 REQ-DATA-007 处理。来源链接和原始 ZIP 仅在内部保存。产品页、目录、询价参数及结构化数据与登记表一致。各款有三个比较对象及两个应用指南入口。
+- 影响模块：product-catalog、content-data
+- 代码路径：src/data/allProducts.js、src/data/applicationClusters.js、src/data/fabricCollections.js、src/data/productDecisionGuides.js、src/data/productRecommendations.js、src/pages/products.astro、scripts/validate-schema.mjs、public/images/products/、products-data/
+- 测试路径：npm run build，node scripts/check-internal-links.mjs，回读工作簿并检查线上目录、图片、规格与询价字段。
+- 最后变更编号：CHG-20261231-002-six-foil-fabrics
+
+### REQ-PRODUCT-081：现货快捷筛选与应用选样
+- 状态：active
+- 当前规则及验收条件：/products/#in-stock 使用原目录的 In stock 供货条件，激活后回到 #catalog，允许清除。同页和跨页均生效，不生成参数页。无脚本时呈现完整目录。舞台、全息、啦啦队、定制按原推荐款号提供选样，舞蹈服保留原选择表。
+- 影响模块：product-catalog
+- 代码路径：src/pages/products.astro、src/lib/catalog.ts、src/pages/applications/[slug].astro、src/components/{Cheerleading,Holographic}BuyerGuide.astro
+- 测试路径：npm run build、node scripts/check-internal-links.mjs，桌面及手机验证跳转和选样。
+- 最后变更编号：CHG-20261231-005-buyer-paths
+
+### REQ-PRODUCT-082：应用场景选款与验样
+- 状态：active
+- 当前规则及验收条件：按 SKU 关联应用页产品和检查动作，样品时间、费用和起订量遵循样品政策，定制样使用 custom-development 询盘。
+- 影响模块：product-catalog
+- 代码路径：src/data/applicationBuying.js、src/pages/applications/[slug].astro
+- 测试路径：npm run build、node scripts/check-buyer-paths.mjs、node scripts/check-internal-links.mjs
+- 最后变更编号：CHG-20261231-009-scenario-selection

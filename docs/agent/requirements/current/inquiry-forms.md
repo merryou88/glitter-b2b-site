@@ -16,11 +16,12 @@ status: current
 ### REQ-FORM-002：RFQ 表单必须携带产品上下文
 - 状态：active
 - 当前规则：RFQ 表单要求 `fullName`、`email`；`message` 为选填，无留言时由询盘类型与采购字段生成说明。附带产品上下文、重量、宽度、数量和 honeypot；舞蹈服多选清单遵循 REQ-FORM-011。
+- 已匹配单品按正式型号及品名分字段提交。
 - 验收条件：从产品页或首页打开 RFQ 后，提交能把上下文送到 Worker。
 - 影响模块：`inquiry-forms`、`product-catalog`
 - 代码路径：`src/components/RfqQuoteForm.astro`、`src/components/RFQQuoteModal.astro`
 - 测试路径：从产品页打开弹窗并提交
-- 最后变更编号：CHG-20261205-001-dancewear-sample-path（按现有代码纠正文档，留言早已选填）
+- 最后变更编号：CHG-20261231-004-shared-samples
 - 待确认事项：无
 
 ### REQ-FORM-003：前端只负责转发，不直接发邮件
@@ -55,22 +56,23 @@ status: current
 
 ### REQ-FORM-006：移动端左下方浮动询盘入口
 - 状态：active
-- 当前规则：首页及其他挂载 RFQQuoteModal 的页面在视口宽度不超过 640px 时显示左下方固定的纸张加笔 SVG 表单填写图标，背景复用 CTA 黄色变量，触控区域 50px，避让设备安全区。点击复用现有 RFQ 表单，默认 General fabric inquiry；保留已有 URL sku 上下文规则。弹窗打开时隐藏图标，关闭后恢复并返回触发按钮焦点。桌面端不显示；首页绑定浮动表单图标及首屏 `Request Sample & Quote` 按钮；首屏按钮在桌面和移动端点击后直接打开现有 RFQ 弹窗，不滚动至内联表单，默认 General fabric inquiry 和 sample-and-quote；其他 CTA 链接和内联表单行为保留。
+- 当前规则：除已有移动询盘底栏的页面外，首页及其他挂载 RFQQuoteModal 的页面在视口宽度不超过 640px 时显示左下方固定的纸张加笔 SVG 表单填写图标，背景复用 CTA 黄色变量，触控区域 50px，避让设备安全区。点击复用现有 RFQ 表单，默认 General fabric inquiry；保留已有 URL sku 上下文规则。弹窗打开时隐藏图标，关闭后恢复并返回触发按钮焦点。桌面端不显示；首页绑定浮动表单图标及首屏 `Request Sample & Quote` 按钮；首屏按钮在桌面和移动端点击后直接打开现有 RFQ 弹窗，不滚动至内联表单，默认 General fabric inquiry 和 sample-and-quote；其他 CTA 链接和内联表单行为保留。
+- 手机详情页使用底栏中已有的带产品上下文询盘入口，不叠加通用图标。
 - 验收条件：移动端点击图标可打开、关闭现有表单；不遮挡右侧联系方式；桌面端无该入口。
 - 影响模块：`inquiry-forms`
 - 代码路径：`src/components/RFQQuoteModal.astro`
 - 测试路径：`npm run build`；本地移动端与桌面端浏览检查
-- 最后变更编号：CHG-20261023-006-home-hero-rfq-modal
+- 最后变更编号：CHG-20261231-008-mobile-buyer
 - 待确认事项：无
 
-### REQ-FORM-007：RFQ 前四项展开，后续选填项折叠
+### REQ-FORM-007：RFQ 根据询盘意图显示相关字段
 - 状态：active
-- 当前规则：姓名、公司、询盘类型、邮箱默认显示；从电话开始至附加留言默认折叠，通过居中的加号与选填说明展开，再次点击减号收起。提交按钮独立于折叠区域。折叠不禁用或清空输入，保留现有字段、验证和提交逻辑；桌面与移动端一致。舞蹈服多选路径另在前方展示 REQ-FORM-011 的清单及选填颜色参考。
-- 验收条件：默认仅前四项显示，后六项可展开收起；折叠后保留已填值，提交按钮始终不被折叠。
+- 当前规则：姓名和邮箱必填，公司和询盘类型保持可见。样品优先显示目的国和用途，报价优先显示数量和目的国，定制优先显示用途、数量、目的国、交期和留言。普通与多款颜色参考分开，其他选填项折叠。切换类型保留输入。
+- 验收条件：不同意图显示对应字段，其他项可展开收起；折叠后保留已填值，提交按钮始终不被折叠。
 - 影响模块：`inquiry-forms`
 - 代码路径：`src/components/RfqQuoteForm.astro`
 - 测试路径：`npm run build`；本地折叠交互检查
-- 最后变更编号：CHG-20261012-003-rfq-optional-fields-collapse
+- 最后变更编号：CHG-20261231-004-shared-samples
 - 待确认事项：无
 
 ### REQ-FORM-008：移除 RFQ 左侧步骤标记
@@ -103,16 +105,17 @@ status: current
 - 最后变更编号：CHG-20261023-002-reliable-lead-tracking
 - 待确认事项：发布后需在正式站点验证 Google Ads 从同一 GA4 资源导入的 `generate_lead` 状态。
 
-### REQ-FORM-011：应用页选样清单接入现有 RFQ
+### REQ-FORM-011：跨页面选样清单接入现有 RFQ
 - 状态：active
-- 当前规则：选样入口通过 `data-rfq-selected-products` 传正式型号 JSON，兼容 `data-rfq-sample-codes`。仅接受本页选样表和目录都包含的型号，去重并限制最多三款。展示每款型号、名称和样品政策，可填颜色/参考，可返回页面修改选择。同页关闭、重开、修改和提交失败均保留已填联系方式及留言；用途为空时按应用页预填，舞蹈服保留 Dancewear / stage costumes，买家手动更改后不再覆盖。普通入口清除多选上下文及未手动修改的自动用途，保持原单品提交兼容。
+- 当前规则：选样入口通过 `data-rfq-selected-products` 传正式型号 JSON，兼容 `data-rfq-sample-codes`。清单入口接受公开目录中的型号，本页单款选样入口仅接受本表型号，去重并限制最多三款。展示每款型号、名称和样品政策，可填颜色/参考，可返回页面修改选择。同页关闭、重开、修改和提交失败均保留已填联系方式及留言；用途为空时按应用页预填，舞蹈服保留 Dancewear / stage costumes，买家手动更改后不再覆盖。普通入口清除多选上下文及未手动修改的自动用途，保持原单品提交兼容。
 - 提交规则：复用 Worker 现有接口；多选时 `productSku` 为正式型号列表，`productName` 为名称列表，`message` 无论买家是否填留言都包含每款型号、名称、重量、幅宽、样品政策、运费说明、颜色参考、采购字段及买家留言，确保现有邮件模板可读取。页面上的 sku 查询参数不得覆盖明确选择的多款清单。普通询盘不带隐藏的选样颜色。
 - 统计规则：选项变化记录 `sample_selection_change`，选样弹窗打开记录 `sample_request_open`；表单事件和成功后的 `generate_lead` 携带 sample_path、product_codes、selected_count，不包含联系方式/留言。成功仍以 Worker success 为准，不能据此声称邮箱已送达。
+- My samples 在同源 localStorage 中仅保存最多三个公开 SKU，目录、详情、系列和应用页共享并按选择顺序对比。可从有清单的公共页头查看、移除、索样。仅当选中款式均在当前应用表内时自动预填该用途。单款入口不自动带入清单。提交失败保留，受理后只移除本次已提交的选样。
 - 验收条件：1–3 款可提交，混合政策明确；修改清单不丢输入；失败可重试；成功只产生一次 lead；泛询盘和单品入口不串入旧清单；模拟请求与离线邮件模板均保留代码/名称及留言。
 - 影响模块：`inquiry-forms`、`product-catalog`
-- 代码路径：`src/components/RFQQuoteModal.astro`、`src/components/RfqQuoteForm.astro`、`src/components/DancewearSampleGuide.astro`、`src/components/ApplicationSampleSelector.astro`、`src/components/SampleRequest.astro`
+- 代码路径：src/lib/sampleList.ts、src/components/SampleList.astro、`src/components/RFQQuoteModal.astro`、`src/components/RfqQuoteForm.astro`、`src/components/DancewearSampleGuide.astro`、`src/components/ApplicationSampleSelector.astro`、`src/components/SampleRequest.astro`
 - 测试路径：本地浏览器拦截提交并模拟成功/失败，离线调用现有 Worker 邮件模板；不发送真实询盘。
-- 最后变更编号：CHG-20261226-005-catalog-samples-llms
+- 最后变更编号：CHG-20261231-004-shared-samples
 - 待确认事项：真实邮箱送达待独立验证；本变更不调整 Worker 异步发信机制。
 
 ### REQ-FORM-012：询盘表单说明库存与定制 MOQ
@@ -137,12 +140,12 @@ status: current
 
 ### REQ-FORM-014：长内容页移动端固定询盘栏
 - 状态：active
-- 当前规则：应用页和博客文章页在视口宽度 ≤768px 时显示底部固定询盘栏（`MobileInquiryBar.astro`）：主按钮 `Request Samples & Quote` 复用 `data-rfq-open` 打开共享 RFQ 弹窗，`data-rfq-intent="sample-and-quote"`，`data-cta-location="mobile_inquiry_bar"`；次按钮为 WhatsApp 直达链接，位置为 `mobile_inquiry_bar_whatsapp`。点击与打开弹窗遵循 REQ-SHELL-031。桌面端不显示。带该栏的页面为底部栏预留滚动空间，并将浮动询盘图标与联系浮钮上移避免遮挡；不改变页面原有 CTA、表单、弹窗逻辑和追踪事件名称。
+- 当前规则：应用页和博客文章页在视口宽度 ≤768px 时显示底部固定询盘栏（`MobileInquiryBar.astro`）：主按钮 `Request Samples & Quote` 复用 `data-rfq-open` 打开共享 RFQ 弹窗，`data-rfq-intent="sample-and-quote"`，`data-cta-location="mobile_inquiry_bar"`；次按钮为 WhatsApp 直达链接，位置为 `mobile_inquiry_bar_whatsapp`。点击与打开弹窗遵循 REQ-SHELL-031。桌面端不显示。带该栏的页面为底部栏预留滚动空间，隐藏重复询盘图标，并将联系菜单置于底栏右侧（原上移规则 superseded，见 REQ-FORM-019）；不改变页面原有 CTA、表单、弹窗逻辑和追踪事件名称。
 - 验收条件：应用页和博客文章页移动端显示固定栏，主按钮可打开 RFQ 弹窗，WhatsApp 链接可点；桌面端不显示；不出现横向溢出或按钮遮挡；`npm run build` 通过。
 - 影响模块：`inquiry-forms`、`site-shell`
 - 代码路径：`src/components/MobileInquiryBar.astro`、`src/pages/applications/[slug].astro`、`src/pages/blog/[slug].astro`
 - 测试路径：`npm run build`；生成 HTML 检查与 390/768/1440 视口检查。
-- 最后变更编号：CHG-20261226-006-cta-locations
+- 最后变更编号：CHG-20261231-008-mobile-buyer
 - 待确认事项：未做手机真机测试；上线后观察移动端询盘点击变化。
 
 ### REQ-FORM-015：询盘成功后的下一步提示
@@ -158,8 +161,40 @@ status: current
 
 ### REQ-FORM-016：报价数量预填与快捷选择
 - 状态：active
-- 当前规则：产品页按量询价时设为 quote，展开选填区并预填 estimatedQuantity。再次通过普通入口打开时清除未编辑的自动预填。手动输入或按钮选择允许继续修改。
+- 当前规则：产品页按量询价时设为 quote，直接显示并预填 estimatedQuantity。再次通过普通入口打开时清除未编辑的自动预填。手动输入或按钮选择允许继续修改。
 - 验收条件：数量字段下 50m、200m、Custom 按钮只填值，不提交。Custom 可直接替换为具体数量。请求体保留字段最终值，原成功跳转和转化流程不变。
 - 代码路径：`src/components/ProductDetail.astro`、`src/components/RfqQuoteForm.astro`
 - 测试路径：`npm run build`、手机和桌面浏览器模拟提交。
-- 最后变更编号：CHG-20261226-003-quote-application-seo
+- 最后变更编号：CHG-20261231-004-shared-samples
+
+### REQ-FORM-017：推荐卡片共享选样
+- 状态：active
+- 当前规则及验收条件：首页精选、应用推荐和博客卡片按公开 SKU 复用 My samples，最多三款，同一款在不同入口状态同步。单款询样与多款清单分开。无脚本时隐藏选样按钮并保留详情链接。
+- 影响模块：inquiry-forms
+- 代码路径：src/components/SaveFabricButton.astro、src/lib/sampleList.ts
+- 测试路径：npm run build、node scripts/check-internal-links.mjs，桌面及手机验证跳转和选样。
+- 最后变更编号：CHG-20261231-005-buyer-paths
+
+### REQ-FORM-018：按采购意图展示交易条件
+- 状态：active
+- 当前规则及验收条件：CTAButton 可指定询盘类型，工厂与样品页按索样或定制打开。RFQ 单款匹配目录 MOQ，多款分别展示，定制需求提示定制大货 MOQ。两类表单可展开费用、运费和交期。联系表单保留姓名、邮箱、留言必填和主题及型号预填，数量、公司、电话可展开，折叠不清空。原接口和校验保持不变。
+- 影响模块：inquiry-forms
+- 代码路径：src/components/CTAButton.astro、src/components/MoqAvailability.astro、src/components/RFQQuoteModal.astro、src/components/ContactForm.astro、src/pages/contact.astro
+- 测试路径：npm run build、node scripts/check-internal-links.mjs，浏览器验证工厂预约、政策页入口和模拟提交。
+- 最后变更编号：CHG-20261231-006-sourcing-terms
+
+### REQ-FORM-019：移动询盘可见性与焦点
+- 状态：active
+- 当前规则及验收条件：已有移动询盘底栏时隐藏重复浮动图标。首页内联和联系页输入期间在 768px 及以下暂时隐藏浮钮。打开 RFQ 从顶部开始，聚焦关闭按钮，键盘循环包括折叠控件且跳过隐藏字段。不展示空白商品规格。
+- 影响模块：inquiry-forms
+- 代码路径：src/components/RFQQuoteModal.astro、src/components/MobileInquiryBar.astro、src/styles/global.css
+- 测试路径：npm run build、node scripts/check-internal-links.mjs、node scripts/test-mobile-buyer.cjs，检��列表图片请求。
+- 最后变更编号：CHG-20261231-008-mobile-buyer
+
+### REQ-FORM-020：询盘邮件核对编号
+- 状态：active
+- 当前规则及验收条件：带监控上下文且未排除的正式站询盘在内部通知邮件中附 Inquiry ID，供业务人员对照判定。收件地址、用户表单、成功响应不变。
+- 影响模块：inquiry-forms
+- 代码路径：rfq-worker/src/index.ts
+- 测试路径：npm run build、node scripts/test-monitor-conversions.mjs、node scripts/test-buyer-monitor.cjs
+- 最后变更编号：CHG-20261231-011-buyer-monitor

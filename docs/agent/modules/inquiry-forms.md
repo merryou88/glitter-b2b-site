@@ -1,6 +1,8 @@
 ---
 module: inquiry-forms
 paths:
+  - src/components/SampleList.astro
+  - src/lib/sampleList.ts
   - src/components/MoqAvailability.astro
   - src/components/ContactForm.astro
   - src/components/InquiryNextSteps.astro
@@ -53,7 +55,7 @@ requirement_docs:
 - `TURNSTILE_SITE_KEY` 在当前前端代码里没有被读取
 - 隐藏字段 `website` 是 honeypot
 - `RfqQuoteForm` 还会带上产品名、重量、宽度等上下文
-- `DancewearSampleGuide` 和 `ApplicationSampleSelector` 共用 `SampleRequest`，通过 `data-rfq-selected-products` 传正式型号清单，兼容 `data-rfq-sample-codes`。弹窗按当前页选样项及目录校验后将最多三款解析到隐藏状态 `rfq-selected-products`，展示样品政策，支持返回改选及保留同页表单草稿。多款正式型号写入 productSku，名称与规格、样品条款及留言写入 message，以兼容现有 Worker 邮件模板。普通入口清除多选上下文。
+- `DancewearSampleGuide` 和 `ApplicationSampleSelector` 共用 `SampleRequest`，通过 `data-rfq-selected-products` 传正式型号清单，兼容 `data-rfq-sample-codes`。弹窗按清单或单款来源及目录校验后将最多三款解析到隐藏状态 `rfq-selected-products`，展示样品政策，支持返回改选及保留同页表单草稿。多款正式型号写入 productSku，名称与规格、样品条款及留言写入 message，以兼容现有 Worker 邮件模板。普通入口清除多选上下文。
 - 多选路径记录选样变化/打开事件，并为成功 lead 附加 sample_path、product_codes、selected_count；实际邮箱送达不是前端成功事件的验证范围。
 
 ## 外部依赖
@@ -77,3 +79,19 @@ requirement_docs:
 - 三处入口附带 Layout 生成的可选 monitor 上下文，关闭统计时完全省略。RFQ 弹窗只上报已匹配的目录型号。未指定 WORKER_URL 时使用主站域名。
 
 产品页的 `data-rfq-quantity` 预填 RFQ 数量。三个按钮与手动编辑共用 `estimatedQuantity`，见 REQ-FORM-016。
+
+## 跨页面选样
+My samples 在同源 localStorage 中仅保存最多三个公开 SKU，目录、详情、系列和应用页共享并按选择顺序对比。可从有清单的公共页头查看、移除、索样。仅当选中款式均在当前应用表内时自动预填该用途。单款入口不自动带入清单。提交失败保留，受理后只移除本次已提交的选样。
+姓名和邮箱必填，公司和询盘类型保持可见。样品优先显示目的国和用途，报价优先显示数量和目的国，定制优先显示用途、数量、目的国、交期和留言。普通与多款颜色参考分开，其他选填项折叠。切换类型保留输入。
+
+## 推荐卡片共享选样
+首页精选、应用推荐和博客卡片按公开 SKU 复用 My samples，最多三款，同一款在不同入口状态同步。单款询样与多款清单分开。无脚本时隐藏选样按钮并保留详情链接。（REQ-FORM-017）
+
+## 按采购意图展示交易条件
+CTAButton 可指定询盘类型，工厂与样品页按索样或定制打开。RFQ 单款匹配目录 MOQ，多款分别展示，定制需求提示定制大货 MOQ。两类表单可展开费用、运费和交期。联系表单保留姓名、邮箱、留言必填和主题及型号预填，数量、公司、电话可展开，折叠不清空。原接口和校验保持不变。（REQ-FORM-018）
+
+## 移动询盘可见性与焦点
+已有移动询盘底栏时隐藏重复浮动图标。首页内联和联系页输入期间在 768px 及以下暂时隐藏浮钮。打开 RFQ 从顶部开始，聚焦关闭按钮，键盘循环包括折叠控件且跳过隐藏字段。不展示空白商品规格。（REQ-FORM-019）
+
+## 询盘邮件核对编号
+带监控上下文且未排除的正式站询盘在内部通知邮件中附 Inquiry ID，供业务人员对照判定。收件地址、用户表单、成功响应不变。（REQ-FORM-020）

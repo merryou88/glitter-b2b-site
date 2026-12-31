@@ -27,3 +27,5 @@ modules: [product-catalog, inquiry-forms, site-shell]
 
 ## 来源
 用户 C-03、C-05 和 C-12 需求。
+
+目录布局和筛选部分已由 CHG-20261231-003-catalog-filters 替代，其他记录保留。

@@ -30,46 +30,45 @@ const CONTACT_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/contact` : "https://nix
     <div class="form-row">
       <div class="form-field">
         <label for="name" class="form-field__label">Name *</label>
-        <input type="text" id="name" name="name" class="form-field__input" placeholder="Your full name" autocomplete="name" />
+        <input type="text" id="name" required name="name" class="form-field__input" placeholder="Your full name" autocomplete="name" />
       </div>
-      <div class="form-field">
-        <label for="company" class="form-field__label">Company</label>
-        <input type="text" id="company" name="company" class="form-field__input" placeholder="Your company name (optional)" autocomplete="organization" />
-      </div>
-    </div>
-
-    <div class="form-row">
       <div class="form-field">
         <label for="email" class="form-field__label">Email *</label>
-        <input type="email" id="email" name="email" class="form-field__input" placeholder="you@company.com" autocomplete="email" />
+        <input type="email" id="email" required name="email" class="form-field__input" placeholder="you@company.com" autocomplete="email" />
       </div>
+    </div>
+    <div class="form-row">
       <div class="form-field">
         <label for="subject" class="form-field__label">Subject</label>
         <input type="text" id="subject" name="subject" class="form-field__input" placeholder="e.g. Request foil fabric sample for stage costumes (optional)" />
       </div>
-    </div>
-
-    <div class="form-row">
       <div class="form-field">
         <label for="product-sku" class="form-field__label">Product / SKU</label>
         <input type="text" id="product-sku" name="productSku" class="form-field__input" placeholder="Product name or SKU (optional)" />
       </div>
+    </div>
+    <div class="form-field">
+      <label for="message" class="form-field__label">Message *</label>
+      <textarea id="message" required name="message" rows="4" class="form-field__textarea" placeholder="Please share any details you have, such as product interest, color, application or target delivery date."></textarea>
+    </div>
+    <details class="contact-extra">
+      <summary>Quantity, company &amp; WhatsApp (optional)</summary>
       <div class="form-field">
         <label for="estimated-quantity" class="form-field__label">Estimated Quantity</label>
         <input type="text" id="estimated-quantity" name="estimatedQuantity" class="form-field__input" placeholder="50m or 200m (optional)" aria-describedby="estimated-quantity-hint" />
         <span class="form-field__hint" id="estimated-quantity-hint">Example: 50m (in-stock) / 200m (custom)</span>
       </div>
-    </div>
-
-    <div class="form-field">
-      <label for="phone" class="form-field__label">Phone / WhatsApp</label>
-      <input type="tel" id="phone" name="phone" class="form-field__input" placeholder="+ country code (optional)" autocomplete="tel" />
-    </div>
-
-    <div class="form-field">
-      <label for="message" class="form-field__label">Message *</label>
-      <textarea id="message" name="message" rows="5" class="form-field__textarea" placeholder="Please share any details you have, such as product interest, color, application or target delivery date."></textarea>
-    </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="company" class="form-field__label">Company</label>
+          <input type="text" id="company" name="company" class="form-field__input" placeholder="Your company name (optional)" autocomplete="organization" />
+        </div>
+        <div class="form-field">
+          <label for="phone" class="form-field__label">Phone / WhatsApp</label>
+          <input type="tel" id="phone" name="phone" class="form-field__input" placeholder="+ country code (optional)" autocomplete="tel" />
+        </div>
+      </div>
+    </details>
 
     <!-- Honeypot: hidden from humans, bots fill it and get rejected server-side -->
     <div class="hp-field" aria-hidden="true">
@@ -158,6 +157,9 @@ const CONTACT_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/contact` : "https://nix
     var skuParam = params.get("sku");
     if (subjectParam && subjectField && !subjectField.value) {
       subjectField.value = subjectParam;
+      if (messageField && ["Video factory tour", "On-site factory visit"].includes(subjectParam)) {
+        messageField.placeholder = "Share your preferred dates, time zone and the production steps you’d like to see.";
+      }
     }
     if (skuParam && productField && !productField.value) {
       productField.value = skuParam;
@@ -307,6 +309,8 @@ const CONTACT_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/contact` : "https://nix
     overflow: hidden;
   }
 
+  .contact-extra { margin-bottom: var(--space-md); border-block: 1px solid var(--color-border); }
+  .contact-extra summary { padding: .85rem 0; color: var(--color-primary); cursor: pointer; font-size: .9rem; font-weight: 600; }
   .contact-form__inner {
     display: block;
   }

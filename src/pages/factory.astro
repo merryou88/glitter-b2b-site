@@ -1,4 +1,5 @@
 ---
+import SaveFabricButton from "../components/SaveFabricButton.astro";
 /**
  * Factory Page — /factory
  * Showcases real manufacturing capability without fabricated numbers.
@@ -226,7 +227,7 @@ const orderConditions = [
   },
   {
     title: "Lead Time",
-    desc: "Stock dispatch and production lead time are different. The applicable timing is shown on the product page when confirmed and finalized in the quotation.",
+    desc: "For stock orders, confirm the color, available quantity and dispatch date. Allow 7–15 days for standard bulk production. We confirm the order schedule in the quotation. Transit time is separate.",
     href: "/contact/",
     linkLabel: "Confirm order timing",
   },
@@ -302,12 +303,17 @@ const factorySnapshot = [
         supported stage costume, performance wear, dancewear and party apparel manufacturers.
       </p>
       <div class="factory-hero__badges">
-        <span class="factory-hero__badge">Own Production Facility</span>
-        <span class="factory-hero__badge">Foil Application</span>
-        <span class="factory-hero__badge">Sample Matching</span>
-        <span class="factory-hero__badge">Quality Inspection</span>
-        <span class="factory-hero__badge">Custom Development</span>
+        <a class="factory-hero__badge" href="#workshop-video">Own Production Facility ↓</a>
+        <a class="factory-hero__badge" href="#production">Foil Application ↓</a>
+        <a class="factory-hero__badge" href="#foil-approval">Sample Matching ↓</a>
+        <a class="factory-hero__badge" href="#inspection">Quality Inspection ↓</a>
+        <a class="factory-hero__badge" href="#custom-order">Custom Development ↓</a>
       </div>
+      <nav class="factory-actions" aria-label="Buyer resources">
+        <a href="#order-terms">MOQ &amp; lead times</a>
+        <a href="/sample-policy/">Sample costs &amp; timing</a>
+        <a href="/certifications/#report-checklist">Test reports</a>
+      </nav>
     </div>
   </section>
 
@@ -405,7 +411,7 @@ const factorySnapshot = [
   </section>
 
   <!-- Factory Video -->
-  <section class="section section--dark factory-video">
+  <section id="workshop-video" class="section section--dark factory-video">
     <div class="container">
       <div class="factory-video__content">
         <div class="factory-video__copy">
@@ -416,7 +422,7 @@ const factorySnapshot = [
             workshop team. For project-specific review, buyers can also arrange a live
             video factory tour.
           </p>
-          <CTAButton data-cta-location="factory_video_tour" href="/contact/" variant="primary" size="lg">Arrange a Video Factory Tour</CTAButton>
+          <CTAButton data-cta-location="factory_video_tour" href="/contact/?subject=Video%20factory%20tour#inquiry" variant="primary" size="lg">Arrange a Video Factory Tour</CTAButton>
         </div>
         <div class="factory-video__media">
           <iframe
@@ -474,7 +480,7 @@ const factorySnapshot = [
   </section>
 
   <!-- Production Process -->
-  <section class="section section--alt">
+  <section id="production" class="section section--alt">
     <div class="container">
       <div class="section-header">
         <span class="eyebrow">Production Workflow</span>
@@ -503,7 +509,7 @@ const factorySnapshot = [
   </section>
 
   <!-- Quality Control Detail -->
-  <section class="section">
+  <section id="inspection" class="section">
     <div class="container">
       <div class="section-header">
         <span class="eyebrow">Standardized Quality Control</span>
@@ -606,7 +612,7 @@ const factorySnapshot = [
   </section>
 
   <!-- Custom Order Process -->
-  <section class="section section--alt">
+  <section id="custom-order" class="section section--alt">
     <div class="container">
       <div class="section-header">
         <span class="eyebrow">Custom Order Execution</span>
@@ -641,6 +647,7 @@ const factorySnapshot = [
             <h3>{name}</h3>
             <p>{control}</p>
             <a href={`/products/${product.slug}/`}>View {product.sku} specifications →</a>
+            <SaveFabricButton sku={product.sku} />
           </article>
         ))}
       </div>
@@ -649,7 +656,7 @@ const factorySnapshot = [
   </section>
 
   <!-- Order Conditions -->
-  <section class="section">
+  <section id="order-terms" class="section">
     <div class="container">
       <div class="section-header">
         <span class="eyebrow">Commercial Conditions</span>
@@ -689,7 +696,7 @@ const factorySnapshot = [
           </ul>
         </div>
         <div class="audit-cta">
-          <CTAButton data-cta-location="factory_audit_visit" href="/contact/" variant="primary" size="lg">Book a Factory Visit</CTAButton>
+          <CTAButton data-cta-location="factory_audit_visit" href="/contact/?subject=On-site%20factory%20visit#inquiry" variant="primary" size="lg">Book a Factory Visit</CTAButton>
           <CTAButton data-cta-location="factory_audit_testing" href="/certifications/" variant="outline" size="lg">View Testing Support</CTAButton>
         </div>
       </div>
@@ -706,8 +713,8 @@ const factorySnapshot = [
         quote for your specific fabric, foil effect and packing requirements.
       </p>
       <div class="btn-group" style="justify-content: center;">
-        <CTAButton data-cta-location="factory_final_sample" href="/sample-policy/" variant="primary" size="lg" rfq>Request Samples</CTAButton>
-        <CTAButton data-cta-location="factory_final_quote" href="/contact/" variant="secondary" size="lg" rfq>Get Custom Quotation</CTAButton>
+        <CTAButton data-cta-location="factory_final_sample" href="/sample-policy/" variant="primary" size="lg" rfq rfqIntent="sample">Request Samples</CTAButton>
+        <CTAButton data-cta-location="factory_final_quote" href="/contact/" variant="secondary" size="lg" rfq rfqIntent="custom-development">Get Custom Quotation</CTAButton>
       </div>
     </div>
   </section>
@@ -775,7 +782,7 @@ const factorySnapshot = [
           </div>
 
           <div class="visit-factory__cta">
-            <CTAButton data-cta-location="factory_visit" href="/contact/" variant="primary" size="lg">Book a Factory Visit</CTAButton>
+            <CTAButton data-cta-location="factory_visit" href="/contact/?subject=On-site%20factory%20visit#inquiry" variant="primary" size="lg">Book a Factory Visit</CTAButton>
           </div>
         </div>
 
@@ -867,6 +874,11 @@ const factorySnapshot = [
     color: rgba(255, 255, 255, 0.9);
     background: rgba(255, 255, 255, 0.05);
   }
+
+  .factory-hero__badge:hover { background: #ffffff25; }
+  .factory-actions { display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; margin-top: 1rem; }
+  .factory-actions a { color: white; font-size: .9rem; text-decoration: underline; text-underline-offset: 4px; padding: .4rem 0; }
+  section[id] { scroll-margin-top: var(--header-height); }
 
   /* Factory Introduction */
   .factory-intro {

@@ -41,7 +41,8 @@ await post("/api/rfq",{...data,email:""});
 await post("/api/rfq",{...data,monitor:undefined});
 await Promise.all(pending.splice(0));
 assert.equal((await get()).history.current.accepted,0);
-for(const send of [async()=>{},async()=>{throw Error("simulated")},()=>new Promise(()=>{})]){
+let mailBody="";
+for(const send of [async message=>{mailBody=message.html},async()=>{throw Error("simulated")},()=>new Promise(()=>{})]){
   env.EMAIL.send=send;
   const res=await post("/api/rfq",data);
   assert.deepEqual(await res.json(),{success:true});
@@ -59,11 +60,50 @@ assert(h.products.every(p=>p.accepted===3));
 assert.equal(h.timeline.filter(row=>row.missing).length,89);
 assert.equal(h.previous,null);
 assert.doesNotMatch(JSON.stringify(result),/test@example|Test Buyer|private test text/);
+const buyer = async ()=>(await get()).history.buyer;
+assert.equal(h.buyer.leads.length,3);
+assert.equal(h.buyer.channels[0].completed,1);
+assert.deepEqual(h.buyer.leads.map(l=>l.mail).sort(),["mail_failed","mail_sent","mail_timeout"]);
+const id=h.buyer.leads.find(l=>l.mail==="mail_sent").id;
+assert(mailBody.includes("Inquiry ID: "+id));
+const review=(status,previous="pending",auth=true)=>post("/api/analytics?action=review",{id,status,previous},
+  {Cookie:"nixia_monitor_internal=1",Authorization:auth?"Bearer local-only":""});
+assert.equal((await review("qualified","pending",false)).status,401);
+assert.equal((await review("nonsense")).status,400);
+assert.equal((await review("qualified")).status,204);
+assert.equal((await review("invalid")).status,409);
+assert.equal((await buyer()).channels[0].qualified,1);
+assert.equal((await review("invalid","qualified")).status,204);
+assert.equal((await buyer()).channels[0].qualified,0);
+assert.equal((await buyer()).channels[0].invalid,1);
+assert.equal((await review("pending","invalid")).status,204);
+const track=async (type,props={},headers={})=>post("/api/analytics",{...event,id:crypto.randomUUID(),event:type,...props},headers);
+const one="H2013060102";
+const pair=one+", H2013120101";
+for (const name of ["catalog_filter","catalog_empty","catalog_empty"]) {
+  const res=await track(name,{id:"repeat-"+name});
+  assert.equal(res.status,204);
+}
+await track("catalog_empty",{},{Cookie:"nixia_ga_optout=true"});
+await track("page_view",{page_path:"/products/rainbow-stripe-foil-4-way-stretch-fabric/"});
+await track("sample_add",{product:one,selected_count:1});
+await track("sample_add",{product:"H2013120101",selected_count:2});
+assert.equal((await track("sample_compare",{product:one})).status,400);
+assert.equal((await track("sample_compare",{product:pair})).status,204);
+const ai=(await buyer()).channels[0];
+assert.deepEqual([ai.sessions,ai.catalog,ai.filtered,ai.filters,ai.zero,ai.details,ai.catalogDetails,ai.adds,ai.multi,ai.compares],[1,1,1,2,1,1,1,1,1,1]);
+for (const [source,expected] of [["google.com","Search"],["Direct","Direct"],["","Unknown"],["test.example","Other"],["bing.com","Paid"]]){
+  await track("page_view",{source,visitor_id:"visitor-"+expected,paid:expected==="Paid"});
+  assert((await buyer()).channels.some(row=>row.channel===expected && row.sessions===1));
+}
+assert.doesNotMatch(JSON.stringify(await buyer()),/visitor-|test@example|Test Buyer|private test text/);
+console.log("PASS: purchase funnel, channel split, opt-out, shared inquiry ID, review permissions and corrections");
 const realNow=Date.now;
 Date.now=()=>realNow()+15*86400000;
 assert.equal((await get(7)).history.previous.sessions,0);
 Date.now=()=>realNow()+180*86400000;
 assert.equal((await get(90)).history.current.accepted,0);
+for (const name of ["buyer_leads","buyer_daily"]) assert.equal(db.prepare("SELECT COUNT(*) AS n FROM "+name).get().n,0);
 assert.equal(db.prepare("SELECT COUNT(*) AS n FROM monitor_daily").get().n,0);
 assert.equal(db.prepare("SELECT COUNT(*) AS n FROM monitor_seen").get().n,0);
 Date.now=realNow;

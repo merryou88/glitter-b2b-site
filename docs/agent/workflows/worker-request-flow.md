@@ -9,7 +9,7 @@
 3. 校验 `Origin` 是否在允许列表。
 4. 解析 JSON。
 5. 检查 honeypot `website`。
-6. 按路由分发到 contact 或 RFQ 验证。
+6. 按路由分发到 contact 或 RFQ 验证。RFQ 传入 sampleSkus 时验证 1–3 个不重复的公开 SKU，顺序和 productSku 必须一致，使用目录重建品名。旧请求不强制新增字段。邮件保留品名及款号。
 7. 构建邮件并通过 `ctx.waitUntil()` 异步发送。仅对未排除且有有效监控上下文的正式站请求异步记录受理与邮件服务结果。
 
 ## 涉及模块

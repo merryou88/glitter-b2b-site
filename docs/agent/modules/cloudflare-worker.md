@@ -64,3 +64,9 @@ requirement_docs:
 - 监控页显示 Local preview 时，检查主站是否配置 `PUBLIC_MONITOR_ENDPOINT`，以及 Worker 是否已部署 Durable Object migration
 
 - rfq-worker/src/monitor.ts 实现 AnalyticsDurableObject，保留 180 天日汇总。内部 inquiry 请求与公开浏览事件分离，表单原文不进入统计。
+
+## 采购清单
+RFQ 传入 sampleSkus 时验证 1–3 个不重复的公开 SKU，顺序和 productSku 必须一致，使用目录重建品名。旧请求不强制新增字段。邮件保留品名及款号。
+
+## 采购事件与询盘判定
+新增日汇总与伪匿名判定记录，保留 180 天。仅持有监控密钥且来自正式站的管理 POST 可按原状态更新为 pending、qualified 或 invalid，过期状态返回 409。排除统计的管理员仍可判定。受理日期和渠道保持不变，发信结果按随机编号关联，禁止记录表单原文。（REQ-WORKER-007）

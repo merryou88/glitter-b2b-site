@@ -61,6 +61,29 @@ const monitorEndpoint = (import.meta.env.PUBLIC_MONITOR_ENDPOINT ?? "").replace(
       <div data-insights hidden>
         <div class="metric-grid" data-funnel></div>
         <p data-mail role="status"></p>
+        <section data-buyer hidden>
+          <div class="insight-head"><b>采购行为与有效询盘</b>
+            <select data-buyer-channel aria-label="采购指标渠道">
+              {Object.entries({all:"全部渠道",Search:"自然搜索",AI:"AI 引荐",Direct:"直接访问",Unknown:"未知来源",Paid:"广告标记",Other:"其他引荐"}).map(([value,label]) => <option value={value}>{label}</option>)}
+            </select>
+          </div>
+          <p data-buyer-note></p>
+          <div data-buyer-stages class="monitor-table-wrap"></div>
+          <div data-buyer-rates class="metric-grid"></div>
+          <p>同一标签页每天计一个会话。前七步分别统计触达会话，可跳步，不要求严格顺序。详情访问和表单完成按同一会话内两项均发生计算。筛选按操作次数统计，含搜索及现货快捷入口。</p>
+          <p>自然搜索为可识别且无广告标记的搜索来源。无引荐信息归入直接访问，归因异常归入未知。未传递来源的 AI 点击可能混在直接访问中。</p>
+          <details>
+            <summary>按渠道比较采购结果</summary>
+            <div class="monitor-table-wrap" data-buyer-split></div>
+          </details>
+          <details>
+            <summary>判定采购询盘 · 全部渠道</summary>
+            <p>用业务邮件中的 Inquiry ID 核对采购需求，再标记有效或无效。未核实请保留待判定。判定归入原受理日和来源，可更正。发送成功仅表示邮件服务接收。</p>
+            <p role="status" data-review-status></p>
+            <div class="monitor-table-wrap" data-leads></div>
+            <div class="periods"><button type="button" data-earlier>上一页</button><span data-page-number></span><button type="button" data-later>下一页</button></div>
+          </details>
+        </section>
         <div class="insight-head"><b>每日趋势</b>
           <select data-series aria-label="趋势指标"><option value="sessions">访问会话</option><option value="views">浏览量</option><option value="accepted">受理询盘</option><option value="failed">发送失败</option></select>
         </div>
@@ -135,6 +158,7 @@ const monitorEndpoint = (import.meta.env.PUBLIC_MONITOR_ENDPOINT ?? "").replace(
     };
 
     const eventLabel = (event) => ({
+      catalog_filter:"筛选有结果", catalog_empty:"筛选无结果", sample_add:"加入选样", sample_compare:"多款对比",
       form_open: "看到表单", form_start: "开始填写", inquiry_accepted: "已受理询盘",
       mail_sent: "邮件服务已接收", mail_failed: "发送失败", mail_timeout: "发送超时",
       page_view: "Viewed page",
@@ -215,8 +239,77 @@ const monitorEndpoint = (import.meta.env.PUBLIC_MONITOR_ENDPOINT ?? "").replace(
     const asPercent = (n,d) => d ? (100*n/d).toFixed(2)+"%" : "—";
     const table = (head, rows) => '<table class="rank-table"><thead><tr>' + head.map(v=>'<th>'+escapeHtml(v)+'</th>').join("") +
       '</tr></thead><tbody>' + rows.map(row=>'<tr>'+row.map(v=>'<td>'+escapeHtml(v)+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
-    const names = {AI:"AI 引荐",Search:"搜索引荐",Paid:"广告标记",Direct:"直接 / 来源未知",Other:"其他引荐",Unknown:"未知",home:"首页内联",contact:"联系页",rfq:"询价弹窗"};
+    const names = {AI:"AI 引荐",Search:"自然搜索",Paid:"广告标记",Direct:"直接访问",Other:"其他引荐",Unknown:"未知来源",home:"首页内联",contact:"联系页",rfq:"询价弹窗"};
+    let offset = 0, reviewBusy = false;
+    const statusNames = {pending:"待判定",qualified:"有效",invalid:"无效"};
+    function showBuyer(b) {
+      field("buyer").hidden = !b;
+      if (!b) { field("leads").replaceChildren(); return; }
+      const channel = field("buyer-channel").value;
+      const rows = b.channels.filter(r=>channel==="all" || channel===r.channel);
+      const count = key => rows.reduce((sum,r)=>sum+(r[key] || 0),0);
+      const stages = {catalog:"访问目录",filtered:"使用筛选",details:"查看产品",adds:"加入选样",compares:"多款对比",opens:"展示询盘",starts:"开始填写",accepted:"提交受理数",sent:"发送成功数",qualified:"有效询盘数"};
+      field("buyer-stages").innerHTML = table(Object.values(stages),[Object.keys(stages).map(count)]);
+      const reviewed = count("qualified")+count("invalid");
+      const outcomes = count("sent")+count("failed")+count("timeouts");
+      field("buyer-note").textContent = "从 "+b.since+" 开始记录，首日可能不完整，之前不回填。所选范围共 "+count("sessions")+" 个会话，"+(count("accepted")-reviewed)+" 条询盘待判定，"+(count("accepted")-outcomes)+" 条暂无邮件结果。";
+      const rates = [
+        ["产品详情访问率",count("catalogDetails"),count("catalog"),"目录且看详情 / 目录"],
+        ["筛选零结果率",count("zero"),count("filters"),"零结果 / 筛选操作"],
+        ["加入选样率",count("adds"),count("sessions"),"选样 / 全部会话"],
+        ["多款选样率",count("multi"),count("adds"),"选至两款以上 / 选样"],
+        ["询盘打开率",count("opens"),count("sessions"),"表单展示 / 全部会话"],
+        ["表单完成率",count("completed"),count("starts"),"填写且受理 / 填写"],
+        ["邮件发送成功率",count("sent"),outcomes,"成功 / 成功、失败及超时"],
+        ["有效询盘率",count("qualified"),reviewed,"有效 / 已判定"],
+        ["每百次访问有效询盘数",count("qualified"),count("sessions"),"有效 / 全部会话 × 100",true],
+      ];
+      field("buyer-rates").innerHTML = rates.map(([label,n,d,formula,per100]) =>
+        "<div><span>"+label+"</span><strong>"+(per100 && d ? (100*n/d).toFixed(2) : asPercent(n,d))+"</strong><small>"+formula+"<br>"+n+" / "+d+"</small></div>").join("");
+      field("buyer-split").innerHTML = table(["渠道","会话","目录","详情","选样","对比","提交","待判定","有效","有效率","每百次有效数"], b.channels.map(r=>[
+        names[r.channel],r.sessions,r.catalog,r.details,r.adds,r.compares,r.accepted||0,(r.accepted||0)-(r.qualified||0)-(r.invalid||0),r.qualified||0,
+        asPercent(r.qualified,r.qualified+r.invalid),r.sessions?(100*(r.qualified||0)/r.sessions).toFixed(2):"—"
+      ]));
+      field("earlier").disabled = !b.offset;
+      field("later").disabled = !b.more;
+      field("page-number").textContent = "第 "+(1+b.offset/25)+" 页";
+      const target = field("leads");
+      if (target.contains(document.activeElement) || reviewBusy) return;
+      target.innerHTML = b.leads.length ? table(["受理时间","判定","Inquiry ID","渠道","入口","型号","邮件"],b.leads.map(l=>[
+        eventTime.format(new Date(l.accepted)),statusNames[l.status],l.id,names[l.channel],names[l.form],l.product || "—",l.mail ? eventLabel(l.mail) : "等待结果"
+      ])) : "<p>当前页暂无受理记录</p>";
+      target.querySelectorAll("tbody tr").forEach((tr,i)=>{
+        const l = b.leads[i];
+        const select = document.createElement("select");
+        select.setAttribute("aria-label","判定 "+l.id);
+        for(const [value,label] of Object.entries(statusNames)) select.add(new Option(label,value,false,value===l.status));
+        tr.cells[1].replaceChildren(select);
+        select.onchange = async () => {
+          if (reviewBusy) { select.value=l.status; return; }
+          reviewBusy = true;
+          select.disabled = true;
+          try {
+            const res = await fetch(endpoint+"?action=review",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+accessToken},
+              body:JSON.stringify({id:l.id,status:select.value,previous:l.status}),signal:AbortSignal.timeout(8000)});
+            if (res.status !== 204) throw Error();
+            field("review-status").textContent = "已保存 "+l.id+" · "+statusNames[select.value];
+          } catch {
+            select.value = l.status;
+            field("review-status").textContent = "未确认保存。请刷新并核对权限及最新状态。";
+          } finally {
+            reviewBusy=false;
+            select.disabled=false;
+            select.blur();
+            refresh();
+          }
+        };
+      });
+    }
+    field("buyer-channel").onchange = () => showBuyer(report?.buyer);
+    field("earlier").onclick = () => { offset=Math.max(0,offset-25); refresh(); };
+    field("later").onclick = () => { offset+=25; refresh(); };
     function renderReport(h) {
+      showBuyer(h?.buyer);
       report = h;
       field("insights").hidden = !h;
       field("coverage").textContent = !h ? "解锁共享数据后查看，离线时不展示共享统计" :
@@ -265,6 +358,7 @@ const monitorEndpoint = (import.meta.env.PUBLIC_MONITOR_ENDPOINT ?? "").replace(
       showRanking();
     };
     for (const button of document.querySelectorAll("[data-days]")) button.onclick = () => {
+      offset = 0;
       period = Number(button.dataset.days);
       for (const other of document.querySelectorAll("[data-days]")) other.setAttribute("aria-pressed",String(other===button));
       refresh();
@@ -285,7 +379,7 @@ const monitorEndpoint = (import.meta.env.PUBLIC_MONITOR_ENDPOINT ?? "").replace(
         const lines = (await file.text()).trim().split(/\r?\n/);
         const columns = line => line.replace(/"([\d,]+)"/g,(_,n)=>n.replace(/,/g,"")).split(",").map(x=>x.trim().replace(/^"|"$/g,""));
         const head = columns(lines.shift());
-        const idx = [/^(date|日期)$/i,/^(clicks|点击次数|点击量)$/i,/^(impressions|展示次数|展示量|曝光次数)$/i,/^(position|平均排名|排名)$/i].map(re=>head.findIndex(h=>re.test(h)));
+        const idx = [/^(date|日期)$/i,/^(clicks|点击次数|点击量)$/i,/^(impressions|展示|展示次数|展示量|曝光次数)$/i,/^(position|平均排名|排名)$/i].map(re=>head.findIndex(h=>re.test(h)));
         if (idx.includes(-1) || !lines.length) throw Error();
         const seen = new Set();
         const dates = lines.map(line=>{
@@ -358,7 +452,7 @@ const monitorEndpoint = (import.meta.env.PUBLIC_MONITOR_ENDPOINT ?? "").replace(
       if (!endpoint) return { summary: buildSummary(readLocal()), remote: false };
       try {
         const token = accessToken;
-        const response = await fetch(`${endpoint}?view=summary&days=${period}`, { headers: { Accept: "application/json", Authorization: `Bearer ${token}` }, cache: "no-store", signal: AbortSignal.timeout(8000) });
+        const response = await fetch(`${endpoint}?view=summary&days=${period}&offset=${offset}`, { headers: { Accept: "application/json", Authorization: `Bearer ${token}` }, cache: "no-store", signal: AbortSignal.timeout(8000) });
         const serverFlag = response.headers.get("X-Monitor-Excluded");
         if (response.status === 401) {
           return { summary: buildSummary(readLocal()), remote: false, unauthorized: true, serverFlag };
@@ -375,17 +469,17 @@ const monitorEndpoint = (import.meta.env.PUBLIC_MONITOR_ENDPOINT ?? "").replace(
       if (refreshing) return;
       refreshing = true;
       refreshButton?.setAttribute("aria-busy", "true");
-      const requested = period, key = accessToken, wasInternal = internal.checked;
+      const requested = period, requestedOffset = offset, key = accessToken, wasInternal = internal.checked;
       try {
         const result = await fetchSummary();
-        if (requested === period && key === accessToken && wasInternal === internal.checked) {
+        if (requested === period && requestedOffset === offset && key === accessToken && wasInternal === internal.checked) {
           showExclusion(result.serverFlag);
           render(result.summary, result.remote, result.unauthorized);
         }
       } finally {
         refreshButton?.removeAttribute("aria-busy");
         refreshing = false;
-        if (requested !== period || key !== accessToken || wasInternal !== internal.checked) refresh();
+        if (requested !== period || requestedOffset !== offset || key !== accessToken || wasInternal !== internal.checked) refresh();
       }
     };
 
@@ -469,6 +563,10 @@ const monitorEndpoint = (import.meta.env.PUBLIC_MONITOR_ENDPOINT ?? "").replace(
     .pulse-icon::before { border-top: 2px solid currentColor; content: ""; left: 0; position: absolute; right: 0; top: 16px; transform: skew(-36deg); }
     .pulse-icon::after { border-top: 2px solid currentColor; content: ""; height: 11px; left: 8px; position: absolute; top: 7px; transform: rotate(60deg); width: 8px; }
     .pulse-icon i { background: currentColor; border-radius: 50%; height: 5px; left: 16px; position: absolute; top: 13px; width: 5px; }
+    [data-buyer] { margin:24px 0; padding-block:16px; border-block:1px solid #e8dfd4; }
+    [data-buyer] .metric-grid {grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr));}
+    [data-buyer] .periods {align-items:center; margin-top:10px;}
+    [data-buyer] button:disabled {opacity:.5;}
     .monitor-table-wrap { overflow-x: auto; }
     .monitor-table { border-collapse: collapse; min-width: 700px; width: 100%; }
     .monitor-table th { color: #5f7a9a; font-size: 11px; font-weight: 800; letter-spacing: .18em; padding: 18px 20px; text-align: left; }

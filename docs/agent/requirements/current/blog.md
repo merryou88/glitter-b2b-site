@@ -295,3 +295,35 @@ status: current
 - 测试路径：`npm run build`；抽查十篇生成 HTML、产品、应用/询盘链接与 sitemap。
 - 最后变更编号：CHG-20261217-001-ten-buyer-guides
 - 待确认事项：上线后的搜索索引与流量表现需用 GSC 后续核验。
+
+### REQ-BLOG-030：文章内推荐面料选样
+- 状态：active
+- 当前规则及验收条件：文章有推荐产品时，导语后提供带款数的静态跳转链接。沿用 focusProducts 顺序与编辑备注，卡片显示款号、克重、门幅、起订量及供货状态，详情链接和选样按钮独立。
+- 影响模块：blog-knowledge
+- 代码路径：src/pages/blog/[slug].astro
+- 测试路径：npm run build、node scripts/check-internal-links.mjs，桌面及手机验证跳转和选样。
+- 最后变更编号：CHG-20261231-005-buyer-paths
+
+### REQ-BLOG-031：文章目录按需展开
+- 状态：active
+- 当前规则及验收条件：文章目录用原生 details 和真实章节链接。首次加载时，900px 及以下有脚本则默认收起，桌面和无脚本保留展开。保留正文、推荐产品和文章结构化数据。
+- 影响模块：blog-knowledge
+- 代码路径：src/pages/blog/[slug].astro
+- 测试路径：npm run build、node scripts/check-internal-links.mjs，浏览器检查宽度、锚点和模拟询盘。
+- 最后变更编号：CHG-20261231-007-reading-flow
+
+### REQ-BLOG-032：采购指南列表响应式封面
+- 状态：active
+- 当前规则及验收条件：列表复用文章页响应式 WebP，保留图片替代文本、原始回退图与文章链接，首张正常加载，其余懒加载。列表使用 section，避免嵌套 main。
+- 影响模块：blog-knowledge
+- 代码路径：src/pages/blog/index.astro
+- 测试路径：npm run build、node scripts/check-internal-links.mjs、node scripts/test-mobile-buyer.cjs，检��列表图片请求。
+- 最后变更编号：CHG-20261231-008-mobile-buyer
+
+### REQ-BLOG-033：指南逐款选材说明
+- 状态：active
+- 当前规则及验收条件：每篇正文后提供 2–4 款实际产品，逐款说明选材依据或验样动作，保留原编辑说明和原推荐顺序，支持进入详情和跨页选样。避免承诺未验证的测试结果。
+- 影响模块：blog-knowledge
+- 代码路径：src/pages/blog/[slug].astro、src/data/guideFabricNotes.js
+- 测试路径：npm run build、node scripts/check-buyer-paths.mjs、node scripts/check-internal-links.mjs
+- 最后变更编号：CHG-20261231-009-scenario-selection

@@ -1,3 +1,4 @@
+import { performanceProducts } from "../../src/data/allProducts.js";
 import { reportInquiry } from "./monitor";
 export { AnalyticsDurableObject } from "./monitor";
 import { onRequest as protectMonitorPage } from "../../functions/_middleware.js";
@@ -178,6 +179,7 @@ export function buildRfqEmail(payload: Record<string, unknown>): EmailMessage {
     ["Inquiry Type", payload.inquiryType || "(not provided)"],
     ["Destination Country", payload.destinationCountry],
     ["Product SKU / Fabric Code", payload.productSku],
+    ["Product name", payload.productName],
     ["Application / End Product", payload.application],
     ["Buyer Identity", payload.buyerIdentity],
     ["Estimated Quantity", payload.estimatedQuantity],
@@ -244,11 +246,23 @@ function validateContact(payload: Record<string, unknown>): string | null {
 }
 
 /** Validate RFQ payload. Returns error string or null when valid. */
+const sampleNames = new Map<string, string>(performanceProducts.map((p: { sku: string; title: string }) => [p.sku, p.title]));
+
 function validateRfq(payload: Record<string, unknown>): string | null {
   if (!notEmpty(payload.name)) return "Name is required.";
   if (!notEmpty(payload.email)) return "Email is required.";
   if (!validEmail(payload.email)) return "A valid email address is required.";
   if (!notEmpty(payload.message)) return "Message is required.";
+  // Older RFQ clients and general inquiries do not send a structured selection.
+  const codes = payload.sampleSkus;
+  if (codes !== undefined) {
+    if (!Array.isArray(codes) || codes.length < 1 || codes.length > 3 ||
+        new Set(codes).size !== codes.length || !codes.every(code => sampleNames.has(code)) ||
+        codes.join(", ") !== payload.productSku) {
+      return "Please review your selection and choose up to three current fabric codes.";
+    }
+    payload.productName = codes.map(code => sampleNames.get(code)).join("; ");
+  }
   return null;
 }
 
@@ -267,7 +281,8 @@ async function handleAnalyticsRequest(request: Request, env: Env, origin: string
   if (request.method !== "GET" && request.method !== "POST") {
     return jsonBody(405, { success: false, message: "Method not allowed." }, origin);
   }
-  if (request.method === "GET") {
+  const review = request.method === "POST" && new URL(request.url).searchParams.get("action") === "review";
+  if (request.method === "GET" || review) {
     const expected = env.MONITOR_ACCESS_TOKEN;
     const supplied = request.headers.get("Authorization")?.replace(/^Bearer\s+/i, "") ?? "";
     if (!expected || supplied.length !== expected.length || supplied !== expected) {
@@ -281,13 +296,14 @@ async function handleAnalyticsRequest(request: Request, env: Env, origin: string
     body = await request.text();
     if (new TextEncoder().encode(body).byteLength > 8192) return jsonBody(413, { success: false }, origin);
     // Even a page loaded before opt-out can still POST. Never forward these events to storage.
-    if (monitorExcluded(request)) {
+    if (!review && monitorExcluded(request)) {
       return new Response(null, { status: 204, headers: { ...corsHeaders(origin), "Cache-Control": "no-store" } });
     }
   }
   const id = env.ANALYTICS.idFromName("nixia-global-monitor");
   const stub = env.ANALYTICS.get(id);
-  const target = new URL("https://analytics.internal/");
+  const target = new URL(review ? "https://analytics.internal/review" : "https://analytics.internal/");
+  target.searchParams.set("offset",new URL(request.url).searchParams.get("offset") || "0");
   target.searchParams.set("days", new URL(request.url).searchParams.get("days") || "7");
   const response = await stub.fetch(target.href, request.method === "POST"
     ? { method: "POST", headers: { "Content-Type": "application/json" }, body }
@@ -386,6 +402,7 @@ async function handleRequest(request: Request, env: Env, ctx: ExecutionContext):
     ? payload.monitor as Record<string,unknown> | undefined : undefined;
   const form = CONTACT_ROUTES.has(url.pathname) ? "contact" : meta?.form === "home" ? "home" : "rfq";
   const id = crypto.randomUUID();
+  if (meta?.visitor_id && env.ANALYTICS && email.html) email.html = email.html.replace("</body>", "<p>Inquiry ID: " + id + "</p></body>");
   const record = (event: string) => reportInquiry(env.ANALYTICS, meta, id, event, form, payload.productSku);
   ctx.waitUntil(record("inquiry_accepted"));
   ctx.waitUntil(sendEmailWithTimeout(env, email, 10_000).then(
@@ -413,7 +430,7 @@ async function sendEmailWithTimeout(env: Env, email: EmailMessage, ms: number) {
     if (result === "timeout") console.error("[inquiry-worker] email send timed out");
     return result;
   } finally {
-    clearTimeout(timer);
+    if (timer !== undefined) clearTimeout(timer);
   }
 }
 

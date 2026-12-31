@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { parse } from "parse5";
 import { performanceProducts } from "../src/data/allProducts.js";
+import { productMoq } from "../src/data/fabricComparison.js";
 import { applicationTitles } from "../src/data/applicationClusters.js";
 import { fabricCollections, collectionPath } from "../src/data/fabricCollections.js";
 
@@ -33,10 +34,27 @@ for (const slug of Object.keys(applicationTitles)) {
 }
 for (const group of fabricCollections) dates.set(collectionPath(group), group.updatedDate);
 const answers = new Set([...dates.keys(), checklist]);
-for (const sku of ["H2013120107", "H2013120106", "H2013060101"]) {
-  const product = performanceProducts.find(item => item.sku === sku);
-  if (!product) errors.push("Missing direct-answer product " + sku);
-  else answers.add("/products/" + product.slug + "/");
+const productRoutes = new Map(performanceProducts.map(p => ["/products/" + p.slug + "/", p]));
+for (const route of productRoutes.keys()) answers.add(route);
+
+function checkProductAnswer(product, answer, fail) {
+  const { sku, specs, applications, inStock } = product;
+  const fibers = specs.baseMaterial.match(/\d+% [a-z]+(?: face)?/gi) ?? [];
+  const required = [brand, sku, "MOQ", ...fibers];
+  if (specs.weight !== "To be confirmed") required.push(specs.weight);
+  else required.push("confirm", "weight");
+  if (!specs.baseMaterial.includes("%")) required.push("confirm", "fiber content");
+  const width = specs.width.replace(/("| in)$/, " inches");
+  const normalized = answer.toLowerCase().replace(/-inch\b/g, " inches").replace(/(\d)m\b/g, "$1 meters");
+  required.push(width, "200 meters");
+  if (inStock) required.push("50 meters", "stock", "custom", "1–3 working days");
+  else {
+    required.push("made-to-order", "paid", "3–5 calendar days");
+    if (normalized.includes("50 meters") || normalized.includes("stock")) fail("Unexpected stock terms");
+  }
+  if (productMoq(product) !== (inStock ? "50m Stock / 200m Custom" : "200m")) fail("Review MOQ against the product answer");
+  for (const fact of required) if (!normalized.includes(fact.toLowerCase())) fail("Missing product fact " + fact);
+  if (!applications.some(use => normalized.includes(use.toLowerCase()))) fail("Missing product application");
 }
 
 const attr = (node, name) => node.attrs?.find(a => a.name === name)?.value;
@@ -145,6 +163,7 @@ for (const file of readdirSync("dist", { recursive: true })) {
     if (direct.length !== 1) fail("Expected one direct answer, found " + direct.length);
     else {
       counts.answers++;
+      if (productRoutes.has(route)) checkProductAnswer(productRoutes.get(route), normalize(text(direct[0])), fail);
       const words = normalize(text(direct[0])).split(/\s+/).filter(Boolean).length;
       if (words < 40 || words > 60) fail("Direct answer has " + words + " words, expected 40–60");
       const index = nodes.indexOf(direct[0]);

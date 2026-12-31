@@ -112,6 +112,30 @@ const sampleIncludes = [
     </div>
   </section>
 
+  <section class="sample-options container" aria-labelledby="sample-route">
+    <h2 id="sample-route">Which sample do you need?</h2>
+    <div class="sample-options__grid">
+      <article>
+        <h3>Standard stock swatch</h3>
+        <p><strong>Free</strong> · 1–3 working days to prepare</p>
+        <p>Send the fabric code and preferred color. We’ll check availability and swatch size.</p>
+        <CTAButton data-cta-location="policy_stock_sample" href="/contact/?subject=Stock%20swatch" variant="dark" rfq rfqIntent="sample">Request a stock swatch</CTAButton>
+        <a class="text-link" href="/products/#in-stock">Browse in-stock fabrics →</a>
+      </article>
+      <article>
+        <h3>Custom sample</h3>
+        <p><strong>Fee applies</strong> · 3–5 calendar days after confirmation</p>
+        <p>Describe the base fabric, foil effect and target color. Include a Pantone code if available.</p>
+        <CTAButton data-cta-location="policy_custom_sample" href="/contact/?subject=Custom%20sample" variant="dark" rfq rfqIntent="custom-development">Discuss a custom sample</CTAButton>
+        <a class="text-link" href="/applications/custom-foil-fabric-development/">Review custom options →</a>
+      </article>
+    </div>
+    <p>Buyers pay international shipping. Transit time depends on the destination and shipping method.</p>
+    <p>For bulk orders, the minimum is 50m for stock and 200m for made-to-order or custom fabric.
+      <a class="text-link" href="/factory/#order-terms">Check production timing →</a>
+    </p>
+  </section>
+
   <!-- Sample Process Steps -->
   <section class="section">
     <div class="container">
@@ -212,7 +236,7 @@ const sampleIncludes = [
         Our team will respond within 24 hours.
       </p>
       <div class="btn-group" style="justify-content: center;">
-        <CTAButton data-cta-location="sample_policy_request" href="/contact/" variant="primary" size="lg" rfq>Request Samples</CTAButton>
+        <CTAButton data-cta-location="sample_policy_request" href="/contact/" variant="primary" size="lg" rfq rfqIntent="sample">Request Samples</CTAButton>
         <CTAButton data-cta-location="sample_policy_products" href="/products/" variant="secondary" size="lg">Discover Fabrics</CTAButton>
       </div>
     </div>
@@ -220,6 +244,15 @@ const sampleIncludes = [
 </Layout>
 
 <style>
+  .sample-options { padding-block: clamp(1.5rem, 4vw, 3rem) 0; }
+  .sample-options__grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin: 1.25rem 0; }
+  .sample-options article { display: flex; flex-direction: column; align-items: start; gap: .75rem; padding: clamp(1rem, 3vw, 2rem); background: #f5f8fb; border-top: 3px solid var(--color-primary); }
+  .sample-options article p:last-of-type { flex: 1; }
+  .sample-options p { color: #42536a; line-height: 1.55; }
+  .sample-options > p { margin-top: .35rem; font-size: .95rem; }
+  .sample-options .text-link { color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
+  @media(max-width: 740px) { .sample-options__grid { grid-template-columns: 1fr; } }
+
   .page-hero {
     background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
     color: var(--color-white);

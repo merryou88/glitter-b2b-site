@@ -3,6 +3,7 @@
  * Blog Page — /blog
  * Buyer-focused knowledge center with static article detail pages.
  */
+import { responsiveImage } from "../../lib/responsive-image";
 import Layout from "@layouts/Layout.astro";
 import CTAButton from "@components/CTAButton.astro";
 import { blogArticles, blogCategories } from "@data/blogArticles";
@@ -31,6 +32,8 @@ const blogData = {
 
 const latestArticles = [...blogArticles]
   .sort((a, b) => new Date(`${b.date}T00:00:00`).getTime() - new Date(`${a.date}T00:00:00`).getTime());
+const covers = await Promise.all(latestArticles.map(article => responsiveImage(article.imageWebp || article.image)));
+const coverSizes = "(max-width: 640px) calc(100vw - 32px), (max-width: 900px) calc(50vw - 34px), (max-width: 1280px) calc(33.33vw - 35px), 392px";
 ---
 
 <Layout
@@ -47,7 +50,7 @@ const latestArticles = [...blogArticles]
     </div>
   </section>
 
-  <main class="blog-library">
+  <section class="blog-library" aria-label="Buyer guides">
     <div class="container">
       <nav class="category-nav" aria-label="Filter buyer guides">
         <button type="button" class="category-filter is-active" data-category="All" aria-pressed="true">All Guides <span>{blogArticles.length}</span></button>
@@ -56,12 +59,13 @@ const latestArticles = [...blogArticles]
         ))}
       </nav>
       <div class="article-grid" id="article-grid">
-        {latestArticles.map((article) => (
+        {latestArticles.map((article, index) => (
           <article class="article-card" data-category={article.category}>
             <a href={`/blog/${article.slug}/`} class="article-card__image" aria-label={`Read ${article.title}`}>
               <picture>
-                <source srcset={article.imageWebp} type="image/webp" />
-                <img src={article.image} alt={article.imageAlt} loading="lazy" width="720" height="405" />
+                <source srcset={covers[index].srcSet.attribute} sizes={coverSizes} type="image/webp" />
+                <img src={article.image} alt={article.imageAlt} loading={index === 0 ? "eager" : "lazy"}
+                  decoding="async" width="720" height="405" />
               </picture>
               <span class="article-card__category">{article.category}</span>
             </a>
@@ -79,7 +83,7 @@ const latestArticles = [...blogArticles]
         <CTAButton data-cta-location="blog_index_quote" href="/contact/#inquiry" variant="primary" rfq>Get a Quote</CTAButton>
       </section>
     </div>
-  </main>
+  </section>
   <script>
     const filters = [...document.querySelectorAll<HTMLButtonElement>(".category-filter")];
     const cards = [...document.querySelectorAll<HTMLElement>(".article-card")];

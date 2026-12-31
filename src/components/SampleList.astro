@@ -1,0 +1,35 @@
+<dialog id="sample-list" aria-labelledby="sample-list-heading">
+  <header>
+    <strong id="sample-list-heading">My sample list</strong>
+    <button type="button" id="close-list" aria-label="Close sample list">✕</button>
+  </header>
+  <p id="list-status" role="status"></p>
+  <ul id="saved-fabrics"></ul>
+  <footer>
+    <a id="list-browse" href="/products/">Browse fabrics</a>
+    <button type="button" id="list-request" class="btn btn--primary" data-rfq-open data-rfq-intent="sample"
+      data-cta-location="saved_samples" data-rfq-selected-products="[]" aria-haspopup="dialog" aria-controls="rfq-quote-modal">Request samples</button>
+  </footer>
+</dialog>
+<script>
+  import "../lib/sampleList";
+</script>
+<style>
+  dialog {margin:auto;width:min(94vw,570px);max-height:88dvh;border:0;border-radius:14px;color:var(--color-primary);padding:0}
+  dialog[open] {display:flex;flex-direction:column}
+  dialog::backdrop {background:#0a1e3c99}
+  :global(html:has(#sample-list[open])) {overflow:hidden}
+  header,footer {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 20px;background:#f2f5fa;flex-wrap:wrap}
+  header strong {font-size:1.15rem}
+  button {cursor:pointer}
+  header button,ul :global(button) {color:inherit;font:inherit;border:0;background:none;min-height:42px;padding:0 8px}
+  p {padding:12px 20px;font-size:.88rem}
+  ul {overflow:auto;overscroll-behavior:contain;padding:0 20px}
+  ul :global(li) {border-top:1px solid #dde4ef;padding:12px 0;display:grid;grid-template-columns:1fr auto;align-items:start;gap:5px}
+  ul :global(a) {font-size:.9rem;font-weight:700}
+  ul :global(span) {font-size:.84rem;grid-column:1/-1;color:#465873}
+  ul :global(button),footer a {font-size:.85rem;text-decoration:underline;text-underline-offset:3px}
+  footer button {font-size:.9rem;padding:10px 14px}
+  footer button:disabled {display:none}
+  @media(max-width:440px){footer{flex-direction:column-reverse}footer a{padding:8px}footer button{width:100%}}
+</style>
