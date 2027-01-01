@@ -302,11 +302,11 @@ status: current
 ### REQ-SHELL-020：应用索引按服装用途选面料
 - 状态：active
 - 当前规则：`/applications/` 保持全站导航和容器，不重复显示面包屑。首屏采用深蓝渐变、舞台服装图、白色标题及金色强调，提供场景定位和索样。场景卡片按桌面、平板、手机分别显示三、二、一列。场景图按 16:9 原始横幅显示，文字在下方。有效图宽至少为最大显示宽度的两倍，避免低分辨率裁切放大、二次有损压缩及悬停放大。
-- 验收条件：舞台、舞蹈、啦啦队进入指南，体操、节庆和时装进入适用产品。展示四款推荐面料、定制模块和底部询盘，保留批发、定制指南及产品和博客入口。
+- 验收条件：舞台、舞蹈、啦啦队进入指南，体操进入 H2013120102，节庆进入 H2013120106，时装进入 H2013120107。展示四款推荐面料、定制模块和底部询盘，保留批发、定制指南及产品和博客入口。
 - 影响模块：site-shell
 - 代码路径：src/pages/applications/index.astro、public/images/applications/
 - 测试路径：npm run build，检查响应式布局和索样弹窗
-- 最后变更编号：CHG-20270101-007-application-images
+- 最后变更编号：CHG-20270101-018-fashion
 - 待确认事项：无
 
 ### REQ-SHELL-028：浮动 Q 与 WhatsApp 点击事件
@@ -371,17 +371,15 @@ status: current
 - robots.txt 限制抓取 Cloudflare 邮箱保护入口。公开产品、文章和联系页继续允许抓取。
 - 验收检查覆盖公开地图、生成的跳转配置和 robots.txt。生产边缘响应需在发布后核验。
 
-### REQ-SHELL-036：第一周应用页搜索意图优化
+### REQ-SHELL-036：应用详情页首屏和采购入口
 - 状态：active
-- 当前规则：舞台、全息、舞蹈服应用页分别在唯一 H1 和首段包含 stage costume fabric、holographic fabric wholesale、dancewear fabric wholesale。保留 URL、选样和产品比较。每个指定短语在 H2 与 FAQ 问句中合计最多一次，正文最多两次。FAQPage 与可见问答共用数据。
-- 舞台服页首段说明舞台灯光下的烫印效果、底布、幅宽、GSM、弹力、MOQ 和索样。FAQ 包含 costume fabric wholesale。
-- 全息页首段说明四种表面效果、底布、MOQ 和样品回弹检查。FAQ 解释 holographic spandex fabric 与 hologram fabric 的区别。
-- 舞蹈服页首段说明连体服、比赛服选样与回弹、遮蔽性检查。FAQ 覆盖 dancewear fabric suppliers、dancewear spandex fabric 和 dance costume fabric。
-- 验收条件：三个页面均有唯一 title、description 和 H1；首屏能看到应用、材质效果、关键规格或采购条件以及样品/比较入口；CTA 文字明确对应页面用途；页面不新增未经确认的性能、库存或认证声明。
+- 当前规则：舞台服、全息、舞蹈服、啦啦队服四页的唯一 H1 保留各自采购主题。首屏分别突出灯光下的烫金、全息表面变化、四面弹与回弹遮蔽性、队服配色。保留原 URL、比较与选样路径。舞台服、全息、舞蹈服的核心短语在 H2 与 FAQ 问句中合计最多一次，正文最多两次。FAQPage 与可见问答共用数据。
+- 桌面图文等宽，移动端先展示采购信息与操作，再展示主图。现货 50 m、定制 200 m、标准小样免费及 24 小时内回复各展示一次。采购摘要放在页内导航后、首个 H2 前。详细供货与费用说明保留在订单条款。
+- 验收条件：首屏可见索样及比较或选样按钮，保留询盘意图和追踪标记。移动端无按钮文字溢出。保留舞台服批发、全息术语区别和舞蹈服采购 FAQ，不新增性能、库存或认证声明。
 - 影响模块：`site-shell`、`product-catalog`
 - 代码路径：`src/pages/applications/[slug].astro`
 - 测试路径：`npm run build`、`npm run validate:seo`，检查生成 HTML 的 title、description、H1、首屏事实、CTA 顺序与跳转目标。
-- 最后变更编号：CHG-20261226-003-quote-application-seo
+- 最后变更编号：CHG-20270101-019-application-heroes
 - 待确认事项：上线满两周后按 REQ-SHELL-040 对比 GSC 数据。
 
 ### REQ-SHELL-040：核心应用页搜索摘要与询盘入口优化
