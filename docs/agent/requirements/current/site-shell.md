@@ -128,13 +128,13 @@ status: current
 
 ### REQ-SHELL-007：首页静态背景与站点主题介绍
 - 状态：active
-- 当前规则：首页使用用户提供的蓝紫色 foil 面料主题图作为静态背景，不提供自动播放、滑动切换、箭头、分页点、隐藏幻灯片或轮播脚本。H1 为 `Foil Fabrics for Stage & Dancewear`，介绍面向服装制造商的现货选款和来样定制；保留 Explore Foil Fabrics 目录入口及 Request Samples & a Quote 询盘弹窗入口。当前专用背景为从 1672×941 用户提供主图居中裁切并压缩的 `public/images/home/foil-fabric-background.webp`（1440×720，重编码后 149,538 字节），原始 PNG 归档在站点目录之外的 `../products-data/original-images/images/home/home.png`；构建时生成 480/768/1080/1440px 的 AVIF 与 WebP；首页通过 Layout 的 head 插槽预加载，与实际 img 的 srcset/sizes 一致；其他页面不预加载首页背景。背景必须清楚展示面料颜色、褶皱和反光；桌面遮罩集中于左侧文字区，右侧逐渐完全透明；移动端仅文字区适度压暗，上下边缘提亮，不使用整图高不透明度深色覆盖。首屏内容不依赖 JavaScript。首屏眉题使用 Nixia Fabric · Factory direct since 2013，介绍明确自有工厂生产；两个按钮按 REQ-SHELL-031 分别记录为 `home_hero_primary` 和 `home_hero_rfq`。
-- 首屏保留静态面料图、唯一 H1、目录与询盘按钮。说明现货 50 米及来样定制 200 米起订，按钮下展示免费现货布样与 24 小时内回复。下方四个整块链接分别直达推荐款、现货、定制及应用。移动端宽度不超过 640px 且主操作在可视区时隐藏未展开、未聚焦的浮钮。
+- 当前规则：首页使用用户提供的蓝紫色 foil 面料主题图作为静态背景，不提供自动播放、滑动切换、箭头、分页点、隐藏幻灯片或轮播脚本。H1 为 `Foil Fabrics for Stage & Dancewear`，介绍工厂直供的金属、全息与幻彩弹力面料；保留 Explore Fabrics 目录入口及 Request Samples & Quote 询盘弹窗入口。当前专用背景为从 1672×941 用户提供主图居中裁切并压缩的 `public/images/home/foil-fabric-background.webp`（1440×720，重编码后 149,538 字节），原始 PNG 归档在站点目录之外的 `../products-data/original-images/images/home/home.png`；构建时生成 480/768/1080/1440px 的 AVIF 与 WebP；首页通过 Layout 的 head 插槽预加载，与实际 img 的 srcset/sizes 一致；其他页面不预加载首页背景。背景必须清楚展示面料颜色、褶皱和反光；桌面遮罩集中于左侧文字区，右侧逐渐完全透明；移动端仅文字区适度压暗，上下边缘提亮，不使用整图高不透明度深色覆盖。首屏内容不依赖 JavaScript。首屏眉题使用 Nixia Fabric · Factory direct since 2013，介绍明确自有工厂生产；两个按钮按 REQ-SHELL-031 分别记录为 `home_hero_primary` 和 `home_hero_rfq`。
+- 首页静态面料背景全宽铺开，唯一 H1 和推荐区左对齐。按钮前展示现货 50 米、定制 200 米起订、免费标准布样及 24 小时回复。下方四个单行图标入口直达推荐款、现货、定制及应用。移动端宽度不超过 640px 且主操作在可视区时隐藏未展开、未聚焦的浮钮。
 - 验收条件：首页仅有一个 H1 和一张首屏图片；不请求旧 slide 图片和轮播脚本；375px、390px、768px、1440px 下介绍及按钮完整可见，无水平溢出；目录链接和询盘弹窗正常；预加载只请求当前选中的一张背景图。
 - 影响模块：`site-shell`
 - 代码路径：`src/components/HomeHero.astro`、`src/pages/index.astro`、`src/layouts/Layout.astro`
 - 测试路径：`npm run build`；本地浏览器检查显示、请求与 CTA
-- 最后变更编号：CHG-20270101-001-home-hero
+- 最后变更编号：CHG-20270101-021-home-wide-hero
 - 待确认事项：无
 
 ### REQ-SHELL-008：全站统一加载 Google Analytics
@@ -221,12 +221,12 @@ status: current
 
 ### REQ-SHELL-020：首页 Hero CTA 移动端自适应
 - 状态：active
-- 当前规则：仅首页 Hero 在移动端 `max-width: 768px` 下，CTA 按钮按内容自适应宽度并居中显示，不强制铺满整行；按钮允许长文案换行，保留不低于 44px 的触控高度。
-- 验收条件：移动端 Hero CTA 不再被拉伸为整行宽度，按钮在 Hero 内容区域内完整显示且不会溢出；桌面端按静态首屏布局展示。
+- 当前规则：首页两项主操作在手机上并排，文字可换行，触控高度至少 44px。
+- 验收条件：两个入口均可点击且无水平溢出。
 - 影响模块：`site-shell`
 - 代码路径：`src/components/HomeHero.astro`
 - 测试路径：`npm run build`；手动检查 375px、390px 和 768px 首页 Hero
-- 最后变更编号：CHG-20261011-005-home-mobile-hero-cta
+- 最后变更编号：CHG-20270101-021-home-wide-hero
 - 待确认事项：无
 
 ### REQ-SHELL-022：移动端展开菜单控制在视口约 45%
@@ -241,12 +241,12 @@ status: current
 
 ### REQ-SHELL-021：首页 Hero 下方特点区的宽度和字号
 - 状态：active
-- 当前规则：首页 Hero 下方的 4 个特点在移动端使用两列等宽布局，每行展示 2 个特点；数值和说明文字使用响应式字号并保持在各自网格单元内，桌面端四列布局保持不变。特点区的深蓝背景、底边和上下留白均放在页头同宽容器的内容区内，左右边缘与页头内容对齐，两侧留白。视口宽于 768px 时黄色标题使用 `--text-2xl`（1.5rem），手机端保留响应式字号。
-- 验收条件：桌面和手机的深蓝背景均与页头内容左右对齐。移动端 375px、390px 和 768px 宽度下四个特点按两行两列展示，文字不溢出或重叠。
+- 当前规则：首页下方快捷导航白底、金色线性图标、细分隔线，不带副标题。宽屏四列，768px 及以下两列。
+- 验收条件：四个入口使用原链接和追踪标记。
 - 影响模块：`site-shell`
 - 代码路径：`src/pages/index.astro`
 - 测试路径：`npm run build`；手动检查首页移动端 Hero 下方特点区块
-- 最后变更编号：CHG-20261226-home-trust-background
+- 最后变更编号：CHG-20270101-021-home-wide-hero
 - 待确认事项：无
 
 ### REQ-SHELL-023：首页 Hero 与特点区移动端高度优化
@@ -271,22 +271,22 @@ status: current
 
 ### REQ-SHELL-025：首页 Hero 随内容自适应高度
 - 状态：active
-- 当前规则：首页静态 Hero 不再固定高度或绝对定位正文。桌面正文上下内边距 4rem，移动端为 2.5rem；高度由标题、介绍和按钮自然撑开，允许文字放大或按钮换行；背景图 object-fit: cover，不拉伸。Hero 下方特点区继续保持两列和紧凑字号。
+- 当前规则：静态 Hero 由标题、简介、采购条件和操作按钮自然撑开，桌面按视口高度适度调整上下内边距，背景使用 object-fit: cover。
 - 验收条件：375px、390px、768px 和桌面视口下内容不重叠、截断或溢出；文字放大后内容仍可访问。
 - 影响模块：`site-shell`
 - 代码路径：`src/components/HomeHero.astro`
 - 测试路径：`npm run build`；手动检查首页移动端 Hero
-- 最后变更编号：CHG-20261204-001-static-home-hero
+- 最后变更编号：CHG-20270101-021-home-wide-hero
 - 待确认事项：无
 
 ### REQ-SHELL-026：首页移动端 Hero 铺满屏幕宽度
 - 状态：active
-- 当前规则：首页 Hero 在移动端 `max-width: 768px` 下取消组件左右内边距与圆角，使用完整视口宽度展示；高度按 REQ-SHELL-025 自适应，桌面端保持 1280px 最大容器、左右 24px 内边距和 8px 圆角。
-- 验收条件：手机端 Hero 左右边缘与视口对齐，不再出现两侧留白；Hero 图片正常覆盖，桌面端布局不受影响。
+- 当前规则：首页背景在全部视口下占满可用宽度，无圆角。正文使用站点共用容器。
+- 验收条件：首图与视口边缘对齐，正文与推荐区左边缘对齐。
 - 影响模块：`site-shell`
 - 代码路径：`src/components/HomeHero.astro`
 - 测试路径：`npm run build`；手动检查 375px、390px 和 768px 首页 Hero
-- 最后变更编号：CHG-20261204-001-static-home-hero
+- 最后变更编号：CHG-20270101-021-home-wide-hero
 - 待确认事项：无
 
 ### REQ-SHELL-027：首页 Hero 特点说明移动端单行显示
@@ -418,12 +418,12 @@ status: current
 
 ### REQ-SHELL-041：首页首屏采购事实
 - 状态：active
-- 当前规则：首页 Hero 在介绍段落与按钮之间展示三项采购事实：`Free stock swatches`、`MOQ 50m stock / 200m custom`、`Reply within 24 hours`。桌面左对齐，移动端居中换行；保留 H1、介绍和两个按钮，按钮位置标识遵循 REQ-SHELL-031。事实口径沿用 sample-policy（标准现货布样免费，买家承担国际运费）、REQ-PRODUCT-063 和 24 小时回复说明。
-- 验收条件：`/` 首屏包含以上三项事实，桌面与移动端完整显示且无水平溢出；不新增未确认的性能、库存或认证声明。
+- 当前规则：按钮前展示 50 m Stock MOQ、200 m Custom MOQ、Free Standard swatches、24 h Response time。600px 及以下两列，较宽屏幕一行。买家承担国际运费。
+- 验收条件：四项采购条件不重叠不溢出，保留两个 CTA 追踪标识。
 - 影响模块：`site-shell`
 - 代码路径：`src/components/HomeHero.astro`
 - 测试路径：`npm run build`；检查生成首页 HTML 与 375/390/768/1440 视口显示。
-- 最后变更编号：CHG-20261226-006-cta-locations
+- 最后变更编号：CHG-20270101-021-home-wide-hero
 - 待确认事项：上线后观察首页 CTA 点击与询盘变化。
 
 ### REQ-SHELL-042：站内入链与采购指南覆盖
@@ -518,5 +518,5 @@ status: current
 ### REQ-SHELL-053：采购导航与页脚
 - 状态：active
 - 当前规则及验收条件：宽屏展示品牌、产品、应用、公司与联系五栏。700px 及以下三个导航组独立折叠，无脚本时展开。保留品牌归属、社媒、广州工厂与义乌展厅，邮箱、WhatsApp、电话和询盘可直接点击。版权年份按构建时间生成。
-- 页脚、页头、首页首屏、产品通用询盘、定制页末尾及通用弹窗使用 Request Samples & a Quote。专项询盘保留原意图。
+- 首页首屏使用 Request Samples & Quote。页脚、页头、产品通用询盘、定制页末尾及通用弹窗使用 Request Samples & a Quote。专项询盘保留原意图。
 - 变更记录：CHG-20270101-011-footer

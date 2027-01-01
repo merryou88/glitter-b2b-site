@@ -8,41 +8,38 @@ interface Props {
 const { image, avifImage, sizes } = Astro.props;
 ---
 
-<div class="home-hero-wrap">
-  <section class="home-hero" aria-labelledby="home-hero-title">
-    <picture class="home-hero__media">
-      <source type="image/avif" srcset={avifImage.srcSet.attribute} sizes={sizes} />
-      <img
-        class="home-hero__background"
-        src={image.src}
-        srcset={image.srcSet.attribute}
-        sizes={sizes}
-        width="1440"
-        height="720"
-        alt=""
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-      />
-    </picture>
-    <div class="home-hero__content">
-      <p class="home-hero__eyebrow">Nixia Fabric · Factory direct since 2013</p>
-      <h1 id="home-hero-title">Foil Fabrics for<br />Stage &amp; Dancewear</h1>
-      <p class="home-hero__intro">
-        We make foil and stretch fabrics for apparel manufacturers.
-        Order stock fabrics from <strong>50 m</strong> or send us a sample for custom production from <strong>200 m</strong>.
-      </p>
-      <div class="home-hero__actions">
-        <a class="home-hero__button home-hero__button--primary" data-cta-location="home_hero_primary" href="/products/">Explore Foil Fabrics</a>
-        <a class="home-hero__button home-hero__button--outline" data-cta-location="home_hero_rfq" href="#rfq-buyer-resource" data-rfq-home-open data-rfq-open aria-haspopup="dialog" aria-controls="rfq-quote-modal">Request Samples &amp; a Quote</a>
-      </div>
-      <ul class="home-hero__facts" aria-label="Sample and inquiry terms">
-        <li>Free standard color cards &amp; swatches</li>
-        <li>Reply within 24 hours</li>
-      </ul>
+<section class="home-hero" aria-labelledby="home-hero-title">
+  <picture class="home-hero__media">
+    <source type="image/avif" srcset={avifImage.srcSet.attribute} sizes={sizes} />
+    <img
+      class="home-hero__background"
+      src={image.src}
+      srcset={image.srcSet.attribute}
+      sizes={sizes}
+      width="1440"
+      height="720"
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </picture>
+  <div class="container home-hero__content">
+    <p class="home-hero__eyebrow">Nixia Fabric · Factory direct since 2013</p>
+    <h1 id="home-hero-title">Foil Fabrics for<br />Stage &amp; Dancewear</h1>
+    <p class="home-hero__intro">Wholesale metallic, holographic and iridescent stretch fabrics, direct from our factory.</p>
+    <ul class="home-hero__facts" aria-label="Order minimums, samples and response time">
+      <li><strong>50 m</strong>Stock MOQ</li>
+      <li><strong>200 m</strong>Custom MOQ</li>
+      <li><strong>Free</strong>Standard swatches</li>
+      <li><strong>24 h</strong>Response time</li>
+    </ul>
+    <div class="home-hero__actions">
+      <a class="home-hero__button home-hero__button--primary" data-cta-location="home_hero_primary" href="/products/">Explore Fabrics <span aria-hidden="true">→</span></a>
+      <a class="home-hero__button home-hero__button--outline" data-cta-location="home_hero_rfq" href="#rfq-buyer-resource" data-rfq-home-open data-rfq-open aria-haspopup="dialog" aria-controls="rfq-quote-modal">Request Samples &amp; Quote</a>
     </div>
-  </section>
-</div>
+  </div>
+</section>
 
 <script>
   const actions = document.querySelector(".home-hero__actions");
@@ -62,17 +59,10 @@ const { image, avifImage, sizes } = Astro.props;
     }
   }
 
-  .home-hero-wrap {
-    max-width: var(--container-max);
-    margin-inline: auto;
-    padding-inline: var(--space-lg);
-  }
-
   .home-hero {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    border-radius: 8px 8px 0 0;
     background: var(--color-primary-dark);
   }
 
@@ -99,7 +89,7 @@ const { image, avifImage, sizes } = Astro.props;
   }
 
   .home-hero__content {
-    padding: clamp(2.25rem, 4vw, 3.5rem) clamp(1.5rem, 4.5vw, 3.75rem);
+    padding-block: clamp(2rem, 4.8vh, 3.75rem);
   }
   .home-hero__eyebrow {
     display: flex;
@@ -110,7 +100,7 @@ const { image, avifImage, sizes } = Astro.props;
     font-weight: 700;
     letter-spacing: .12em;
     text-transform: uppercase;
-    margin: 0 0 1rem;
+    margin: 0 0 .75rem;
   }
   .home-hero__eyebrow::before {
     content: "";
@@ -119,39 +109,42 @@ const { image, avifImage, sizes } = Astro.props;
     background: currentColor;
   }
   .home-hero h1 {
-    margin: 0 0 1rem;
+    margin: 0 0 .75rem;
     color: white;
-    font-size: clamp(2.35rem, 4.35vw, 3.6rem);
+    font-size: clamp(2.35rem, 4vw, 3.5rem);
+    font-weight: 700;
     line-height: 1.09;
     letter-spacing: -.035em;
   }
   .home-hero__intro {
-    max-width: min(48vw, 31rem);
-    margin: 0 0 1.45rem;
+    max-width: 30rem;
+    margin: 0;
     color: #f1f4fc;
     font-size: 1.025rem;
     line-height: 1.6;
     text-wrap: pretty;
   }
-  .home-hero__intro strong { color: white; white-space: nowrap; }
   .home-hero__facts {
     display: flex;
-    flex-wrap: wrap;
-    gap: .4rem 1.4rem;
-    margin: 1rem 0 0;
+    margin: 1.25rem 0 1.5rem;
     padding: 0;
     list-style: none;
-    font-size: .875rem;
+    font-size: .8125rem;
+    line-height: 1.4;
     color: #f4f6fc;
   }
-  .home-hero__facts li { display: flex; gap: .55rem; align-items: center; }
-  .home-hero__facts li::before {
-    content: "";
-    width: .65rem;
-    height: .36rem;
-    border: solid #f4d887;
-    border-width: 0 0 2px 2px;
-    transform: translateY(-1px) rotate(-45deg);
+  .home-hero__facts li:not(:first-child) {
+    border-left: 1px solid #ffffff52;
+    padding-left: clamp(1rem, 1.55vw, 1.5rem);
+    margin-left: clamp(1rem, 1.55vw, 1.5rem);
+  }
+  .home-hero__facts strong {
+    display: block;
+    margin-bottom: .2rem;
+    color: #f4d887;
+    font-size: 1.5rem;
+    line-height: 1.15;
+    letter-spacing: -.02em;
   }
 
   .home-hero__actions {
@@ -164,7 +157,8 @@ const { image, avifImage, sizes } = Astro.props;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 44px;
+    gap: .65rem;
+    min-height: 46px;
     max-width: 100%;
     padding: 0.75rem 1.15rem;
     border: 1px solid transparent;
@@ -196,30 +190,35 @@ const { image, avifImage, sizes } = Astro.props;
   }
 
   @media (max-width: 990px) {
-    .home-hero::before { background: linear-gradient(90deg, #091730e0, #091730a8 50%, transparent 93%); }
-    .home-hero__intro { max-width: 28rem; }
+    .home-hero::before { background: linear-gradient(90deg, #091730e6, #091730bf 54%, transparent 100%); }
   }
   @media (max-width: 768px) {
-    .home-hero-wrap { padding-inline: 0; }
-    .home-hero { border-radius: 0; }
-    .home-hero__content { padding: 2rem 1.5rem; }
+    .home-hero__content { padding-block: 1.75rem; }
+    .home-hero::before { background: linear-gradient(110deg, #091730ef, #091730bb 62%, #09173026); }
   }
-  @media (max-width: 560px) {
-    .home-hero__background { object-position: 68% center; }
-    .home-hero::before { background: linear-gradient(175deg, #08173170, #081731db 40%, #081731d4 78%, #0817318f); }
-    .home-hero__content { padding: 2.2rem 1.2rem 1.55rem; }
+  @media (max-width: 600px) {
+    .home-hero__background { object-position: 69% center; }
+    .home-hero::before { background: linear-gradient(165deg, #06142fc9, #091731db 43%, #071734b8 76%, #07173459); }
     .home-hero__eyebrow { font-size: .66rem; letter-spacing: .08em; gap: .5rem; }
     .home-hero__eyebrow::before { width: 1.2rem; }
-    .home-hero h1 { font-size: clamp(1.8rem, 9.3vw, 2.7rem); }
-    .home-hero__intro { font-size: .95rem; line-height: 1.5; margin-bottom: 1.15rem; }
-    .home-hero__actions { flex-direction: column; gap: .6rem; }
-    .home-hero__facts { justify-content: space-between; font-size: .78rem; gap: .35rem; }
-    .home-hero__facts li { gap: .35rem; }
+    .home-hero h1 { font-size: clamp(1.75rem, 8.8vw, 2.6rem); }
+    .home-hero__intro { font-size: .95rem; line-height: 1.45; }
+    .home-hero__facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: .875rem;
+      margin-block: 1.1rem 1.25rem;
+      font-size: .8rem;
+    }
+    .home-hero__facts li:nth-child(odd) { border-left: 0; padding-left: 0; margin-left: 0; }
+    .home-hero__facts li:nth-child(even) { margin: 0; padding-left: 1.25rem; }
+    .home-hero__facts strong { font-size: 1.25rem; }
+    .home-hero__actions { display: grid; grid-template-columns: 1fr 1.35fr; gap: .5rem; }
+    .home-hero__button { padding: .6rem .25rem; font-size: .8125rem; gap: .25rem; text-wrap: balance; }
   }
-  @media (max-width: 359px) {
-    .home-hero__eyebrow { letter-spacing: .04em; }
-    .home-hero__eyebrow::before { display: none; }
-    .home-hero__content { padding: 1.5rem .9rem 1.1rem; }
-    .home-hero__facts { font-size: .73rem; }
+  @media (max-width: 374px) {
+    .home-hero__eyebrow::before, .home-hero__button span { display: none; }
+    .home-hero__content { padding-block: 1.25rem; }
+    .home-hero__facts { font-size: .75rem; }
   }
 </style>

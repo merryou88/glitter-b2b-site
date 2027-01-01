@@ -32,7 +32,7 @@ const heroImageAvif = await getImage({
   quality: 58,
   fit: "cover",
 });
-const heroSizes = "(max-width: 768px) 100vw, (max-width: 1280px) calc(100vw - 48px), 1232px";
+const heroSizes = "100vw";
 
 // WebPage structured data for SEO
 const webPageData = {
@@ -197,23 +197,23 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
   <!-- ==================== STATIC HERO ==================== -->
   <HomeHero image={heroImage} avifImage={heroImageAvif} sizes={heroSizes} />
 
-  <nav class="container fabric-shortcuts" aria-label="Find fabrics">
-    <div class="fabric-shortcuts__grid">
+  <nav class="fabric-shortcuts" aria-label="Find fabrics">
+    <div class="container fabric-shortcuts__grid">
       <a href="#main-fabric-series" data-cta-location="home_quick_featured">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
-        <span>Featured fabrics<small>Compare four styles</small></span>
+        <span>Featured fabrics</span>
       </a>
       <a href="/products/#in-stock" data-cta-location="home_quick_stock">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg>
-        <span>Ready stock<small>See available styles</small></span>
+        <span>Ready stock</span>
       </a>
       <a href="/custom-fabric/" data-cta-location="home_quick_custom">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V3h6v15a3 3 0 0 1-6 0Zm6-9 5-5 4 4-9.8 12.1M13 15h8v6H6M3 8h6m-6 5h6"/><circle cx="6" cy="18" r=".6"/></svg>
-        <span>Custom fabrics<small>Match a sample or photo</small></span>
+        <span>Custom fabrics</span>
       </a>
       <a href="#applications" data-cta-location="home_quick_use">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 2 6l2 6 3-1v10h10V11l3 1 2-6-6-3a4 4 0 0 1-8 0Z"/></svg>
-        <span>Browse by use<small>Find fabrics by garment</small></span>
+        <span>Applications</span>
       </a>
     </div>
   </nav>
@@ -1841,66 +1841,43 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
     border-color: #1fa954;
   }
 
+  .fabric-shortcuts { border-bottom: 1px solid var(--color-border); background: white; }
   .fabric-shortcuts__grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    border: 1px solid var(--color-border);
-    border-top: 0;
-    border-radius: 0 0 .55rem .55rem;
-    background: #fafbfd;
+    padding-block: .4rem;
   }
   .fabric-shortcuts a {
     display: flex;
     align-items: center;
-    gap: clamp(.5rem, 1vw, .9rem);
-    padding: 1.15rem clamp(.8rem, 1.8vw, 1.65rem);
+    justify-content: center;
+    gap: .65rem;
+    min-height: 48px;
     color: var(--color-primary);
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.4;
+    font-size: .95rem;
+    font-weight: 650;
+    line-height: 1.35;
   }
   .fabric-shortcuts a + a { border-left: 1px solid var(--color-border); }
   .fabric-shortcuts svg {
     flex: none;
-    width: 1.6rem;
-    height: 1.6rem;
+    width: 1.35rem;
+    height: 1.35rem;
     stroke: #96731f;
     stroke-width: 1.6;
     stroke-linejoin: round;
     stroke-linecap: round;
     fill: none;
   }
-  .fabric-shortcuts a::after {
-    content: "";
-    flex: none;
-    width: .45rem;
-    height: .45rem;
-    margin-left: auto;
-    border: solid #61728a;
-    border-width: 1.5px 1.5px 0 0;
-    transform: rotate(45deg);
-  }
-  .fabric-shortcuts small { display: block; margin-top: .18rem; color: #57677e; font-size: .82rem; font-weight: 400; }
   .fabric-shortcuts a:hover, .fabric-shortcuts a:focus-visible { background: #eff3f9; }
-  #main-fabric-series { padding-top: clamp(1.75rem, 3vw, 2.5rem); }
-  @media (max-width: 990px) {
-    .fabric-shortcuts__grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  #main-fabric-series { padding-top: clamp(1.5rem, 2.2vw, 2rem); }
+  #main-fabric-series .section-header { margin-bottom: 1.25rem; }
+  @media (max-width: 768px) {
+    .fabric-shortcuts__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; }
     .fabric-shortcuts a:nth-child(odd) { border-left: 0; }
     .fabric-shortcuts a:nth-child(n+3) { border-top: 1px solid var(--color-border); }
-    .fabric-shortcuts a { padding: .9rem 1.1rem; }
-  }
-  @media (max-width: 768px) {
-    .fabric-shortcuts.container { padding-inline: 0; }
-    .fabric-shortcuts__grid { border-inline: 0; border-radius: 0; }
-  }
-  @media (max-width: 560px) {
-    .fabric-shortcuts small { display: none; }
-    .fabric-shortcuts a { padding: 1rem .8rem; font-size: .86rem; gap: .5rem; }
-    .fabric-shortcuts svg { width: 1.15rem; height: 1.15rem; }
-  }
-  @media (max-width: 379px) {
-    .fabric-shortcuts a { padding-inline: .65rem; font-size: .81rem; gap: .35rem; }
-    .fabric-shortcuts a::after { display: none; }
+    .fabric-shortcuts a { font-size: .85rem; gap: .45rem; }
+    .fabric-shortcuts svg { width: 1.1rem; height: 1.1rem; }
   }
 
   @media (max-width: 1100px) {
