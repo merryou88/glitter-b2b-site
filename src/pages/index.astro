@@ -44,83 +44,37 @@ const webPageData = {
   url: "https://nixiafabric.com",
 };
 
-const productMap = new Map(performanceProducts.map((product) => [product.slug, product]));
-
-// Generate homepage cards from the full product master image at build time.
-// The old `-card.webp` assets were fixed at 640×360 and became visibly soft
-// on wide/DPR2 screens. Astro now emits candidates sized to the real card.
+// Use full-size product photos for responsive 4:3 crops.
 const homeProductImages = import.meta.glob<{ default: ImageMetadata }>(
-  "/public/images/products/**/main/*-main-1.webp",
-  { eager: true },
+  ["/public/images/products/*/main/*-main-1.webp", "/public/images/products/*/main/1.webp"],
 );
-const homeImageSizes = "(max-width: 679px) calc(100vw - 32px), (max-width: 1079px) 48vw, (max-width: 1280px) 32vw, 395px";
+const homeImageSizes = "(max-width: 640px) calc(50vw - 22px), (max-width: 959px) calc(50vw - 34px), (max-width: 1280px) calc(25vw - 27px), 293px";
 
-const popularProducts = [
-  {
-    slug: "iridescent-laser-hot-stamping-stretch-ice-silk",
-    title: "Iridescent Laser Foil 4-Way Stretch Fabric",
-    description: "Try the smooth laser finish on fitted dancewear and stage costumes.",
-    href: "/products/iridescent-laser-hot-stamping-stretch-ice-silk/",
-    badge: "Laser & Iridescent Foil",
-  },
-  {
-    slug: "iridescent-gradient-laser-ice-silk",
-    title: "Rainbow Iridescent Laser Foil Stretch Fabric",
-    description: "Plan the rainbow gradient across skirt panels or a dance bodice.",
-    href: "/products/iridescent-gradient-laser-ice-silk/",
-    badge: "Laser & Iridescent Foil",
-  },
-  {
-    slug: "shiny-foil-4-way-stretch-knit-fabric",
-    title: "Glossy Foil High-Stretch Knit Fabric",
-    description: "A glossy knit for reflective stage costumes and party dresses.",
-    href: "/products/shiny-foil-4-way-stretch-knit-fabric/",
-    badge: "Classic Foil",
-  },
-  {
-    slug: "blue-purple-gradient-laser-foil-spandex-fabric",
-    title: "Blue-Purple Gradient Laser Foil 4-Way Stretch Fabric",
-    description: "Match the blue and purple bands across costume panels before cutting.",
-    href: "/products/blue-purple-gradient-laser-foil-spandex-fabric/",
-    badge: "Patterned Laser Foil",
-  },
-  {
-    slug: "full-print-hot-stamping-spandex-milk-silk",
-    title: productMap.get("full-print-hot-stamping-spandex-milk-silk")!.title,
-    description: "Choose from 22 stock colors for dancewear and stage costumes.",
-    href: "/products/full-print-hot-stamping-spandex-milk-silk/",
-    badge: "Patterned Foil",
-  },
-  {
-    slug: "dense-dot-foil-suede-look-fabric",
-    title: "Dense Dot Foil Suede-Look Fabric",
-    description: "A suede-like surface with fine foil dots for stage props and backdrops.",
-    href: "/products/dense-dot-foil-suede-look-fabric/",
-    badge: "Specialty Textured Foil",
-  },
+const featuredFabrics = [
+  { sku: "H2013120107", title: "Iridescent Laser", description: "Smooth color shifts for fitted dancewear" },
+  { sku: "H2015030116", title: "Mirror Squares", description: "Bold reflections for stage costumes" },
+  { sku: "H2013060101", title: "Full-Print Metallic", description: "22 stock colors for team outfits" },
+  { sku: "H2015030118", title: "Metallic Mesh", description: "Lightweight overlays for dresses" },
 ];
 
-const popularProductImages = new Map(
-  await Promise.all(
-    popularProducts.map(async (item) => {
-      const product = productMap.get(item.slug);
-      const source = product
-        ? homeProductImages[`/public${product.mainImageWebp ?? product.mainImageUrl}`]?.default
-        : undefined;
-      if (!source) return [item.slug, null] as const;
-
-      // Astro 4's default image service preserves the source aspect ratio.
-      // Keep intrinsic dimensions accurate; the existing card CSS crops to fit.
-      const image = await getImage({
-        src: source,
-        widths: [...new Set([480, 720, 1080].map((candidate) => Math.min(candidate, source.width)))],
-        width: Math.min(1080, source.width),
-        format: "webp",
-        quality: 82,
-      });
-      return [item.slug, image] as const;
-    }),
-  ),
+const popularProducts = await Promise.all(
+  featuredFabrics.map(async (item) => {
+    const product = performanceProducts.find(({ sku }) => sku === item.sku);
+    if (!product) throw new Error("Missing featured fabric " + item.sku);
+    const load = homeProductImages[`/public${product.mainImageWebp ?? product.mainImageUrl}`];
+    if (!load) throw new Error("Missing featured photo " + item.sku);
+    const { default: source } = await load();
+    const image = await getImage({
+      src: source,
+      widths: [...new Set([320, 480, 720, 1080].map(width => Math.min(width, source.width)))],
+      width: Math.min(1080, source.width),
+      format: "webp",
+      quality: 82,
+    });
+    const minimum = product.specs.moq.match(/^(\d+)\s*m/i)?.[1];
+    if (!minimum) throw new Error("Missing minimum order for " + item.sku);
+    return { ...item, product, image, minimum };
+  }),
 );
 
 const whyNixiaBenefits = [
@@ -247,7 +201,7 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
     <div class="fabric-shortcuts__grid">
       <a href="#main-fabric-series" data-cta-location="home_quick_featured">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
-        <span>Featured fabrics<small>Compare six styles</small></span>
+        <span>Featured fabrics<small>Compare four styles</small></span>
       </a>
       <a href="/products/#in-stock" data-cta-location="home_quick_stock">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg>
@@ -270,59 +224,37 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
       <div class="section-header section-header--row">
         <div>
           <h2>Featured Foil Fabrics</h2>
-          <p>Compare foil fabrics for stage costumes, performance wear, dancewear and party apparel. Save up to three for samples.</p>
+          <p>Compare finishes and save up to three fabrics for samples.</p>
         </div>
         <div class="section-header__links">
-          <a data-cta-location="home_view_products" href="/products/" class="view-all-link">All fabrics →</a>
-          <a data-cta-location="home_explore_applications" href="#applications" class="view-all-link">By use ↓</a>
-          <a href="#rfq-buyer-resource" data-cta-location="home_featured_inquiry" class="view-all-link">Find a match ↓</a>
+          <a data-cta-location="home_view_products" href="/products/" class="view-all-link">View all fabrics →</a>
         </div>
       </div>
 
       <div class="grid fabric-series-grid">
-          {popularProducts.map((item) => {
-            const product = productMap.get(item.slug)!;
-            const image = popularProductImages.get(item.slug);
-            return (
-            <article class="fabric-card">
-              <div class="fabric-card__visual">
-                {product && image && (
-                  <picture>
-                    <img
-                      src={image.src}
-                      srcset={image.srcSet.attribute}
-                      alt={product.mainImageAlt}
-                      width={image.attributes.width}
-                      height={image.attributes.height}
-                      loading="lazy"
-                      decoding="async"
-                      sizes={homeImageSizes}
-                    />
-                  </picture>
-                )}
-                <span class:list={["fabric-card__stock", { "is-stock": product.inStock }]}>
-                  {product.inStock ? "In stock" : "Made to order"}
-                </span>
+        {popularProducts.map(({ product, image, title, description, minimum }) => (
+          <article class="fabric-card">
+            <div class="fabric-card__visual">
+              <img src={image.src} srcset={image.srcSet.attribute} sizes={homeImageSizes}
+                alt={product.mainImageAlt} width={image.attributes.width} height={image.attributes.height}
+                loading="lazy" decoding="async" />
+              <span class:list={["fabric-card__stock", { "is-stock": product.inStock }]}>
+                {product.inStock ? "In stock" : "Made to order"}
+              </span>
+            </div>
+            <div class="fabric-card__body">
+              <span class="fabric-card__sku">{product.sku}</span>
+              <h3><a href={`/products/${product.slug}/`} data-cta-location={"home_featured_" + product.slug}>{title}</a></h3>
+              <p>{description}</p>
+              <div class="fabric-card__specs">
+                <span>{product.specs.weight}</span>
+                <span>MOQ {minimum} m</span>
               </div>
-              <div class="fabric-card__body">
-                <div class="fabric-card__line"><span>{item.badge}</span><span>{product.sku}</span></div>
-                <h3><a href={item.href} data-cta-location={"home_featured_" + item.slug}>{item.title.split(/(4-Way)/).map(part => part === "4-Way" ? <span class="stretch-term">{part}</span> : part)}</a></h3>
-                <p>{item.description}</p>
-                <dl class="fabric-card__specs">
-                  <div><dt>Composition</dt><dd>{product.specs.baseMaterial.replace(/,? (?=\d+%)/g, ", ").replace(/(\d+%) /g, "$1 ")}</dd></div>
-                  <div><dt>Weight</dt><dd>{product.specs.weight}</dd></div>
-                  <div><dt>Width</dt><dd>{product.specs.width.replace('"', " in")}</dd></div>
-                  <div class="fabric-card__moq"><dt>MOQ</dt><dd>{product.specs.moq}</dd></div>
-                </dl>
-                <div class="fabric-card__actions">
-                  <span class="fabric-card__details" aria-hidden="true">View details →</span>
-                  <SaveFabricButton sku={product.sku} />
-                </div>
-              </div>
-            </article>
-            );
-          })}
-        </div>
+              <SaveFabricButton sku={product.sku} compact />
+            </div>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -774,14 +706,11 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
   }
 
   .fabric-series-grid {
-    gap: clamp(1rem, 1.8vw, 1.5rem);
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  @media (max-width: 1079px) {
+  @media (max-width: 959px) {
     .fabric-series-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 679px) {
-    .fabric-series-grid { grid-template-columns: 1fr; }
   }
 
   .fabric-card {
@@ -802,10 +731,10 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
   .fabric-card__visual {
     position: relative;
     overflow: hidden;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 4 / 3;
     background: var(--color-bg-alt);
   }
-  .fabric-card__visual picture, .fabric-card__visual img,
+  .fabric-card__visual img,
   .why-nixia-media picture, .why-nixia-media img {
     display: block;
     width: 100%;
@@ -844,56 +773,52 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
     color: var(--color-primary);
     text-align: left;
   }
-  .fabric-card__line, .fabric-card__actions, .fabric-card__moq {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: .35rem .65rem;
-  }
-  .fabric-card__line { font-size: .79rem; color: #57677e; font-variant-numeric: tabular-nums; }
-  .fabric-card__line span:first-child { color: #79570e; font-weight: 650; }
-  .fabric-card h3 { margin: .5rem 0 .4rem; font-size: 1.19rem; line-height: 1.3; text-wrap: balance; }
-  .stretch-term { white-space: nowrap; }
+  .fabric-card__sku { font-size: .75rem; color: #57677e; letter-spacing: .04em; }
+  .fabric-card h3 { margin: .3rem 0; font-size: clamp(1.1rem, 1.6vw, 1.32rem); line-height: 1.25; }
   .fabric-card h3 a { color: inherit; }
   .fabric-card h3 a::after { content: ""; position: absolute; inset: 0; }
   .fabric-card h3 a:focus-visible::after { outline: 3px solid var(--color-primary); outline-offset: -3px; }
-  .fabric-card p { font-size: .9rem; line-height: 1.5; color: var(--color-text-muted); margin: 0 0 1rem; }
+  .fabric-card p { font-size: .94rem; line-height: 1.45; color: var(--color-text-secondary); margin: 0 0 1rem; }
   .fabric-card__specs {
-    margin: auto 0 0;
-    padding: .8rem 0;
-    border-block: 1px solid var(--color-border);
-    display: grid;
-    grid-template-columns: minmax(0,1fr) auto auto;
-    gap: .45rem clamp(.7rem,1.3vw,1.2rem);
-    font-size: .84rem;
-    line-height: 1.45;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .2rem .6rem;
+    margin-top: auto;
+    border-top: 1px solid var(--color-border);
+    padding-top: .8rem;
+    font-size: .875rem;
+    font-weight: 600;
   }
-  .fabric-card__specs dt { color: #596980; font-size: .77rem; }
-  .fabric-card__specs dd { margin: .16rem 0 0; font-weight: 600; }
-  .fabric-card__specs > div:not(:first-child) dd { white-space: nowrap; }
-  .fabric-card__moq { grid-column: 1 / -1; }
-  .fabric-card__moq dd { margin: 0; }
-  .fabric-card__actions { margin-top: .9rem; }
-  .fabric-card__details { font-weight: 650; font-size: .88rem; }
-  .fabric-card h3:has(a:hover) ~ .fabric-card__actions .fabric-card__details { text-decoration: underline; }
-  .fabric-card__actions :global([data-save-fabric]) {
+  .fabric-card__specs span + span::before { content: "·"; margin-right: .6rem; }
+  .fabric-card :global([data-save-fabric]) {
     position: relative;
-    margin: 0;
     min-height: 44px;
-    padding: .6rem .85rem;
-    background: var(--color-primary);
-    color: white;
-    border-color: var(--color-primary);
+    width: 100%;
+    border-color: var(--color-accent);
+    margin-top: .85rem;
+    padding-inline: .25rem;
   }
-  .fabric-card__actions :global([data-save-fabric]:hover) { background: #304d78; }
-  .fabric-card__actions :global([data-save-fabric][aria-pressed="true"]) {
+  .fabric-card :global([data-save-fabric]:hover) { background: var(--color-primary); color: white; }
+  .fabric-card :global([data-save-fabric][aria-pressed="true"]) {
     background: #edf7f1;
     border-color: #98c3ac;
     color: #175d44;
   }
-  @media (max-width: 359px) {
-    .fabric-card__actions :global([data-save-fabric]) { width: 100%; }
+  @media (max-width: 640px) {
+    .fabric-series-grid { gap: 14px 12px; }
+    .fabric-card__body { padding: .75rem .625rem; }
+    .fabric-card__stock { top: .4rem; left: .4rem; padding: .2rem .45rem; font-size: .68rem; }
+    .fabric-card__sku { font-size: .7rem; }
+    .fabric-card h3 { font-size: 1rem; }
+    .fabric-card p { font-size: .8125rem; margin-bottom: .75rem; }
+    .fabric-card__specs { gap: .2rem .3rem; font-size: .75rem; }
+    .fabric-card__specs span + span::before { margin-right: .3rem; }
+    .fabric-card :global([data-save-fabric]) { font-size: .8rem; }
+  }
+  @media (max-width: 374px) {
+    .fabric-card__specs { flex-direction: column; align-items: flex-start; }
+    .fabric-card__specs span + span::before { content: none; }
   }
 
   /* ==================== Why Nixia ==================== */

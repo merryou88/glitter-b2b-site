@@ -95,7 +95,11 @@ function render() {
     const active = codes.includes(el.dataset.saveFabric!);
     el.hidden = false;
     el.setAttribute("aria-pressed", String(active));
-    el.textContent = active ? "✓ Added · Remove" : full ? "List full · Review" : "+ Add to sample list";
+    if (el.dataset.compact) {
+      el.textContent = active ? "✓ Remove" : full ? "Review list" : "+ Save sample";
+    } else {
+      el.textContent = active ? "✓ Added · Remove" : full ? "List full · Review" : "+ Add to sample list";
+    }
   }
   const catalog = document.getElementById("selection");
   if (catalog) {

@@ -36,12 +36,12 @@ status: current
 
 ### REQ-SHELL-004：首页首屏与推荐内容按当前市场重点展示
 - 状态：active
-- 当前规则：首页首屏使用静态面料背景、站点主题介绍和两个采购入口，按 REQ-SHELL-007 展示；Featured Foil Fabrics 展示当前六款 foil 产品，包括 Full-Print Hot-Stamping Spandex Milk-Silk Fabric；应用区以舞台服、表演服、舞蹈服等当前场景提供入口；首页经验描述统一使用 `10+ Years` 和 “more than 10 years”。首页 Full-Print 产品卡标题直接读取产品数据，描述使用已确认的 95% Polyester 5% Spandex、四面弹和 22 种现货色，不保留旧 Milk-Silk 底材定位。
-- 验收条件：首页无轮播，六款推荐产品及应用入口链接和图片正常，经验描述不出现 `15+ Years`。
+- 当前规则：首页首屏使用静态面料背景、站点主题介绍和两个采购入口，按 REQ-SHELL-007 展示；Featured Foil Fabrics 依次展示 H2013120107、H2015030116、H2013060101 和 H2015030118；应用区以舞台服、表演服、舞蹈服等当前场景提供入口；首页经验描述统一使用 `10+ Years` 和 “more than 10 years”。首页 Full-Print Metallic 简介突出 22 种现货色。
+- 验收条件：首页无轮播，四款推荐产品及应用入口链接和图片正常，经验描述不出现 `15+ Years`。
 - 影响模块：`site-shell`
 - 代码路径：`src/components/HomeHero.astro`、`src/pages/index.astro`
 - 测试路径：`npm run build`，手动检查首页
-- 最后变更编号：CHG-20261204-004-home-hero-release
+- 最后变更编号：CHG-20270101-020-home-four-finishes
 - 待确认事项：无
 
 ### REQ-SHELL-011：首页与应用页 SEO 内链覆盖
@@ -348,12 +348,12 @@ status: current
 
 ### REQ-SHELL-034：首页推荐产品图清晰度与响应式加载
 - 状态：active
-- 当前规则：首页 Featured Foil Fabrics 六张推荐卡片使用对应产品的完整主图作为图片源，不再直接使用固定 640×360 的 `-card.webp` 缩略图。构建时保留主图比例生成 WebP 响应式候选图，由现有卡片 CSS 的 `object-fit: cover` 完成显示裁切；候选宽度按源图尺寸限制在 480、720、1080px 内，图片质量为 82。`srcset` 与 `sizes` 必须覆盖移动端整宽、平板双列和桌面卡片宽度，让浏览器按视口宽度和 DPR 选择资源；图片仍使用 lazy loading，源图不足时不通过放大文件伪造清晰度。
-- 验收条件：首页六张推荐产品图均输出与主图对应的响应式 WebP 和 `srcset`；桌面、平板、移动端卡片不再请求旧 `-card.webp` 资源；img 声明宽高与实际产物比例一致，图片不拉伸（旧布局约束 superseded，见 REQ-SHELL-051），主图尺寸不足时不超过源图尺寸；产品页图片与首页图片的清晰度差异不再由首页固定缩略图造成。
+- 当前规则：首页 Featured Foil Fabrics 四张推荐卡片使用对应产品的完整主图作为图片源，不再直接使用固定 640×360 的 `-card.webp` 缩略图。构建时保留主图比例生成 WebP 响应式候选图，由现有卡片 CSS 的 `object-fit: cover` 完成显示裁切；候选宽度按源图尺寸限制在 320、480、720、1080px 内，图片质量为 82。`srcset` 与 `sizes` 必须覆盖移动端和平板双列、桌面四列宽度，让浏览器按视口宽度和 DPR 选择资源；图片仍使用 lazy loading，源图不足时不通过放大文件伪造清晰度。
+- 验收条件：首页四张推荐产品图均输出与主图对应的响应式 WebP 和 `srcset`；桌面、平板、移动端卡片不再请求旧 `-card.webp` 资源；img 声明宽高与实际产物比例一致，图片不拉伸（旧布局约束 superseded，见 REQ-SHELL-051），主图尺寸不足时不超过源图尺寸；产品页图片与首页图片的清晰度差异不再由首页固定缩略图造成。
 - 影响模块：`site-shell`、`content-data`
 - 代码路径：`src/pages/index.astro`、`src/data/allProducts.js`、`public/images/products/**/main/*-main-1.webp`
-- 测试路径：`npm run build`；检查 `dist/index.html` 的六组 `srcset`、旧 `-card.webp` 请求为零，并在桌面与移动视口检查卡片裁切和清晰度
-- 最后变更编号：CHG-20261231-012-home-fabric-cards
+- 测试路径：`npm run build`；检查 `dist/index.html` 的四组 `srcset`、旧 `-card.webp` 请求为零，并在桌面与移动视口检查卡片裁切和清晰度
+- 最后变更编号：CHG-20270101-020-home-four-finishes
 - 待确认事项：线上 CDN 缓存刷新和正式域名下的真实网络清晰度需在部署后复核。
 # REQ-SHELL-033：全站社交入口
 
@@ -472,11 +472,11 @@ status: current
 
 ### REQ-SHELL-047：首页采购阅读顺序与页内导航
 - 状态：active
-- 当前规则及验收条件：信任条后依次展示六款精选、应用和询盘，保留原产品、舞台服和采购链接。精选区在窄屏允许链接换行，可直达表单。图片不添加调色滤镜。采购支持细节用原生 details，保留静态正文。普通页面页脚可返回主内容，键���聚焦保留滚动间距，尊重减少动态效果设置。
+- 当前规则及验收条件：信任条后依次展示四款精选、应用和询盘。精选区标题旁只保留 View all fabrics，快捷导航保留应用入口，询盘区位于应用区之后。图片不添加调色滤镜。采购支持细节用原生 details，保留静态正文。普通页面页脚可返回主内容，键���聚焦保留滚动间距，尊重减少动态效果设置。
 - 影响模块：site-shell
 - 代码路径：src/pages/index.astro、src/components/Footer.astro、src/styles/global.css
 - 测试路径：npm run build、node scripts/check-internal-links.mjs，浏览器检查宽度、锚点和模拟询盘。
-- 最后变更编号：CHG-20261231-007-reading-flow
+- 最后变更编号：CHG-20270101-020-home-four-finishes
 
 ### REQ-SHELL-048：移动采购入口与列表图片
 - 状态：active
@@ -504,11 +504,11 @@ status: current
 
 ### REQ-SHELL-051：首页推荐面料卡片
 - 状态：active
-- 当前规则及验收条件：首页六款推荐面料在 1080px 起三列、680–1079px 两列、更窄时单列。图片标注供货状态，卡片展示分类、款号、标题、用途、成分、克重、门幅及 MOQ。保留详情链接和追踪属性，独立选样按钮可增删样品。
+- 当前规则及验收条件：首页四款推荐面料在 960px 起四列，窄屏两列。4:3 图片标注供货状态，卡片展示款号、工艺短名、用途、克重及最低起订量。保留详情链接和追踪属性，独立选样按钮可增删样品。
 - 影响模块：site-shell
-- 代码路径：src/pages/index.astro
+- 代码路径：src/pages/index.astro、src/components/SaveFabricButton.astro、src/lib/sampleList.ts
 - 测试路径：npm run build、node scripts/test-sample-list.mjs，验证窄屏及桌面布局、选样和详情链接。
-- 最后变更编号：CHG-20261231-012-home-fabric-cards
+- 最后变更编号：CHG-20270101-020-home-four-finishes
 
 ### REQ-SHELL-052：独立定制页
 - 状态：active

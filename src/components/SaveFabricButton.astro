@@ -1,8 +1,8 @@
 ---
-interface Props { sku: string }
-const { sku } = Astro.props;
+interface Props { sku: string; compact?: boolean }
+const { sku, compact } = Astro.props;
 ---
-<button type="button" hidden data-save-fabric={sku} aria-description={sku}>+ Add to sample list</button>
+<button type="button" hidden data-save-fabric={sku} data-compact={compact ? "true" : undefined} aria-description={sku}>+ Add to sample list</button>
 <style>
   button[hidden] { display: none }
   button {
