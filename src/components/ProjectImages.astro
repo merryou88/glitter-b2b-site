@@ -88,7 +88,7 @@
     for (const preview of items.keys()) event.formData.append("images", preview.file);
   });
   form.addEventListener("nixia:open", () => {
-    if (!form.classList.contains("project-form")) clear();
+    if (!form.classList.contains("project-form") && !document.getElementById("custom-inline")) clear();
   });
   form.addEventListener("nixia:images-sent", clear);
 })();

@@ -211,20 +211,26 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
     }
     if (active) form.elements.message.placeholder = {
       existing: "Which color or base fabric would you like to change?",
-      sample: "Which features must match? Attach a photo before mailing your swatch.",
+      sample: "Which features should we match? Please wait for our confirmation before mailing your sample.",
       design: "Describe the motif, repeat size, colors and finish. Attach your artwork below."
     }[method.value];
   }
   method?.addEventListener("change", updateBrief);
   function prioritizeFields() {
     const project = Boolean(form.closest(".is-project"));
+    const inline = Boolean(form.closest("#custom-inline"));
     const changed = form.classList.contains("project-form") !== project;
     form.classList.toggle("project-form", project);
     if (changed || project) optional.open = false;
-    if (project) {
+    if (inline) {
+      form.prepend(method.closest("label"));
+      optional.append(companyRow, colorRow, form.elements.customBase.closest("label"), form.elements.customTests.closest("label"));
+      priority.before(emailRow, form.elements.fabricCode.closest("label"));
+    } else if (project) {
       companyRow.before(emailRow);
       optional.append(colorRow);
     } else {
+      if (companyRow.parentElement === optional) intent.closest(".rfq-field").before(companyRow);
       priority.before(emailRow);
       optional.before(colorRow);
     }
@@ -236,13 +242,14 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
       ? "Describe the color, stretch or finish you need, or paste a reference link."
       : originalPlaceholder;
     const submit = form.querySelector('button[type="submit"]');
+    submit.dataset.ctaLocation = inline ? "custom_inline_submit" : "rfq_modal_submit";
     if (!submit.disabled) submit.querySelector(".rfq-form__submit-text").textContent = submitLabel();
     const color = document.getElementById("rfq-color");
     const multi = !document.getElementById("rfq-sample-selection").hidden;
     document.getElementById("rfq-color-row").hidden = color.disabled = multi;
     updateBrief();
-    if (project && method) priority.before(colorRow);
-    const primary = project ? ["destination", "application", "quantity", "message"] : {
+    if (!inline && project && method) priority.before(colorRow);
+    const primary = inline ? ["application", "quantity", "message"] : project ? ["destination", "application", "quantity", "message"] : {
       "sample": ["destination", "application"],
       "quote": ["quantity", "destination"],
       "sample-and-quote": ["quantity", "destination"],
@@ -392,6 +399,7 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
     setFieldError(messageInput, messageError, "");
 
     if (!valid) {
+      if (form.closest("#custom-inline")) (name ? emailInput : nameInput).focus();
       track("rfq_validation_error", {
         missing_name: !name,
         missing_or_invalid_email: !email || !/^\S+@\S+\.\S+$/.test(email),
@@ -840,6 +848,8 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
     align-items: start;
   }
   .custom-field[hidden] { display: none; }
+  :global(#custom-inline) .custom-field:has(#custom-code) {grid-column:1/-1}
+  :global(#custom-inline) .rfq-form__optional .rfq-field:not([hidden]) {display:flex;flex-direction:column}
   .project-form .custom-field:has(select), .project-form:has(.custom-field) #rfq-color-row { grid-column: 1/-1; }
   .project-form .custom-field select { width: 100%; background: white; }
   .project-form #rfq-priority { display: contents; }

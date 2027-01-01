@@ -1,0 +1,1802 @@
+{
+  "schema_version": 1,
+  "timezone": "Asia/Shanghai",
+  "requests": [
+    {
+      "url": "https://nixiafabric.com/blog/how-to-test-stage-costume-fabric-samples/",
+      "shanghai_date": "2026-12-19",
+      "status": "success",
+      "time_precision": "date_only",
+      "source": "Verified success dialogs in previous chat turn",
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+    },
+    {
+      "url": "https://nixiafabric.com/blog/purple-foil-color-matching/",
+      "shanghai_date": "2026-12-19",
+      "status": "success",
+      "time_precision": "date_only",
+      "source": "Verified success dialogs in previous chat turn",
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+    },
+    {
+      "url": "https://nixiafabric.com/blog/foil-fabric-colorfastness/",
+      "shanghai_date": "2026-12-19",
+      "status": "success",
+      "time_precision": "date_only",
+      "source": "Verified success dialogs in previous chat turn",
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+    },
+    {
+      "url": "https://nixiafabric.com/blog/recycled-polyester-foil-fabric-sourcing-checklist/",
+      "shanghai_date": "2026-12-20",
+      "started_at": "2026-12-20T10:40:28.811641+08:00",
+      "gsc_before": "Google无法识别此网址；未收录",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/blog/recycled-polyester-foil-fabric-sourcing-checklist/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-20T10:40:28.811641+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-20T10:44:24.634330+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "finished_at": "2026-12-20T10:44:24.634330+08:00",
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+    },
+    {
+      "url": "https://nixiafabric.com/blog/fabric-shade-continuity-roll-lots/",
+      "shanghai_date": "2026-12-20",
+      "started_at": "2026-12-20T10:55:40.283106+08:00",
+      "gsc_before": "Google无法识别此网址；未收录",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/blog/fabric-shade-continuity-roll-lots/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "status": "unknown",
+      "history": [
+        {
+          "at": "2026-12-20T10:55:40.283106+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-21T21:16:25.928911+08:00",
+          "status": "indexed_verified",
+          "result": "网址已收录到 Google"
+        }
+      ],
+      "result": "Previous request acceptance unknown. GSC verified indexed on 2026-12-21. Do not resubmit.",
+      "index_status": "indexed",
+      "last_checked_at": "2026-12-21T21:16:25.928911+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/blog/cheer-uniform-applique-backing/",
+      "shanghai_date": "2026-12-21",
+      "started_at": "2026-12-21T21:27:25.845169+08:00",
+      "gsc_before": "已发现 - 尚未编入索引",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/blog/cheer-uniform-applique-backing/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-21T21:27:25.845169+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-21T21:30:13.169960+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "finished_at": "2026-12-21T21:30:13.169960+08:00",
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+    },
+    {
+      "url": "https://nixiafabric.com/blog/custom-foil-strike-off-approval/",
+      "shanghai_date": "2026-12-21",
+      "started_at": "2026-12-21T21:30:52.180441+08:00",
+      "gsc_before": "已发现 - 尚未编入索引",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/blog/custom-foil-strike-off-approval/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-21T21:30:52.180441+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-21T21:34:30.766494+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "finished_at": "2026-12-21T21:34:30.766494+08:00",
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+    },
+    {
+      "url": "https://nixiafabric.com/blog/fabric-split-delivery-schedule/",
+      "shanghai_date": "2026-12-21",
+      "started_at": "2026-12-21T21:37:52.275431+08:00",
+      "gsc_before": "已发现 - 尚未编入索引",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/blog/fabric-split-delivery-schedule/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-21T21:37:52.275431+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-21T21:39:46.723548+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "finished_at": "2026-12-21T21:39:46.723548+08:00",
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+    },
+    {
+      "url": "https://nixiafabric.com/blog/foil-fabric-packing-crease-trial/",
+      "shanghai_date": "2026-12-21",
+      "started_at": "2026-12-21T21:41:32.022386+08:00",
+      "gsc_before": "已发现 - 尚未编入索引",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/blog/foil-fabric-packing-crease-trial/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-21T21:41:32.022386+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-21T21:43:04.919032+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "finished_at": "2026-12-21T21:43:04.919032+08:00",
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+    },
+    {
+      "url": "https://nixiafabric.com/blog/foil-knit-edge-curl-binding/",
+      "shanghai_date": "2026-12-21",
+      "started_at": "2026-12-21T21:44:47.382916+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/blog/foil-knit-edge-curl-binding/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-21T21:44:47.382916+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-21T21:47:16.706956+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "finished_at": "2026-12-21T21:47:16.706956+08:00",
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+    },
+    {
+      "url": "https://nixiafabric.com/blog/incoming-fabric-roll-inspection-before-cutting/",
+      "shanghai_date": "2026-12-21",
+      "started_at": "2026-12-21T21:49:13.027561+08:00",
+      "gsc_before": "已发现 - 尚未编入索引",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/blog/incoming-fabric-roll-inspection-before-cutting/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-21T21:49:13.027561+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-21T21:52:21.310260+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "finished_at": "2026-12-21T21:52:21.310260+08:00",
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+    },
+    {
+      "url": "https://nixiafabric.com/blog/match-fabric-to-costume-panels/",
+      "shanghai_date": "2026-12-21",
+      "started_at": "2026-12-21T21:54:22.178079+08:00",
+      "gsc_before": "已发现 - 尚未编入索引",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/blog/match-fabric-to-costume-panels/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-21T21:54:22.178079+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-21T21:56:11.917530+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "finished_at": "2026-12-21T21:56:11.917530+08:00",
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+    },
+    {
+      "url": "https://nixiafabric.com/blog/fabric-roll-packing-list-reconciliation/",
+      "shanghai_date": "2026-12-21",
+      "started_at": "2026-12-21T22:02:25.856317+08:00",
+      "gsc_before": "已发现 - 尚未编入索引",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/blog/fabric-roll-packing-list-reconciliation/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-21T22:02:25.856317+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-21T22:04:19.613775+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "finished_at": "2026-12-21T22:04:19.613775+08:00",
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+    },
+    {
+      "url": "https://nixiafabric.com/blog/fabric-sample-meterage-size-set/",
+      "shanghai_date": "2026-12-21",
+      "started_at": "2026-12-21T22:06:19.548279+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/blog/fabric-sample-meterage-size-set/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-21T22:06:19.548279+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-21T22:08:19.053705+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "finished_at": "2026-12-21T22:08:19.053705+08:00",
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+    },
+    {
+      "url": "https://nixiafabric.com/blog/reserve-stock-color-fabric-order/",
+      "shanghai_date": "2026-12-21",
+      "started_at": "2026-12-21T22:09:43.100793+08:00",
+      "gsc_before": "已发现 - 尚未编入索引",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/blog/reserve-stock-color-fabric-order/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-21T22:09:43.100793+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-21T22:11:38.806654+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "finished_at": "2026-12-21T22:11:38.806654+08:00",
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+    },
+    {
+      "url": "https://nixiafabric.com/blog/pattern-repeat-measurement-foil-fabric/",
+      "shanghai_date": "2026-12-22",
+      "started_at": "2026-12-22T21:14:44.303972+08:00",
+      "gsc_before": "已发现 - 尚未编入索引",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/blog/pattern-repeat-measurement-foil-fabric/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-22T21:14:44.303972+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-22T21:17:07.566521+08:00",
+          "status": "success",
+          "result": "已请求编入索引，已将网址添加到优先抓取队列中"
+        }
+      ],
+      "finished_at": "2026-12-22T21:17:07.566521+08:00",
+      "result": "已请求编入索引，已将网址添加到优先抓取队列中"
+    },
+    {
+      "url": "https://nixiafabric.com/blog/dancewear-sleeve-armhole-fit/",
+      "shanghai_date": "2026-12-22",
+      "started_at": "2026-12-22T21:19:08.409450+08:00",
+      "gsc_before": "已发现 - 尚未编入索引",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/blog/dancewear-sleeve-armhole-fit/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "status": "failed",
+      "history": [
+        {
+          "at": "2026-12-22T21:19:08.409450+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-22T21:20:56.033670+08:00",
+          "status": "failed",
+          "result": "超出了配额。Google 提示今天已超出每日配额，请明天再尝试提交此网址。"
+        }
+      ],
+      "finished_at": "2026-12-22T21:20:56.033670+08:00",
+      "result": "超出了配额。Google 提示今天已超出每日配额，请明天再尝试提交此网址。"
+    },
+    {
+      "url": "https://nixiafabric.com/blog/retained-fabric-swatch-set/",
+      "started_at": "2026-12-23T21:14:58.032567+08:00",
+      "shanghai_date": "2026-12-23",
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-23T21:14:58.032567+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-23T21:16:48.511127+08:00",
+          "status": "success",
+          "result": "已请求编入索引，已将网址添加到优先抓取队列中"
+        },
+        {
+          "at": "2026-12-24T21:18:17.432525+08:00",
+          "status": "gsc_recheck",
+          "result": "已发现 - 尚未编入索引"
+        }
+      ],
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/blog/retained-fabric-swatch-set/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "gsc_before": "已发现 - 尚未编入索引",
+      "finished_at": "2026-12-23T21:16:48.511127+08:00",
+      "result": "已请求编入索引，已将网址添加到优先抓取队列中",
+      "index_status": "not_indexed",
+      "last_checked_at": "2026-12-24T21:18:17.432525+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/blog/stage-skirt-hanger-loop-placement/",
+      "started_at": "2026-12-23T21:26:00.812648+08:00",
+      "shanghai_date": "2026-12-23",
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-23T21:26:00.812648+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-23T21:27:35.576047+08:00",
+          "status": "success",
+          "result": "已请求编入索引，已将网址添加到优先抓取队列中"
+        }
+      ],
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/blog/stage-skirt-hanger-loop-placement/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "gsc_before": "已发现 - 尚未编入索引",
+      "finished_at": "2026-12-23T21:27:35.576047+08:00",
+      "result": "已请求编入索引，已将网址添加到优先抓取队列中"
+    },
+    {
+      "url": "https://nixiafabric.com/blog/how-to-test-foil-fabric-after-sewing-stretching/",
+      "started_at": "2026-12-23T21:36:34.627054+08:00",
+      "shanghai_date": "2026-12-23",
+      "status": "unknown",
+      "history": [
+        {
+          "at": "2026-12-23T21:36:34.627054+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-23T21:39:02.735721+08:00",
+          "status": "unknown",
+          "result": "点击后未见测试和优先抓取回执，复查仍显示已发现未编入索引，不自动补发"
+        },
+        {
+          "at": "2026-12-24T21:18:17.432525+08:00",
+          "status": "gsc_recheck",
+          "result": "已发现 - 尚未编入索引"
+        },
+        {
+          "at": "2026-12-25T21:49:16.508375+08:00",
+          "status": "gsc_recheck",
+          "result": "已发现 - 尚未编入索引"
+        }
+      ],
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/blog/how-to-test-foil-fabric-after-sewing-stretching/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "gsc_before": "已发现 - 尚未编入索引",
+      "finished_at": "2026-12-23T21:39:02.735721+08:00",
+      "result": "点击后未见测试和优先抓取回执，复查仍显示已发现未编入索引，不自动补发",
+      "index_status": "not_indexed",
+      "last_checked_at": "2026-12-25T21:49:16.508375+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/blog/fabric-roll-shipping-volume/",
+      "started_at": "2026-12-25T21:32:55.785860+08:00",
+      "shanghai_date": "2026-12-25",
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-25T21:32:55.785860+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-25T21:34:33.189280+08:00",
+          "status": "success",
+          "result": "已请求编入索引，已将网址添加到优先抓取队列中"
+        }
+      ],
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/blog/fabric-roll-shipping-volume/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "gsc_before": "Google 无法识别此网址",
+      "finished_at": "2026-12-25T21:34:33.189280+08:00",
+      "result": "已请求编入索引，已将网址添加到优先抓取队列中"
+    },
+    {
+      "url": "https://nixiafabric.com/blog/foil-fabric-lab-sample-cutting/",
+      "started_at": "2026-12-25T21:36:56.728214+08:00",
+      "shanghai_date": "2026-12-25",
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-25T21:36:56.728214+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-25T21:38:36.387981+08:00",
+          "status": "success",
+          "result": "已请求编入索引，已将网址添加到优先抓取队列中"
+        }
+      ],
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/blog/foil-fabric-lab-sample-cutting/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "gsc_before": "Google 无法识别此网址",
+      "finished_at": "2026-12-25T21:38:36.387981+08:00",
+      "result": "已请求编入索引，已将网址添加到优先抓取队列中"
+    },
+    {
+      "url": "https://nixiafabric.com/blog/adjustable-dancewear-strap-slider/",
+      "started_at": "2026-12-25T21:41:05.162468+08:00",
+      "shanghai_date": "2026-12-25",
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-25T21:41:05.162468+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-25T21:43:12.999259+08:00",
+          "status": "success",
+          "result": "已请求编入索引，已将网址添加到优先抓取队列中"
+        }
+      ],
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/blog/adjustable-dancewear-strap-slider/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "gsc_before": "Google 无法识别此网址",
+      "finished_at": "2026-12-25T21:43:12.999259+08:00",
+      "result": "已请求编入索引，已将网址添加到优先抓取队列中"
+    },
+    {
+      "url": "https://nixiafabric.com/blog/foil-fabric-reverse-stage-skirt/",
+      "started_at": "2026-12-25T21:44:56.124896+08:00",
+      "shanghai_date": "2026-12-25",
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-25T21:44:56.124896+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-25T21:47:17.176998+08:00",
+          "status": "success",
+          "result": "已请求编入索引，已将网址添加到优先抓取队列中"
+        }
+      ],
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/blog/foil-fabric-reverse-stage-skirt/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "gsc_before": "Google 无法识别此网址",
+      "finished_at": "2026-12-25T21:47:17.176998+08:00",
+      "result": "已请求编入索引，已将网址添加到优先抓取队列中"
+    },
+    {
+      "url": "https://nixiafabric.com/products/black-foil-mesh-lining-fabric/",
+      "shanghai_date": "2026-12-26",
+      "started_at": "2026-12-26T23:33:49.853323+08:00",
+      "status": "unknown",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/products/black-foil-mesh-lining-fabric/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "history": [
+        {
+          "at": "2026-12-26T23:33:49.853323+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-27T00:54:26.501747+08:00",
+          "status": "unknown",
+          "result": "自动审批超时，未见 Google 回执；跨上海日期，待复核，不重复提交。"
+        },
+        {
+          "at": "2026-12-27T21:13:10.888114+08:00",
+          "status": "gsc_recheck",
+          "result": "已收录"
+        }
+      ],
+      "result": "自动审批超时，未见 Google 回执；跨上海日期，待复核，不重复提交。",
+      "finished_at": "2026-12-27T00:54:26.501747+08:00",
+      "index_status": "indexed",
+      "last_checked_at": "2026-12-27T21:13:10.888114+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/holographic-foil-stretch-mesh-fabric/",
+      "shanghai_date": "2026-12-27",
+      "started_at": "2026-12-27T00:55:31.630569+08:00",
+      "status": "success",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/products/holographic-foil-stretch-mesh-fabric/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "history": [
+        {
+          "at": "2026-12-27T00:55:31.630569+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-27T01:48:53.265642+08:00",
+          "status": "success",
+          "result": "已请求编入索引，已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引，已将网址添加到优先抓取队列中",
+      "finished_at": "2026-12-27T01:48:53.265642+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/black-snakeskin-foil-faux-suede/",
+      "shanghai_date": "2026-12-27",
+      "started_at": "2026-12-27T21:13:10.888114+08:00",
+      "status": "unknown",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/products/black-snakeskin-foil-faux-suede/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "history": [
+        {
+          "at": "2026-12-27T21:13:10.888114+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-27T21:16:31.804929+08:00",
+          "status": "unknown",
+          "result": "按钮定位超时后恢复，未见测试或成功回执，不自动补发"
+        }
+      ],
+      "result": "按钮定位超时后恢复，未见测试或成功回执，不自动补发",
+      "finished_at": "2026-12-27T21:16:31.804929+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/clear-holographic-foil-dot-nylon-spandex/",
+      "shanghai_date": "2026-12-27",
+      "started_at": "2026-12-27T21:17:47.475636+08:00",
+      "status": "success",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/products/clear-holographic-foil-dot-nylon-spandex/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "history": [
+        {
+          "at": "2026-12-27T21:17:47.475636+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-27T21:19:12.972587+08:00",
+          "status": "success",
+          "result": "已请求编入索引，已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引，已将网址添加到优先抓取队列中",
+      "finished_at": "2026-12-27T21:19:12.972587+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/distressed-foil-washed-cotton-denim/",
+      "shanghai_date": "2026-12-27",
+      "started_at": "2026-12-27T21:23:46.531990+08:00",
+      "status": "success",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/products/distressed-foil-washed-cotton-denim/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "history": [
+        {
+          "at": "2026-12-27T21:23:46.531990+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-27T21:25:08.225955+08:00",
+          "status": "success",
+          "result": "已请求编入索引，已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引，已将网址添加到优先抓取队列中",
+      "finished_at": "2026-12-27T21:25:08.225955+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/gold-silver-metallic-foil-denim-fabric/",
+      "shanghai_date": "2026-12-27",
+      "started_at": "2026-12-27T21:26:41.236699+08:00",
+      "status": "success",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/products/gold-silver-metallic-foil-denim-fabric/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "history": [
+        {
+          "at": "2026-12-27T21:26:41.236699+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-27T21:28:22.839625+08:00",
+          "status": "success",
+          "result": "已请求编入索引，已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引，已将网址添加到优先抓取队列中",
+      "finished_at": "2026-12-27T21:28:22.839625+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/iridescent-snakeskin-foil-spandex/",
+      "shanghai_date": "2026-12-27",
+      "started_at": "2026-12-27T21:29:59.099673+08:00",
+      "status": "success",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/products/iridescent-snakeskin-foil-spandex/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "history": [
+        {
+          "at": "2026-12-27T21:29:59.099673+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-27T21:31:59.309794+08:00",
+          "status": "success",
+          "result": "已请求编入索引，已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引，已将网址添加到优先抓取队列中",
+      "finished_at": "2026-12-27T21:31:59.309794+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/iridescent-star-foil-washed-denim/",
+      "shanghai_date": "2026-12-27",
+      "started_at": "2026-12-27T21:33:35.109427+08:00",
+      "status": "success",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/products/iridescent-star-foil-washed-denim/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "history": [
+        {
+          "at": "2026-12-27T21:33:35.109427+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-27T21:34:44.457589+08:00",
+          "status": "success",
+          "result": "已请求编入索引，已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引，已将网址添加到优先抓取队列中",
+      "finished_at": "2026-12-27T21:34:44.457589+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/lightweight-leopard-foil-polyester/",
+      "shanghai_date": "2026-12-27",
+      "started_at": "2026-12-27T21:35:51.021050+08:00",
+      "status": "success",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/products/lightweight-leopard-foil-polyester/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "history": [
+        {
+          "at": "2026-12-27T21:35:51.021050+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-27T21:37:47.316679+08:00",
+          "status": "success",
+          "result": "已请求编入索引，已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引，已将网址添加到优先抓取队列中",
+      "finished_at": "2026-12-27T21:37:47.316679+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/metallic-herringbone-stretch-mesh/",
+      "shanghai_date": "2026-12-27",
+      "started_at": "2026-12-27T21:38:52.619459+08:00",
+      "status": "success",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/products/metallic-herringbone-stretch-mesh/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "history": [
+        {
+          "at": "2026-12-27T21:38:52.619459+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-27T21:39:51.367670+08:00",
+          "status": "success",
+          "result": "已请求编入索引，已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引，已将网址添加到优先抓取队列中",
+      "finished_at": "2026-12-27T21:39:51.367670+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/pearl-dot-foil-dancewear-fabric/",
+      "shanghai_date": "2026-12-27",
+      "started_at": "2026-12-27T21:40:50.812683+08:00",
+      "status": "success",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/products/pearl-dot-foil-dancewear-fabric/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "history": [
+        {
+          "at": "2026-12-27T21:40:50.812683+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-27T21:41:57.471091+08:00",
+          "status": "success",
+          "result": "已请求编入索引，已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引，已将网址添加到优先抓取队列中",
+      "finished_at": "2026-12-27T21:41:57.471091+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/resources/sample-test-checklist/",
+      "shanghai_date": "2026-12-27",
+      "started_at": "2026-12-27T21:44:32.165633+08:00",
+      "status": "success",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/resources/sample-test-checklist/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true
+      },
+      "history": [
+        {
+          "at": "2026-12-27T21:44:32.165633+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-27T21:45:51.184325+08:00",
+          "status": "success",
+          "result": "已请求编入索引，已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引，已将网址添加到优先抓取队列中",
+      "finished_at": "2026-12-27T21:45:51.184325+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/holographic-mermaid-scale-milk-silk-stretch-fabric/",
+      "shanghai_date": "2026-12-29",
+      "started_at": "2026-12-29T21:13:00+08:00",
+      "gsc_before": "已抓取 - 尚未编入索引",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/products/holographic-mermaid-scale-milk-silk-stretch-fabric/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true,
+        "live_test": "可编入 Google 索引（2026-12-29 21:13 Asia/Shanghai）"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-29T21:13:00+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-29T21:13:00+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "finished_at": "2026-12-29T21:13:00+08:00",
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+    },
+    {
+      "url": "https://nixiafabric.com/blog/stage-costume-repair-fabric/",
+      "shanghai_date": "2026-12-30",
+      "started_at": "2026-12-30T21:00:59+08:00",
+      "gsc_before": "Google 无法识别此网址，尚未收录",
+      "technical_check": {
+        "http": 200,
+        "canonical": "https://nixiafabric.com/blog/stage-costume-repair-fabric/",
+        "index_allowed": true,
+        "googlebot_robots_allowed": true,
+        "live_test": "网址可编入 Google 索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-30T21:00:59+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-30T21:01:34+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "finished_at": "2026-12-30T21:01:34+08:00",
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+    },
+    {
+      "url": "https://nixiafabric.com/products/fine-dot-foil-stripe-fabric/",
+      "shanghai_date": "2026-12-31",
+      "started_at": "2026-12-31T21:00:54+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/fine-dot-foil-stripe-fabric/",
+        "googlebot_robots_allowed": true
+      },
+      "status": "failed",
+      "history": [
+        {
+          "at": "2026-12-31T21:00:54+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-31T21:02:22+08:00",
+          "status": "failed",
+          "result": "自动审批在点击前拦截，未发送；单独实时测试期间标签页关闭，待重新测试"
+        }
+      ],
+      "result": "自动审批在点击前拦截，未发送；单独实时测试期间标签页关闭，待重新测试",
+      "finished_at": "2026-12-31T21:02:22+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/fine-dot-foil-stripe-fabric/",
+      "shanghai_date": "2026-12-31",
+      "started_at": "2026-12-31T21:05:16+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/fine-dot-foil-stripe-fabric/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引；产品摘要有1项无效内容"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-31T21:05:16+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-31T21:05:43+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2026-12-31T21:05:43+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/fine-mottled-iridescent-foil-fabric/",
+      "shanghai_date": "2026-12-31",
+      "started_at": "2026-12-31T21:06:51+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/fine-mottled-iridescent-foil-fabric/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-31T21:06:51+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-31T21:07:19+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2026-12-31T21:07:19+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/iridescent-camo-foil-stretch-fabric/",
+      "shanghai_date": "2026-12-31",
+      "started_at": "2026-12-31T21:08:22+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/iridescent-camo-foil-stretch-fabric/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-31T21:08:22+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-31T21:08:48+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2026-12-31T21:08:48+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/iridescent-foil-faux-suede-fabric/",
+      "shanghai_date": "2026-12-31",
+      "started_at": "2026-12-31T21:10:29+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/iridescent-foil-faux-suede-fabric/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-31T21:10:29+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-31T21:11:28+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2026-12-31T21:11:28+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/iridescent-map-print-stretch-fabric/",
+      "shanghai_date": "2026-12-31",
+      "started_at": "2026-12-31T21:12:38+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/iridescent-map-print-stretch-fabric/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-31T21:12:38+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-31T21:13:06+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2026-12-31T21:13:06+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/iridescent-ripple-foil-stretch-fabric/",
+      "shanghai_date": "2026-12-31",
+      "started_at": "2026-12-31T21:14:18+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/iridescent-ripple-foil-stretch-fabric/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-31T21:14:18+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-31T21:14:43+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2026-12-31T21:14:43+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/iridescent-star-foil-nylon-tulle/",
+      "shanghai_date": "2026-12-31",
+      "started_at": "2026-12-31T21:17:09+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/iridescent-star-foil-nylon-tulle/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-31T21:17:09+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-31T21:17:36+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2026-12-31T21:17:36+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/irregular-block-mirror-foil-fabric/",
+      "shanghai_date": "2026-12-31",
+      "started_at": "2026-12-31T21:18:42+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/irregular-block-mirror-foil-fabric/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-31T21:18:42+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-31T21:19:31+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2026-12-31T21:19:31+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/leopard-print-mirror-foil-stretch-fabric/",
+      "shanghai_date": "2026-12-31",
+      "started_at": "2026-12-31T21:20:31+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/leopard-print-mirror-foil-stretch-fabric/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-31T21:20:31+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-31T21:20:54+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2026-12-31T21:20:54+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/metallic-foil-stretch-rib-knit-fabric/",
+      "shanghai_date": "2026-12-31",
+      "started_at": "2026-12-31T21:21:46+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/metallic-foil-stretch-rib-knit-fabric/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2026-12-31T21:21:46+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2026-12-31T21:22:21+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2026-12-31T21:22:21+08:00"
+    }
+  ],
+  "runs": [
+    {
+      "at": "2026-12-21T21:36:57.639975+08:00",
+      "shanghai_date": "2026-12-21",
+      "indexed_skipped": [
+        "https://nixiafabric.com/blog/fabric-shade-continuity-roll-lots/",
+        "https://nixiafabric.com/products/blue-purple-gradient-laser-foil-spandex-fabric/",
+        "https://nixiafabric.com/products/dense-dot-foil-suede-look-fabric/",
+        "https://nixiafabric.com/products/double-layer-pleated-foil-knit-fabric/",
+        "https://nixiafabric.com/products/full-print-hot-stamping-spandex-milk-silk/",
+        "https://nixiafabric.com/products/gold-rainbow-gradient-metallic-foil-4-way-stretch-fabric/",
+        "https://nixiafabric.com/products/gradient-rainbow-dot-foil-knit-fabric/",
+        "https://nixiafabric.com/products/holographic-mermaid-scale-milk-silk-stretch-fabric/",
+        "https://nixiafabric.com/products/holographic-snakeskin-stretch-fabric/",
+        "https://nixiafabric.com/products/iridescent-gradient-laser-ice-silk/",
+        "https://nixiafabric.com/products/iridescent-laser-hot-stamping-stretch-ice-silk/",
+        "https://nixiafabric.com/products/iridescent-mystic-metallic-foil-nylon-spandex-fabric/",
+        "https://nixiafabric.com/products/plain-iridescent-laser-spandex-4-way-stretch/",
+        "https://nixiafabric.com/products/rainbow-dot-laser-foil-knit-fabric/",
+        "https://nixiafabric.com/products/rainbow-fingerprint-dot-foil-ice-silk-fabric/",
+        "https://nixiafabric.com/products/rainbow-iridescent-laser-foil-nylon-spandex-fabric/",
+        "https://nixiafabric.com/products/rainbow-stripe-foil-4-way-stretch-fabric/",
+        "https://nixiafabric.com/products/shattered-glass-metallic-foil-dot-4-way-stretch-nylon-spandex-fabric/",
+        "https://nixiafabric.com/products/shiny-foil-4-way-stretch-knit-fabric/",
+        "https://nixiafabric.com/applications/cheerleading-performance-costume-fabric/",
+        "https://nixiafabric.com/applications/custom-foil-fabric-development/",
+        "https://nixiafabric.com/applications/dancewear-fabric-supplier/",
+        "https://nixiafabric.com/applications/foil-fabric-for-stage-costumes/",
+        "https://nixiafabric.com/applications/holographic-fabric-wholesale/",
+        "https://nixiafabric.com/blog/best-fabric-for-cheerleading-and-performance-costumes/",
+        "https://nixiafabric.com/blog/best-foil-fabric-for-swimwear-and-bikinis/",
+        "https://nixiafabric.com/blog/cheer-uniform-stripe-placement/",
+        "https://nixiafabric.com/blog/china-foil-fabric-supplier-us-buyers-rfq-checklist/",
+        "https://nixiafabric.com/blog/compare-fabric-quotes/",
+        "https://nixiafabric.com/blog/compare-foil-fabric-samples-from-different-suppliers/",
+        "https://nixiafabric.com/blog/continuous-roll-length-fabric-orders/",
+        "https://nixiafabric.com/blog/custom-foil-fabric-development-stock-vs-custom/",
+        "https://nixiafabric.com/blog/dancewear-fabric-reorder/",
+        "https://nixiafabric.com/blog/dancewear-lining-opacity/",
+        "https://nixiafabric.com/blog/directional-foil-pattern-cutting/",
+        "https://nixiafabric.com/blog/fabric-compliance-document-scope/",
+        "https://nixiafabric.com/blog/fabric-moq-stock-custom-order-planning/",
+        "https://nixiafabric.com/blog/fabric-purchase-order-spec-revision-control/"
+      ]
+    },
+    {
+      "at": "2026-12-21T21:41:11.275598+08:00",
+      "shanghai_date": "2026-12-21",
+      "indexed_skipped": [
+        "https://nixiafabric.com/blog/fabric-usable-width-marker-yield/",
+        "https://nixiafabric.com/blog/foil-costume-zipper-opening/",
+        "https://nixiafabric.com/blog/foil-fabric-camera-test/",
+        "https://nixiafabric.com/blog/foil-fabric-care-trial/"
+      ]
+    },
+    {
+      "at": "2026-12-21T21:44:33.248748+08:00",
+      "shanghai_date": "2026-12-21",
+      "indexed_skipped": [
+        "https://nixiafabric.com/blog/foil-knit-dimensional-change/"
+      ]
+    },
+    {
+      "at": "2026-12-21T21:49:00.785959+08:00",
+      "shanghai_date": "2026-12-21",
+      "indexed_skipped": [
+        "https://nixiafabric.com/blog/gradient-foil-placement/",
+        "https://nixiafabric.com/blog/holographic-clothing-panel-scale/"
+      ]
+    },
+    {
+      "at": "2026-12-21T21:54:07.648813+08:00",
+      "shanghai_date": "2026-12-21",
+      "indexed_skipped": [
+        "https://nixiafabric.com/blog/landed-cost-fabric-quote-comparison/"
+      ]
+    },
+    {
+      "at": "2026-12-21T21:57:28.331712+08:00",
+      "shanghai_date": "2026-12-21",
+      "indexed_skipped": [
+        "https://nixiafabric.com/blog/dancewear-fabric-reorder/",
+        "https://nixiafabric.com/blog/dancewear-lining-opacity/",
+        "https://nixiafabric.com/blog/directional-foil-pattern-cutting/",
+        "https://nixiafabric.com/blog/fabric-compliance-document-scope/",
+        "https://nixiafabric.com/blog/fabric-moq-stock-custom-order-planning/",
+        "https://nixiafabric.com/blog/fabric-purchase-order-spec-revision-control/",
+        "https://nixiafabric.com/blog/fabric-usable-width-marker-yield/",
+        "https://nixiafabric.com/blog/foil-costume-zipper-opening/",
+        "https://nixiafabric.com/blog/foil-fabric-camera-test/",
+        "https://nixiafabric.com/blog/foil-fabric-care-trial/",
+        "https://nixiafabric.com/blog/foil-knit-dimensional-change/",
+        "https://nixiafabric.com/blog/gradient-foil-placement/",
+        "https://nixiafabric.com/blog/holographic-clothing-panel-scale/",
+        "https://nixiafabric.com/blog/landed-cost-fabric-quote-comparison/"
+      ],
+      "successful_submissions": [
+        "https://nixiafabric.com/blog/cheer-uniform-applique-backing/",
+        "https://nixiafabric.com/blog/custom-foil-strike-off-approval/",
+        "https://nixiafabric.com/blog/fabric-split-delivery-schedule/",
+        "https://nixiafabric.com/blog/foil-fabric-packing-crease-trial/",
+        "https://nixiafabric.com/blog/foil-knit-edge-curl-binding/",
+        "https://nixiafabric.com/blog/incoming-fabric-roll-inspection-before-cutting/",
+        "https://nixiafabric.com/blog/match-fabric-to-costume-panels/"
+      ]
+    },
+    {
+      "at": "2026-12-21T22:02:07.698510+08:00",
+      "shanghai_date": "2026-12-21",
+      "indexed_skipped": [
+        "https://nixiafabric.com/",
+        "https://nixiafabric.com/blog/overlay-vs-fitted-costume-fabric/",
+        "https://nixiafabric.com/blog/stage-costume-quick-change-fasteners/",
+        "https://nixiafabric.com/blog/stage-skirt-drape/",
+        "https://nixiafabric.com/blog/foil-fabric-spec-sheet/",
+        "https://nixiafabric.com/blog/fabric-order-over-under-delivery/"
+      ]
+    },
+    {
+      "at": "2026-12-21T22:09:27.531551+08:00",
+      "shanghai_date": "2026-12-21",
+      "indexed_skipped": [
+        "https://nixiafabric.com/blog/first-cut-panel-bulk-release/"
+      ]
+    },
+    {
+      "shanghai_date": "2026-12-21",
+      "at": "2026-12-21T22:11:38.892764+08:00",
+      "status": "daily_target_reached",
+      "successful_submissions": [
+        "https://nixiafabric.com/blog/cheer-uniform-applique-backing/",
+        "https://nixiafabric.com/blog/custom-foil-strike-off-approval/",
+        "https://nixiafabric.com/blog/fabric-split-delivery-schedule/",
+        "https://nixiafabric.com/blog/foil-fabric-packing-crease-trial/",
+        "https://nixiafabric.com/blog/foil-knit-edge-curl-binding/",
+        "https://nixiafabric.com/blog/incoming-fabric-roll-inspection-before-cutting/",
+        "https://nixiafabric.com/blog/match-fabric-to-costume-panels/",
+        "https://nixiafabric.com/blog/fabric-roll-packing-list-reconciliation/",
+        "https://nixiafabric.com/blog/fabric-sample-meterage-size-set/",
+        "https://nixiafabric.com/blog/reserve-stock-color-fabric-order/"
+      ],
+      "indexed_skipped": [],
+      "unique_indexed_skipped_count": 53
+    },
+    {
+      "shanghai_date": "2026-12-22",
+      "indexed_skipped": [
+        "https://nixiafabric.com/products/",
+        "https://nixiafabric.com/applications/",
+        "https://nixiafabric.com/blog/evaluate-foil-adhesion-before-bulk-production/",
+        "https://nixiafabric.com/blog/pre-shipment-quality-control-checklist-foil-stretch-fabric/",
+        "https://nixiafabric.com/blog/what-to-include-in-a-custom-fabric-rfq/",
+        "https://nixiafabric.com/blog/map-fabric-defects-to-marker/",
+        "https://nixiafabric.com/blog/multi-color-costume-colorway-approval/",
+        "https://nixiafabric.com/blog/relax-stretch-knit-before-spreading/",
+        "https://nixiafabric.com/blog/stretch-direction-across-roll/",
+        "https://nixiafabric.com/blog/foil-coverage-on-stretched-knit/"
+      ],
+      "at": "2026-12-22T21:18:48.168365+08:00",
+      "status": "quota_exhausted",
+      "successful_submissions": [
+        "https://nixiafabric.com/blog/pattern-repeat-measurement-foil-fabric/"
+      ],
+      "stopped_at": "2026-12-22T21:20:56.089328+08:00",
+      "pending_recheck": [
+        "https://nixiafabric.com/blog/dancewear-sleeve-armhole-fit/"
+      ],
+      "unverified_queue": [
+        "https://nixiafabric.com/blog/joining-different-stretch-fabrics-costume/",
+        "https://nixiafabric.com/blog/pleated-skirt-waistband-attachment/",
+        "https://nixiafabric.com/blog/hem-pleated-metallic-skirt/",
+        "https://nixiafabric.com/blog/leotard-leg-opening-elastic/",
+        "https://nixiafabric.com/blog/gusset-grain-direction-dance-shorts/",
+        "https://nixiafabric.com/blog/needle-holes-foil-fabric-rework/",
+        "https://nixiafabric.com/blog/foil-knit-seam-grin/",
+        "https://nixiafabric.com/blog/retained-fabric-swatch-set/",
+        "https://nixiafabric.com/blog/stage-skirt-hanger-loop-placement/",
+        "https://nixiafabric.com/blog/fabric-price-kg-to-meter/",
+        "https://nixiafabric.com/blog/seam-allowance-show-through-foil/",
+        "https://nixiafabric.com/blog/dot-scale-snakeskin-gradient-foil-fabric/",
+        "https://nixiafabric.com/blog/fabric-gsm-vs-ounces-buyer-conversion-guide/",
+        "https://nixiafabric.com/blog/holographic-fabric-for-dancewear-what-buyers-should-check/",
+        "https://nixiafabric.com/blog/hot-stamping-foil-finish-guide/",
+        "https://nixiafabric.com/blog/how-much-fabric-needed-dancewear-costumes/",
+        "https://nixiafabric.com/blog/how-to-calculate-fabric-moq-yards-meters/",
+        "https://nixiafabric.com/blog/how-to-choose-4-way-stretch-fabric-for-bodysuits/",
+        "https://nixiafabric.com/blog/how-to-choose-fabric-for-swim-caps/",
+        "https://nixiafabric.com/blog/how-to-choose-gsm-dancewear-stage-costume-fabric/",
+        "https://nixiafabric.com/blog/how-to-choose-hot-stamping-spandex-fabric-for-dancewear-stage-costumes/",
+        "https://nixiafabric.com/blog/how-to-request-fabric-sample-from-china-supplier/",
+        "https://nixiafabric.com/blog/how-to-test-foil-fabric-after-sewing-stretching/",
+        "https://nixiafabric.com/blog/iridescent-vs-metallic-fabric-for-stage-costumes/",
+        "https://nixiafabric.com/blog/metallic-vs-iridescent-vs-holographic-fabric/",
+        "https://nixiafabric.com/blog/nylon-spandex-vs-polyester-spandex-foil-fabric/",
+        "https://nixiafabric.com/blog/sgs-reach-compliance-guide/",
+        "https://nixiafabric.com/blog/stretch-recovery-vs-stretch-amount-fabric-buyers/",
+        "https://nixiafabric.com/blog/what-is-foil-fabric-wholesale-buyer-guide/",
+        "https://nixiafabric.com/blog/wholesale-foil-fabric-supplier-dancewear-stage-costumes/",
+        "https://nixiafabric.com/sample-policy/",
+        "https://nixiafabric.com/about/",
+        "https://nixiafabric.com/blog/",
+        "https://nixiafabric.com/certifications/",
+        "https://nixiafabric.com/contact/",
+        "https://nixiafabric.com/factory/"
+      ],
+      "successful_count": 1
+    },
+    {
+      "shanghai_date": "2026-12-23",
+      "indexed_skipped": [
+        "https://nixiafabric.com/blog/dancewear-sleeve-armhole-fit/",
+        "https://nixiafabric.com/blog/fabric-lead-time-critical-path/",
+        "https://nixiafabric.com/blog/fabric-price-kg-to-meter/",
+        "https://nixiafabric.com/blog/joining-different-stretch-fabrics-costume/",
+        "https://nixiafabric.com/blog/pleated-skirt-waistband-attachment/",
+        "https://nixiafabric.com/blog/hem-pleated-metallic-skirt/",
+        "https://nixiafabric.com/blog/leotard-leg-opening-elastic/",
+        "https://nixiafabric.com/blog/gusset-grain-direction-dance-shorts/",
+        "https://nixiafabric.com/blog/needle-holes-foil-fabric-rework/",
+        "https://nixiafabric.com/blog/foil-knit-seam-grin/",
+        "https://nixiafabric.com/blog/seam-allowance-show-through-foil/",
+        "https://nixiafabric.com/blog/stretch-sleeve-cuff-opening/",
+        "https://nixiafabric.com/blog/dot-scale-snakeskin-gradient-foil-fabric/",
+        "https://nixiafabric.com/blog/fabric-gsm-vs-ounces-buyer-conversion-guide/",
+        "https://nixiafabric.com/blog/holographic-fabric-for-dancewear-what-buyers-should-check/",
+        "https://nixiafabric.com/blog/hot-stamping-foil-finish-guide/",
+        "https://nixiafabric.com/blog/how-much-fabric-needed-dancewear-costumes/",
+        "https://nixiafabric.com/blog/how-to-calculate-fabric-moq-yards-meters/",
+        "https://nixiafabric.com/blog/how-to-choose-4-way-stretch-fabric-for-bodysuits/",
+        "https://nixiafabric.com/blog/how-to-choose-fabric-for-swim-caps/",
+        "https://nixiafabric.com/blog/how-to-choose-gsm-dancewear-stage-costume-fabric/",
+        "https://nixiafabric.com/blog/how-to-choose-hot-stamping-spandex-fabric-for-dancewear-stage-costumes/",
+        "https://nixiafabric.com/blog/how-to-request-fabric-sample-from-china-supplier/",
+        "https://nixiafabric.com/blog/iridescent-vs-metallic-fabric-for-stage-costumes/",
+        "https://nixiafabric.com/blog/metallic-vs-iridescent-vs-holographic-fabric/",
+        "https://nixiafabric.com/blog/nylon-spandex-vs-polyester-spandex-foil-fabric/",
+        "https://nixiafabric.com/blog/sgs-reach-compliance-guide/",
+        "https://nixiafabric.com/blog/stretch-recovery-vs-stretch-amount-fabric-buyers/",
+        "https://nixiafabric.com/blog/what-is-foil-fabric-wholesale-buyer-guide/",
+        "https://nixiafabric.com/blog/wholesale-foil-fabric-supplier-dancewear-stage-costumes/",
+        "https://nixiafabric.com/sample-policy/",
+        "https://nixiafabric.com/about/",
+        "https://nixiafabric.com/blog/",
+        "https://nixiafabric.com/certifications/",
+        "https://nixiafabric.com/contact/",
+        "https://nixiafabric.com/factory/"
+      ],
+      "at": "2026-12-23T21:46:19.990816+08:00",
+      "successful_submissions": [
+        "https://nixiafabric.com/blog/retained-fabric-swatch-set/",
+        "https://nixiafabric.com/blog/stage-skirt-hanger-loop-placement/"
+      ],
+      "successful_count": 2,
+      "status": "completed_with_unknown",
+      "unverified_queue": [],
+      "pending_recheck": [
+        "https://nixiafabric.com/blog/how-to-test-foil-fabric-after-sewing-stretching/"
+      ]
+    },
+    {
+      "shanghai_date": "2026-12-24",
+      "indexed_skipped": [
+        "https://nixiafabric.com/collections/iridescent-stretch-fabric/",
+        "https://nixiafabric.com/collections/metallic-spandex-fabric/",
+        "https://nixiafabric.com/blog/fabric-splice-marker-overlap/",
+        "https://nixiafabric.com/blog/foil-stripe-drift-panel-check/"
+      ],
+      "pending_recheck": [
+        "https://nixiafabric.com/blog/how-to-test-foil-fabric-after-sewing-stretching/"
+      ],
+      "at": "2026-12-24T21:18:17.432525+08:00",
+      "successful_submissions": [],
+      "successful_count": 0,
+      "status": "completed",
+      "unverified_queue": [],
+      "sitemap_count": 121,
+      "already_requested_skipped": [
+        "https://nixiafabric.com/blog/retained-fabric-swatch-set/"
+      ],
+      "not_indexed_verified": [
+        "https://nixiafabric.com/blog/retained-fabric-swatch-set/",
+        "https://nixiafabric.com/blog/how-to-test-foil-fabric-after-sewing-stretching/"
+      ],
+      "eligible_remaining": 0
+    },
+    {
+      "shanghai_date": "2026-12-25",
+      "indexed_skipped": [],
+      "pending_recheck": [
+        "https://nixiafabric.com/blog/how-to-test-foil-fabric-after-sewing-stretching/"
+      ],
+      "sitemap_count": 125,
+      "at": "2026-12-25T21:49:16.508375+08:00",
+      "successful_submissions": [
+        "https://nixiafabric.com/blog/fabric-roll-shipping-volume/",
+        "https://nixiafabric.com/blog/foil-fabric-lab-sample-cutting/",
+        "https://nixiafabric.com/blog/adjustable-dancewear-strap-slider/",
+        "https://nixiafabric.com/blog/foil-fabric-reverse-stage-skirt/"
+      ],
+      "successful_count": 4,
+      "status": "completed",
+      "unverified_queue": []
+    },
+    {
+      "shanghai_date": "2026-12-26",
+      "sitemap_count": 131,
+      "indexed_skipped": [],
+      "pending_recheck": [
+        "https://nixiafabric.com/products/black-foil-mesh-lining-fabric/"
+      ],
+      "needs_diagnosis": [],
+      "at": "2026-12-27T00:54:26.501747+08:00",
+      "successful_submissions": [],
+      "successful_count": 0,
+      "status": "unknown",
+      "unverified_queue": [
+        "https://nixiafabric.com/blog/fabric-sample-fee-credit/",
+        "https://nixiafabric.com/blog/foil-fabric-blocking-check/",
+        "https://nixiafabric.com/blog/foil-piping-motif-width/",
+        "https://nixiafabric.com/blog/how-to-test-foil-fabric-after-sewing-stretching/",
+        "https://nixiafabric.com/blog/stage-costume-mic-pack-pocket/",
+        "https://nixiafabric.com/products/holographic-foil-stretch-mesh-fabric/",
+        "https://nixiafabric.com/blog/how-to-test-stage-costume-fabric-samples/",
+        "https://nixiafabric.com/blog/purple-foil-color-matching/",
+        "https://nixiafabric.com/blog/foil-fabric-colorfastness/"
+      ]
+    },
+    {
+      "shanghai_date": "2026-12-27",
+      "sitemap_count": 145,
+      "indexed_skipped": [
+        "https://nixiafabric.com/blog/fabric-sample-fee-credit/",
+        "https://nixiafabric.com/blog/foil-fabric-blocking-check/",
+        "https://nixiafabric.com/blog/foil-piping-motif-width/",
+        "https://nixiafabric.com/products/black-foil-mesh-lining-fabric/"
+      ],
+      "pending_recheck": [
+        "https://nixiafabric.com/products/black-snakeskin-foil-faux-suede/"
+      ],
+      "needs_diagnosis": [],
+      "at": "2026-12-27T21:45:51.184325+08:00",
+      "successful_submissions": [
+        "https://nixiafabric.com/products/holographic-foil-stretch-mesh-fabric/",
+        "https://nixiafabric.com/products/clear-holographic-foil-dot-nylon-spandex/",
+        "https://nixiafabric.com/products/distressed-foil-washed-cotton-denim/",
+        "https://nixiafabric.com/products/gold-silver-metallic-foil-denim-fabric/",
+        "https://nixiafabric.com/products/iridescent-snakeskin-foil-spandex/",
+        "https://nixiafabric.com/products/iridescent-star-foil-washed-denim/",
+        "https://nixiafabric.com/products/lightweight-leopard-foil-polyester/",
+        "https://nixiafabric.com/products/metallic-herringbone-stretch-mesh/",
+        "https://nixiafabric.com/products/pearl-dot-foil-dancewear-fabric/",
+        "https://nixiafabric.com/resources/sample-test-checklist/"
+      ],
+      "successful_count": 10,
+      "status": "daily_target_reached",
+      "unverified_queue": [
+        "https://nixiafabric.com/blog/dancewear-fringe-tape/",
+        "https://nixiafabric.com/blog/fabric-price-yard-to-meter/",
+        "https://nixiafabric.com/blog/foil-fabric-bundle-labels/",
+        "https://nixiafabric.com/blog/foil-fabric-ruching-ratio/",
+        "https://nixiafabric.com/blog/how-to-test-foil-fabric-after-sewing-stretching/",
+        "https://nixiafabric.com/blog/stage-costume-mic-pack-pocket/",
+        "https://nixiafabric.com/blog/how-to-test-stage-costume-fabric-samples/",
+        "https://nixiafabric.com/blog/purple-foil-color-matching/",
+        "https://nixiafabric.com/blog/foil-fabric-colorfastness/",
+        "https://nixiafabric.com/blog/recycled-polyester-foil-fabric-sourcing-checklist/"
+      ],
+      "previous_interruption": "浏览器自动审批连续超时，未完成核验；黑色网布申请无回执，禁止盲目重发"
+    },
+    {
+      "shanghai_date": "2026-12-28",
+      "sitemap_count": 152,
+      "indexed_skipped": [],
+      "pending_recheck": [
+        "https://nixiafabric.com/blog/how-to-test-foil-fabric-after-sewing-stretching/",
+        "https://nixiafabric.com/products/black-snakeskin-foil-faux-suede/"
+      ],
+      "needs_diagnosis": [],
+      "at": "2026-12-28T21:05:10.355408+08:00",
+      "successful_submissions": [],
+      "successful_count": 0,
+      "status": "browser_unavailable",
+      "unverified_queue": [
+        "https://nixiafabric.com/products/40d-metallic-foil-stretch-mesh/",
+        "https://nixiafabric.com/products/digital-floral-foil-chiffon/",
+        "https://nixiafabric.com/products/geometric-print-foil-swimwear-fabric/",
+        "https://nixiafabric.com/products/gold-botanical-crinkle-chiffon/",
+        "https://nixiafabric.com/products/holographic-mirror-square-stretch-fabric/",
+        "https://nixiafabric.com/products/micro-square-foil-stretch-knit/",
+        "https://nixiafabric.com/products/two-tone-snakeskin-foil-knit/",
+        "https://nixiafabric.com/blog/fabric-price-yard-to-meter/",
+        "https://nixiafabric.com/blog/foil-fabric-bundle-labels/",
+        "https://nixiafabric.com/blog/stage-costume-mic-pack-pocket/",
+        "https://nixiafabric.com/blog/dancewear-fringe-tape/",
+        "https://nixiafabric.com/blog/foil-fabric-ruching-ratio/"
+      ],
+      "reason": "Chrome 扩展未连接，应用窗口连接两次超时，无法核验 GSC，未提交"
+    },
+    {
+      "shanghai_date": "2026-12-29",
+      "at": "2026-12-29T21:30:31+08:00",
+      "sitemap_count": 152,
+      "gsc_report_updated": "2026-12-25",
+      "submitted_report": {
+        "indexed": 110,
+        "not_indexed": 3
+      },
+      "gsc_inspections": {
+        "indexed": [
+          "https://nixiafabric.com/products/black-snakeskin-foil-faux-suede/",
+          "https://nixiafabric.com/products/40d-metallic-foil-stretch-mesh/",
+          "https://nixiafabric.com/products/digital-floral-foil-chiffon/",
+          "https://nixiafabric.com/products/geometric-print-foil-swimwear-fabric/",
+          "https://nixiafabric.com/products/gold-botanical-crinkle-chiffon/",
+          "https://nixiafabric.com/products/holographic-mirror-square-stretch-fabric/",
+          "https://nixiafabric.com/products/micro-square-foil-stretch-knit/",
+          "https://nixiafabric.com/products/two-tone-snakeskin-foil-knit/",
+          "https://nixiafabric.com/blog/fabric-price-yard-to-meter/",
+          "https://nixiafabric.com/blog/foil-fabric-bundle-labels/",
+          "https://nixiafabric.com/blog/stage-costume-mic-pack-pocket/",
+          "https://nixiafabric.com/blog/dancewear-fringe-tape/",
+          "https://nixiafabric.com/blog/foil-fabric-ruching-ratio/"
+        ],
+        "not_indexed": [
+          "https://nixiafabric.com/blog/how-to-test-foil-fabric-after-sewing-stretching/",
+          "https://nixiafabric.com/blog/retained-fabric-swatch-set/",
+          "https://nixiafabric.com/products/holographic-mermaid-scale-milk-silk-stretch-fabric/"
+        ]
+      },
+      "successful_submissions": [
+        "https://nixiafabric.com/products/holographic-mermaid-scale-milk-silk-stretch-fabric/"
+      ],
+      "status": "completed_with_pending_rechecks",
+      "successful_count": 1,
+      "indexed_skipped": [
+        "https://nixiafabric.com/products/black-snakeskin-foil-faux-suede/",
+        "https://nixiafabric.com/products/40d-metallic-foil-stretch-mesh/",
+        "https://nixiafabric.com/products/digital-floral-foil-chiffon/",
+        "https://nixiafabric.com/products/geometric-print-foil-swimwear-fabric/",
+        "https://nixiafabric.com/products/gold-botanical-crinkle-chiffon/",
+        "https://nixiafabric.com/products/holographic-mirror-square-stretch-fabric/",
+        "https://nixiafabric.com/products/micro-square-foil-stretch-knit/",
+        "https://nixiafabric.com/products/two-tone-snakeskin-foil-knit/",
+        "https://nixiafabric.com/blog/fabric-price-yard-to-meter/",
+        "https://nixiafabric.com/blog/foil-fabric-bundle-labels/",
+        "https://nixiafabric.com/blog/stage-costume-mic-pack-pocket/",
+        "https://nixiafabric.com/blog/dancewear-fringe-tape/",
+        "https://nixiafabric.com/blog/foil-fabric-ruching-ratio/"
+      ],
+      "pending_recheck": [
+        "https://nixiafabric.com/blog/how-to-test-foil-fabric-after-sewing-stretching/",
+        "https://nixiafabric.com/blog/retained-fabric-swatch-set/"
+      ],
+      "unverified_queue": [],
+      "gsc_current_unindexed_confirmed": [
+        "https://nixiafabric.com/blog/how-to-test-foil-fabric-after-sewing-stretching/",
+        "https://nixiafabric.com/blog/retained-fabric-swatch-set/",
+        "https://nixiafabric.com/products/holographic-mermaid-scale-milk-silk-stretch-fabric/"
+      ],
+      "notes": "All 12 URLs in the 2026-12-28 unverified queue were checked in GSC and are indexed. The submitted-pages report still says 110 indexed / 3 not indexed, last updated 2026-12-25; current URL inspection confirmed the three non-indexed examples remain not indexed. Two have prior request history and were not resubmitted. One eligible product URL passed the live test and was successfully added to the priority crawl queue today."
+    },
+    {
+      "shanghai_date": "2026-12-30",
+      "at": "2026-12-30T21:01:34+08:00",
+      "sitemap_count": 153,
+      "gsc_inspections": {
+        "indexed": [],
+        "not_indexed": [
+          "https://nixiafabric.com/blog/stage-costume-repair-fabric/",
+          "https://nixiafabric.com/blog/how-to-test-foil-fabric-after-sewing-stretching/",
+          "https://nixiafabric.com/blog/retained-fabric-swatch-set/"
+        ]
+      },
+      "successful_submissions": [
+        "https://nixiafabric.com/blog/stage-costume-repair-fabric/"
+      ],
+      "successful_count": 1,
+      "status": "completed_with_pending_rechecks",
+      "pending_recheck": [
+        "https://nixiafabric.com/blog/how-to-test-foil-fabric-after-sewing-stretching/",
+        "https://nixiafabric.com/blog/retained-fabric-swatch-set/"
+      ],
+      "unverified_queue": [],
+      "notes": "New sitemap URL submitted after successful live test. No repeat request for prior submissions.",
+      "needs_diagnosis": {
+        "https://nixiafabric.com/blog/how-to-test-foil-fabric-after-sewing-stretching/": "Google 无法识别此网址；12月23日申请结果未知",
+        "https://nixiafabric.com/blog/retained-fabric-swatch-set/": "已发现 - 尚未编入索引；12月23日已成功申请"
+      },
+      "completed_at": "2026-12-30T21:03:16+08:00"
+    },
+    {
+      "at": "2026-12-31T21:00:54+08:00",
+      "shanghai_date": "2026-12-31",
+      "sitemap_count": 169,
+      "unverified_queue": [
+        "https://nixiafabric.com/products/rainbow-snakeskin-foil-polyester-fabric/",
+        "https://nixiafabric.com/products/rainbow-square-foil-stretch-fabric/",
+        "https://nixiafabric.com/products/rectangular-foil-rib-knit-fabric/",
+        "https://nixiafabric.com/products/shattered-glass-triangle-foil-stretch-fabric/",
+        "https://nixiafabric.com/products/three-color-foil-print-nylon-tulle/",
+        "https://nixiafabric.com/products/zebra-stripe-mirror-foil-fabric/"
+      ],
+      "gsc_inspections": {
+        "indexed": [],
+        "not_indexed": [
+          "https://nixiafabric.com/products/fine-dot-foil-stripe-fabric/",
+          "https://nixiafabric.com/products/fine-mottled-iridescent-foil-fabric/",
+          "https://nixiafabric.com/products/iridescent-camo-foil-stretch-fabric/",
+          "https://nixiafabric.com/products/iridescent-foil-faux-suede-fabric/",
+          "https://nixiafabric.com/products/iridescent-map-print-stretch-fabric/",
+          "https://nixiafabric.com/products/iridescent-ripple-foil-stretch-fabric/",
+          "https://nixiafabric.com/products/iridescent-star-foil-nylon-tulle/",
+          "https://nixiafabric.com/products/irregular-block-mirror-foil-fabric/",
+          "https://nixiafabric.com/products/leopard-print-mirror-foil-stretch-fabric/",
+          "https://nixiafabric.com/products/metallic-foil-stretch-rib-knit-fabric/"
+        ]
+      },
+      "successful_submissions": [
+        "https://nixiafabric.com/products/fine-dot-foil-stripe-fabric/",
+        "https://nixiafabric.com/products/fine-mottled-iridescent-foil-fabric/",
+        "https://nixiafabric.com/products/iridescent-camo-foil-stretch-fabric/",
+        "https://nixiafabric.com/products/iridescent-foil-faux-suede-fabric/",
+        "https://nixiafabric.com/products/iridescent-map-print-stretch-fabric/",
+        "https://nixiafabric.com/products/iridescent-ripple-foil-stretch-fabric/",
+        "https://nixiafabric.com/products/iridescent-star-foil-nylon-tulle/",
+        "https://nixiafabric.com/products/irregular-block-mirror-foil-fabric/",
+        "https://nixiafabric.com/products/leopard-print-mirror-foil-stretch-fabric/",
+        "https://nixiafabric.com/products/metallic-foil-stretch-rib-knit-fabric/"
+      ],
+      "successful_count": 10,
+      "status": "daily_target_reached",
+      "pending_review": [],
+      "updated_at": "2026-12-31T21:22:21+08:00",
+      "completed_at": "2026-12-31T21:22:21+08:00",
+      "notes": "All ten live tests passed with enhancement warnings. First local block occurred before transmission; after live verification Google confirmed one request per URL. Check remaining six via GSC next run."
+    }
+  ]
+}

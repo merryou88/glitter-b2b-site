@@ -1,4 +1,5 @@
 ---
+import RfqQuoteForm from "@components/RfqQuoteForm.astro";
 import Layout from "@layouts/Layout.astro";
 import { Image } from "astro:assets";
 import { sampleFaq } from "../data/samplePolicy";
@@ -13,17 +14,22 @@ import production from "../../public/images/custom/3/大货生产.jpg";
 import bulk from "../../public/images/custom/3/实际大货样.jpg";
 
 const methods = [
-  { id: "existing", title: "Customize Our Fabrics", photo: original, intro: "Keep a pattern you like and change the color or base fabric.", action: "Customize a Fabric",
+  { id: "existing", title: "Customize Our Fabrics", photo: original, intro: "Change the color or base of a fabric in our catalog.", action: "Customize a Fabric",
     heading: "A new base for an existing finish",
     copy: "Start with a fabric code from our catalog. Send a Pantone reference or color swatch for a new shade, or choose another base from our range.",
     points: ["Tell us how the fabric should drape and stretch.", "We’ll check how the finish transfers to the new base and quote a trial sample."],
     photos: [[original, "Original · H2013060101"], [base, "New blue base fabric"], [trial, "Foil application trial"], [result, "Finished metallic fabric"]] },
-  { id: "sample", title: "Match Your Sample", photo: samplePhoto, intro: "Show us a swatch or garment you want to match.", action: "Request Sample Matching",
-    heading: "Send a photo before mailing your swatch",
-    copy: "Photograph both sides in daylight with a ruler beside the pattern. Tell us what matters most, from the feel of the base to the way the foil catches the light.",
-    points: ["We’ll review the photos and confirm where to send your sample.", "We compare the physical reference with available bases and finishes, then explain any differences before sampling.", "Compare our trial with your original under the same lighting and stretch."],
+  { id: "sample", title: "Match Your Sample", photo: samplePhoto, intro: "Have a swatch? Send photos of both sides and a video first.", action: "Request Sample Matching",
+    heading: "How we match your fabric sample",
+    copy: "Keep your original sample until we confirm we can make the fabric.",
+    points: [
+      "Send us photos of the front and back of your fabric, along with a short video.",
+      "We’ll review the photos and video. Once we confirm we can make the fabric, mail us your original sample.",
+      "We’ll use your physical sample to make a trial sample and send it to you for review.",
+      "We’ll start bulk production only after you approve the trial sample.",
+    ],
     photos: [[samplePhoto, "Sample detail showing the size and spacing of reflective dots"]] },
-  { id: "design", title: "Develop Your Design", photo: trials, intro: "Turn your artwork and fabric specifications into a trial sample.", action: "Submit Your Design",
+  { id: "design", title: "Develop Your Design", photo: trials, intro: "Turn a sketch or pattern into a trial sample.", action: "Submit Your Design",
     heading: "From a 55 mm repeat to a finished roll",
     copy: "This strawberry pattern began with a 55 × 55 mm repeat. The trial shows the same motif on different colors before production.",
     points: ["Artwork and finish — include motif size, repeat, placement, colors and foil effect.", "Base fabric — specify fiber blend, GSM, usable width, stretch direction and recovery.", "Testing — list recycled content or environmental requirements, wash temperature, cycles and colorfastness grade. We’ll review feasibility and testing needs before quoting."],
@@ -41,29 +47,38 @@ const structuredData = [
 ];
 ---
 <Layout title="Custom Fabric Development & Sample Matching | Nixia Fabric" description="Customize foil fabric colors and bases, match a physical swatch or develop your own pattern. Send artwork and specifications for sampling and a bulk quote." canonical="https://nixiafabric.com/custom-fabric/" structuredData={structuredData}>
-  <section class="intro">
-    <Image src={result} alt="Silver metallic finish on a blue fabric base" width={1120} format="webp" fetchpriority="high" loading="eager" />
-    <div class="container">
-      <small>Made to order</small>
-      <h1>Custom Fabric<br/>Development</h1>
-      <p>Choose a new color or base for one of our fabrics, send a swatch to match, or start with your own artwork.</p>
-      <div class="actions"><a class="start" href="#options">Start Your Custom Project ↓</a><a href="/products/">Explore Fabrics →</a></div>
+  <section class="intro" id="options">
+    <div class="banner">
+      <img src="/images/home/foil-fabric-background.webp" alt="" width="1440" height="720" fetchpriority="high" />
+      <div class="container">
+        <small>Made to order</small>
+        <h1>Custom Fabric Development</h1>
+        <p>Start with a fabric from our collection, a sample you have on hand, or your own artwork.</p>
+        <a href="/products/">Explore our fabrics →</a>
+      </div>
+    </div>
+    <div class="container cards">
+      {methods.map(m=><article>
+        <a class="preview" href={"#"+m.id} aria-label={"See details for "+m.title}>
+          <Image src={m.photo} width={200} height={200} format="webp" alt="" loading="eager" />
+        </a>
+        <div class="choice">
+          <h2><a href={"#"+m.id}>{m.title}</a></h2>
+          <p>{m.intro}</p>
+        </div>
+        <div class="links">
+          <a href="#custom-inquiry" data-custom-method={m.id} data-rfq-intent="custom-development" data-cta-location={"custom_card_"+m.id}>{m.action} <span aria-hidden="true">→</span></a>
+          <a href={"#"+m.id} aria-label={"See example for "+m.title}>See example ↓</a>
+        </div>
+      </article>)}
     </div>
   </section>
   <div class="facts"><div class="container">
     {["200 m|Custom order minimum","3–5 days|Custom sample preparation","24 hours|Inquiry response","Factory direct|Work with our team"].map(item=><div><b>{item.split("|")[0]}</b>{item.split("|")[1]}</div>)}
   </div></div>
-  <section class="container options" id="options">
-    <h2>Three Ways to Customize Your Fabric</h2>
-    <div class="cards">
-      {methods.map((m,i)=><article>
-        <a href={"#"+m.id} aria-label={"See details for "+m.title}><Image src={m.photo} width={740} height={372} format="webp" alt=""/><span>0{i+1}</span></a>
-        <div><h3>{m.title}</h3><p>{m.intro}</p>
-        <a href="/contact/" data-rfq-open data-custom-method={m.id} data-rfq-intent="custom-development" data-cta-location={"custom_card_"+m.id}>{m.action} →</a></div>
-      </article>)}
-    </div>
+  <div class="container">
     <p class="compare">Compare finishes on <a href="/collections/metallic-spandex-fabric/">metallic spandex</a>, <a href="/collections/iridescent-stretch-fabric/">iridescent stretch fabric</a> or <a href="/applications/holographic-fabric-wholesale/">holographic fabric</a>.</p>
-  </section>
+  </div>
   {methods.map((m,i)=><section class="case" id={m.id}>
     <div class="container split">
       <div>
@@ -71,7 +86,7 @@ const structuredData = [
         <h2>{m.heading}</h2><p>{m.copy}</p>
         <ul>{m.points.map(point=><li>{point}</li>)}</ul>
         <div class="actions">
-          <a class="start" href="/contact/" data-rfq-open data-custom-method={m.id} data-rfq-intent="custom-development" data-cta-location={"custom_case_"+m.id}>{m.action} →</a>
+          <a class="start" href="#custom-inquiry" data-custom-method={m.id} data-rfq-intent="custom-development" data-cta-location={"custom_case_"+m.id}>{m.action} →</a>
           {i===0 && <a href="/products/full-print-hot-stamping-spandex-milk-silk/">View H2013060101</a>}
         </div>
       </div>
@@ -90,46 +105,76 @@ const structuredData = [
       <a href="/blog/what-to-include-in-a-custom-fabric-rfq/">How to prepare a quote request →</a></div>
     <div>{faq.map(f=><details><summary>{f.question}</summary><p>{f.answer}</p></details>)}</div>
   </section>
-  <section class="bottom"><h2>What are you making?</h2><p>Choose a starting point and share the details you have.</p>
-    <a class="start" href="/contact/" data-rfq-open data-custom-method="existing" data-rfq-intent="custom-development" data-cta-location="custom_final">Request Samples &amp; a Quote →</a>
+  <section id="custom-inquiry" class="bottom" aria-labelledby="project-title">
+    <div class="container inquiry-layout">
+      <div class="brief-intro">
+        <small>Custom fabric inquiry</small>
+        <h2 id="project-title">What are you making?</h2>
+        <p>Choose how you’d like to start and share what you know. We’ll reply within 24 hours.</p>
+      </div>
+      <div id="custom-inline" class="is-project">
+        <RfqQuoteForm />
+      </div>
+      <div id="custom-terms"></div>
+    </div>
   </section>
 </Layout>
+<script>
+  const projectForm = document.getElementById("custom-inline");
+  if (projectForm && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      document.body.classList.toggle("custom-form-visible", entry.isIntersecting);
+    });
+    observer.observe(projectForm);
+  }
+</script>
 <style>
   section {scroll-margin-top:calc(var(--header-height) + 12px)}
-  .intro,.process {background:#102342;color:white;position:relative}
-  .intro img,.intro::after {position:absolute;right:0;top:0;width:60%;height:100%;object-fit:cover}
-  .intro::after {content:"";background:linear-gradient(90deg,#102342,transparent 76%)}
-  .intro .container {position:relative;z-index:1;padding-block:clamp(50px,6vw,88px)}
+  .banner,.process {background:#102342;color:white;position:relative}
+  .banner img,.banner::after {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 52%}
+  .banner::after {content:"";background:linear-gradient(90deg,rgba(6,14,40,.88),rgba(8,14,44,.53) 41%,transparent 72%)}
+  .banner .container {position:relative;z-index:1;padding-block:clamp(42px,4vw,72px) 108px}
   small {display:block;text-transform:uppercase;font-size:13px;font-weight:700;letter-spacing:.12em;color:#866022;margin-bottom:14px}
-  .intro small,.process small {color:#efc86f}
-  h1 {font-size:clamp(40px,5vw,72px);color:white;line-height:1.02;letter-spacing:-.04em;margin-bottom:20px}
+  .banner small,.process small {color:#efc86f}
+  .banner small {display:flex;align-items:center;gap:12px}
+  .banner small::before {content:"";width:32px;height:2px;background:currentColor}
+  h1 {font-size:clamp(40px,3.75vw,64px);font-weight:650;color:white;line-height:1.1;letter-spacing:-.04em;margin-bottom:16px}
   p,li {line-height:1.65;color:#495970;margin:0}
-  .intro p {font-size:clamp(17px,1.45vw,21px);max-width:min(49%,550px);color:#edf2fb}
+  .banner p {font-size:clamp(17px,1.35vw,20px);max-width: min(49%,510px);color:#eef1fa;line-height:1.55}
+  .banner a {display:inline-block;margin-top:18px;color:#ffdb87}
   .actions {display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:26px}
   section a {font-weight:650;color:var(--color-primary)}
-  .intro a {color:white}
   section .start {display:inline-flex;padding:14px 21px;background:#efc665;color:#102342;border-radius:6px;text-align:center;justify-content:center;line-height:1.4}
   .start:hover {background:#ffd986}
-  .facts,.case:nth-of-type(odd),.bottom {background:#f3f6fa}
+  .case:nth-of-type(even),.bottom {background:#f3f6fa}
   .facts .container,.process ol {display:grid;grid-template-columns:repeat(4,1fr);padding-block:26px}
   .facts .container div {text-align:center;color:#506078;font-size:14px;padding:0 8px}
   .facts .container div+div {border-left:1px solid #cdd6e2}
   b {display:block;color:#16294d;font-size:clamp(20px,2vw,28px);line-height:1.4}
-  .options,.split,.questions,.bottom,.process {padding-block:clamp(44px,5vw,78px)}
+  .split,.questions,.bottom,.process {padding-block:clamp(44px,5vw,78px)}
   h2 {font-size:clamp(28px,2.75vw,40px);letter-spacing:-.03em;margin-bottom:18px;line-height:1.16}
-  .options h2,.bottom {text-align:center}
-  .cards,.gallery,.split,.questions {display:grid;gap:24px;grid-template-columns:repeat(3,minmax(0,1fr))}
-  .cards {margin-top:32px}
-  .compare {margin-top:24px;text-align:center}
+  .cards,.gallery,.split,.questions {display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cards {position:relative;z-index:2;margin-top:-64px}
+  article {display:grid;grid-template-columns:clamp(68px,6vw,92px) 1fr;gap:18px 16px;padding:clamp(16px,1.6vw,24px);background:white;border:1px solid #e1e5ee;border-radius:12px;box-shadow:0 7px 24px #1023420d}
+  .preview {align-self:start;overflow:hidden;border-radius:7px}
+  .preview img {display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+  .choice h2 {font-size:clamp(18px,1.45vw,22px);margin:1px 0 7px;letter-spacing:-.025em}
+  .choice p {font-size:15px;line-height:1.45}
+  .links {grid-column:1/-1;align-self:end;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid #e1e5ee;padding-top:14px}
+  .links a {font-size:14px}
+  .links a:first-child {font-weight:700}
+  .links a:last-child {font-size:13px;color:#52617b;font-weight:500}
+  .links span {color:#956713}
+  .intro a:hover,.questions a:hover {text-decoration:underline;text-underline-offset:4px}
+  .facts .container {padding-block:34px}
+  .compare {border-top:1px solid #e1e5ee;padding-block:21px;text-align:center;font-size:15px}
   .compare a {text-decoration:underline}
-  article {border:1px solid #dce2eb;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-  article>a {position:relative}
-  article img {width:100%;aspect-ratio:2;object-fit:cover;height:auto}
-  article span {position:absolute;top:14px;left:14px;background:#102342;color:white;padding:5px 12px;border-radius:5px}
-  article div {padding:22px;display:flex;flex-direction:column;flex:1}
-  h3 {font-size:clamp(20px,1.7vw,25px)}
-  article p {margin:10px 0 20px;flex:1}
-  article div a:hover,.questions a:hover {text-decoration:underline}
+  @media(min-width:851px) and (max-width:1120px){
+    .cards {gap:12px}
+    article {grid-template-columns:56px 1fr;column-gap:10px;padding:14px}
+    .choice p {font-size:14px}
+    .links a,.links a:last-child {font-size:12px}
+  }
   .split,.questions {grid-template-columns:4fr 5fr;gap:6%;align-items:center}
   ul {margin:18px 0;padding-left:20px;list-style:disc}
   li+li {margin-top:10px}
@@ -152,19 +197,50 @@ const structuredData = [
   details:first-child {padding-top:0}
   summary {cursor:pointer;font-weight:650;color:#16294d}
   details p {margin-top:12px}
-  .bottom {padding-inline:20px}
-  .bottom a {margin-top:22px}
+  .inquiry-layout {display:grid;grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);column-gap:5%;align-items:start;grid-template-rows:auto 1fr}
+  .brief-intro {padding-top:18px}
+  #custom-terms {margin-top:24px}
+  #custom-terms :global(.moq-availability) {background:none;border:0;border-top:1px solid #ccd5e1;border-radius:0;padding:20px 0 0;margin:0}
+  #custom-inline {grid-column:2;grid-row:1/3;background:white;border:1px solid #dce2eb;border-radius:12px;padding:clamp(18px,2.3vw,34px);scroll-margin-top:calc(var(--header-height) + 14px)}
+  #custom-inline :global(.project-form) {gap:16px 20px}
+  #custom-inline :global(.rfq-field__label) {font-size:14px}
+  #custom-inline :global(input), #custom-inline :global(textarea), #custom-inline :global(select) {scroll-margin-top:calc(var(--header-height) + 42px)}
+  @media(max-width:850px){
+    .inquiry-layout {grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:18px}
+    #custom-inline {grid-area:auto}
+    :global(body.custom-form-visible .rfq-floating-trigger),
+    :global(body.custom-form-visible #float-contact:not(:focus-within)) {visibility:hidden}
+    .brief-intro {padding-top:0}
+    #custom-terms {margin-top:14px}
+    #custom-terms :global(.moq-availability) {padding-top:12px}
+    #custom-inline :global(.rfq-field__input), #custom-inline :global(.rfq-field__textarea) {font-size:16px}
+  }
   @media(max-width:850px){
     .cards,.questions,.split {grid-template-columns:1fr;gap:26px}
     #sample .gallery {order:0}
     .facts .container,.process ol {grid-template-columns:1fr 1fr;row-gap:20px}
+    .facts .container {padding-block:42px 26px}
     .facts .container div:nth-child(3) {border:0}
-    .intro img,.intro::after {width:100%}
-    .intro::after {background:linear-gradient(90deg,#0d1b33f5,#0d1b3399)}
-    .intro p {max-width:480px}
+    .banner .container {padding-block:30px 56px}
+    .banner img {object-position:68% center}
+    .banner::after {background:linear-gradient(90deg,#090f2de6,#0b123658)}
+    .banner small {font-size:11px;margin-bottom:10px}
+    h1 {font-size:clamp(32px,7.6vw,44px);max-width:12em;margin-bottom:12px;text-wrap:balance}
+    .banner p {max-width:440px;font-size:16px}
+    .banner a {font-size:14px;margin-top:12px}
+    .cards {gap:12px;margin-top:-30px}
+    article {grid-template-columns:64px 1fr;gap:10px 13px;padding:14px}
+    .choice p {font-size:14px}
+    .choice h2 {margin:0 0 4px}
+    .links {padding-top:8px;gap:5px}
+    .links a {font-size:13px;padding-block:4px}
+    .links a:last-child {font-size:12px}
     .gallery {gap:8px}
     figcaption {font-size:12px}
-    article img {max-height:250px}
     .actions {gap:16px}
+  }
+  @media(max-width:480px){
+    .facts .container {padding-top:74px}
+    .facts .container div {font-size:13px}
   }
 </style>

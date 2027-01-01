@@ -84,7 +84,7 @@ const productLookup = performanceProducts.map((p) => ({
       <p class="rfq-modal__eyebrow">Contact Info</p>
 
       <h3 class="project-heading">Tell Us About Your Project</h3>
-      <RfqQuoteForm />
+      {Astro.url.pathname.replace(/\/$/, "") !== "/custom-fabric" && <RfqQuoteForm />}
     </div>
   </div>
 </div>
@@ -487,6 +487,30 @@ const productLookup = performanceProducts.map((p) => ({
 
   const terms = bulkTerms.closest(".moq-availability");
   const termsParent = terms.parentElement;
+  // Custom Fabric shares one form with the site-wide quote dialog.
+  const inline = document.getElementById("custom-inline");
+  const sharedForm = inline?.querySelector(".rfq-form");
+  function showInlineInquiry() {
+    inline.append(sharedForm);
+    inline.style.minHeight = "";
+    setSelectedProduct("");
+    setSampleSelection();
+    delete termsParent.dataset.monitorProduct;
+    setInquiryType("custom-development");
+    document.getElementById("custom-terms").append(terms);
+  }
+  if (inline) {
+    showInlineInquiry();
+    for (const link of document.querySelectorAll('a[href="#custom-inquiry"][data-custom-method]')) {
+      link.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const method = document.getElementById("custom-method");
+        method.value = link.dataset.customMethod;
+        method.dispatchEvent(new Event("change"));
+        method.focus({preventScroll:true});
+      });
+    }
+  }
   function setInquiryType(type, project = false) {
     if (modal.classList.contains("is-project") !== project) {
       modal.classList.toggle("is-project", project);
@@ -570,6 +594,7 @@ const productLookup = performanceProducts.map((p) => ({
     modal.setAttribute("aria-hidden", "true");
     if (floatingTrigger) floatingTrigger.hidden = false;
     document.body.style.overflow = "";
+    if (inline) showInlineInquiry();
     requestAnimationFrame(() => {
       if (triggerToRestore?.id === "list-request") document.getElementById("open-list")?.focus({preventScroll:true});
       else if (triggerToRestore?.isConnected) triggerToRestore.focus();
@@ -592,6 +617,11 @@ const productLookup = performanceProducts.map((p) => ({
       if (selected.length) window.__nixiaTrack?.("sample_request_open", {
         sample_path: sampleGuide?.dataset.samplePath || "sample-list", product_codes: selected.map(p => p.sku).join(","), selected_count: selected.length,
       });
+      if (inline) {
+        inline.style.minHeight = inline.offsetHeight + "px";
+        modal.querySelector(".rfq-modal__main").append(sharedForm);
+        termsParent.prepend(terms);
+      }
       const intent = element.dataset.rfqIntent || "sample-and-quote";
       const method = document.getElementById("custom-method");
       const custom = method && element.dataset.customMethod;
