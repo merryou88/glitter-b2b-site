@@ -7,15 +7,15 @@ const contentDirectory = path.resolve(process.cwd(), "src/content/blog");
 const markdown = await createMarkdownProcessor({ gfm: true });
 
 const articleSettings = {
-  "71-stage-costume-repair-fabric.md": {
-    image: "/images/products/H2013090104/detail/rainbow-dot-laser-foil-knit-fabric-detail-13.webp",
-    imageAlt: "Pale pink dotted foil knit gathered into folds",
-    category: "Sourcing Guide",
-    tags: ["stage costume repair fabric", "spare costume panels"],
-    application: "foil-fabric-for-stage-costumes",
-    metaTitle: "Costume Repairs: Fabric or Spare Panels?",
-    metaDesc: "Use a cutting template to check same-lot remnants, plan spare panels by size and decide what to send with the wardrobe crew before a tour.",
-    date: "2026-12-29",
+  "72-dance-costume-competition-number.md": {
+    image: "/images/products/H2013090104/detail/rainbow-dot-laser-foil-knit-fabric-detail-14.webp",
+    imageAlt: "Lavender knit with reflective foil dots gathered into a spiral",
+    category: "Applications",
+    tags: ["dance costume competition number", "bib placement"],
+    application: "dancewear-fabric-supplier",
+    metaTitle: "Competition Number Placement on Dancewear",
+    metaDesc: "Check bib spacing, full reach and number visibility on a stretch dance costume before approving removable tabs and grading the back panel.",
+    date: "2027-01-01",
   },
   "71-stage-costume-repair-fabric.md": {
     image: "/images/products/H2013090104/detail/rainbow-dot-laser-foil-knit-fabric-detail-13.webp",

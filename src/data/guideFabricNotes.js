@@ -1,5 +1,9 @@
 // Article slug → SKU → purchasing rationale and sample check.
 export const guideFabricNotes = {
+  "dance-costume-competition-number": {
+    "H2013090104": "Place a duplicate bib on the dotted panel. Check that the outer digits remain distinct when the dancer turns under stage lights.",
+    "H2013060105": "Mark the attachment points on the glossy knit and measure them at full reach. Inspect the face after removing the trial tabs."
+  },
   "adjustable-dancewear-strap-slider": {
     "H2013060105": "Fold the glossy knit around the slider bar. Check whether the doubled edge feeds through without twisting.",
     "H2013090102": "Use the heavier iridescent knit to check slider clearance and mark any strap movement after repeated adjustment."
