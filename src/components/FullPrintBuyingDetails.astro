@@ -1,4 +1,5 @@
 ---
+import FabricPhotos from "./FabricPhotos.astro";
 // Single-product pilot; existing product images remain supplied by ProductDetail.
 const { product, images, specs, buyingRows, sampleNote, applicationClusters = [] } = Astro.props;
 const features = [
@@ -23,14 +24,14 @@ const care = [
   { label: 'Do not bleach', path: 'm12 3 10 18H2ZM3 4l18 17M21 4 3 21' },
 ];
 const omitted = ['Product Name / SKU', 'MOQ', 'Supply Type', 'Wash Care', 'Surface / Pilling', 'Availability'];
-const rows = [{ label: 'Composition', value: product.specs.baseMaterial }, ...specs, ...buyingRows.filter(row => !omitted.includes(row.label))];
+const rows = [{ label: 'Composition', value: product.specs.baseMaterial }, ...specs.filter(row => row.label !== 'Base Material' || row.value !== product.specs.baseMaterial), ...buyingRows.filter(row => !omitted.includes(row.label))];
 const faqs = product.faqList;
 ---
 <section class="buying-details container">
   <div class="overview">
     <section aria-labelledby="fabric-features">
       <h2 id="fabric-features">Fabric features</h2>
-      <p>Composition: {product.specs.baseMaterial}<br />Width: 59″<br />Weight: 160 GSM<br />Origin: China</p>
+      <p>The smooth milk-silk base has an all-over hot-stamped finish. Stretch a swatch over a curved seam to see how the metallic shine changes on a fitted panel.</p>
       <div class="icon-grid">
         {features.map(item => <div class="icon-item"><span class="icon-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={item.path} /></svg></span><span>{item.label}</span></div>)}
       </div>
@@ -42,7 +43,7 @@ const faqs = product.faqList;
       </div>
       <p>Explore buying guides for these applications:</p>
       <ul class="application-guides">
-        {applicationClusters.map((cluster) => <li><a href={`/applications/${cluster.slug}/`}>{cluster.title}</a></li>)}
+        {applicationClusters.map((cluster) => <li><a href={cluster.href}>{cluster.title}</a></li>)}
       </ul>
       <p>For sewn swim caps, review the <a href="/blog/how-to-choose-fabric-for-swim-caps/">fabric swim-cap construction and sample guide</a>.</p>
     </section>
@@ -58,11 +59,11 @@ const faqs = product.faqList;
     <p>Stock orders dispatch in 3–5 days after order and stock confirmation. Made-to-order production takes 7–15 days; transit time is quoted separately.</p>
     <table><tbody>{rows.map(row => <tr><th scope="row">{row.label}</th><td>{row.value}</td></tr>)}</tbody></table>
   </section>
-  {images.length > 0 && <section class="block" id="product-details"><h2>Product Details</h2><div class="detail-images">{images.map((img, index) => <picture class:list={{wide:index === 0}}>{img.webp && <source srcset={img.webp} type="image/webp" />}<img src={img.src} alt={img.alt} width="1200" height="1200" loading="lazy" decoding="async" /></picture>)}</div></section>}
+  {images.length > 0 && <section class="block" id="product-details"><h2>Product Details</h2><FabricPhotos images={images} /></section>}
   <section class="block sample-section" id="full-print-samples">
     <h2>Start with a fabric sample</h2>
     <p>{sampleNote}</p>
-    <p>Share your preferred color, quantity and end product. Review the sample’s appearance, stretch and sewing performance before confirming a bulk order.</p>
+    <p>Share your preferred color, quantity, end product and delivery country. Review the sample’s appearance, stretch and sewing performance before confirming a bulk order.</p>
     <a data-cta-location="product_buying_details_sample" class="sample-button" href={`/contact/?sku=${encodeURIComponent(product.title)}`} data-rfq-open data-rfq-sku={product.title} data-rfq-intent="sample">Request Samples</a>
   </section>
   <section class="block" id="faq"><h2>Frequently asked questions</h2>{faqs.map(item => <details><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>
@@ -73,5 +74,5 @@ const faqs = product.faqList;
   .application-guides { padding-left: 1.25rem; margin-top: 0.5rem; }
   .application-guides a { text-decoration: underline; text-underline-offset: 3px; }
   .application-guides li + li { margin-top: 0.5rem; }
-.buying-details{padding-block:40px 64px;color:#475569;line-height:1.7}.overview{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;border-block:1px solid #e2e8f0;padding-block:32px}h2{font-size:1.35rem;color:var(--color-primary,#0a2040);margin:0 0 24px;font-weight:700}.icon-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.icon-item{display:flex;align-items:center;flex-direction:column;gap:12px;text-align:center;font-size:.9rem;color:var(--color-primary,#0a2040)}.icon-circle{display:grid;place-items:center;border:1px solid #94a3b8;border-radius:50%;width:72px;height:72px}svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}.care-item{border:1px solid #e2e8f0;padding:16px 8px;justify-content:flex-start}.block{margin-top:48px}table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left;padding:14px 18px;border-bottom:1px solid #e2e8f0;overflow-wrap:anywhere}th{width:30%;font-weight:600;color:#0a2040}tr:nth-child(odd){background:#f8fafc}.detail-images{display:grid;grid-template-columns:1fr 1fr;gap:20px}.detail-images .wide{grid-column:1/-1}.detail-images img{width:100%;height:auto;display:block}.sample-section{background:#f8fafc;padding:28px;border-radius:12px}.sample-button{display:inline-block;background:var(--color-accent,#d4af37);color:#0a2040;padding:13px 26px;border-radius:6px;font-weight:700;text-decoration:none}details{border-bottom:1px solid #e2e8f0;padding:18px 0}summary{cursor:pointer;font-weight:600;color:#0a2040}.color-note{font-size:.9rem;margin-top:32px}a:focus-visible,summary:focus-visible{outline:3px solid #b78d22;outline-offset:4px}@media(max-width:900px){.overview{gap:28px;grid-template-columns:1fr 1fr}.overview>section:last-child{grid-column:1/-1}.care-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.overview{grid-template-columns:1fr;gap:32px}.overview>section:last-child{grid-column:auto}.care-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.buying-details{padding-block:24px 40px}.block{margin-top:32px}th,td{padding:12px 8px}th{width:36%}.sample-section{padding:20px}.detail-images{gap:12px}}
+.buying-details{padding-block:40px 64px;color:#475569;line-height:1.7}.overview{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;border-block:1px solid #e2e8f0;padding-block:32px}h2{font-size:1.35rem;color:var(--color-primary,#0a2040);margin:0 0 24px;font-weight:700}.icon-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.icon-item{display:flex;align-items:center;flex-direction:column;gap:12px;text-align:center;font-size:.9rem;color:var(--color-primary,#0a2040)}.icon-circle{display:grid;place-items:center;border:1px solid #94a3b8;border-radius:50%;width:72px;height:72px}svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}.care-item{border:1px solid #e2e8f0;padding:16px 8px;justify-content:flex-start}.block{margin-top:48px}table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left;padding:14px 18px;border-bottom:1px solid #e2e8f0;overflow-wrap:anywhere}th{width:30%;font-weight:600;color:#0a2040}tr:nth-child(odd){background:#f8fafc}.sample-section{background:#f8fafc;padding:28px;border-radius:12px}.sample-button{display:inline-block;background:var(--color-accent,#d4af37);color:#0a2040;padding:13px 26px;border-radius:6px;font-weight:700;text-decoration:none}details{border-bottom:1px solid #e2e8f0;padding:18px 0}summary{cursor:pointer;font-weight:600;color:#0a2040}.color-note{font-size:.9rem;margin-top:32px}a:focus-visible,summary:focus-visible{outline:3px solid #b78d22;outline-offset:4px}@media(max-width:900px){.overview{gap:28px;grid-template-columns:1fr 1fr}.overview>section:last-child{grid-column:1/-1}.care-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.overview{grid-template-columns:1fr;gap:32px}.overview>section:last-child{grid-column:auto}.care-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.buying-details{padding-block:24px 40px}.block{margin-top:32px}th,td{padding:12px 8px}th{width:36%}.sample-section{padding:20px}}
 </style>

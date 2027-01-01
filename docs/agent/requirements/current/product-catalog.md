@@ -681,7 +681,7 @@ status: current
 ### REQ-PRODUCT-069：产品详情首屏采购决策条
 - 状态：active
 - 当前规则：H1 下方、产品亮点和主询盘按钮之前展示采购决策条。桌面四列依次显示原始库存状态徽标、MOQ、样品摘要和生产交期，手机换为两列。下方通栏显示 `Reply within 24 hours`。缺失的产品字段不显示对应格。
-- 样品摘要：现货款显示 `Free stock swatch · 1–3 working days`，按需生产款显示 `Custom sample · 3–5 days after details confirmed`。完整样品政策沿用原详情，国际运费由买家承担，定制样收费且按自然日计算。
+- 样品摘要：现货和按单生产款的标准色卡和小样均免费。仅定制样收费，如改色或换底布。买家承担国际运费。现货布样准备需 1–3 个工作日，其他标准样按款确认，定制样在确认后需 3–5 个自然日。
 - 普通页和满版页在主操作后提供款号、加入清单及按实际章节生成的静态跳转链接。普通页规格、实拍、色卡和用途优先，确认清单、样品审核、代工支持及报价提示用原生 details，全文保留。手机底栏保留产品询盘、WhatsApp 和更多联系方式。
 - 验收条件：52 款的状态、MOQ、样品路线和生产交期与 `allProducts.js` 一致。375×667 和 1440×900 初次打开时 H1、完整决策条及主 CTA 同屏可见。桌面 H1 和图库保持原尺寸，原询盘意向与产品上下文不变。
 - 代码路径：`src/components/ProductDetail.astro`
@@ -714,17 +714,17 @@ status: current
 
 ### REQ-PRODUCT-073：应用页、集合页与全部产品页的直接回答
 - 状态：active
-- 当前规则：5 个公开应用页、2 个集合页及 全部公开产品的首屏各展示一个英文段落，按空白分词为 40–60 词。段落使用 `class="direct-answer"` 和 `data-answer="direct"`，位于唯一 H1 与正文第一个 H2 之间。使用浅色背景和左侧强调色边框，沿用所在区域的正文字号与行高，不加图标和链接，手机单列无横向溢出。
-- 位置：`applicationPages` 与 `fabricCollections` 的 `directAnswer` 为必填字符串。应用页保留 `intro` 为原样首段，紧接答案，再显示已有的 `heroFacts` 或按钮。集合页在 `introExtra` 后、`Compare specifications ↓` 前显示。产品优先读取编辑答案，其余由 productAnswer 根据款号、品名、用途、成分、门幅、克重和供货状态生成。缺失的成分和克重明确要求确认。答案在 `.detail-decision` 后、`.detail-pricing` 或无报价说明时的 `.detail-cta` 前显示，保留 `detail-info__desc` 类。
-- 事实口径：说明面料及用途、起订量和样品条件。规格、效果、库存和 MOQ 以 `allProducts.js` 为准，现货 50m 起，定制或按需生产 200m 起。现货标准布样免费，准备需 1–3 个工作日，国际运费由买家承担。定制样收费，确认后需 3–5 个自然日。回复时限为 24 小时。H2013120106 的渐变沿幅宽方向，不推断四面弹。
+- 当前规则：4 个公开应用页、2 个集合页及 全部公开产品的首屏各展示一个英文段落，按空白分词为 40–60 词。段落使用 `class="direct-answer"` 和 `data-answer="direct"`，位于唯一 H1 与正文第一个 H2 之间。使用浅色背景和左侧强调色边框，沿用所在区域的正文字号与行高，不加图标和链接，手机单列无横向溢出。
+- 位置：`applicationPages` 与 `fabricCollections` 的 `directAnswer` 为必填字符串。应用页保留 `intro` 为原样首段，紧接答案，再显示已有的 `heroFacts` 或按钮。集合页在 `introExtra` 后、`Compare specifications ↓` 前显示。产品优先读取编辑答案，其余由 productAnswer 根据款号、品名、用途、成分、门幅、克重和供货状态生成。缺失的成分和克重明确要求确认。产品答案在 `.detail-cta` 后、`.detail-jumps` 前静态显示，保留 `detail-info__desc` 类。
+- 事实口径：说明面料及用途、起订量和样品条件。规格、效果、库存和 MOQ 以 `allProducts.js` 为准，现货 50m 起，定制或按需生产 200m 起。标准色卡和小样均免费，现货布样准备需 1–3 个工作日，国际运费由买家承担。定制样收费，确认后需 3–5 个自然日。回复时限为 24 小时。H2013120106 的渐变沿幅宽方向，不推断四面弹。
 - 验收条件：全部公开应用、集合和产品详情页各有一处标记（旧版仅三款产品的范围 superseded）。另有 REQ-SHELL-045 清单页使用同样的回答标记。泳装应用仍不生成。原导语、标题、描述、H1、采购事实、产品介绍、CTA、FAQ 和 JSON-LD 不变。
 - 代码路径：`src/pages/applications/[slug].astro`、`src/data/fabricCollections.js`、`src/pages/collections/[slug].astro`、`src/data/allProducts.js`、`src/components/ProductDetail.astro`、`src/data/productAnswer.js`、`scripts/validate-ai-readiness.mjs`
 - 测试路径：运行 `npm run build` 与 `node scripts/check-internal-links.mjs`，检查 `dist` 中标记的分布、词数和相邻元素，对照改前首段，复核桌面和移动端布局。
-- 最后变更编号：CHG-20261231-010-product-answers
+- 最后变更编号：CHG-20270101-003-product-overview
 
 ### REQ-PRODUCT-074：应用页问题式标题与 FAQ 答案标准
 - 状态：active
-- 当前规则：舞台服、定制、全息、舞服、啦啦队五个公开应用页分别展示 5、4、5、4、4 条 FAQ。保留原有问题文字与顺序。定制页第 3、4 问说明起订量与开发流程，啦啦队页第 3、4 问说明制服面料起订量与队色匹配。每条答案按空白分词为 40–60 个英文词，首句直接回答，保留原有限定和事实，不新增价格或性能承诺。
+- 当前规则：舞台服、全息、舞服、啦啦队四个公开应用页分别展示 5、5、4、4 条 FAQ。保留原有问题文字与顺序。啦啦队页第 3、4 问说明制服面料起订量与队色匹配。每条答案按空白分词为 40–60 个英文词，首句直接回答，保留原有限定和事实，不新增价格或性能承诺。
 - 标题：适用区块使用买家问句，涵盖面料比较、服装部位、样品申请、采购评估、询价资料、验样和指南。舞服比较区正文保留 `Select 1–3 samples to compare.`，啦啦队说明按裁片比较四款。保留 `Compare holographic clothing material`、`What does holographic fabric mean?`、`How to shortlist fabric for this application`、`Frequently asked questions` 以及原有场景和选样标题。
 - 验收条件：每个页面恰有一个 H1。应用页 `.application-faq` 内的 `details` 和唯一的 `FAQPage.mainEntity` 共用 `page.faqs`，数量、顺序、问题及答案逐条一致。询盘表单的可选项不计入 FAQ。保留原有 SEO 信息、导语、直接回答、选款与验样数据、CTA 和追踪属性。退役泳装页不生成。
 - 代码路径：`src/pages/applications/[slug].astro`、`src/components/CheerleadingBuyerGuide.astro`、`src/components/DancewearSampleGuide.astro`、`src/components/HolographicBuyerGuide.astro`
@@ -733,7 +733,7 @@ status: current
 
 ### REQ-PRODUCT-075：多产品规格对比统一八列
 - 状态：active
-- 当前规则：五个应用页的主表与选样表、两个集合的规格表及三篇采购指南的 fabricComparison 表均包含 SKU、Effect、Base fabric、Width、GSM、Stretch、MOQ、Stock status。表头使用 th scope="col"。数据来自 allProducts.js 的对应产品，缺失信息不能手写推断。全息表缺失值显示 Confirm by sample，效果仍定位至实拍卡片。
+- 当前规则：四个应用页的主表与选样表、两个集合的规格表及三篇采购指南的 fabricComparison 表均包含 SKU、Effect、Base fabric、Width、GSM、Stretch、MOQ、Stock status。表头使用 th scope="col"。数据来自 allProducts.js 的对应产品，缺失信息不能手写推断。全息表缺失值显示 Confirm by sample，效果仍定位至实拍卡片。
 - 验收条件：保留行序、产品链接、选样、询价与追踪属性。适用表格保留用途、比较理由、回弹、遮透和样品操作。移动端堆叠字段用 data-label，其他宽表在可聚焦区域内滚动。375px 下页面无横向溢出。此规则补充 REQ-PRODUCT-058、059、060、062、067。
 - 代码路径：`src/data/fabricComparison.js`、`src/pages/applications/[slug].astro`、`src/components/{ApplicationSampleSelector,CheerleadingBuyerGuide,DancewearSampleGuide,HolographicBuyerGuide}.astro`、`src/styles/application-comparison.css`、`src/data/blogArticles.js`、`src/pages/blog/[slug].astro`
 - 测试路径：npm run build，逐表对照目录规格、交互与手机布局。
@@ -801,3 +801,33 @@ status: current
 - 代码路径：src/data/applicationBuying.js、src/pages/applications/[slug].astro
 - 测试路径：npm run build、node scripts/check-buyer-paths.mjs、node scripts/check-internal-links.mjs
 - 最后变更编号：CHG-20261231-009-scenario-selection
+
+### REQ-PRODUCT-083：精简产品详情和采购信息
+- 状态：active
+- 当前规则：款号、供货状态和加入选样在标题附近。首屏提供克重、门幅、材料、弹力、起订量、样品与交期。直接答案遵循 REQ-PRODUCT-073。常规款按面料规格和样品订货分栏，商业条款与测试信息分别展开，去除重复采购卡和重复的验样建议。保留各款 FAQ、测试限定条件及询盘意图。原工厂规格表的标题和呈现位置以本条为准，原款号对应的采购事实保持不变。
+- 验收条件：详情图首组最多三张，其余原图可展开。满版款沿用专用采购正文。移动端规格表不横向滚动，保留底部询盘。所有产品原 URL、标题、描述、H1、canonical、JSON-LD、直接答案及站内目标保留。
+- 影响模块：product-catalog
+- 代码路径：src/components/ProductDetail.astro、FabricPhotos.astro、FullPrintBuyingDetails.astro
+- 测试路径：npm run build、node scripts/check-buyer-paths.mjs、node scripts/test-sample-list.mjs，检查各屏宽、图库、选样、预填数量与折叠入口。
+- 最后变更编号：CHG-20270101-003-product-overview
+
+### REQ-PRODUCT-084：按样品需求区分收费
+- 状态：active
+- 当前规则及验收条件：现货和按单生产款的标准色卡和小样均免费。仅定制样收费，如改色或换底布。买家承担国际运费。现货布样准备需 1–3 个工作日，其他标准样按款确认，定制样在确认后需 3–5 个自然日。详情页、目录、集合页、应用页与采购答案按统一样品政策展示，库存与起订量按各款原数据保留。
+- 影响模块：product-catalog
+- 代码路径：src/data/samplePolicy.js、src/data/allProducts.js、src/components/ProductDetail.astro、src/pages/sample-policy.astro、src/lib/sampleList.ts、src/components/RFQQuoteModal.astro
+- 测试路径：npm run build、node scripts/test-sample-list.mjs、桌面和手机验证两类样品入口及混合选样。
+- 最后变更编号：CHG-20270101-006-standard-samples
+
+### REQ-PRODUCT-085：产品首屏只展示一段采购答案
+- 状态：active
+- 当前规则及验收条件：所有产品首屏在 H1 后、首个 H2 前保留一段 40–60 词的采购答案。独有的面料表现、裁片和验样建议放在面料特点区。保留产品简介数据、结构化描述、应用页引用和采购条件。
+- 影响模块：product-catalog
+- 代码路径：src/components/ProductDetail.astro、src/components/FullPrintBuyingDetails.astro、src/data/allProducts.js、scripts/validate-ai-readiness.mjs
+- 测试路径：npm run build、node scripts/check-buyer-paths.mjs、node scripts/test-sample-list.mjs，逐款核对首屏与详情锚点。
+- 最后变更编号：CHG-20270101-007-product-intros
+
+### REQ-PRODUCT-086：产品定制入口
+- 状态：active
+- 当前规则及验收条件：ProductDetail 在各款主操作下提供 Customize This Fabric，预填当前 SKU。应用关联中的定制链接直达 /custom-fabric/。
+- 变更记录：CHG-20270101-009-custom-fabric

@@ -1,5 +1,6 @@
+import { sampleFees, sampleNote } from "../data/samplePolicy.js";
 // The RFQ lookup is the authority for public codes. Persist only codes, never buyer information.
-type Fabric = { sku: string; name: string; slug: string; sampleNote: string; stock: boolean; weight: string; width: string };
+type Fabric = { sku: string; name: string; slug: string; stock: boolean; weight: string; width: string };
 const products: Fabric[] = JSON.parse(document.getElementById("rfq-products")?.textContent || "[]");
 const byCode = new Map(products.map(p => [p.sku, p]));
 const key = "nixia:samples:v1";
@@ -69,14 +70,15 @@ function render() {
   button.hidden = !codes.length;
   button.textContent = "My samples (" + codes.length + ")";
   document.getElementById("list-status")!.textContent = full ? "3 of 3 selected. Remove one to add another fabric."
-    : codes.length ? codes.length + " of 3 selected. International shipping is paid by the buyer." : "Choose up to three fabrics to compare or request together.";
+    : codes.length ? codes.length + " of 3 selected." : "Choose up to three fabrics to compare or request together.";
+  if (items.length) document.getElementById("list-status")!.textContent += " " + sampleNote;
   list.replaceChildren(...items.map(item => {
     const li = document.createElement("li");
     const link = document.createElement("a");
     link.href = "/products/" + item.slug + "/";
     link.textContent = item.sku + " · " + item.name;
     const note = document.createElement("span");
-    note.textContent = [item.weight, item.width, item.sampleNote].join(" · ");
+    note.textContent = [item.weight, item.width, item.stock ? "Stock options" : "Made to order"].join(" · ");
     li.append(link, removeButton(item.sku, document.getElementById("close-list")!), note);
     return li;
   }));
@@ -114,10 +116,8 @@ function render() {
       li.append(item.sku + " ", removeButton(item.sku, document.getElementById("dance-selection-count")!));
       return li;
     }));
-    const custom = items.filter(item => !item.stock).map(item => item.sku);
     document.getElementById("dance-selection-policy")!.textContent = items.length ? [
-      items.some(item => item.stock) ? "Standard stock swatches are free and take 1–3 working days to prepare. Custom samples carry a fee." : "",
-      custom.length ? "Custom samples for " + custom.join(", ") + " carry a fee and take 3–5 calendar days after confirmation." : "",
+      sampleFees,
       full ? "Remove a fabric to choose another." : "",
     ].filter(Boolean).join(" ") : "Select a fabric to review its sample terms.";
   }

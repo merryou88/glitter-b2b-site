@@ -1,12 +1,6 @@
 ---
+import { factoryAddress, showroomAddress } from "@data/companyLocations";
 import SaveFabricButton from "../components/SaveFabricButton.astro";
-/**
- * Factory Page — /factory
- * Showcases real manufacturing capability without fabricated numbers.
- * Sections: Factory Introduction, Production Capability, Workshop,
- *           Production Process, Quality Control, Testing, Custom Orders,
- *           Packing, Commercial Conditions and Factory Audit
- */
 import { teamFabricChecks } from "@data/teamFabricChecks";
 import Layout from "@layouts/Layout.astro";
 import CTAButton from "@components/CTAButton.astro";
@@ -25,7 +19,7 @@ const breadcrumbData = {
     {
       "@type": "ListItem",
       position: 2,
-      name: "Factory",
+      name: "About Us",
       item: "https://nixiafabric.com/factory/",
     },
   ],
@@ -33,1663 +27,307 @@ const breadcrumbData = {
 
 const factoryPageData = {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  name: "Foil Fabric Manufacturing & Quality Control | Nixia Fabric",
-  description: "Explore Nixia Fabric's Guangzhou production facility, foil fabric processing, quality control, sample development and roll packing for performance apparel.",
+  "@type": "AboutPage",
+  name: "Foil Fabric Manufacturer in China | About Nixia Fabric",
+  description: "Meet Nixia Fabric, a foil fabric manufacturer since 2013. Explore our Guangzhou factory, find our Yiwu showroom and see how we check each order.",
   url: "https://nixiafabric.com/factory/",
-  about: {
+  mainEntity: {
     "@type": "Organization",
     name: "Nixia Fabric",
-    additionalType: "Manufacturer",
+    "@id": "https://nixiafabric.com/#organization",
+    legalName: "Guangzhou Jiahong Fabric Co., Ltd.",
+    location: [
+      { "@type": "Place", name: "Guangzhou factory", address: factoryAddress },
+      { "@type": "Place", name: "Yiwu showroom", address: showroomAddress },
+    ],
   },
 };
 
-const toWebp = (src: string) => src.replace(/\.(png|jpe?g)$/i, ".webp");
-
-const productionSteps = [
-  {
-    num: "01",
-    title: "Order Specification Review",
-    desc: "The product, application, approved reference, color or foil effect, quantity, usable width and packing requirements are recorded before production.",
-    checkpoint: "Order specification and approved reference confirmed",
-  },
-  {
-    num: "02",
-    title: "Incoming Material Check",
-    desc: "Base fabric, foil and production materials are checked against the order requirements for identity, appearance, width and suitability for the requested finish.",
-    checkpoint: "Materials released for production",
-  },
-  {
-    num: "03",
-    title: "Setup & First Production Check",
-    desc: "Heat, pressure, speed and alignment are adjusted for the selected fabric. The first acceptable length is compared with the approved reference before bulk continuation.",
-    checkpoint: "First production output approved",
-  },
-  {
-    num: "04",
-    title: "Hot-Stamping Foil Transfer",
-    desc: "Foil is transferred onto the fabric surface under controlled production settings, with operators checking coverage, alignment and surface consistency during the run.",
-    checkpoint: "Foil coverage and appearance remain consistent",
-  },
-  {
-    num: "05",
-    title: "In-Process Inspection",
-    desc: "Production is compared with the approved reference for color direction, pattern, gloss, visible defects and foil transfer consistency.",
-    checkpoint: "Non-conforming sections identified before finishing",
-  },
-  {
-    num: "06",
-    title: "Final Roll Inspection",
-    desc: "Finished rolls are checked for appearance, usable width, roll quantity, labeling and the order-specific acceptance requirements.",
-    checkpoint: "Roll approved or held for review",
-  },
-  {
-    num: "07",
-    title: "Packing & Shipment Release",
-    desc: "Approved rolls are packed, labeled and matched with the packing list before shipment or customer collection.",
-    checkpoint: "Packing and shipping information verified",
-  },
+const facts = [
+  ["3,000+", "Foil patterns"],
+  ["50 m", "In-stock MOQ"],
+  ["200 m", "Custom order MOQ"],
+  ["7–15 days", "Standard bulk production"],
 ];
-
-const qcItems = [
-  {
-    title: "Controlled Order Specification",
-    desc: "Every order starts from a confirmed product or approved reference, quantity, color or foil effect, usable width, packing method and buyer-specific requirements.",
-    icon: "search",
-  },
-  {
-    title: "Approved Reference",
-    desc: "Stock orders are checked against the confirmed product reference. Custom orders proceed after the buyer approves the development sample or strike-off.",
-    icon: "monitor",
-  },
-  {
-    title: "First Production Approval",
-    desc: "The first acceptable production output is reviewed before the remaining quantity continues, reducing the risk of repeating an incorrect effect.",
-    icon: "shield",
-  },
-  {
-    title: "In-Process Appearance Checks",
-    desc: "Operators monitor foil coverage, alignment, gloss, color direction, surface marks and visible defects against the approved reference.",
-    icon: "palette",
-  },
-  {
-    title: "Final Roll Release",
-    desc: "Rolls are checked against the order requirements for appearance, usable width, quantity, labels and packing before shipment release.",
-    icon: "clipboard",
-  },
-  {
-    title: "Buyer-Specific Test Plan",
-    desc: "Required test methods, acceptance levels, reporting party and sample submission are agreed before production when third-party testing is needed.",
-    icon: "archive",
-  },
+const steps = [
+  ["Sample approval", "We match your reference and quote the order. You approve the physical sample and confirm the specifications in writing."],
+  ["Material check", "We check the base fabric, usable width and foil against your order."],
+  ["Foil transfer", "We set the heat, pressure and speed, then compare the first piece with your approved sample."],
+  ["Inspection", "We check color, gloss, coverage and pattern alignment during production and inspect finished rolls for defects."],
+  ["Packing", "We protect each roll and verify quantities, batch labels and shipping marks against the packing list."],
 ];
-
-const capabilities = [
-  {
-    title: "Hot-Stamping Foil Fabric Production",
-    desc: "Hot-stamping foil finishing on stretch fabric substrates — iridescent, gradient and custom metallic effects.",
-    items: ["Metallic Foil Effects", "Iridescent & Gradient Effects", "Patterned Foil Transfer", "Matte & Glossy Finishes"],
-  },
-  {
-    title: "Sample & Effect Matching",
-    desc: "Development can start from a buyer sample, reference image, target color direction or required surface effect.",
-    items: ["Buyer Sample Review", "Reference Color Direction", "Foil Effect Development", "Approval Sample Before Bulk"],
-  },
-  {
-    title: "Custom Development Support",
-    desc: "Base fabric, GSM, usable width and finish options are reviewed according to the application and order requirements.",
-    items: ["Base Fabric Options", "GSM & Usable Width", "Special Finishes", "Buyer-Specific Requirements"],
-  },
-];
-
-const packingSteps = [
-  {
-    title: "Roll Packing",
-    desc: "Finished fabric is prepared in rolls using an inner tube and protective outer wrapping suitable for the confirmed shipping method.",
-  },
-  {
-    title: "Surface Protection",
-    desc: "Additional protective layers or special roll requirements can be discussed when the foil surface or buyer handling process requires them.",
-  },
-  {
-    title: "Outer Packaging",
-    desc: "Outer packing is selected according to roll size, shipment method and buyer requirements rather than using one format for every product.",
-  },
-  {
-    title: "Labeling & Documentation",
-    desc: "Roll labels, shipping marks, packing lists and buyer-requested documentation are confirmed as part of the order.",
-  },
-];
-
-const workshopPhotos = [
-  { src: "/images/process/raw_material_preparation.webp", alt: "Raw material preparation in the fabric workshop" },
-  { src: "/images/process/hot_stamping_foil_transfer.webp", alt: "Hot-stamping foil transfer production line in operation" },
-  { src: "/images/process/on_line_visual_inspection.webp", alt: "On-line visual inspection of foil fabric" },
-  { src: "/images/process/sample_confirmation.webp", alt: "Sample confirmation of hot-pressed foil fabric detail" },
-  { src: "/images/process/final_packing.webp", alt: "Final packing area for foil fabric rolls" },
-];
-
-const customOrderSteps = [
-  {
-    num: "01",
-    title: "Requirement Review",
-    desc: "Buyer provides the application, reference sample or image, target effect, expected quantity and required delivery market.",
-  },
-  {
-    num: "02",
-    title: "Feasibility & Quotation",
-    desc: "We review the base fabric, foil effect, usable width, MOQ, sampling route, testing needs, packing and estimated timing.",
-  },
-  {
-    num: "03",
-    title: "Development Sample",
-    desc: "A sample or strike-off is prepared when a stock reference cannot fully represent the requested result.",
-  },
-  {
-    num: "04",
-    title: "Buyer Approval",
-    desc: "The buyer approves the physical appearance, base fabric, color direction and foil effect before bulk production.",
-  },
-  {
-    num: "05",
-    title: "Order Confirmation",
-    desc: "Final quantity, unit, price, delivery term, production timing, test plan, labels and packing are confirmed in the order documents.",
-  },
-  {
-    num: "06",
-    title: "Bulk Production",
-    desc: "Materials are checked, the first production output is approved and the remaining quantity proceeds with in-process inspection.",
-  },
-  {
-    num: "07",
-    title: "Final Release",
-    desc: "Finished rolls are checked against the approved reference and order-specific requirements before packing.",
-  },
-  {
-    num: "08",
-    title: "Packing & Shipment",
-    desc: "Rolls, labels, packing list and shipping details are verified before dispatch or customer collection.",
-  },
-];
-
-const orderConditions = [
-  {
-    title: "Product Specifications",
-    desc: "Composition, GSM, width, stretch, available colors and other product-specific data are maintained on each product detail page.",
-    href: "/products/",
-    linkLabel: "Compare product specifications",
-  },
-  {
-    title: "MOQ",
-    desc: "MOQ is 50m for in-stock products and 200m for made-to-order or custom products. Special development is confirmed against the fabric base, foil effect, color and design requirements; final stock availability and color options are confirmed before quotation.",
-    href: "/products/",
-    linkLabel: "View product MOQ",
-  },
-  {
-    title: "Lead Time",
-    desc: "For stock orders, confirm the color, available quantity and dispatch date. Allow 7–15 days for standard bulk production. We confirm the order schedule in the quotation. Transit time is separate.",
-    href: "/contact/",
-    linkLabel: "Confirm order timing",
-  },
-  {
-    title: "Testing & Packing",
-    desc: "Required test methods, reporting party, acceptance criteria, roll packing, labels and shipping marks are confirmed before order release.",
-    href: "/certifications/",
-    linkLabel: "Review testing support",
-  },
-];
-
-const testOptions = [
-  {
-    title: "Production Appearance",
-    desc: "Comparison with the approved reference for foil coverage, alignment, color direction, gloss and visible surface defects.",
-  },
-  {
-    title: "Order Measurements",
-    desc: "Usable width, roll quantity and other agreed product measurements are checked against the confirmed order specification.",
-  },
-  {
-    title: "Rubbing Performance",
-    desc: "Dry and wet rubbing tests can be arranged to an agreed method such as ISO 105-X12 when required by the buyer.",
-  },
-  {
-    title: "Washing & Dimensional Change",
-    desc: "Buyer-specific washing procedures and dimensional-change testing can be arranged using agreed methods such as ISO 6330 and ISO 5077.",
-  },
-  {
-    title: "Chemical Compliance",
-    desc: "SGS, REACH or market-specific restricted-substance testing can be arranged according to the product, destination and buyer protocol.",
-  },
-  {
-    title: "Pre-Production Agreement",
-    desc: "Test method, sample quantity, acceptance level, cost and reporting party should be confirmed before bulk production.",
-  },
-];
-
-const auditSupport = [
-  "Factory visit arrangement for buyers and agents",
-  "Business license and entity documents",
-  "SGS / REACH testing arranged according to buyer requirements",
-  "Production & packing documentation support",
-  "Embedded factory video and live video review support",
-];
-
-const factorySnapshot = [
-  { label: "Production model", value: "Own production facility" },
-  { label: "Core capability", value: "Foil fabric processing and finishing" },
-  { label: "Quality control", value: "Incoming, in-process and final inspection" },
-  { label: "Development", value: "Sample, base fabric and foil effect review" },
-  { label: "Packing", value: "Roll packing and batch labeling" },
-  { label: "Factory review", value: "Visit or video review available" },
-];
+const mapUrl = "https://maps.google.com/maps?q=No.63%20Chuangqi%20Road%2C%20Shilou%20Town%2C%20Panyu%20District%2C%20Guangzhou%2C%20China";
 ---
 
 <Layout
-  title="Foil Fabric Factory & Quality Control | Nixia Fabric"
-  description="See Nixia Fabric's Guangzhou facility for foil processing, effect matching, quality inspection, roll packing and custom development."
+  title={factoryPageData.name}
+  description={factoryPageData.description}
   keywords="foil fabric manufacturer, foil fabric factory, hot-stamping foil fabric factory, custom foil fabric development, foil fabric quality control, performance apparel fabric supplier"
   structuredData={[breadcrumbData, factoryPageData]}
   footerFocus="foil"
 >
-  <!-- Factory Hero -->
-  <section class="factory-hero">
-    <div class="container">
-      <span class="eyebrow">Foil Fabric Manufacturing</span>
-      <h1>Foil Fabric Manufacturing in China</h1>
-      <p class="factory-hero__desc">
-        Guangzhou Jiahong Fabric Co., Ltd., the company behind
-        nixiafabric, operates its own production facility for foil fabric processing, sample and
-        effect matching, quality inspection and roll packing. Since 2013, we have
-        supported stage costume, performance wear, dancewear and party apparel manufacturers.
-      </p>
-      <div class="factory-hero__badges">
-        <a class="factory-hero__badge" href="#workshop-video">Own Production Facility ↓</a>
-        <a class="factory-hero__badge" href="#production">Foil Application ↓</a>
-        <a class="factory-hero__badge" href="#foil-approval">Sample Matching ↓</a>
-        <a class="factory-hero__badge" href="#inspection">Quality Inspection ↓</a>
-        <a class="factory-hero__badge" href="#custom-order">Custom Development ↓</a>
-      </div>
-      <nav class="factory-actions" aria-label="Buyer resources">
-        <a href="#order-terms">MOQ &amp; lead times</a>
-        <a href="/sample-policy/">Sample costs &amp; timing</a>
-        <a href="/certifications/#report-checklist">Test reports</a>
-      </nav>
-    </div>
-  </section>
-
-  <!-- Factory Introduction -->
-  <section class="section">
-    <div class="container">
-      <div class="factory-intro">
-        <div class="factory-intro__left">
-          <span class="eyebrow">Production Introduction</span>
-          <h2>Production Controlled from Foil Application to Shipment</h2>
-          <p>
-            We have focused on hot-stamping foil finishes since 2013. Our own production
-            facility supports foil application, sample and effect matching, inspection
-            and finished roll packing for performance apparel customers.
-          </p>
-          <p>
-            The buying process starts with the application, fabric reference and target
-            surface effect. We then review the base fabric, color direction, sample
-            approval, production specification and order requirements before bulk work.
-          </p>
-        </div>
-        <div class="factory-intro__right">
-          <div class="factory-intro__card">
-            <div class="factory-intro__card-header">
-              <span class="eyebrow">What We Support</span>
-            </div>
-            <ul class="factory-intro__list">
-              <li>Hot-Stamping Foil Fabric — Iridescent, Gradient, Metallic</li>
-              <li>Color Direction &amp; Foil Effect Matching</li>
-              <li>Base Fabric Review</li>
-              <li>Custom Pattern &amp; Foil Effect</li>
-              <li>Roll Packing Requirements</li>
-            </ul>
-          </div>
-          <div class="factory-intro__card factory-intro__card--dark">
-            <div class="factory-intro__card-header">
-              <span class="eyebrow" style="color: var(--color-accent-light);">How We Work</span>
-            </div>
-            <ul class="factory-intro__list">
-              <li>Start from buyer application and reference sample</li>
-              <li>Confirm fabric and foil effect before bulk order</li>
-              <li>Keep specifications, quantity and packing clear</li>
-              <li>Manage practical B2B production requirements</li>
-            </ul>
+  <div class="factory">
+    <section class="intro">
+      <img src="/images/factory/material.webp" alt="Metallic foil rolls in our Guangzhou workshop" fetchpriority="high" width="1280" height="1706" />
+      <div class="container">
+        <div class="copy">
+          <span class="kicker">Guangzhou, China &nbsp; / &nbsp; Since 2013</span>
+          <h1>Foil Fabric Manufacturer in China</h1>
+          <p>Nixia Fabric applies metallic, iridescent and gradient foil to stretch fabrics for dancewear and stage costumes. We match your sample and check each production run at our own factory in Guangzhou.</p>
+          <div class="actions">
+            <CTAButton data-cta-location="factory_hero_quote" href="/contact/#inquiry" rfq rfqIntent="sample-and-quote">Request Samples &amp; Quote</CTAButton>
+            <a class="watch" href="#workshop-video"><span aria-hidden="true">▶</span> Watch factory tour</a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Factory Snapshot -->
-  <section class="section section--alt">
-    <div class="container">
-      <div class="section-header section-header--left">
-        <span class="eyebrow">Factory at a Glance</span>
-        <h2>Manufacturing Capability Buyers Can Review</h2>
-        <p>
-          Our production setup is organized around consistent foil effects, clear
-          specifications, inspection records and export-ready packing.
-        </p>
-      </div>
-      <div class="factory-snapshot">
-        {factorySnapshot.map((item) => (
-          <div class="factory-snapshot__item">
-            <span class="factory-snapshot__label">{item.label}</span>
-            <strong class="factory-snapshot__value">{item.value}</strong>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+    <section id="order-terms" class="container terms" aria-label="Minimum orders and production time">
+      <dl>{facts.map(([value, label]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+      <p>We confirm stock, special order minimums and dispatch dates in your quote. Shipping time is separate. <a href="/sample-policy/">Sample costs &amp; timing →</a></p>
+    </section>
 
-  <!-- Workshop Photos -->
-  <section class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Production Scenes</span>
-        <h2>Foil Application, Inspection and Packing</h2>
-        <p>
-          Production scenes covering material preparation, foil transfer, inspection,
-          sample confirmation and roll packing.
-        </p>
-      </div>
-      <div class="workshop-grid">
-        {workshopPhotos.map((photo) => (
-          <figure class="workshop-photo">
-            <picture>
-              <source srcset={toWebp(photo.src)} type="image/webp" />
-              <img src={photo.src} alt={photo.alt} width="1200" height="675" loading="lazy" decoding="async" />
-            </picture>
-          </figure>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Factory Video -->
-  <section id="workshop-video" class="section section--dark factory-video">
-    <div class="container">
-      <div class="factory-video__content">
-        <div class="factory-video__copy">
-          <span class="eyebrow">Remote Factory Review</span>
-          <h2>See Our Production Facility in Operation</h2>
-          <p>
-            Watch a short overview of our material displays, production equipment and
-            workshop team. For project-specific review, buyers can also arrange a live
-            video factory tour.
-          </p>
-          <CTAButton data-cta-location="factory_video_tour" href="/contact/?subject=Video%20factory%20tour#inquiry" variant="primary" size="lg">Arrange a Video Factory Tour</CTAButton>
-        </div>
-        <div class="factory-video__media">
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/O6iGHwBm80g?playsinline=1"
-            title="Nixia Fabric Guangzhou production facility video"
-            width="1280"
-            height="720"
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-            allowfullscreen
-          ></iframe>
-          <div class="factory-video__meta">
-            <span>Guangzhou production facility</span>
-            <a href="https://youtu.be/O6iGHwBm80g" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
-          </div>
+    <section id="about" class="container block visit profile" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title">About Nixia Fabric</h2>
+        <p>Nixia Fabric is the fabric brand of Guangzhou Jiahong Fabric Co., Ltd. Since 2013, we’ve supplied ready-stock and custom foil fabrics to dancewear brands, costume makers and fabric distributors.</p>
+        <p>Our <strong>Guangzhou factory</strong> handles foil transfer, inspection and packing. At our <strong>Yiwu showroom</strong>, you can compare colors, finishes and base fabrics before choosing a sample.</p>
+        <div class="actions">
+          <a href="/products/">Explore our fabrics →</a>
+          <a href="/custom-fabric/">Custom development →</a>
         </div>
       </div>
-    </div>
-  </section>
+      <div id="showroom">
+        <img src="/images/factory/yiwu-showroom.webp" alt="Foil fabric swatches on display in the Nixia Fabric showroom in Yiwu" width="1280" height="496" loading="lazy" />
+        <h3>Yiwu showroom</h3>
+        <address>{showroomAddress}</address>
+      </div>
+    </section>
 
-  <!-- Manufacturing Capability -->
-  <section class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Production Capability</span>
-        <h2>What We Can Produce</h2>
-        <p>
-          We support hot-stamping foil fabric production, sample and effect matching,
-          buyer-specific development and finished roll packing.
-        </p>
-      </div>
-
-      <div class="capabilities-grid">
-        {capabilities.map((cap) => (
-          <div class="cap-card">
-            <h3 class="cap-card__title">{cap.title}</h3>
-            <p class="cap-card__desc">{cap.desc}</p>
-            <ul class="cap-card__list">
-              {cap.items.map((item) => (
-                <li class="cap-card__item">
-                  <span class="cap-card__check">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg>
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Production Process -->
-  <section id="production" class="section section--alt">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Production Workflow</span>
-        <h2>From Order Specification to Shipment Release</h2>
-        <p>
-          The same control method applies across products, while composition, GSM,
-          width, MOQ and lead time remain specific to the selected product and order.
-        </p>
-      </div>
-
-      <div class="process-timeline">
-        {productionSteps.map((step, i) => (
-          <div class={`process-step ${i % 2 === 0 ? "process-step--left" : "process-step--right"}`}>
-            <div class="process-step__marker">
-              <span class="process-step__num">{step.num}</span>
-            </div>
-            <div class="process-step__content">
-              <h3 class="process-step__title">{step.title}</h3>
-              <p class="process-step__desc">{step.desc}</p>
-              <p class="process-step__checkpoint"><strong>QC checkpoint:</strong> {step.checkpoint}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Quality Control Detail -->
-  <section id="inspection" class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Standardized Quality Control</span>
-        <h2>One Control Method, Product-Specific Acceptance Criteria</h2>
-        <p>
-          Quality is standardized through a confirmed order specification, approved
-          reference, first production check, in-process comparison and final roll release.
-          Product tolerances and test requirements are agreed for the selected item.
-        </p>
-      </div>
-
-      <div class="qc-grid">
-        {qcItems.map((qc) => (
-          <div class="qc-card">
-            <div class="qc-card__icon">
-              {qc.icon === "search" && (
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
-                </svg>
-              )}
-              {qc.icon === "monitor" && (
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" />
-                </svg>
-              )}
-              {qc.icon === "shield" && (
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                </svg>
-              )}
-              {qc.icon === "palette" && (
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
-                </svg>
-              )}
-              {qc.icon === "clipboard" && (
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
-                </svg>
-              )}
-              {qc.icon === "archive" && (
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="21 8 21 21 3 21 3 8" /><rect x="1" y="3" width="22" height="5" /><line x1="10" y1="12" x2="14" y2="12" />
-                </svg>
-              )}
-            </div>
-            <h3 class="qc-card__title">{qc.title}</h3>
-            <p class="qc-card__desc">{qc.desc}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Testing Options -->
-  <section class="section section--alt">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Inspection &amp; Testing</span>
-        <h2>Testing Is Defined by the Product and Buyer Requirement</h2>
-        <p>
-          Routine production checks and third-party laboratory tests are different.
-          Required methods, acceptance criteria, reporting party and cost should be
-          agreed before production.
-        </p>
-      </div>
-      <div class="testing-grid">
-        {testOptions.map((item) => (
-          <article class="testing-item">
-            <h3>{item.title}</h3>
-            <p>{item.desc}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Packing Process -->
-  <section class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Packing Process</span>
-        <h2>Order-Specific Roll Packing and Documentation</h2>
-        <p>
-          Packing is confirmed according to the product, roll size, transport method,
-          labels and buyer requirements instead of applying one format to every order.
-        </p>
-      </div>
-
-      <div class="packing-grid">
-        {packingSteps.map((step, i) => (
-          <div class="packing-card">
-            <div class="packing-card__num">{String(i + 1).padStart(2, "0")}</div>
-            <h3 class="packing-card__title">{step.title}</h3>
-            <p class="packing-card__desc">{step.desc}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Custom Order Process -->
-  <section id="custom-order" class="section section--alt">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Custom Order Execution</span>
-        <h2>How a Custom Foil Fabric Order Moves to Bulk Production</h2>
-        <p>
-          Custom work is controlled through feasibility review, physical sample approval,
-          written order confirmation and first production approval before full bulk output.
-        </p>
-      </div>
-      <div class="custom-order-grid">
-        {customOrderSteps.map((item) => (
-          <article class="custom-order-card">
-            <span class="custom-order-card__num">{item.num}</span>
-            <h3>{item.title}</h3>
-            <p>{item.desc}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="foil-approval" aria-labelledby="foil-approval-title">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">First-piece approval</span>
-        <h2 id="foil-approval-title">What to check with a foil fabric manufacturer before bulk production</h2>
-        <p>Send the Guangzhou workshop your reference cutting, panel layout and intended use. Select a finish below to see the fabric specification and the check to agree on before production.</p>
-      </div>
-      <div class="order-conditions-grid">
-        {teamFabricChecks.map(({ product, name, control }) => (
-          <article class="order-condition" id={`check-${product.sku}`}>
-            <h3>{name}</h3>
-            <p>{control}</p>
-            <a href={`/products/${product.slug}/`}>View {product.sku} specifications →</a>
-            <SaveFabricButton sku={product.sku} />
-          </article>
-        ))}
-      </div>
-      <p class="approval-links">For a team order, <a href="/applications/cheerleading-performance-costume-fabric/#team-order">estimate uniform fabric quantities</a>. For a new finish, <a href="/applications/custom-foil-fabric-development/">prepare a custom foil development brief</a>. If a report is required, <a href="/certifications/#report-checklist">check the test scope against the selected fabric</a>.</p>
-    </div>
-  </section>
-
-  <!-- Order Conditions -->
-  <section id="order-terms" class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Commercial Conditions</span>
-        <h2>Specifications, MOQ and Lead Time Follow the Selected Product</h2>
-        <p>
-          Factory controls are consistent, but product specifications and commercial
-          conditions vary by fabric, stock status and customization level.
-        </p>
-      </div>
-      <div class="order-conditions-grid">
-        {orderConditions.map((item) => (
-          <article class="order-condition">
-            <h3>{item.title}</h3>
-            <p>{item.desc}</p>
-            <a href={item.href}>{item.linkLabel}<span aria-hidden="true"> →</span></a>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Factory Audit Support -->
-  <section class="section section--alt">
-    <div class="container">
-      <div class="audit-wrap">
-        <div class="audit-copy">
-          <span class="eyebrow">Factory Audit</span>
-          <h2>Buyers Are Welcome to Visit</h2>
-          <p>
-            We support buyer and agent factory visits, remote video review and the
-            documents needed for audit and compliance review.
-          </p>
-          <ul class="audit-list">
-            {auditSupport.map((item) => (
-              <li>{item}</li>
-            ))}
-          </ul>
+    <section id="workshop-video" class="band">
+      <div class="container">
+        <div class="row">
+          <h2>Inside our Guangzhou factory</h2>
+          <a href="#visit">Plan a visit →</a>
         </div>
-        <div class="audit-cta">
-          <CTAButton data-cta-location="factory_audit_visit" href="/contact/?subject=On-site%20factory%20visit#inquiry" variant="primary" size="lg">Book a Factory Visit</CTAButton>
-          <CTAButton data-cta-location="factory_audit_testing" href="/certifications/" variant="outline" size="lg">View Testing Support</CTAButton>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="section section--dark">
-    <div class="container text-center">
-      <span class="eyebrow">Work With the Manufacturer</span>
-      <h2>Ready to Start Your Fabric Project?</h2>
-      <p style="max-width: 600px; margin: var(--space-lg) auto var(--space-2xl);">
-        Work directly with our production facility. Request samples or get a custom
-        quote for your specific fabric, foil effect and packing requirements.
-      </p>
-      <div class="btn-group" style="justify-content: center;">
-        <CTAButton data-cta-location="factory_final_sample" href="/sample-policy/" variant="primary" size="lg" rfq rfqIntent="sample">Request Samples</CTAButton>
-        <CTAButton data-cta-location="factory_final_quote" href="/contact/" variant="secondary" size="lg" rfq rfqIntent="custom-development">Get Custom Quotation</CTAButton>
-      </div>
-    </div>
-  </section>
-
-  <!-- Visit Our Factory -->
-  <section class="visit-factory">
-    <div class="container">
-      <div class="visit-factory__grid">
-        <!-- Left: Contact Info -->
-        <div class="visit-factory__info">
-          <span class="visit-factory__eyebrow">FACTORY LOCATION</span>
-          <h2 class="visit-factory__title">Visit Our Factory</h2>
-
-          <div class="visit-factory__items">
-            <div class="visit-factory__item">
-              <div class="visit-factory__icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                  <circle cx="12" cy="10" r="3" />
-                </svg>
-              </div>
-              <div class="visit-factory__item-content">
-                <h3 class="visit-factory__item-label">Address</h3>
-                <p class="visit-factory__item-text">No.63 Chuangqi Road, Shilou Town, Panyu District, Guangzhou, China</p>
-              </div>
-            </div>
-
-            <div class="visit-factory__item">
-              <div class="visit-factory__icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10" />
-                  <polyline points="12 6 12 12 16 14" />
-                </svg>
-              </div>
-              <div class="visit-factory__item-content">
-                <h3 class="visit-factory__item-label">Business Hours</h3>
-                <p class="visit-factory__item-text">Mon&#8209;Sat, 08:00&#8209;18:00 (China Standard Time, UTC+8)</p>
-              </div>
-            </div>
-
-            <div class="visit-factory__item">
-              <div class="visit-factory__icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg>
-              </div>
-              <div class="visit-factory__item-content">
-                <h3 class="visit-factory__item-label">Phone</h3>
-                <p class="visit-factory__item-text"><a href="tel:+8613616899303">+86 136 1689 9303</a></p>
-              </div>
-            </div>
-
-            <div class="visit-factory__item">
-              <div class="visit-factory__icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                  <polyline points="22,6 12,13 2,6" />
-                </svg>
-              </div>
-              <div class="visit-factory__item-content">
-                <h3 class="visit-factory__item-label">Email</h3>
-                <p class="visit-factory__item-text"><a href="mailto:info@nixiafabric.com">info@nixiafabric.com</a></p>
-              </div>
-            </div>
-          </div>
-
-          <div class="visit-factory__cta">
-            <CTAButton data-cta-location="factory_visit" href="/contact/?subject=On-site%20factory%20visit#inquiry" variant="primary" size="lg">Book a Factory Visit</CTAButton>
-          </div>
-        </div>
-
-        <!-- Right: Google Maps with a persistent direct-link fallback -->
-        <div class="visit-factory__map">
-          <div class="map-iframe-wrap">
-            <iframe
-              src="https://maps.google.com/maps?q=No.63%20Chuangqi%20Road%2C%20Shilou%20Town%2C%20Panyu%20District%2C%20Guangzhou%2C%20China&t=&z=15&ie=UTF8&iwloc=&output=embed"
-              loading="lazy"
-              title="Nixia Fabric factory location in Guangzhou"
-              allowfullscreen
-              referrerpolicy="no-referrer-when-downgrade"
-            ></iframe>
-          </div>
-          <div class="visit-factory__map-help">
-            <div>
-              <strong>Factory location</strong>
-              <span>No.63 Chuangqi Road, Shilou Town, Panyu District, Guangzhou, China</span>
-            </div>
-            <a href="https://maps.google.com/maps?q=No.63%20Chuangqi%20Road%2C%20Shilou%20Town%2C%20Panyu%20District%2C%20Guangzhou%2C%20China" target="_blank" rel="noopener noreferrer">
-              Open Google Maps
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" />
-              </svg>
+        <div class="tour">
+          <div class="player">
+            <a href="https://youtu.be/O6iGHwBm80g" class="cover" aria-label="Play the factory tour on YouTube">
+              <img src="/images/factory/tour-cover.webp" alt="" width="880" height="495" loading="lazy" />
+              <span aria-hidden="true">▶</span>
             </a>
+            <template>
+              <iframe src="https://www.youtube-nocookie.com/embed/O6iGHwBm80g?playsinline=1&autoplay=1"
+            title="Nixia Fabric Guangzhou production facility video" width="1280" height="720"
+            loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+            allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+            </template>
           </div>
+          <figure><img src="/images/factory/produce.webp" alt="Dark fabric feeding through workshop equipment" width="880" height="1173" loading="lazy" /><figcaption>Fabric processing</figcaption></figure>
+          <figure><img src="/images/factory/checking.webp" alt="Measuring the fabric edge against a tape measure" width="880" height="1173" loading="lazy" /><figcaption>Width check</figcaption></figure>
+        </div>
+        <div class="row note">
+          <p>Some finishes require a 24-hour holding period. We confirm this when reviewing your sample.</p>
+          <a href="https://youtu.be/O6iGHwBm80g" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section class="container block" id="foil-approval" aria-labelledby="foil-approval-title">
+      <div class="row">
+        <h2 id="foil-approval-title">Foil finishes we produce</h2>
+        <a href="/products/">View all fabrics →</a>
+      </div>
+      <div class="swatches">
+        {teamFabricChecks.map(({ product, name, control }) => (
+          <article id={`check-${product.sku}`}>
+            <a href={`/products/${product.slug}/`}>
+              <img src={product.mainImageWebp} alt={product.mainImageAlt} width="400" height="300" loading="lazy" />
+              <h3>{name}</h3>
+              <span>{product.sku} · Specifications →</span>
+            </a>
+            <SaveFabricButton sku={product.sku} />
+            <details><summary>First-piece check</summary><p>{control}</p></details>
+          </article>
+        ))}
+      </div>
+      <div id="custom-order">
+        <p><strong>Matching a custom design?</strong> Send a photo or swatch, intended use and quantity. We’ll review the base fabric, weight, usable width and foil effect.</p>
+        <a href="/custom-fabric/">Prepare a custom brief →</a>
+      </div>
+    </section>
+
+    <section class="band" id="production">
+      <div class="container">
+        <h2>From sample to shipment</h2>
+        <ol>{steps.map(([title, desc], i) => (
+          <li><span aria-hidden="true">0{i+1}</span><h3>{title}</h3><p>{desc}</p></li>
+        ))}</ol>
+        <div id="inspection">
+          <details>
+            <summary>Quality checks and third-party testing</summary>
+            <p>We hold rolls that fall outside the agreed tolerances for review. For third-party testing, agree on the method, sample quantity, acceptance criteria, cost and reporting lab before production.</p>
+            <p>Options include rubbing (ISO 105-X12), washing and dimensional change (ISO 6330 and ISO 5077), and restricted substance testing for your market. <a href="/certifications/#report-checklist">Review test report requirements →</a></p>
+          </details>
+          <details>
+            <summary>Roll dimensions and packaging</summary>
+            <p>A typical packed roll measures 160–180 cm end to end and 25–30 cm in diameter. The plastic core is about 5 cm in diameter and weighs 0.5 kg. We confirm the final dimensions, wrapping and carton size for each order.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit" class="container block visit">
+      <div>
+        <h2>Visit our Guangzhou factory</h2>
+        <p>Buyers and sourcing agents can visit in person or request a live video tour. Send your audit checklist in advance so we can prepare the relevant documents.</p>
+        <p><strong>Monday–Saturday</strong> · 08:00–18:00 (UTC+8)</p>
+        <div class="actions">
+          <CTAButton data-cta-location="factory_visit" href="/contact/?subject=On-site%20factory%20visit#inquiry" variant="outline">Book a Factory Visit</CTAButton>
+          <a data-cta-location="factory_video_tour" href="/contact/?subject=Video%20factory%20tour#inquiry">Arrange a live video tour →</a>
+        </div>
+      </div>
+      <div>
+        <iframe src={mapUrl + "&t=&z=15&ie=UTF8&iwloc=&output=embed"} title="Nixia Fabric factory location in Guangzhou" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="row note"><address>{factoryAddress}</address><a href={mapUrl} target="_blank" rel="noopener noreferrer">Open Google Maps ↗</a></div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="container row">
+        <div><h2>Request a sample or quote</h2><p>Share a fabric code, quantity and destination. <a href="/applications/cheerleading-performance-costume-fabric/#team-order">Estimate team quantities →</a></p></div>
+        <div class="actions">
+          <CTAButton data-cta-location="factory_final_sample" href="/sample-policy/" rfq rfqIntent="sample">Request Samples</CTAButton>
+          <CTAButton data-cta-location="factory_final_quote" href="/contact/" variant="secondary" rfq rfqIntent="custom-development">Get a Custom Quote</CTAButton>
+        </div>
+      </div>
+    </section>
+  </div>
 </Layout>
 
+<script>
+  const player = document.querySelector(".factory .player");
+  const template = player?.querySelector("template");
+  const cover = player?.querySelector(".cover");
+  if (template && cover) {
+    cover.addEventListener("click", (event) => {
+      event.preventDefault();
+      cover.replaceWith(template.content.cloneNode(true));
+      player?.querySelector("iframe")?.focus();
+    });
+  }
+</script>
+
 <style>
-  #foil-approval, #foil-approval article { scroll-margin-top: 7rem; }
-  .approval-links { margin: 1.5rem auto 0; max-width: 78ch; line-height: 1.7; }
-  .approval-links a { text-decoration: underline; }
-  /* Factory Hero */
-  .factory-hero {
-    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
-    color: var(--color-white);
-    padding-block: var(--space-2xl);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .factory-hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-      radial-gradient(circle at 20% 50%, rgba(196, 160, 53, 0.1) 0%, transparent 50%),
-      radial-gradient(circle at 80% 30%, rgba(42, 65, 112, 0.4) 0%, transparent 50%);
-    pointer-events: none;
-  }
-
-  .factory-hero .container {
-    position: relative;
-    z-index: 1;
-  }
-
-  .factory-hero .eyebrow {
-    color: var(--color-accent-light);
-  }
-
-  .factory-hero h1 {
-    color: var(--color-white);
-    margin-bottom: var(--space-sm);
-  }
-
-  .factory-hero__desc {
-    color: rgba(255, 255, 255, 0.75);
-    font-size: var(--text-base);
-    max-width: 680px;
-    margin-bottom: var(--space-lg);
-  }
-
-  .factory-hero__badges {
-    display: flex;
-    gap: var(--space-sm);
-    flex-wrap: wrap;
-  }
-
-  .factory-hero__badge {
-    padding: 0.4rem 0.85rem;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: var(--radius-full);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.9);
-    background: rgba(255, 255, 255, 0.05);
-  }
-
-  .factory-hero__badge:hover { background: #ffffff25; }
-  .factory-actions { display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; margin-top: 1rem; }
-  .factory-actions a { color: white; font-size: .9rem; text-decoration: underline; text-underline-offset: 4px; padding: .4rem 0; }
-  section[id] { scroll-margin-top: var(--header-height); }
-
-  /* Factory Introduction */
-  .factory-intro {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: var(--space-4xl);
-    align-items: start;
-  }
-
-  .factory-intro__left p {
-    margin-bottom: var(--space-md);
-    font-size: var(--text-base);
-    line-height: var(--leading-relaxed);
-  }
-
-  .factory-intro__right {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-lg);
-  }
-
-  .factory-intro__card {
-    background-color: var(--color-white);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    padding: var(--space-xl);
-  }
-
-  .factory-intro__card--dark {
-    background-color: var(--color-primary);
-    border-color: var(--color-primary);
-  }
-
-  .factory-intro__card--dark .factory-intro__list li {
-    color: rgba(255, 255, 255, 0.85);
-  }
-
-  .factory-intro__card--dark .factory-intro__list li::before {
-    color: var(--color-accent);
-  }
-
-  .factory-intro__card-header {
-    margin-bottom: var(--space-md);
-  }
-
-  .factory-intro__list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-  }
-
-  .factory-intro__list li {
-    font-size: var(--text-sm);
-    color: var(--color-text-secondary);
-    padding-left: var(--space-lg);
-    position: relative;
-    line-height: 1.6;
-  }
-
-  .factory-intro__list li::before {
-    content: "→";
-    position: absolute;
-    left: 0;
-    color: var(--color-accent);
-    font-weight: 700;
-  }
-
-  /* Factory Snapshot */
-  .factory-snapshot {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-md);
-  }
-
-  .factory-snapshot__item {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
-    min-height: 112px;
-    padding: var(--space-lg);
-    background-color: var(--color-white);
-    border: 1px solid var(--color-border);
-    border-top: 3px solid var(--color-accent);
-    border-radius: var(--radius-sm);
-  }
-
-  .factory-snapshot__label {
-    color: var(--color-text-muted);
-    font-size: var(--text-xs);
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  .factory-snapshot__value {
-    color: var(--color-text);
-    font-size: var(--text-base);
-    line-height: 1.45;
-  }
-
-  /* Factory Video */
-  .factory-video__content {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.35fr);
-    align-items: center;
-    gap: var(--space-3xl);
-  }
-
-  .factory-video__copy {
-    display: flex;
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .factory-video h2,
-  .factory-video p {
-    color: var(--color-white);
-  }
-
-  .factory-video p {
-    max-width: 680px;
-    color: rgba(255, 255, 255, 0.72);
-    line-height: var(--leading-relaxed);
-  }
-
-  .factory-video__copy p {
-    margin-bottom: var(--space-xl);
-  }
-
-  .factory-video__media {
-    overflow: hidden;
-    background-color: var(--color-primary-dark);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-lg);
-  }
-
-  .factory-video__media iframe {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background-color: var(--color-primary-dark);
-    height: auto;
-    border: 0;
-  }
-
-  .factory-video__meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-md);
-    padding: var(--space-sm) var(--space-md);
-    color: rgba(255, 255, 255, 0.68);
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    font-size: var(--text-xs);
-    font-weight: 600;
-  }
-
-  .factory-video__meta a {
-    color: var(--color-white);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  /* Capabilities Grid */
-  .capabilities-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-xl);
-  }
-
-  .cap-card {
-    background-color: var(--color-white);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    padding: var(--space-xl);
-    transition: all var(--transition-base);
-  }
-
-  .cap-card:hover {
-    box-shadow: var(--shadow-md);
-    border-color: var(--color-accent-light);
-  }
-
-  .cap-card__title {
-    font-size: var(--text-lg);
-    margin-bottom: var(--space-sm);
-  }
-
-  .cap-card__desc {
-    font-size: var(--text-sm);
-    margin-bottom: var(--space-lg);
-  }
-
-  .cap-card__list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-  }
-
-  .cap-card__item {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    font-size: var(--text-sm);
-    color: var(--color-text-secondary);
-  }
-
-  .cap-card__check {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background-color: rgba(196, 160, 53, 0.12);
-    color: var(--color-accent-dark);
-    flex-shrink: 0;
-  }
-
-  /* Process Timeline */
-  .process-timeline {
-    position: relative;
-    max-width: 900px;
-    margin-inline: auto;
-  }
-
-  .process-timeline::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: linear-gradient(to bottom, var(--color-accent), var(--color-border));
-    transform: translateX(-50%);
-  }
-
-  .process-step {
-    display: flex;
-    align-items: flex-start;
-    margin-bottom: var(--space-2xl);
-    position: relative;
-  }
-
-  .process-step--left {
-    flex-direction: row;
-    padding-right: 50%;
-  }
-
-  .process-step--right {
-    flex-direction: row-reverse;
-    padding-left: 50%;
-  }
-
-  .process-step__marker {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 2;
-  }
-
-  .process-step__num {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background-color: var(--color-primary);
-    color: var(--color-white);
-    font-weight: 800;
-    font-size: var(--text-sm);
-    border: 4px solid var(--color-bg);
-    box-shadow: var(--shadow-md);
-  }
-
-  .process-step__content {
-    background-color: var(--color-white);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    padding: var(--space-lg);
-    margin: 0 var(--space-xl);
-    transition: all var(--transition-base);
-  }
-
-  .process-step__content:hover {
-    box-shadow: var(--shadow-md);
-    border-color: var(--color-accent-light);
-  }
-
-  .process-step__title {
-    font-size: var(--text-base);
-    margin-bottom: var(--space-sm);
-  }
-
-  .process-step__desc {
-    font-size: var(--text-sm);
-    line-height: var(--leading-relaxed);
-  }
-
-  .process-step__checkpoint {
-    margin-top: var(--space-sm);
-    color: var(--color-accent-dark);
-    font-size: var(--text-xs);
-    line-height: 1.5;
-  }
-
-  /* QC Grid */
-  .qc-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-xl);
-  }
-
-  .qc-card {
-    background-color: var(--color-white);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    padding: var(--space-xl);
-    transition: all var(--transition-base);
-  }
-
-  .qc-card:hover {
-    box-shadow: var(--shadow-md);
-    transform: translateY(-4px);
-  }
-
-  .qc-card__icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 56px;
-    height: 56px;
-    border-radius: var(--radius-md);
-    background-color: var(--color-primary);
-    color: var(--color-white);
-    margin-bottom: var(--space-lg);
-  }
-
-  .qc-card__title {
-    font-size: var(--text-base);
-    margin-bottom: var(--space-sm);
-  }
-
-  .qc-card__desc {
-    font-size: var(--text-sm);
-    line-height: var(--leading-relaxed);
-  }
-
-  /* Testing */
-  .testing-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-lg);
-  }
-
-  .testing-item {
-    padding: var(--space-xl);
-    background-color: var(--color-white);
-    border: 1px solid var(--color-border);
-    border-left: 3px solid var(--color-accent);
-    border-radius: var(--radius-sm);
-  }
-
-  .testing-item h3 {
-    margin-bottom: var(--space-sm);
-    color: var(--color-primary);
-    font-size: var(--text-base);
-  }
-
-  .testing-item p {
-    color: var(--color-text-secondary);
-    font-size: var(--text-sm);
-    line-height: var(--leading-relaxed);
-  }
-
-  /* Packing Grid */
-  .packing-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--space-lg);
-  }
-
-  .packing-card {
-    background-color: var(--color-bg-alt);
-    border-radius: var(--radius-md);
-    padding: var(--space-xl);
-    border-top: 3px solid var(--color-accent);
-    transition: all var(--transition-base);
-  }
-
-  .packing-card:hover {
-    background-color: var(--color-white);
-    box-shadow: var(--shadow-md);
-  }
-
-  .packing-card__num {
-    font-size: var(--text-3xl);
-    font-weight: 800;
-    color: var(--color-accent);
-    margin-bottom: var(--space-sm);
-    line-height: 1;
-  }
-
-  .packing-card__title {
-    font-size: var(--text-base);
-    margin-bottom: var(--space-sm);
-  }
-
-  .packing-card__desc {
-    font-size: var(--text-sm);
-    line-height: 1.6;
-  }
-
-  /* Custom Order Execution */
-  .custom-order-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-lg);
-  }
-
-  .custom-order-card {
-    min-height: 220px;
-    padding: var(--space-xl);
-    background-color: var(--color-white);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-  }
-
-  .custom-order-card__num {
-    display: block;
-    margin-bottom: var(--space-lg);
-    color: var(--color-accent-dark);
-    font-size: var(--text-2xl);
-    font-weight: 800;
-    line-height: 1;
-  }
-
-  .custom-order-card h3 {
-    margin-bottom: var(--space-sm);
-    color: var(--color-primary);
-    font-size: var(--text-base);
-  }
-
-  .custom-order-card p {
-    color: var(--color-text-secondary);
-    font-size: var(--text-sm);
-    line-height: var(--leading-relaxed);
-  }
-
-  /* Order Conditions */
-  .order-conditions-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-lg);
-  }
-
-  .order-condition {
-    display: flex;
-    flex-direction: column;
-    min-height: 236px;
-    padding: var(--space-xl);
-    background-color: var(--color-bg-alt);
-    border-top: 3px solid var(--color-accent);
-    border-radius: var(--radius-sm);
-  }
-
-  .order-condition h3 {
-    margin-bottom: var(--space-sm);
-    color: var(--color-primary);
-    font-size: var(--text-base);
-  }
-
-  .order-condition p {
-    color: var(--color-text-secondary);
-    font-size: var(--text-sm);
-    line-height: var(--leading-relaxed);
-  }
-
-  .order-condition a {
-    margin-top: auto;
-    padding-top: var(--space-lg);
-    color: var(--color-accent-dark);
-    font-size: var(--text-sm);
-    font-weight: 700;
-  }
-
-  /* Workshop Photos */
-  .workshop-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-lg);
-  }
-
-  .workshop-photo {
-    margin: 0;
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    box-shadow: var(--shadow-md);
-    aspect-ratio: 16 / 10;
-    background: var(--color-bg);
-  }
-
-  .workshop-photo picture,
-  .workshop-photo img {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
-  .workshop-photo img {
-    object-fit: cover;
-    filter: sepia(0.08) saturate(0.95) brightness(1.02) hue-rotate(5deg);
-  }
-
-  /* Factory Audit */
-  .audit-wrap {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: var(--space-4xl);
-    align-items: center;
-  }
-
-  .audit-copy p {
-    margin-bottom: var(--space-lg);
-    color: var(--color-text-secondary);
-    font-size: var(--text-base);
-    line-height: var(--leading-relaxed);
-  }
-
-  .audit-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-  }
-
-  .audit-list li {
-    padding: var(--space-sm) var(--space-md);
-    background-color: var(--color-white);
-    border: 1px solid var(--color-border);
-    border-left: 3px solid var(--color-accent);
-    border-radius: var(--radius-sm);
-    font-size: var(--text-sm);
-    color: var(--color-text-secondary);
-  }
-
-  .audit-cta {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
-  }
-
-  /* Responsive */
-  @media (max-width: 968px) {
-    .factory-intro {
-      grid-template-columns: 1fr;
-    }
-
-    .factory-snapshot {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .factory-video__content {
-      grid-template-columns: 1fr;
-      gap: var(--space-2xl);
-    }
-
-    .qc-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .packing-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .testing-grid,
-    .custom-order-grid,
-    .order-conditions-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .workshop-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .audit-wrap {
-      grid-template-columns: 1fr;
-    }
-
-  }
-
-  @media (max-width: 768px) {
-    .factory-hero {
-      padding-block: var(--space-xl);
-    }
-
-    .factory-intro,
-    .factory-snapshot,
-    .qc-grid,
-    .packing-grid,
-    .testing-grid,
-    .custom-order-grid,
-    .order-conditions-grid,
-    .capabilities-grid,
-    .visit-factory__grid {
-      grid-template-columns: 1fr;
-    }
-
-  }
-
-  @media (max-width: 640px) {
-    .factory-hero__badges {
-      gap: 0.45rem;
-    }
-
-    .factory-hero__badge {
-      padding: 0.35rem 0.7rem;
-      font-size: var(--text-xs);
-    }
-
-    .process-timeline::before {
-      left: 24px;
-    }
-
-    .process-step--left,
-    .process-step--right {
-      flex-direction: row;
-      padding: 0 0 0 48px;
-    }
-
-    .process-step__marker {
-      left: 24px;
-    }
-
-    .process-step__content {
-      margin: 0;
-    }
-
-    .capabilities-grid,
-    .qc-grid,
-    .packing-grid,
-    .testing-grid,
-    .custom-order-grid,
-    .order-conditions-grid,
-    .workshop-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .factory-snapshot {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  /* ===== Visit Our Factory ===== */
-  .visit-factory {
-    background-color: var(--color-primary-dark);
-    padding-block: var(--space-4xl);
-  }
-
-  .visit-factory__grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-    align-items: center;
-  }
-
-  .visit-factory__eyebrow {
-    display: block;
-    font-size: var(--text-sm);
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--color-accent);
-    margin-bottom: var(--space-sm);
-  }
-
-  .visit-factory__title {
-    font-size: var(--text-4xl);
-    font-weight: 800;
-    color: var(--color-white);
-    line-height: 1.2;
-    margin-bottom: var(--space-2xl);
-  }
-
-  .visit-factory__items {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xl);
-  }
-
-  .visit-factory__item {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-lg);
-  }
-
-  .visit-factory__icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 52px;
-    height: 52px;
-    border-radius: var(--radius-md);
-    background-color: rgba(255, 255, 255, 0.08);
-    color: var(--color-accent-light);
-    flex-shrink: 0;
-  }
-
-  .visit-factory__item-label {
-    font-size: var(--text-sm);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-accent-light);
-    margin-bottom: var(--space-xs);
-  }
-
-  .visit-factory__item-text {
-    font-size: var(--text-base);
-    line-height: var(--leading-relaxed);
-    color: rgba(255, 255, 255, 0.72);
-  }
-
-  .visit-factory__item-text a {
-    color: rgba(255, 255, 255, 0.72);
-    transition: color var(--transition-fast);
-  }
-
-  .visit-factory__item-text a:hover {
-    color: var(--color-accent-light);
-  }
-
-  .visit-factory__cta {
-    margin-top: var(--space-2xl);
-  }
-
-  .visit-factory__map {
-    background-color: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    overflow: hidden;
-  }
-
-  .map-iframe-wrap {
-    width: 100%;
-    height: 400px;
-    overflow: hidden;
-    border-radius: 12px;
-  }
-
-  .map-iframe-wrap iframe {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border: 0;
-  }
-
-  .visit-factory__map-help {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-lg);
-    padding: var(--space-md) var(--space-lg);
-  }
-
-  .visit-factory__map-help div {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
-    min-width: 0;
-  }
-
-  .visit-factory__map-help strong {
-    color: var(--color-accent-light);
-    font-size: var(--text-sm);
-  }
-
-  .visit-factory__map-help span {
-    color: rgba(255, 255, 255, 0.68);
-    font-size: var(--text-xs);
-    line-height: 1.5;
-  }
-
-  .visit-factory__map-help a {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    flex-shrink: 0;
-    color: var(--color-accent-light);
-    font-size: var(--text-sm);
-    font-weight: 700;
-  }
-
-  .visit-factory__map-help a:hover {
-    color: var(--color-white);
-  }
-
-  @media (max-width: 767px) {
-    .visit-factory__grid {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
-
-    .visit-factory__title {
-      font-size: var(--text-3xl);
-    }
-
-    .visit-factory__map-help {
-      align-items: flex-start;
-      flex-direction: column;
-    }
+  .intro p,.closing p { color: #e0e8f3 }
+  .visit :global(.btn--outline) { background: var(--ink); color: white; border-color: var(--ink) }
+  .player,.cover { position: relative; display: block; aspect-ratio: 16/9; overflow: hidden; border-radius: 8px }
+  .cover img { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(.84) }
+  .cover span { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: white; font-size: 22px; padding-left: 4px }
+  .cover:hover span { background: #efc963 }
+  .cover:focus-visible { outline-offset: -4px }
+  .factory { --ink: #12294b; color: #465774; line-height: 1.55 }
+  [id] { scroll-margin-top: 96px }
+  .block, .band { padding-block: clamp(38px, 4vw, 64px) }
+  .band { background: #f4f6f9 }
+  h1,h2,h3,p,ol,dl,dd,figure { margin: 0 }
+  h2,h3,strong,dd,summary { color: var(--ink) }
+  h2 { font-size: clamp(1.65rem, 2.5vw, 2.2rem); line-height: 1.16 }
+  h3 { font-size: 1.08rem }
+  a:not(.btn) { color: var(--ink); font-size: .92rem; font-weight: 600; text-underline-offset: 4px }
+  a:not(.btn):hover, .note a, .terms a { text-decoration: underline }
+  .row,.actions,#custom-order { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap }
+  .actions { justify-content: flex-start; margin-top: 26px }
+  .factory :global(.btn--primary) { background: #e2bb55; border-color: #e2bb55; color: #10203c }
+  .factory :global(.btn--primary:hover) { background: #f4cf6d }
+  .intro,.closing { position: relative; background: #102343; color: #dce4ef }
+  .intro img { position: absolute; width: 56%; height: 100%; right: 0; object-fit: cover; object-position: 50% 57% }
+  .intro::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,#102343 44%,transparent 68%) }
+  .copy { position: relative; z-index: 1; width: 50%; padding-block: clamp(48px,5vw,84px) }
+  .kicker { font-weight: 650; color: #efc963; font-size: .8rem; letter-spacing: .13em; text-transform: uppercase }
+  h1 { font-size: clamp(2.3rem,4vw,3.65rem); letter-spacing: -.042em; line-height: 1.07; color: white; max-width: 18ch; margin: 18px 0; text-wrap: balance }
+  .copy p { max-width: 52ch; font-size: 1.04rem }
+  .intro .watch,.closing h2,.closing p a { color: white }
+  .watch span { color: #efc963; margin-right: 5px }
+  .terms { padding-block: 30px; text-align: center }
+  dl,.swatches,ol,.tour,.visit { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)) }
+  dl div { display: flex; flex-direction: column-reverse; justify-content: end; border-left: 1px solid #d9dee6 }
+  dl div:first-child { border: 0 }
+  dd { font-weight: 700; font-size: clamp(1.6rem,2.5vw,2.2rem); letter-spacing: -.04em }
+  dt,.terms p,.terms a,.note,.note a,address { font-size: .875rem; font-style: normal }
+  .terms p { margin-top: 20px }
+  .tour,.swatches,ol { gap: 20px; margin-top: 26px }
+  .tour { grid-template-columns: 2.5fr 1fr 1fr; gap: 14px }
+  iframe,figure,article img { width: 100%; border: 0; border-radius: 8px; overflow: hidden; display: block }
+  .tour iframe { aspect-ratio: 16/9; height: auto; background: var(--ink) }
+  figure { position: relative }
+  figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+  figcaption { position: absolute; inset: auto 0 0; padding: 48px 16px 14px; background: linear-gradient(transparent,#08152de6); color: white; font-size: .93rem; font-weight: 600 }
+  .note { margin-top: 14px }
+  .note > :first-child,#custom-order p { flex: 1 1 300px }
+  article img { aspect-ratio: 4/3; object-fit: cover; height: auto; margin-bottom: 14px }
+  article a span { color: #50647e; font-size: .83rem }
+  article :global(button) { width: 100% }
+  summary { cursor: pointer; padding: 15px 0; font-weight: 600 }
+  article summary { font-size: .88rem }
+  details p { max-width: 84ch; margin-bottom: 14px; font-size: .94rem }
+  #custom-order { padding: 18px 22px; background: #f4f6f9; border-left: 3px solid #c59f39; margin-top: 16px; font-size: .94rem }
+  ol { padding: 0; list-style: none; grid-template-columns: repeat(5,1fr) }
+  li { border-top: 2px solid #c59f39; padding-top: 12px }
+  li span { font-size: .88rem; color: #85600b; font-weight: 700 }
+  li h3 { margin: 6px 0 }
+  li p { font-size: .93rem }
+  #inspection { margin-top: 30px; border-bottom: 1px solid #ccd4df }
+  #inspection details { border-top: 1px solid #ccd4df }
+  .visit { grid-template-columns: 1fr 1fr; gap: 5%; align-items: center }
+  .visit p { margin-top: 16px }
+  .profile { border-top: 1px solid #d8dfe9 }
+  #showroom img { display: block; width: 100%; height: auto; border-radius: 8px; margin-bottom: 16px }
+  #showroom address { font-style: normal; margin-top: 4px }
+  .visit iframe { height: 245px; background: #edf1f6 }
+  .closing { padding-block: 44px }
+  .closing .actions { margin: 0 }
+  .closing p { margin-top: 10px }
+  @media(max-width: 980px) {
+    .swatches,.tour { grid-template-columns: repeat(2,minmax(0,1fr)) }
+    .player { grid-column: 1/-1 }
+    figure { aspect-ratio: 1.65 }
+    .tour figure:last-child img { object-position: 50% 65% }
+    ol { grid-template-columns: 1fr; gap: 12px }
+    li { position: relative; padding: 0 0 0 42px; border: 0 }
+    li span { position: absolute; left: 0; top: 2px }
+    li h3 { margin: 0 0 3px }
+  }
+  @media(max-width: 760px) {
+    .visit { grid-template-columns: 1fr; gap: 24px }
+    .intro { display: flex; flex-direction: column-reverse }
+    .intro img { position: static; width: 100%; height: clamp(155px,42vw,240px) }
+    .intro::after { display: none }
+    .copy { width: 100%; padding-block: 32px }
+    .copy p { font-size: .95rem }
+    .kicker { font-size: .72rem }
+    h1 { margin: 12px 0 }
+    .actions { gap: 14px; margin-top: 18px }
+    dl { grid-template-columns: 1fr 1fr; row-gap: 16px }
+    dl div:nth-child(3) { border: 0 }
+    .tour,.swatches { gap: 12px }
+    figure { aspect-ratio: 1 }
+    figcaption { padding: 32px 8px 8px; font-size: .8rem }
+    article h3 { font-size: 1rem }
+    article a span { font-size: .78rem }
+    article a { display: block }
+    .closing { padding-bottom: 72px }
+  }
+  @media(max-width: 520px) {
+    .container { padding-inline: 18px }
+    .swatches { grid-template-columns: 1fr; gap: 16px }
+    article { display: grid; grid-template-columns: 33% 1fr; gap: 0 14px; align-items: center; border-bottom: 1px solid #dde2eb }
+    article a { grid-column: 1/-1; display: grid; grid-template-columns: 33% 1fr; column-gap: 14px; align-items: end }
+    article img { grid-row: 1/3; aspect-ratio: 1.35; margin: 0 }
+    article a span { align-self: start }
+    article :global(button) { grid-column: 1/-1 }
+    article details { grid-column: 1/-1 }
+    .closing :global(.btn) { width: 100% }
+    .closing .actions { width: 100% }
   }
 </style>

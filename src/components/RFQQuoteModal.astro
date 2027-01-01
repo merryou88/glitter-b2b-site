@@ -3,8 +3,9 @@
  * RFQQuoteModal.astro — Modal container for the RFQ quote form
  * Two-column layout: navy sidebar (#0A2040) + white Contact Info form.
  * Opens via [data-rfq-open], closes via [data-rfq-close] / backdrop / Esc.
- * Sidebar shows inquiry context; the form retains its Contact Info heading.
+ * The Applications project CTA uses a compact development brief.
  */
+import { sampleNote } from "../data/samplePolicy.js";
 import { productMoq } from "@data/fabricComparison";
 import SampleList from "./SampleList.astro";
 import RfqQuoteForm from "@components/RfqQuoteForm.astro";
@@ -25,7 +26,6 @@ const productLookup = performanceProducts.map((p) => ({
   slug: p.slug,
   stock: p.inStock,
   moq: productMoq(p),
-  sampleNote: p.sampleNote,
   weight: p.specs.weight,
   width: p.specs.width,
 }));
@@ -55,9 +55,17 @@ const productLookup = performanceProducts.map((p) => ({
         <img class="rfq-modal__brand-logo" src={modalLogo.src} alt="Nixia Fabric" width="76" height="76" />
       </div>
 
-      <h2 class="rfq-modal__title" id="rfq-modal-title">Request Sample &amp; Quote</h2>
+      <h2 class="rfq-modal__title" id="rfq-modal-title">Request Samples &amp; a Quote</h2>
       <p class="rfq-modal__desc" id="rfq-modal-desc">Share your product requirements and we&rsquo;ll confirm sample options, pricing and next steps within 24 hours.</p>
 
+      <div class="project-info">
+        <img src="/images/home/foil-fabric-background.webp" alt="" loading="lazy" width="480" height="240" />
+        <ul>
+          <li>Custom colors</li>
+          <li>Foil patterns and finishes</li>
+          <li>Base fabric options</li>
+        </ul>
+      </div>
       <div class="rfq-modal__product">
         <span class="rfq-modal__product-label">Selected Product</span>
         <div class="rfq-modal__product-box">
@@ -75,6 +83,7 @@ const productLookup = performanceProducts.map((p) => ({
     <div class="rfq-modal__main">
       <p class="rfq-modal__eyebrow">Contact Info</p>
 
+      <h3 class="project-heading">Tell Us About Your Project</h3>
       <RfqQuoteForm />
     </div>
   </div>
@@ -324,11 +333,48 @@ const productLookup = performanceProducts.map((p) => ({
     .rfq-modal__brand { display: none; }
 
   }
+
+  .project-info, .project-heading { display: none; }
+  .is-project .rfq-modal__eyebrow { display: none; }
+  .is-project .rfq-modal__title { font-family: var(--font-heading); margin-bottom: 8px; }
+  .is-project .rfq-modal__desc { margin-bottom: 14px; color: #dce6f5; }
+  .is-project .rfq-modal__side :global(.moq-availability) {
+    margin: auto 0 0;
+    padding: 14px 0 0;
+    background: none;
+    border: 0;
+    border-top: 1px solid #ffffff40;
+    border-radius: 0;
+    font-size: 13px;
+    color: #dce6f5;
+  }
+  .is-project .rfq-modal__side :global(.moq-availability h3) { display: none; }
+  .is-project .rfq-modal__side :global([data-bulk-terms]) { color: white; font-weight: 700; margin-bottom: 4px; }
+  .is-project .rfq-modal__side :global(summary) { color: #ffdb80; }
+
+  @media (min-width: 769px) {
+    .rfq-modal.is-project.is-open { display: flex; align-items: center; }
+    .is-project .rfq-modal__wrap { width: min(960px, 96vw); max-height: 90dvh; margin: 0 auto; }
+    .is-project .rfq-modal__side { flex-basis: 35%; padding: 24px; }
+    .is-project .rfq-modal__brand { margin-bottom: 16px; }
+    .is-project .rfq-modal__brand-logo { width: 52px; height: 52px; }
+    .is-project .project-info { display: block; }
+    .project-info img { width: 100%; height: clamp(80px, 15vh, 150px); object-fit: cover; border-radius: 8px; }
+    .project-info ul { margin: 12px 0 16px; padding: 0; list-style: none; color: white; font-size: 14px; line-height: 1.8; }
+    .project-info li::before { content: "✓"; margin-right: 10px; color: #ffdb80; }
+    .is-project .rfq-modal__main { padding: 24px 30px; }
+    .is-project .project-heading { display: block; margin: 0 36px 18px 0; font-size: 1.45rem; line-height: 1.25; }
+  }
+  @media (max-width: 768px) {
+    .is-project .rfq-modal__desc { display: none; }
+    .is-project .rfq-modal__side :global(.moq-availability) { padding: 0; border: 0; }
+    .is-project .rfq-modal__main { padding: 16px; }
+  }
 </style>
 
 <script is:inline type="application/json" id="rfq-products" set:html={JSON.stringify(productLookup).replaceAll("<", "\\u003c")} />
 <SampleList />
-<script define:vars={{ floatingOnly }}>
+<script define:vars={{ floatingOnly, sampleNote }}>
   const productLookup = JSON.parse(document.getElementById("rfq-products").textContent);
   const modal = document.getElementById("rfq-quote-modal");
   const floatingTrigger = document.querySelector(".rfq-floating-trigger");
@@ -375,7 +421,7 @@ const productLookup = performanceProducts.map((p) => ({
       const title = document.createElement("strong");
       title.textContent = `${product.sku} — ${product.name}`;
       const terms = document.createElement("p");
-      terms.textContent = "Bulk MOQ " + product.moq + " · " + product.sampleNote;
+      terms.textContent = "Bulk MOQ " + product.moq;
       item.append(title, terms);
       return item;
     }));
@@ -415,8 +461,8 @@ const productLookup = performanceProducts.map((p) => ({
     }
     if (product) bulkTerms.textContent = product.sku + " · Bulk MOQ " + product.moq;
     else bulkTerms.replaceChildren(...defaultTerms.cloneNode(true).childNodes);
-    orderNote.textContent = intent === "sample" && !hasList
-      ? product?.sampleNote || "Standard stock swatches are free. Custom samples carry a fee. Buyers pay international shipping."
+    orderNote.textContent = (intent === "sample" || intent === "sample-and-quote") && !hasList
+      ? sampleNote
       : defaultNote;
   }
 
@@ -439,7 +485,15 @@ const productLookup = performanceProducts.map((p) => ({
     updateOrderTerms();
   }
 
-  function setInquiryType(type) {
+  const terms = bulkTerms.closest(".moq-availability");
+  const termsParent = terms.parentElement;
+  function setInquiryType(type, project = false) {
+    if (modal.classList.contains("is-project") !== project) {
+      modal.classList.toggle("is-project", project);
+      terms.querySelector("details").open = false;
+      if (project) modal.querySelector(".rfq-modal__side").append(terms);
+      else termsParent.prepend(terms);
+    }
     const select = document.getElementById("rfq-inquiry-select");
     const allowed = ["sample-and-quote", "sample", "quote", "custom-development"];
     const value = allowed.includes(type) ? type : "sample-and-quote";
@@ -453,7 +507,7 @@ const productLookup = performanceProducts.map((p) => ({
     const descEl = document.getElementById("rfq-modal-desc");
     const copy = {
       "sample-and-quote": {
-        title: "Request Sample & Quote",
+        title: "Request Samples & a Quote",
         desc: "Share your product requirements and we’ll confirm sample options, pricing and next steps within 24 hours.",
       },
       sample: {
@@ -469,8 +523,8 @@ const productLookup = performanceProducts.map((p) => ({
         desc: "Send your target effect, application and quantity so our team can review the development route.",
       },
     }[value];
-    if (titleEl) titleEl.textContent = copy.title;
-    if (descEl) descEl.textContent = copy.desc;
+    if (titleEl) titleEl.textContent = project ? "Custom Fabric Development" : copy.title;
+    if (descEl) descEl.textContent = project ? "Tell us what you’re making. We’ll help you choose a base fabric and finish." : copy.desc;
   }
 
   const openModal = (trigger = null) => {
@@ -538,7 +592,14 @@ const productLookup = performanceProducts.map((p) => ({
       if (selected.length) window.__nixiaTrack?.("sample_request_open", {
         sample_path: sampleGuide?.dataset.samplePath || "sample-list", product_codes: selected.map(p => p.sku).join(","), selected_count: selected.length,
       });
-      setInquiryType(element.getAttribute("data-rfq-intent") || "sample-and-quote");
+      const intent = element.dataset.rfqIntent || "sample-and-quote";
+      const method = document.getElementById("custom-method");
+      const custom = method && element.dataset.customMethod;
+      if (custom) {
+        method.value = custom;
+        if (element.dataset.fabricCode) document.getElementById("custom-code").value = element.dataset.fabricCode;
+      }
+      setInquiryType(intent, intent === "custom-development" && (Boolean(custom) || element.dataset.ctaLocation === "applications_custom"));
       openModal(element);
     })
   );

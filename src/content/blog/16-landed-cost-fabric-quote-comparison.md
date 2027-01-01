@@ -4,7 +4,7 @@ To compare fabric quotations, align the product specification, order quantity an
 
 ## Normalize the quotation scope
 
-**Short answer:** For [custom foil fabric development](/applications/custom-foil-fabric-development/), compare quotes for the same construction, quantity and delivery point. List freight, insurance and destination charges separately. Mark any unconfirmed charges as pending. Divide comparable totals by the complete garments expected from the same marker and size mix.
+**Short answer:** For [custom foil fabric development](/custom-fabric/), compare quotes for the same construction, quantity and delivery point. List freight, insurance and destination charges separately. Mark any unconfirmed charges as pending. Divide comparable totals by the complete garments expected from the same marker and size mix.
 
 Check that each offer refers to the same base composition, width, weight, surface, color, finish, sample approval and order quantity. Ask whether the quoted amount includes packing, inland transport, international freight, insurance or destination charges. Record the delivery term and the party responsible for each charge in the quotation and purchase documents.
 

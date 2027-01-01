@@ -20,7 +20,7 @@ A ticket length and a measured length are different fields. If receiving measure
 
 Give cutting a list of cleared roll IDs and their locations. Keep disputed IDs on hold until the responsible buyer or quality contact documents a decision. The [incoming inspection guide](/blog/incoming-fabric-roll-inspection-before-cutting/) covers fabric condition after identification.
 
-For a [custom fabric shipment](https://nixiafabric.com/applications/custom-foil-fabric-development/), [send a sample packing-list layout and required roll fields](https://nixiafabric.com/contact/#inquiry) ahead of dispatch.
+For a [custom fabric shipment](https://nixiafabric.com/custom-fabric/), [send a sample packing-list layout and required roll fields](https://nixiafabric.com/contact/#inquiry) ahead of dispatch.
 
 **Should a roll with a missing label receive a new number?** Assign a temporary receiving number for tracking. Obtain evidence linking it to the supplier's original roll before production use.
 

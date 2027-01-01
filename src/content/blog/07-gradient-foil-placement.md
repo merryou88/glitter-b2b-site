@@ -25,4 +25,4 @@ These are design instructions, not manufacturing tolerances. Give the pattern ma
 
 **Can the opposite panel simply be turned around?** Check two face-up cuttings side by side. Turning one may reverse the transition or change its reflected appearance. Approve the pair before authorizing mirrored layouts.
 
-Read [stock versus custom development](https://nixiafabric.com/blog/custom-foil-fabric-development-stock-vs-custom/) and review [custom foil options](https://nixiafabric.com/applications/custom-foil-fabric-development/). [Send a placement inquiry](https://nixiafabric.com/contact/#inquiry) with the shortest and longest finished dimensions, color order and quantity. Ask which placements are feasible before commissioning a sample.
+Read [stock versus custom development](https://nixiafabric.com/blog/custom-foil-fabric-development-stock-vs-custom/) and review [custom foil options](https://nixiafabric.com/custom-fabric/). [Send a placement inquiry](https://nixiafabric.com/contact/#inquiry) with the shortest and longest finished dimensions, color order and quantity. Ask which placements are feasible before commissioning a sample.

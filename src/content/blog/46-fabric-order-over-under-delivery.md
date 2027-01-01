@@ -18,7 +18,7 @@ For example, write separate order lines for [dense dot foil fabric](https://nixi
 
 Request a pre-dispatch breakdown by product, color and roll. If a line exceeds a limit, ask the named buyer to accept the revised amount, request a balance delivery or agree another resolution in writing. Record the invoiced amount and the resulting garment shortfall separately. The [split delivery guide](/blog/fabric-split-delivery-schedule/) covers timing once the quantities are settled.
 
-For [custom foil orders](https://nixiafabric.com/applications/custom-foil-fabric-development/), [send the color breakdown and required cut quantities](https://nixiafabric.com/contact/#inquiry) when requesting terms.
+For [custom foil orders](https://nixiafabric.com/custom-fabric/), [send the color breakdown and required cut quantities](https://nixiafabric.com/contact/#inquiry) when requesting terms.
 
 **Is an overdelivery always billable?** Billing depends on the accepted order terms and any documented exception. Establish the approval route before goods ship.
 

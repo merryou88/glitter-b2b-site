@@ -5,10 +5,10 @@ status: current
 
 ### REQ-COMPANY-001：公司与政策页保持静态内容页形态
 - 状态：active
-- 当前规则：`about`、`factory`、`certifications`、`sample-policy`、`privacy`、`thank-you`、`404` 都是独立静态页，并统一使用 `Layout`。
+- 当前规则：`factory`、`certifications`、`sample-policy`、`privacy`、`thank-you`、`404` 都是独立静态页，并统一使用 `Layout`。
 - 验收条件：这些路由都可直接打开，且公共壳一致。
 - 影响模块：`company-pages`、`site-shell`
-- 代码路径：`src/pages/about.astro` 等对应页面
+- 代码路径：`src/pages/factory.astro` 等对应页面
 - 测试路径：`npm run build`
 - 最后变更编号：待确认
 - 待确认事项：无
@@ -25,7 +25,7 @@ status: current
 
 ### REQ-COMPANY-003：样品与认证文案必须贴合当前事实
 - 状态：active
-- 当前规则：`sample-policy` 明确现货标准布样免费、准备 1–3 个工作日；定制样收定制费、准备 3–5 个自然日；国际运费买家承担，运输时间另计，样品尺寸与可提供范围按所选产品确认。可见 FAQ 与 FAQ JSON-LD 从同一数组生成。`certifications` 明确已有适用报告可提供，按款号、检测项目和目的地确认覆盖范围；额外 SGS / REACH / buyer-specific testing 可另行安排。不得将已有报告扩张为全产品认证、每票成分/纯度必测或从原料到交付的完整追溯保证。样品页四步流程后提供舞蹈服选样、舞台服比较和全息效果比较三个选样入口，另有可打印样品测试清单。
+- 当前规则：`sample-policy` 明确所有标准色卡与小样免费、现货布样准备 1–3 个工作日；定制样收定制费、准备 3–5 个自然日；国际运费买家承担，运输时间另计，样品尺寸与可提供范围按所选产品确认。可见 FAQ 与 FAQ JSON-LD 从同一数组生成。`certifications` 明确已有适用报告可提供，按款号、检测项目和目的地确认覆盖范围；额外 SGS / REACH / buyer-specific testing 可另行安排。不得将已有报告扩张为全产品认证、每票成分/纯度必测或从原料到交付的完整追溯保证。样品页四步流程后提供舞蹈服选样、舞台服比较和全息效果比较三个选样入口，另有可打印样品测试清单。
 - 验收条件：政策页、目录/应用页入口、产品页与文章无笼统全免费或 3–7 天承诺；不再统一承诺仅两种底布；报告说明区分已有适用资料与需新增检测。样品页三个入口分别定位到 dancewear-samples、stage-costume-fabric-comparison 和 holographic-effects，清单入口指向 /resources/sample-test-checklist/。
 - 影响模块：`company-pages`
 - 代码路径：`src/pages/sample-policy.astro`、`src/pages/certifications.astro`
@@ -35,13 +35,13 @@ status: current
 
 ### REQ-COMPANY-004：隐私页记录当前代码里可见的处理事实
 - 状态：active
-- 当前规则：`/privacy/` 记录表单收集项、用途、保留期、跨境传输，以及 GA4 和第一方伪匿名监控实际收集的事件。监控包含随机会话 ID、页面及首次落地路径、产品意向、询盘/联系点击、渠道/付费标志、设备类别、表单展示和开始、受理与邮件服务结果，不在事件记录中保存原始 IP；Worker 最多保留 5,000 条事件，浏览器缓冲最多保留 500 条。每日汇总保存 180 天，会话去重表次日有活动时清除。
+- 当前规则：`/privacy/` 记录表单收集项（含可选的定制参考图片及其邮件附件用途）、用途、保留期、跨境传输，以及 GA4 和第一方伪匿名监控实际收集的事件。监控包含随机会话 ID、页面及首次落地路径、产品意向、询盘/联系点击、渠道/付费标志、设备类别、表单展示和开始、受理与邮件服务结果，不在事件记录中保存原始 IP；Worker 最多保留 5,000 条事件，浏览器缓冲最多保留 500 条。每日汇总保存 180 天，会话去重表次日有活动时清除。
 - 披露浏览器样品清单的用途、字段、移除及清除方式。
 - 验收条件：隐私页内容与当前代码和数据保留规则一致。
 - 影响模块：`company-pages`
 - 代码路径：`src/pages/privacy.astro`
 - 测试路径：手动打开 `/privacy/`
-- 最后变更编号：CHG-20261231-004-shared-samples
+- 最后变更编号：CHG-20270101-005-project-images
 - 待确认事项：生产端点部署并启用后，复核当地适用的同意要求和实际 Cloudflare/Google 数据处理文档。
 
 ### REQ-COMPANY-019：隐私页披露实时监控与 GA4
@@ -65,21 +65,14 @@ status: current
 - 待确认事项：无
 
 ### REQ-COMPANY-006：About 页面不展示 glitter 专属内容
-- 状态：active
-- 当前规则：`/about/` 的页面正文、结构化数据、SEO 标题、描述和关键词不展示 glitter 专属内容，页面聚焦 foil、iridescent、stretch、synthetic leather 和通用制造服务。
-- 验收条件：About 页面源代码和生成页面的页面专属内容不包含 `glitter`；品牌故事、产品路线、材料重点、全球服务和既有 About 页面结构仍可用。
-- 影响模块：`company-pages`
-- 代码路径：`src/pages/about.astro`
-- 测试路径：检查 `src/pages/about.astro` 与 `dist/about/index.html`；运行 `npm run build`
-- 最后变更编号：CHG-20260912-003
-- 待确认事项：公共 Footer 及共享产品数据不属于 About 页面专属内容，本次不调整
+- 已由 REQ-COMPANY-024 取代（CHG-20270101-008-company-locations）。
 
 ### REQ-COMPANY-007：公司与联系页面聚焦表演服装客户
 - 状态：active
-- 当前规则：`about`、`factory` 和 `contact` 的正文与 SEO 聚焦舞台服装制造商、舞蹈服品牌、表演服采购商以及 Cosplay/Carnival Costume 公司，不展示鞋材、手袋、泳装、泛时装、装饰、工艺或玩具行业定位。
+- 当前规则：`factory` 和 `contact` 的正文与 SEO 聚焦舞台服装制造商、舞蹈服品牌、表演服采购商以及 Cosplay/Carnival Costume 公司，不展示鞋材、手袋、泳装、泛时装、装饰、工艺或玩具行业定位。
 - 验收条件：上述页面的可见文案、页面描述和关键词与表演服装市场一致。
 - 影响模块：`company-pages`、`site-shell`
-- 代码路径：`src/pages/about.astro`、`src/pages/factory.astro`、`src/pages/contact.astro`
+- 代码路径：`src/pages/factory.astro`、`src/pages/contact.astro`
 - 测试路径：`npm run build`；检查生成页面文本与 meta
 - 最后变更编号：CHG-20260912-018-public-copy-alignment
 - 待确认事项：无
@@ -91,8 +84,8 @@ status: current
 - 影响模块：`company-pages`、`site-shell`
 - 代码路径：`src/pages/factory.astro`
 - 测试路径：`npm run build`；检查 `/factory/` 生成页面文本、页面 SEO 元数据和移动端布局
-- 最后变更编号：CHG-20260919-003-factory-procurement-workflow
-- 待确认事项：可公开的具体工厂数据和测试标准
+- 最后变更编号：CHG-20270101-006-factory-layout
+- 待确认事项：其他产能数据和具体测试标准
 
 ### REQ-COMPANY-009：Factory 地图使用稳定的懒加载与常驻备用入口
 - 状态：active
@@ -106,53 +99,32 @@ status: current
 
 ### REQ-COMPANY-010：Factory 页面嵌入 YouTube 工厂视频
 - 状态：active
-- 当前规则：`/factory/` 使用 YouTube 隐私增强域名 `https://www.youtube-nocookie.com/embed/O6iGHwBm80g?playsinline=1` 嵌入用户指定的工厂视频，不再引用站内 MP4 或本地 poster。播放器原生懒加载，不自动播放，保留内联播放、全屏与画中画权限；显式发送来源域 referrer 以满足嵌入播放器要求。视频下方始终提供 “Watch on YouTube” 外链，并保留安排视频验厂的联系入口。移除旧视频的固定时长，避免与新视频不符。
-- 验收条件：生成页面包含指定视频 ID 的 iframe、可访问标题、`loading="lazy"`、`referrerpolicy="strict-origin-when-cross-origin"` 与 YouTube 外链，不再引用旧 MP4/poster；播放器保持 16:9，桌面和移动端宽度自适应；无自动播放参数。
+- 当前规则：`/factory/` 使用 YouTube 隐私增强域名 `https://www.youtube-nocookie.com/embed/O6iGHwBm80g?playsinline=1` 嵌入用户指定的工厂视频，首屏使用烫金膜实拍，视频区显示本地实拍封面，点击后才创建播放器并请求播放，保留内联播放、全屏与画中画权限；显式发送来源域 referrer 以满足嵌入播放器要求。视频下方始终提供 “Watch on YouTube” 外链，并保留安排视频验厂的联系入口。移除旧视频的固定时长，避免与新视频不符。
+- 验收条件：生成页面包含指定视频 ID 的 iframe、可访问标题、`loading="lazy"`、`referrerpolicy="strict-origin-when-cross-origin"` 与 YouTube 外链，不再引用旧 MP4/poster；播放器保持 16:9，桌面和移动端宽度自适应；进入页面不自动播放，点击封面后加载带 autoplay=1 的播放器。
 - 影响模块：`company-pages`、`content-data`
 - 代码路径：`src/pages/factory.astro`
 - 测试路径：`npm run build`；检查 Factory 页面生成 HTML；部署后通过可访问 YouTube 的网络复核实际播放、全屏和移动端布局
-- 最后变更编号：CHG-20261216-001-factory-youtube-video
+- 最后变更编号：CHG-20270101-006-factory-layout
 - 待确认事项：视频所有者需允许外部嵌入；实际播放受 YouTube 可用性和访客网络影响。本地原视频保留备份，页面不再使用。
 
 ### REQ-COMPANY-011：Factory 页面说明标准化质量控制与订单执行边界
 - 状态：active
-- 当前规则：`/factory/` 说明从订单规格确认、来料检查、首件确认、烫金转印、过程检验、成品卷检到包装放行的通用生产与质量控制方法，并说明定制订单的可行性评估、打样、买家确认、批量生产和出货流程。Composition、GSM、width、stretch、颜色、MOQ 和交期等产品或订单特定信息由产品详情页及正式报价承载，不在 Factory 页面给出统一数值。摩擦、洗涤、尺寸变化、化学合规等测试仅作为可按买家和产品要求约定的项目，测试方法、费用、判定标准和报告方须在生产前确认；包装形式、标签和唛头同样按订单确认。
+- 当前规则：`/factory/` 说明从订单规格确认、来料检查、首件确认、烫金转印、过程检验、成品卷检到包装放行的通用生产与质量控制方法，并说明定制订单的可行性评估、打样、买家确认、批量生产和出货流程。Composition、GSM、width、stretch、颜色、MOQ 和交期等产品或订单特定信息由产品详情页及正式报价承载，页面区分现货 50 m、定制 200 m 与特殊订单，标准大货生产 7–15 天，运输另计。摩擦、洗涤、尺寸变化、化学合规等测试仅作为可按买家和产品要求约定的项目，测试方法、费用、判定标准和报告方须在生产前确认；包装形式、标签和唛头同样按订单确认。
 - 验收条件：Factory 页面只保留一套生产流程和一套质量控制框架；采购商能看到定制订单、测试和包装如何执行；页面链接到产品、联系和认证支持页面；页面不声称具备未经确认的实验室、仪器、固定设备、默认证书或所有订单必过的测试，也不公开说明上游材料采购安排。
 - 影响模块：`company-pages`、`product-catalog`
 - 代码路径：`src/pages/factory.astro`、`src/pages/products/[slug].astro`、`src/data/allProducts.js`
 - 测试路径：`npm run build`；检查 `dist/factory/index.html` 的流程、测试、MOQ、交期和包装文案；检查 Factory 页面关键词
-- 最后变更编号：CHG-20260919-003-factory-procurement-workflow
+- 最后变更编号：CHG-20270101-006-factory-layout
 - 待确认事项：单个产品的最终规格、MOQ、交期、测试判定值和包装细节以对应产品数据及正式订单文件为准
 
 ### REQ-COMPANY-012：About 页面作为产品与应用分流入口
-- 状态：active
-- 当前规则：`/about/` 不仅作为公司信任页，还需要在首屏和 Our Focus 区域提供明确入口，引导访客进入 `/products/`、`/applications/custom-foil-fabric-development/`、`/applications/foil-fabric-for-stage-costumes/` 和 `/applications/dancewear-fabric-supplier/`。
-- 验收条件：About 首屏包含产品目录入口、定制开发入口和询盘入口；Our Focus 区域的核心能力项为可点击内链；底部 CTA 引导用户比较产品、浏览应用或提交定制报价；页面继续聚焦 foil、holographic、iridescent stretch fabrics 及 stage costumes、dancewear、performance apparel。
-- 影响模块：`company-pages`、`product-catalog`、`blog-knowledge`
-- 代码路径：`src/pages/about.astro`
-- 测试路径：`npm run build`；检查 `/about/` 生成页面包含目标产品和应用页链接
-- 最后变更编号：CHG-20260930-007-about-product-application-links
-- 待确认事项：无
+- 已由 REQ-COMPANY-024 取代（CHG-20270101-008-company-locations）。
 
 ### REQ-COMPANY-013：About Hero 高度保持紧凑
-- 状态：active
-- 当前规则：About 页 Hero 保留完整标题、描述、三个 CTA 和三项信任信息，但桌面端与移动端均使用紧凑高度，避免 Hero 占用过多首屏空间。
-- 验收条件：About 页桌面和移动端 Hero 高度明显低于原有版本；完整文案、按钮和背景图仍可见，下一内容区块更早进入首屏。
-- 影响模块：`company-pages`
-- 代码路径：`src/pages/about.astro`
-- 测试路径：`npm run build`；检查桌面与移动端 `/about/` 首屏
-- 最后变更编号：CHG-20261011-016-about-hero-compact
-- 待确认事项：无
+- 已由 REQ-COMPANY-024 取代（CHG-20270101-008-company-locations）。
 
 ### REQ-COMPANY-014：About 移动端特性卡片双列展示
-- 状态：active
-- 当前规则：About 页 Brand Story 的四项特性数据在移动端使用两列网格展示，缩小卡片内边距、数字和标签字号；桌面端保持原有布局。
-- 验收条件：移动端 `2013`、`4`、当前产品 SKU 数量和 `Custom` 四项特性以每行两项显示；四项内容完整可读；桌面端样式不变。
-- 影响模块：`company-pages`
-- 代码路径：`src/pages/about.astro`
-- 测试路径：`npm run build`；检查 375px 和 768px `/about/` 视口
-- 最后变更编号：CHG-20261011-017-about-mobile-stats-grid
-- 待确认事项：无
+- 已由 REQ-COMPANY-024 取代（CHG-20270101-008-company-locations）。
 
 ### REQ-COMPANY-015：感谢页只记录真实成功询盘
 - 状态：active
@@ -164,9 +136,9 @@ status: current
 
 ### REQ-COMPANY-016：统一工厂与品牌身份
 - 状态：active
-- 当前规则：工厂为广州家红布艺有限公司，英文为 Guangzhou Jiahong Fabric Co., Ltd.，面料品牌为 Nixia Fabric。首页、About、Factory、页脚和隐私页明确公司与品牌关系，以自有生产设施为主，不再用笼统 production partners 作为生产主体。英文站公开正文、元数据与结构化数据仅使用英文公司名 Guangzhou Jiahong Fabric Co., Ltd. 和品牌 Nixia Fabric（别名 nixiafabric）；不得输出中文公司名。中文名称仅用于内部业务与需求记录。
-- 验收条件：可见身份与 Organization JSON-LD 一致；所有生成 HTML（含 About、Factory、Privacy 与 Organization alternateName）无中文公司名；不虚构产能、人数、设备和检测覆盖。
-- 代码路径：`src/pages/index.astro`、`src/pages/about.astro`、`src/pages/factory.astro`、`src/pages/privacy.astro`、`src/components/Footer.astro`、`src/layouts/Layout.astro`
+- 当前规则：工厂为广州家红布艺有限公司，英文为 Guangzhou Jiahong Fabric Co., Ltd.，面料品牌为 Nixia Fabric。首页、合并后的 Factory、页脚和隐私页明确公司与品牌关系，以自有生产设施为主，不再用笼统 production partners 作为生产主体。英文站公开正文、元数据与结构化数据仅使用英文公司名 Guangzhou Jiahong Fabric Co., Ltd. 和品牌 Nixia Fabric（别名 nixiafabric）；不得输出中文公司名。中文名称仅用于内部业务与需求记录。
+- 验收条件：可见身份与 Organization JSON-LD 一致；所有生成 HTML（含 合并后的 Factory、Privacy 与 Organization alternateName）无中文公司名；不虚构产能、人数、设备和检测覆盖。
+- 代码路径：`src/pages/index.astro`、`src/pages/factory.astro`、`src/pages/privacy.astro`、`src/components/Footer.astro`、`src/layouts/Layout.astro`
 - 测试路径：`npm run build`，生成 HTML 正文与 JSON-LD 核对
 - 最后变更编号：CHG-20261226-003-quote-application-seo
 - 待确认事项：无；具体报告覆盖范围按款号与买家要求确认，不推断测试结果。
@@ -197,11 +169,11 @@ status: current
 
 ### REQ-COMPANY-021：工厂审核与样品条件
 - 状态：active
-- 当前规则及验收条件：工厂页首屏可跳到视频、工序、样品确认、质量和定制环节，提供检测与订单条件链接。四款审核示例可选样。视频和到厂预约分别预填主题。样品政策页区分免费标准现货样与收费定制样，展示备样时间、运费承担、运输另计和大货起订量。标准大货生产为 7–15 天，现货发货日期及最终排期按订单确认。
+- 当前规则及验收条件：工厂页首屏提供询盘和视频入口，下方展示花型数量、现货与定制起订量、标准生产时间。保留工序、样品确认、质量和定制锚点。四款审核示例可选样。视频和到厂预约分别预填主题。样品政策页区分免费标准色卡和小样与收费定制样，展示备样时间、运费承担、运输另计和大货起订量。标准大货生产为 7–15 天，现货发货日期及最终排期按订单确认。
 - 影响模块：company-pages
 - 代码路径：src/pages/factory.astro、src/pages/sample-policy.astro
 - 测试路径：npm run build、node scripts/check-internal-links.mjs，浏览器验证工厂预约、政策页入口和模拟提交。
-- 最后变更编号：CHG-20261231-006-sourcing-terms
+- 最后变更编号：CHG-20270101-006-factory-layout
 
 ### REQ-COMPANY-022：采购监控披露
 - 状态：active
@@ -210,3 +182,23 @@ status: current
 - 代码路径：src/pages/privacy.astro
 - 测试路径：npm run build、node scripts/test-monitor-conversions.mjs、node scripts/test-buyer-monitor.cjs
 - 最后变更编号：CHG-20261231-011-buyer-monitor
+
+### REQ-COMPANY-023：按样品需求区分收费
+- 状态：active
+- 当前规则及验收条件：现货和按单生产款的标准色卡和小样均免费。仅定制样收费，如改色或换底布。买家承担国际运费。现货布样准备需 1–3 个工作日，其他标准样按款确认，定制样在确认后需 3–5 个自然日。沿用 /sample-policy/，分别展示免费标准样和收费定制样入口，可见问答与 FAQPage 同源。
+- 影响模块：company-pages
+- 代码路径：src/data/samplePolicy.js、src/data/allProducts.js、src/components/ProductDetail.astro、src/pages/sample-policy.astro、src/lib/sampleList.ts、src/components/RFQQuoteModal.astro
+- 测试路径：npm run build、node scripts/test-sample-list.mjs、桌面和手机验证两类样品入口及混合选样。
+- 最后变更编号：CHG-20270101-006-standard-samples
+
+### REQ-COMPANY-024：公司介绍、广州工厂与义乌展厅
+- 状态：active
+- 当前规则：/factory/ 承载 About Us。采购条件后、工厂视频前展示品牌与公司关系、义乌展厅实拍及地址，不附色卡地址说明。生产、验厂和地图对应广州。联系页共用两地地址。保留产品选样、首件检查、质检及询盘入口。
+- 验收条件：/about 与 /about/ 通过 Cloudflare Pages 301 到 /factory/。站内链接和站点地图不再引用旧页。#about、#showroom、#workshop-video、#visit 和产品检查锚点有效。
+- 代码路径：src/pages/factory.astro、src/pages/contact.astro、src/data/companyLocations.js、public/_redirects
+- 最后变更编号：CHG-20270101-010-yiwu-showroom
+
+### REQ-COMPANY-025：定制服务内容
+- 状态：active
+- 当前规则及验收条件：src/pages/custom-fabric.astro 按现有款换色或换底布、寄样匹配、设计图开发展示入口、实例、流程、样品政策和 FAQ。实物寄样先联系确认，检测及环保要求需评估。验样照片仅说明流程。
+- 变更记录：CHG-20270101-009-custom-fabric

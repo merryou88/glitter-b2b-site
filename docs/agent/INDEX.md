@@ -2,6 +2,7 @@
 
 | 任务关键词 | 必读文档 | 可能追加读取 | 需求文档 | 主要代码路径 |
 |---|---|---|---|---|
+| 面料定制 / Custom Fabric | `modules/company-pages.md`、`modules/inquiry-forms.md` | `modules/site-shell.md` | `requirements/current/company-pages.md`、`requirements/current/inquiry-forms.md` | `src/pages/custom-fabric.astro`、`src/components/ProductDetail.astro` |
 | 新增/修改页面 | `architecture.md`、`modules/site-shell.md` | `modules/company-pages.md`、`modules/product-catalog.md`、`modules/blog-knowledge.md` | `requirements/current/site-shell.md`、相关业务页需求 | `src/pages/**` |
 | Layout / Header / Footer | `modules/site-shell.md` | `workflows/page-rendering.md` | `requirements/current/site-shell.md` | `src/layouts/Layout.astro`、`src/components/Header.astro`、`src/components/Footer.astro` |
 | Astro 组件 | `architecture.md`、`conventions.md` | 对应模块文档 | 对应 current 需求 | `src/components/**` |
@@ -21,3 +22,5 @@
 | 舞蹈服 / dancewear / 选样路径 | `modules/product-catalog.md`、`modules/inquiry-forms.md` | `workflows/worker-request-flow.md` | `requirements/current/product-catalog.md`、`requirements/current/inquiry-forms.md` | `src/components/DancewearSampleGuide.astro`、`src/pages/applications/[slug].astro`、`src/components/RFQQuoteModal.astro`、`src/components/RfqQuoteForm.astro` |
 
 | 实时监控 / monitor / analytics | `modules/cloudflare-worker.md`、`modules/site-shell.md` | `workflows/build-deploy.md` | `requirements/current/site-shell.md` REQ-SHELL-037~039、050、`requirements/current/cloudflare-worker.md` REQ-WORKER-005~007、REQ-FORM-013、020 | `src/pages/monitor.astro`、`rfq-worker/src/index.ts`、`rfq-worker/src/monitor.ts`、`scripts/test-monitor.mjs` |
+
+公司介绍与义乌展厅地址归入 /factory/，参见 modules/company-pages.md 和 REQ-COMPANY-024。

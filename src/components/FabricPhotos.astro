@@ -1,0 +1,38 @@
+---
+interface Props {
+  images: Array<{src: string; webp?: string | null; alt: string}>;
+}
+const { images } = Astro.props;
+const preview = images.length === 4 ? 2 : 3;
+---
+<div class="photos">
+  {images.slice(0, preview).map(img => (
+    <picture>
+      {img.webp && <source srcset={img.webp} type="image/webp" />}
+      <img src={img.src} alt={img.alt} width="1200" height="1200" loading="lazy" decoding="async" />
+    </picture>
+  ))}
+</div>
+{images.length > preview && (
+  <details>
+    <summary>More fabric photos ({images.length - preview})</summary>
+    <div class="photos">
+      {images.slice(preview).map(img => (
+        <picture>
+          {img.webp && <source srcset={img.webp} type="image/webp" />}
+          <img src={img.src} alt={img.alt} width="1200" height="1200" loading="lazy" decoding="async" />
+        </picture>
+      ))}
+    </div>
+  </details>
+)}
+<style>
+  .photos {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px}
+  picture {min-width:0}
+  img {display:block;width:100%;height:auto;border-radius:6px}
+  summary {padding:14px 0;cursor:pointer;color:var(--color-primary);font-weight:600}
+  @media(max-width:660px){
+    .photos {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    picture:only-child, picture:first-child:nth-last-child(3) {grid-column:1/-1}
+  }
+</style>

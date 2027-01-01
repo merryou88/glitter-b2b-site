@@ -1,7 +1,7 @@
 ---
 module: company-pages
 paths:
-  - src/pages/about.astro
+  - src/data/companyLocations.js
   - src/pages/factory.astro
   - src/pages/certifications.astro
   - src/pages/sample-policy.astro
@@ -33,7 +33,7 @@ requirement_docs:
 不负责目录数据、Worker 代码或 Resend 旧端点。
 
 ## 代码入口
-- `src/pages/about.astro`
+- `src/data/companyLocations.js` 供公司页、联系页和页脚使用。原 About 页面已合并至 /factory/。
 - `src/pages/factory.astro`
 - `src/pages/certifications.astro`
 - `src/pages/sample-policy.astro`
@@ -51,7 +51,7 @@ requirement_docs:
 - `privacy.astro` lastUpdated 为 December 2026，披露 GA4 和第一方伪匿名监控事件、浏览器存储、保留上限与 opt-out cookie
 - `thank-you.astro` 使用 `robots="noindex, follow"`
 - `404.astro` 使用 `robots="noindex"`
-- `factory.astro` 通过 `youtube-nocookie.com` iframe 懒加载 YouTube 视频 `O6iGHwBm80g`，保持 16:9、不自动播放，并提供常驻 YouTube 外链；旧 MP4/poster 保留但页面不再引用
+- `factory.astro` 点击实拍封面后通过 `youtube-nocookie.com` iframe 加载 YouTube 视频 `O6iGHwBm80g`，保持 16:9、进入页面不自动播放，并提供常驻 YouTube 外链；旧 MP4/poster 保留但页面不再引用
 - `factory.astro` 负责说明通用生产、质量控制、定制订单、测试和包装流程；具体产品规格、MOQ 和交期继续由产品详情页及正式报价承载
 
 ## 外部依赖
@@ -87,7 +87,16 @@ factory.astro 从 teamFabricChecks.js 引用四种效果的检查方法和产品
 披露浏览器样品清单的用途、字段、移除及清除方式。
 
 ## 工厂审核与样品条件
-工厂页首屏可跳到视频、工序、样品确认、质量和定制环节，提供检测与订单条件链接。四款审核示例可选样。视频和到厂预约分别预填主题。样品政策页区分免费标准现货样与收费定制样，展示备样时间、运费承担、运输另计和大货起订量。标准大货生产为 7–15 天，现货发货日期及最终排期按订单确认。（REQ-COMPANY-021）
+工厂页首屏提供询盘和视频入口，下方展示花型数量、现货与定制起订量、标准生产时间。保留工序、样品确认、质量和定制锚点。四款审核示例可选样。视频和到厂预约分别预填主题。样品政策页区分免费标准现货样与收费定制样，展示备样时间、运费承担、运输另计和大货起订量。标准大货生产为 7–15 天，现货发货日期及最终排期按订单确认。（REQ-COMPANY-021）
 
 ## 采购监控披露
 隐私页披露筛选结果、选样、对比、随机询盘编号、审核状态与 180 天保留范围。保留退出监控说明。（REQ-COMPANY-022）
+
+## 标准样和定制样（REQ-COMPANY-023）
+
+沿用 /sample-policy/，分别展示免费标准样和收费定制样入口，可见问答与 FAQPage 同源。统一政策见 src/data/samplePolicy.js。现货和按单生产款的标准色卡和小样均免费。仅定制样收费，如改色或换底布。买家承担国际运费。现货布样准备需 1–3 个工作日，其他标准样按款确认，定制样在确认后需 3–5 个自然日。
+
+工厂页使用 material、produce、checking 三张 WebP 和 tour-cover 实拍封面。超过 3,000 种花型可公开，24 小时静置仅适用于部分工艺。卷装尺寸为示例，纸箱按订单确认。
+
+### REQ-COMPANY-025：定制服务内容
+src/pages/custom-fabric.astro 按现有款换色或换底布、寄样匹配、设计图开发展示入口、实例、流程、样品政策和 FAQ。实物寄样先联系确认，检测及环保要求需评估。验样照片仅说明流程。

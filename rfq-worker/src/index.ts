@@ -1,3 +1,4 @@
+import { readProjectUpload, UploadError, type ReferenceImage } from "./referenceImages";
 import { performanceProducts } from "../../src/data/allProducts.js";
 import { reportInquiry } from "./monitor";
 export { AnalyticsDurableObject } from "./monitor";
@@ -45,6 +46,7 @@ export interface EmailMessage {
   from: string;
   to: string;
   subject: string;
+  attachments?: ReferenceImage[];
   html?: string;
   text?: string;
   headers?: Record<string, string>;
@@ -354,10 +356,17 @@ async function handleRequest(request: Request, env: Env, ctx: ExecutionContext):
   }
 
   let payload: Record<string, unknown>;
+  let attachments: ReferenceImage[] | undefined;
+  const multipart = /^multipart\/form-data\s*;/i.test(request.headers.get("Content-Type") || "");
   try {
-    payload = (await request.json()) as Record<string, unknown>;
-  } catch {
-    return json(400, { success: false, message: "Invalid JSON payload." }, origin);
+    if (multipart && RFQ_ROUTES.has(url.pathname)) {
+      ({ payload, attachments } = await readProjectUpload(request));
+    } else {
+      payload = await request.json() as Record<string, unknown>;
+    }
+  } catch (error) {
+    if (error instanceof UploadError) return json(error.status, { success: false, message: error.message }, origin);
+    return json(400, { success: false, message: multipart ? "Invalid image upload." : "Invalid JSON payload." }, origin);
   }
 
   if (typeof payload !== "object" || payload === null || Array.isArray(payload)) {
@@ -393,9 +402,7 @@ async function handleRequest(request: Request, env: Env, ctx: ExecutionContext):
   // Finalize email recipient
   email.to = env.RECIPIENT_EMAIL || "info@nixiafabric.com";
 
-  // Return response FIRST, then fire-and-forget email.
-  // This guarantees the client always gets a JSON response quickly,
-  // even if the email send hangs or fails.
+  if (attachments) email.attachments = attachments;
   const successResponse = json(200, { success: true }, origin);
 
   const meta = origin === "https://nixiafabric.com" && !monitorExcluded(request)
@@ -405,6 +412,19 @@ async function handleRequest(request: Request, env: Env, ctx: ExecutionContext):
   if (meta?.visitor_id && env.ANALYTICS && email.html) email.html = email.html.replace("</body>", "<p>Inquiry ID: " + id + "</p></body>");
   const record = (event: string) => reportInquiry(env.ANALYTICS, meta, id, event, form, payload.productSku);
   ctx.waitUntil(record("inquiry_accepted"));
+  // Give image submissions an actionable error if the provider rejects the message.
+  if (attachments) {
+    const result = await sendEmailWithTimeout(env, email, 25_000).catch(() => "failed");
+    if (result !== "ok") {
+      const timeout = result === "timeout";
+      ctx.waitUntil(record(timeout ? "mail_timeout" : "mail_failed"));
+      return json(timeout ? 504 : 502, { success: false, message: timeout
+        ? "We couldn’t confirm delivery. Contact info@nixiafabric.com before resending."
+        : "We couldn’t send your images. Try smaller images or email info@nixiafabric.com." }, origin);
+    }
+    ctx.waitUntil(record("mail_sent"));
+    return successResponse;
+  }
   ctx.waitUntil(sendEmailWithTimeout(env, email, 10_000).then(
     result => record(result === "ok" ? "mail_sent" : "mail_timeout"),
     () => {

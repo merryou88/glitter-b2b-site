@@ -4,7 +4,7 @@ Count a fabric sample fee credit only against an order that meets the written co
 
 ## Read the quotation in two stages
 
-For Nixia orders, the [sample policy](/sample-policy/) distinguishes free standard stock swatches from custom samples that carry a development fee. The buyer pays international shipping. Ask for written confirmation of any proposed deduction before budgeting for it.
+For Nixia orders, the [sample policy](/sample-policy/) distinguishes free standard color cards and small swatches for all fabrics from custom samples that carry a development fee. The buyer pays international shipping. Ask for written confirmation of any proposed deduction before budgeting for it.
 
 Start with the money needed to get usable samples to the factory. List swatch cards, cut lengths, custom development, courier charges and any other quoted fees separately. Mark each line as eligible, excluded or awaiting confirmation. Keep unconfirmed amounts in the cash budget.
 

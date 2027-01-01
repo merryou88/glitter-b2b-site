@@ -1,0 +1,170 @@
+---
+import Layout from "@layouts/Layout.astro";
+import { Image } from "astro:assets";
+import { sampleFaq } from "../data/samplePolicy";
+import original from "../../public/images/products/H2013060101/main/full-print-hot-stamping-spandex-milk-silk-main-1.webp";
+import trial from "../../public/images/custom/1/produce sample.jpg";
+import base from "../../public/images/custom/1/custombase.jpg";
+import result from "../../public/images/custom/1/finished-smoothed.jpg";
+import samplePhoto from "../../public/images/custom/2/custom sample.jpg";
+import artwork from "../../public/images/custom/3/55毫米草莓刺绣尺寸示意图.png";
+import trials from "../../public/images/custom/3/trials-oriented.png";
+import production from "../../public/images/custom/3/大货生产.jpg";
+import bulk from "../../public/images/custom/3/实际大货样.jpg";
+
+const methods = [
+  { id: "existing", title: "Customize Our Fabrics", photo: original, intro: "Keep a pattern you like and change the color or base fabric.", action: "Customize a Fabric",
+    heading: "A new base for an existing finish",
+    copy: "Start with a fabric code from our catalog. Send a Pantone reference or color swatch for a new shade, or choose another base from our range.",
+    points: ["Tell us how the fabric should drape and stretch.", "We’ll check how the finish transfers to the new base and quote a trial sample."],
+    photos: [[original, "Original · H2013060101"], [base, "New blue base fabric"], [trial, "Foil application trial"], [result, "Finished metallic fabric"]] },
+  { id: "sample", title: "Match Your Sample", photo: samplePhoto, intro: "Show us a swatch or garment you want to match.", action: "Request Sample Matching",
+    heading: "Send a photo before mailing your swatch",
+    copy: "Photograph both sides in daylight with a ruler beside the pattern. Tell us what matters most, from the feel of the base to the way the foil catches the light.",
+    points: ["We’ll review the photos and confirm where to send your sample.", "We compare the physical reference with available bases and finishes, then explain any differences before sampling.", "Compare our trial with your original under the same lighting and stretch."],
+    photos: [[samplePhoto, "Sample detail showing the size and spacing of reflective dots"]] },
+  { id: "design", title: "Develop Your Design", photo: trials, intro: "Turn your artwork and fabric specifications into a trial sample.", action: "Submit Your Design",
+    heading: "From a 55 mm repeat to a finished roll",
+    copy: "This strawberry pattern began with a 55 × 55 mm repeat. The trial shows the same motif on different colors before production.",
+    points: ["Artwork and finish — include motif size, repeat, placement, colors and foil effect.", "Base fabric — specify fiber blend, GSM, usable width, stretch direction and recovery.", "Testing — list recycled content or environmental requirements, wash temperature, cycles and colorfastness grade. We’ll review feasibility and testing needs before quoting."],
+    photos: [[artwork, "55 × 55 mm artwork"], [trials, "Color trials"], [production, "Bulk production"], [bulk, "Finished roll detail"]] },
+] as const;
+const faq = [
+  {question: "What is the minimum custom order?", answer: "Custom orders start at 200 meters. Send the quantity for each color so we can confirm the minimum for your base and finish."},
+  sampleFaq,
+  {question: "Can you guarantee an exact match?", answer: "A change in yarn, knit or surface finish can affect the color, feel and stretch. We’ll point out differences and ask you to approve a physical sample before bulk production."},
+  {question: "What files can I send?", answer: "Attach up to three JPG, PNG or WebP images, up to 5 MB each. For production artwork or larger files, include a sharing link in your project details."},
+];
+const structuredData = [
+  {"@context":"https://schema.org","@type":"Service", name:"Custom Fabric Development",url:"https://nixiafabric.com/custom-fabric/",provider:{"@id":"https://nixiafabric.com/#organization"}},
+  {"@context":"https://schema.org","@type":"FAQPage",mainEntity:faq.map(({question,answer})=>({"@type":"Question",name:question,acceptedAnswer:{"@type":"Answer",text:answer}}))},
+];
+---
+<Layout title="Custom Fabric Development & Sample Matching | Nixia Fabric" description="Customize foil fabric colors and bases, match a physical swatch or develop your own pattern. Send artwork and specifications for sampling and a bulk quote." canonical="https://nixiafabric.com/custom-fabric/" structuredData={structuredData}>
+  <section class="intro">
+    <Image src={result} alt="Silver metallic finish on a blue fabric base" width={1120} format="webp" fetchpriority="high" loading="eager" />
+    <div class="container">
+      <small>Made to order</small>
+      <h1>Custom Fabric<br/>Development</h1>
+      <p>Choose a new color or base for one of our fabrics, send a swatch to match, or start with your own artwork.</p>
+      <div class="actions"><a class="start" href="#options">Start Your Custom Project ↓</a><a href="/products/">Explore Fabrics →</a></div>
+    </div>
+  </section>
+  <div class="facts"><div class="container">
+    {["200 m|Custom order minimum","3–5 days|Custom sample preparation","24 hours|Inquiry response","Factory direct|Work with our team"].map(item=><div><b>{item.split("|")[0]}</b>{item.split("|")[1]}</div>)}
+  </div></div>
+  <section class="container options" id="options">
+    <h2>Three Ways to Customize Your Fabric</h2>
+    <div class="cards">
+      {methods.map((m,i)=><article>
+        <a href={"#"+m.id} aria-label={"See details for "+m.title}><Image src={m.photo} width={740} height={372} format="webp" alt=""/><span>0{i+1}</span></a>
+        <div><h3>{m.title}</h3><p>{m.intro}</p>
+        <a href="/contact/" data-rfq-open data-custom-method={m.id} data-rfq-intent="custom-development" data-cta-location={"custom_card_"+m.id}>{m.action} →</a></div>
+      </article>)}
+    </div>
+    <p class="compare">Compare finishes on <a href="/collections/metallic-spandex-fabric/">metallic spandex</a>, <a href="/collections/iridescent-stretch-fabric/">iridescent stretch fabric</a> or <a href="/applications/holographic-fabric-wholesale/">holographic fabric</a>.</p>
+  </section>
+  {methods.map((m,i)=><section class="case" id={m.id}>
+    <div class="container split">
+      <div>
+        <small>0{i+1} / {m.title}</small>
+        <h2>{m.heading}</h2><p>{m.copy}</p>
+        <ul>{m.points.map(point=><li>{point}</li>)}</ul>
+        <div class="actions">
+          <a class="start" href="/contact/" data-rfq-open data-custom-method={m.id} data-rfq-intent="custom-development" data-cta-location={"custom_case_"+m.id}>{m.action} →</a>
+          {i===0 && <a href="/products/full-print-hot-stamping-spandex-milk-silk/">View H2013060101</a>}
+        </div>
+      </div>
+      <div class="gallery">
+        {m.photos.map(([src,caption])=><figure><Image src={src} width={m.id==="sample"?900:640} alt={caption} format="webp" loading="lazy"/><figcaption>{caption}</figcaption></figure>)}
+      </div>
+    </div>
+  </section>)}
+  <section class="process"><div class="container">
+    <h2>From Inquiry to Production</h2>
+    <ol>{["Share a reference and order quantity","Confirm feasibility, fees and timing","Review and approve a physical sample","Begin bulk production to the approved specifications"].map((step,i)=><li><small>0{i+1}</small>{step}</li>)}</ol>
+  </div></section>
+  <section class="container questions">
+    <div><h2>Sampling and Orders</h2><a href="/sample-policy/">Read our sample policy →</a>
+      <a href="/resources/sample-test-checklist/">Sample testing checklist →</a>
+      <a href="/blog/what-to-include-in-a-custom-fabric-rfq/">How to prepare a quote request →</a></div>
+    <div>{faq.map(f=><details><summary>{f.question}</summary><p>{f.answer}</p></details>)}</div>
+  </section>
+  <section class="bottom"><h2>What are you making?</h2><p>Choose a starting point and share the details you have.</p>
+    <a class="start" href="/contact/" data-rfq-open data-custom-method="existing" data-rfq-intent="custom-development" data-cta-location="custom_final">Request Samples &amp; a Quote →</a>
+  </section>
+</Layout>
+<style>
+  section {scroll-margin-top:calc(var(--header-height) + 12px)}
+  .intro,.process {background:#102342;color:white;position:relative}
+  .intro img,.intro::after {position:absolute;right:0;top:0;width:60%;height:100%;object-fit:cover}
+  .intro::after {content:"";background:linear-gradient(90deg,#102342,transparent 76%)}
+  .intro .container {position:relative;z-index:1;padding-block:clamp(50px,6vw,88px)}
+  small {display:block;text-transform:uppercase;font-size:13px;font-weight:700;letter-spacing:.12em;color:#866022;margin-bottom:14px}
+  .intro small,.process small {color:#efc86f}
+  h1 {font-size:clamp(40px,5vw,72px);color:white;line-height:1.02;letter-spacing:-.04em;margin-bottom:20px}
+  p,li {line-height:1.65;color:#495970;margin:0}
+  .intro p {font-size:clamp(17px,1.45vw,21px);max-width:min(49%,550px);color:#edf2fb}
+  .actions {display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:26px}
+  section a {font-weight:650;color:var(--color-primary)}
+  .intro a {color:white}
+  section .start {display:inline-flex;padding:14px 21px;background:#efc665;color:#102342;border-radius:6px;text-align:center;justify-content:center;line-height:1.4}
+  .start:hover {background:#ffd986}
+  .facts,.case:nth-of-type(odd),.bottom {background:#f3f6fa}
+  .facts .container,.process ol {display:grid;grid-template-columns:repeat(4,1fr);padding-block:26px}
+  .facts .container div {text-align:center;color:#506078;font-size:14px;padding:0 8px}
+  .facts .container div+div {border-left:1px solid #cdd6e2}
+  b {display:block;color:#16294d;font-size:clamp(20px,2vw,28px);line-height:1.4}
+  .options,.split,.questions,.bottom,.process {padding-block:clamp(44px,5vw,78px)}
+  h2 {font-size:clamp(28px,2.75vw,40px);letter-spacing:-.03em;margin-bottom:18px;line-height:1.16}
+  .options h2,.bottom {text-align:center}
+  .cards,.gallery,.split,.questions {display:grid;gap:24px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cards {margin-top:32px}
+  .compare {margin-top:24px;text-align:center}
+  .compare a {text-decoration:underline}
+  article {border:1px solid #dce2eb;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  article>a {position:relative}
+  article img {width:100%;aspect-ratio:2;object-fit:cover;height:auto}
+  article span {position:absolute;top:14px;left:14px;background:#102342;color:white;padding:5px 12px;border-radius:5px}
+  article div {padding:22px;display:flex;flex-direction:column;flex:1}
+  h3 {font-size:clamp(20px,1.7vw,25px)}
+  article p {margin:10px 0 20px;flex:1}
+  article div a:hover,.questions a:hover {text-decoration:underline}
+  .split,.questions {grid-template-columns:4fr 5fr;gap:6%;align-items:center}
+  ul {margin:18px 0;padding-left:20px;list-style:disc}
+  li+li {margin-top:10px}
+  .gallery {gap:12px}
+  figure {margin:0}
+  figure img {width:100%;height:auto;aspect-ratio: .55;object-fit:cover;border-radius:8px}
+  figcaption {font-size:14px;color:#42516a;margin-top:9px}
+  #sample .gallery {order:-1;display:block}
+  #sample img {aspect-ratio:1.2;object-position:center}
+  #existing .gallery, #design .gallery {grid-template-columns:1fr 1fr}
+  #existing img {aspect-ratio:1.3}
+  #design img {aspect-ratio:1.45}
+  #design figure:first-child img {object-fit:contain;background:white}
+  .process h2,.process li {color:white}
+  .process ol {list-style:none;gap:28px;padding:12px 0 0;margin:0}
+  .process li {margin:0;border-top:1px solid #64718a;padding-top:18px}
+  .questions {align-items:start}
+  .questions a {display:block;margin-top:12px}
+  details {border-bottom:1px solid #ccd5e1;padding:18px 0}
+  details:first-child {padding-top:0}
+  summary {cursor:pointer;font-weight:650;color:#16294d}
+  details p {margin-top:12px}
+  .bottom {padding-inline:20px}
+  .bottom a {margin-top:22px}
+  @media(max-width:850px){
+    .cards,.questions,.split {grid-template-columns:1fr;gap:26px}
+    #sample .gallery {order:0}
+    .facts .container,.process ol {grid-template-columns:1fr 1fr;row-gap:20px}
+    .facts .container div:nth-child(3) {border:0}
+    .intro img,.intro::after {width:100%}
+    .intro::after {background:linear-gradient(90deg,#0d1b33f5,#0d1b3399)}
+    .intro p {max-width:480px}
+    .gallery {gap:8px}
+    figcaption {font-size:12px}
+    article img {max-height:250px}
+    .actions {gap:16px}
+  }
+</style>

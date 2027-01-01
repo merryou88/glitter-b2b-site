@@ -58,7 +58,7 @@ requirement_docs:
 ## 数据与状态
 - `siteUrl` 固定为 `https://nixiafabric.com`
 - 默认 `description`、`keywords`、`og:image`、`robots`
-- 首页通过 head 插槽预加载静态面料背景图；生产构建通过 `scripts/inline-home-styles.mjs` 内联全部静态 HTML 本地样式。页头/页脚 Logo 和 favicon 由 Astro 生成适配尺寸。首页、应用/文章页和全部公开产品画廊使用匹配的响应式首图预加载；scripts/audit-performance.mjs 记录全站桌面分数，并严格区分线上站点与本地构建。Analytics 无交互时在 load 后等待至少 10 秒再调度。Layout 还通过事件委托为全站行动按钮发送 `cta_click`，并保留已有业务细分事件。页面及共享组件把 `data-cta-location` 写在最终交互元素上。首页目录和询盘分别使用 `home_hero_primary`、`home_hero_rfq`。独立访问监控沿用原选择器。
+- 首页通过 head 插槽预加载静态面料背景图；生产构建通过 `scripts/inline-home-styles.mjs` 内联全部静态 HTML 本地样式。页头 Logo 和 favicon 由 Astro 生成适配尺寸，页脚使用 public/footer-mark.webp 和白色品牌字样。首页、应用/文章页和全部公开产品画廊使用匹配的响应式首图预加载；scripts/audit-performance.mjs 记录全站桌面分数，并严格区分线上站点与本地构建。Analytics 无交互时在 load 后等待至少 10 秒再调度。Layout 还通过事件委托为全站行动按钮发送 `cta_click`，并保留已有业务细分事件。页面及共享组件把 `data-cta-location` 写在最终交互元素上。首页目录和询盘分别使用 `home_hero_primary`、`home_hero_rfq`。独立访问监控沿用原选择器。
 - 移动菜单和桌面菜单共享同一组路由语义
 - Layout 的伪匿名监控事件在 opt-out Cookie、内部排除 Cookie 或本地排除设置生效时跳过，面板通过同域 GET 确认后端状态；事件优先写入本地缓冲，并可通过 `PUBLIC_MONITOR_ENDPOINT` 发送到 Worker
 
@@ -97,7 +97,7 @@ requirement_docs:
 有已选样品时，页头显示 My samples 和件数，可打开清单。
 
 ## 首页和主导航采购入口
-首页信任条提供精选款、现货、定制和用途链接。桌面及移动端保留 Products 和 Applications 原链接，旁边的独立展开控件展示系列、现货、样品政策和五个应用页。支持键盘、Escape 和外部点击关闭。（REQ-SHELL-046）
+首页信任条提供精选款、现货、定制和用途链接。桌面及移动端保留 Products 和 Applications 原链接，旁边的独立展开控件展示系列、现货、样品政策和四个应用页。支持键盘、Escape 和外部点击关闭。（REQ-SHELL-046）
 
 ## 首页采购阅读顺序与页内导航
 信任条后依次展示六款精选、应用和询盘，保留原产品、舞台服和采购链接。精选区在窄屏允许链接换行，可直达表单。图片不添加调色滤镜。采购支持细节用原生 details，保留静态正文。普通页面页脚可返回主内容，键���聚焦保留滚动间距，尊重减少动态效果设置。（REQ-SHELL-047）
@@ -106,7 +106,16 @@ requirement_docs:
 产品、应用和文章页在 768px 及以下保留一行询盘、WhatsApp 和更多联系方式。短屏联系弹层限高并允许内滚。应用列表使用响应式 WebP，首张正常加载、其余懒加载。（REQ-SHELL-048）
 
 ## 应用页按采购任务导航
-5 个公开应用页展示采购场景、选材标准、款号推荐、规格对比、验样、起订条件与询盘。保留原专用表、选样入口、FAQ 和锚点，舞蹈页同样展示场景。（REQ-SHELL-049）
+4 个公开应用页展示采购场景、选材标准、款号推荐、规格对比、验样、起订条件与询盘。保留原专用表、选样入口、FAQ 和锚点，舞蹈页同样展示场景。（REQ-SHELL-049）
 
 ## 采购转化监控
 私有监控按今日、7、28、90 天展示采购阶段和九项比率，分自然搜索、AI、直接、未知、付费和其他。按日会话独立统计，详情与表单完成要求两事件共现。率显示分母及零分母占位。目录搜索防抖 500ms，不记录输入；只记录新增选样和打开两款以上的对比。（REQ-SHELL-050）
+
+## 首页推荐面料卡片（REQ-SHELL-051）
+首页六款推荐面料在 1080px 起三列、680–1079px 两列、更窄时单列。图片标注供货状态，卡片展示分类、款号、标题、用途、成分、克重、门幅及 MOQ。保留详情链接和追踪属性，独立选样按钮可增删样品。
+
+## 首页采购入口（REQ-SHELL-007）
+首屏保留静态面料图、唯一 H1、目录与询盘按钮。说明现货 50 米及来样定制 200 米起订，按钮下展示免费现货布样与 24 小时内回复。下方四个整块链接分别直达推荐款、现货、定制及应用。移动端宽度不超过 640px 且主操作在可视区时隐藏未展开、未聚焦的浮钮。
+
+### REQ-SHELL-052：独立定制页
+桌面和移动主导航在 Products 后显示 Custom Fabric。/custom-fabric/ 作为独立服务页生成 Service 与 FAQPage。Applications 只生成四个应用子页。旧定制路径及历史别名由 public/_redirects 直接 301 到新页。首页、页脚、目录、工厂、样品政策、博客、产品和 llms.txt 使用新地址。

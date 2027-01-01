@@ -1,4 +1,5 @@
 ---
+import { factoryAddress, showroomAddress } from "@data/companyLocations";
 /**
  * Contact Page — /contact
  * Form submission via Cloudflare Worker (/api/contact)
@@ -98,8 +99,10 @@ const contactPageData = {
                 </svg>
               </span>
               <div>
-                <span class="contact-info-card__label">Factory Location</span>
-                <span class="contact-info-card__value">No.63 Chuangqi Road, Shilou Town, Panyu District, Guangzhou, China</span>
+                <span class="contact-info-card__label">Guangzhou Factory</span>
+                <span class="contact-info-card__value">{factoryAddress}</span>
+                <span class="contact-info-card__label" style="margin-top: 1rem">Yiwu Showroom (Color Cards)</span>
+                <span class="contact-info-card__value">{showroomAddress}</span>
               </div>
             </div>
           </div>

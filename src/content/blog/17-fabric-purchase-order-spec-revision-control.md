@@ -39,7 +39,7 @@ Store the quote, final specification, approved sample reference, purchase order,
 
 The buyer controls the approved requirement and authorizes changes. The supplier confirms the offered product, feasibility and order details. Both sides should retain the same revision identifier on the specification, sample label and order confirmation. If those references disagree, put the affected line on hold until the discrepancy is resolved.
 
-See the [custom foil development application](https://nixiafabric.com/applications/custom-foil-fabric-development/) and [stock versus custom planning guide](https://nixiafabric.com/blog/fabric-moq-stock-custom-order-planning/). Share the approved reference and order brief through the [inquiry form](https://nixiafabric.com/contact/#inquiry).
+See the [custom foil development application](https://nixiafabric.com/custom-fabric/) and [stock versus custom planning guide](https://nixiafabric.com/blog/fabric-moq-stock-custom-order-planning/). Share the approved reference and order brief through the [inquiry form](https://nixiafabric.com/contact/#inquiry).
 
 **Does a purchase order replace the approved sample?** No. It should identify the accepted sample and define the written specification used for the order.
 

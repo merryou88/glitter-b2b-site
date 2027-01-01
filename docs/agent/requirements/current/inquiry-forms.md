@@ -26,12 +26,12 @@ status: current
 
 ### REQ-FORM-003：前端只负责转发，不直接发邮件
 - 状态：active
-- 当前规则：前端只把 JSON 发给 Cloudflare Worker，邮件发送不在浏览器内完成。
+- 当前规则：前端仅提交到 Cloudflare Worker。无图使用 JSON。Applications 的 Discuss Your Project、独立定制页和产品定制入口可选择或拖入 1–3 张 JPG、PNG、WebP，每张最多 5 MiB。可预览删除，附件仅随这些入口的 multipart 请求发出。普通询盘不携带图片。
 - 验收条件：前端代码里看不到直接邮件 API 调用。
 - 影响模块：`inquiry-forms`、`cloudflare-worker`
-- 代码路径：`src/components/ContactForm.astro`、`src/components/RfqQuoteForm.astro`
+- 代码路径：`src/components/ContactForm.astro`、`src/components/RfqQuoteForm.astro`、`src/components/ProjectImages.astro`
 - 测试路径：`npm run build`，再配合 Worker 联调
-- 最后变更编号：待确认
+- 最后变更编号：CHG-20270101-005-project-images
 - 待确认事项：无
 
 ### REQ-FORM-004：联系页不自动打开 RFQ 弹窗
@@ -56,7 +56,7 @@ status: current
 
 ### REQ-FORM-006：移动端左下方浮动询盘入口
 - 状态：active
-- 当前规则：除已有移动询盘底栏的页面外，首页及其他挂载 RFQQuoteModal 的页面在视口宽度不超过 640px 时显示左下方固定的纸张加笔 SVG 表单填写图标，背景复用 CTA 黄色变量，触控区域 50px，避让设备安全区。点击复用现有 RFQ 表单，默认 General fabric inquiry；保留已有 URL sku 上下文规则。弹窗打开时隐藏图标，关闭后恢复并返回触发按钮焦点。桌面端不显示；首页绑定浮动表单图标及首屏 `Request Sample & Quote` 按钮；首屏按钮在桌面和移动端点击后直接打开现有 RFQ 弹窗，不滚动至内联表单，默认 General fabric inquiry 和 sample-and-quote；其他 CTA 链接和内联表单行为保留。
+- 当前规则：除已有移动询盘底栏的页面外，首页及其他挂载 RFQQuoteModal 的页面在视口宽度不超过 640px 时显示左下方固定的纸张加笔 SVG 表单填写图标，背景复用 CTA 黄色变量，触控区域 50px，避让设备安全区。点击复用现有 RFQ 表单，默认 General fabric inquiry；保留已有 URL sku 上下文规则。弹窗打开时隐藏图标，关闭后恢复并返回触发按钮焦点。桌面端不显示；首页绑定浮动表单图标及首屏 `Request Samples & a Quote` 按钮；首屏按钮在桌面和移动端点击后直接打开现有 RFQ 弹窗，不滚动至内联表单，默认 General fabric inquiry 和 sample-and-quote；其他 CTA 链接和内联表单行为保留。
 - 手机详情页使用底栏中已有的带产品上下文询盘入口，不叠加通用图标。
 - 验收条件：移动端点击图标可打开、关闭现有表单；不遮挡右侧联系方式；桌面端无该入口。
 - 影响模块：`inquiry-forms`
@@ -67,12 +67,12 @@ status: current
 
 ### REQ-FORM-007：RFQ 根据询盘意图显示相关字段
 - 状态：active
-- 当前规则：姓名和邮箱必填，公司和询盘类型保持可见。样品优先显示目的国和用途，报价优先显示数量和目的国，定制优先显示用途、数量、目的国、交期和留言。普通与多款颜色参考分开，其他选填项折叠。切换类型保留输入。
+- 当前规则：姓名和邮箱必填。Applications 的 Discuss Your Project 固定定制类型，省略类型选择，桌面双列、移动单列。优先展示姓名、邮箱、公司、目的国、用途、数量和项目描述，电话、色号及交期折叠。交易条件位于桌面侧栏或手机顶部。其他普通入口公司和询盘类型保持可见。样品优先显示目的国和用途，报价优先显示数量和目的国，定制优先显示用途、数量、目的国、交期和留言。普通与多款颜色参考分开，其他选填项折叠。切换类型保留输入。
 - 验收条件：不同意图显示对应字段，其他项可展开收起；折叠后保留已填值，提交按钮始终不被折叠。
 - 影响模块：`inquiry-forms`
-- 代码路径：`src/components/RfqQuoteForm.astro`
+- 代码路径：`src/components/RfqQuoteForm.astro`、`src/components/RFQQuoteModal.astro`
 - 测试路径：`npm run build`；本地折叠交互检查
-- 最后变更编号：CHG-20261231-004-shared-samples
+- 最后变更编号：CHG-20270101-004-project-inquiry
 - 待确认事项：无
 
 ### REQ-FORM-008：移除 RFQ 左侧步骤标记
@@ -198,3 +198,16 @@ status: current
 - 代码路径：rfq-worker/src/index.ts
 - 测试路径：npm run build、node scripts/test-monitor-conversions.mjs、node scripts/test-buyer-monitor.cjs
 - 最后变更编号：CHG-20261231-011-buyer-monitor
+
+### REQ-FORM-021：按样品需求区分收费
+- 状态：active
+- 当前规则及验收条件：现货和按单生产款的标准色卡和小样均免费。仅定制样收费，如改色或换底布。买家承担国际运费。现货布样准备需 1–3 个工作日，其他标准样按款确认，定制样在确认后需 3–5 个自然日。单款询盘、混合选样清单、表单与询盘正文共享样品说明，不按库存推断收费。
+- 影响模块：inquiry-forms
+- 代码路径：src/data/samplePolicy.js、src/data/allProducts.js、src/components/ProductDetail.astro、src/pages/sample-policy.astro、src/lib/sampleList.ts、src/components/RFQQuoteModal.astro
+- 测试路径：npm run build、node scripts/test-sample-list.mjs、桌面和手机验证两类样品入口及混合选样。
+- 最后变更编号：CHG-20270101-006-standard-samples
+
+### REQ-FORM-022：定制项目询盘
+- 状态：active
+- 当前规则及验收条件：RFQQuoteModal 与 RfqQuoteForm 在定制页和产品定制入口提供三种方式，支持切换。仅现有款提交货号，来样和来图可填性能要求。底布、颜色与图片可选，说明合并到 message。沿用 custom-development 和原图片限制，普通询盘不得携带隐藏字段或附件。
+- 变更记录：CHG-20270101-009-custom-fabric

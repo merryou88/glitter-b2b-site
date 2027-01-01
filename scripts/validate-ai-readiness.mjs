@@ -23,7 +23,7 @@ const commercialOnly = [
   /\b(lowest|cheapest|best)\s+(price|supplier|factory)\b/i, /\bNo\.?\s?1\b/i,
   /\b24\/7\b/i, /\bfree\s+(worldwide\s+)?shipping\b/i, /\bmoney[- ]back\b/i,
 ];
-const commercial = /^\/(?:(?:products|applications|collections)(?:\/[^/]+)?\/|(?:about|factory|certifications|sample-policy)\/)?$/;
+const commercial = /^\/(?:(?:products|applications|collections)(?:\/[^/]+)?\/|(?:about|factory|certifications|custom-fabric|sample-policy)\/)?$/;
 
 // Read the public application records without executing Astro frontmatter.
 const source = readFileSync("src/pages/applications/[slug].astro", "utf8");
@@ -46,10 +46,10 @@ function checkProductAnswer(product, answer, fail) {
   if (!specs.baseMaterial.includes("%")) required.push("confirm", "fiber content");
   const width = specs.width.replace(/("| in)$/, " inches");
   const normalized = answer.toLowerCase().replace(/-inch\b/g, " inches").replace(/(\d)m\b/g, "$1 meters");
-  required.push(width, "200 meters");
-  if (inStock) required.push("50 meters", "stock", "custom", "1–3 working days");
+  required.push(width, "200 meters", "standard color cards and small swatches are free", "only custom samples");
+  if (inStock) required.push("50 meters", "stock", "custom");
   else {
-    required.push("made-to-order", "paid", "3–5 calendar days");
+    required.push("made-to-order");
     if (normalized.includes("50 meters") || normalized.includes("stock")) fail("Unexpected stock terms");
   }
   if (productMoq(product) !== (inStock ? "50m Stock / 200m Custom" : "200m")) fail("Review MOQ against the product answer");
@@ -163,7 +163,14 @@ for (const file of readdirSync("dist", { recursive: true })) {
     if (direct.length !== 1) fail("Expected one direct answer, found " + direct.length);
     else {
       counts.answers++;
-      if (productRoutes.has(route)) checkProductAnswer(productRoutes.get(route), normalize(text(direct[0])), fail);
+      if (productRoutes.has(route)) {
+        checkProductAnswer(productRoutes.get(route), normalize(text(direct[0])), fail);
+        const overview = nodes.find(n => attr(n, "id") === "fabric-overview");
+        const descriptions = overview && [...elements(overview)].filter(n =>
+          n.tagName === "p" && !attr(n.parentNode, "class")?.split(/\s+/).includes("detail-pricing"));
+        if (descriptions?.length !== 1 || descriptions[0] !== direct[0])
+          fail("Expected the direct answer to be the only product overview description");
+      }
       const words = normalize(text(direct[0])).split(/\s+/).filter(Boolean).length;
       if (words < 40 || words > 60) fail("Direct answer has " + words + " words, expected 40–60");
       const index = nodes.indexOf(direct[0]);

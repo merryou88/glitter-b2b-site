@@ -26,7 +26,7 @@ Confirm whether to send material as received or after an agreed process. Keep an
 
 List the product, color, lot, finish revision, sample ID and requested assessment on the dispatch sheet. On receipt, ask the laboratory to match its own identifiers to yours. Resolve any mismatch before work begins. When the report arrives, use the [report scope checklist](/blog/fabric-compliance-document-scope/) to compare the tested material with the actual order.
 
-For [custom foil fabric development](https://nixiafabric.com/applications/custom-foil-fabric-development/), [request cutting availability](https://nixiafabric.com/contact/#inquiry) with the marked layout and the laboratory's quantity requirements. State whether you need additional material for a [retained approval set](/blog/retained-fabric-swatch-set/).
+For [custom foil fabric development](https://nixiafabric.com/custom-fabric/), [request cutting availability](https://nixiafabric.com/contact/#inquiry) with the marked layout and the laboratory's quantity requirements. State whether you need additional material for a [retained approval set](/blog/retained-fabric-swatch-set/).
 
 **What if the requested sample is larger than one color zone?** Send the zone dimensions to the lab. Ask whether several repeats will work or whether the assessment must cover a larger mixed area. Keep the cuttings intact until the lab confirms.
 

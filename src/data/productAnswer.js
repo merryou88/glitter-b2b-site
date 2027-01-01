@@ -22,7 +22,7 @@ export function productAnswer(product) {
     details += " Confirm the weight before ordering.";
   }
   const terms = inStock
-    ? "The MOQ is 50 meters for stock and 200 meters for custom orders. Free stock swatches take 1–3 working days to prepare."
-    : "The made-to-order MOQ is 200 meters. Paid custom samples take 3–5 calendar days to prepare after confirmation.";
+    ? "MOQ is 50m for stock or 200m for custom orders. Standard color cards and small swatches are free. Only custom samples carry a fee."
+    : "The made-to-order MOQ is 200 meters. Standard color cards and small swatches are free. Only custom samples carry a fee.";
   return [intro, details, terms].join(" ");
 }

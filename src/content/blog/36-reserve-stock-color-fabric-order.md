@@ -26,7 +26,7 @@ If the supplier cannot reserve stock, ask whether a production alternative or sp
 
 The buyer provides the required cutting date and color allocation. The supplier confirms the available route and any reservation conditions. Record both the date goods are needed at the cutting room and the supplier’s estimated dispatch milestone. Keep the written confirmation with the order file.
 
-Review the [stock versus custom guide](/blog/custom-foil-fabric-development-stock-vs-custom/) and [custom development application](https://nixiafabric.com/applications/custom-foil-fabric-development/). [Ask for color availability](https://nixiafabric.com/contact/#inquiry) with exact SKUs, colors, meters and date needed.
+Review the [stock versus custom guide](/blog/custom-foil-fabric-development-stock-vs-custom/) and [custom development application](https://nixiafabric.com/custom-fabric/). [Ask for color availability](https://nixiafabric.com/contact/#inquiry) with exact SKUs, colors, meters and date needed.
 
 **Does a listed stock color mean my quantity is reserved?** No. Ask for a written allocation and reservation period for the specific order.
 

@@ -1,7 +1,6 @@
 // Public routes shared by getStaticPaths, product guides and llms.txt.
 export const applicationTitles = {
   "foil-fabric-for-stage-costumes": "Foil Fabric for Stage & Dancewear",
-  "custom-foil-fabric-development": "Custom Foil Fabric Development",
   "holographic-fabric-wholesale": "Holographic Fabric Wholesale",
   "dancewear-fabric-supplier": "Dancewear Fabric Supplier",
   "cheerleading-performance-costume-fabric": "Cheerleading & Performance Costume Fabric",
@@ -125,5 +124,6 @@ const productApplicationSlugs = {
 export const getApplicationClustersForProduct = (productSlug) =>
   (productApplicationSlugs[productSlug] ?? []).map((slug) => ({
     slug,
-    title: applicationTitles[slug],
+    title: slug === "custom-foil-fabric-development" ? "Custom Fabric Development" : applicationTitles[slug],
+    href: slug === "custom-foil-fabric-development" ? "/custom-fabric/" : `/applications/${slug}/`,
   }));

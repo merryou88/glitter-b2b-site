@@ -38,14 +38,4 @@ export const applicationBuying = {
       ["H2013120105", "Fitted patterns", "Measure the scales at rest and under tension to judge distortion."],
     ],
   },
-  "custom-foil-fabric-development": {
-    question: "Which reference comes closest to my custom sample?",
-    comparison: "custom-comparison",
-    routes: [
-      ["H2013090102", "Base stretch", "Compare the plain iridescent sample with your reference in both directions."],
-      ["H2013060101", "Foil coverage", "Mark where the full-print metallic finish should give way to exposed base fabric."],
-      ["H2013120106", "Color transition", "Measure the gradient length and mark the start and end colors on your artwork."],
-      ["H2013090101", "Motif size", "Photograph the snakeskin beside a ruler and specify the repeat you need."],
-    ],
-  },
 };

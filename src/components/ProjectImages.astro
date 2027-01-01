@@ -1,0 +1,112 @@
+<fieldset id="project-images">
+  <label class="drop" for="project-files">
+    <input type="file" id="project-files" multiple accept="image/jpeg,image/png,image/webp" aria-describedby="project-limit project-error" />
+    <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5" />
+    </svg>
+    <span>Choose reference images <span class="desktop">or drop here</span> (optional)</span>
+    <small id="project-limit">JPG, PNG or WebP · Up to 3 images · 5 MB each</small>
+  </label>
+  <div class="previews"></div>
+  <span id="project-count" role="status"></span>
+  <span id="project-error" role="alert"></span>
+</fieldset>
+
+<script is:inline>
+(() => {
+  const box = document.getElementById("project-images");
+  const form = box.form;
+  const input = box.querySelector("input");
+  const previews = box.querySelector(".previews");
+  const error = box.querySelector("#project-error");
+  const count = box.querySelector("#project-count");
+  const items = new Map();
+  function refresh() {
+    count.textContent = items.size ? items.size + " of 3 selected · Sent with your inquiry" : "";
+    error.textContent = "";
+  }
+  function clear() {
+    for (const url of items.values()) URL.revokeObjectURL(url);
+    items.clear();
+    previews.replaceChildren();
+    refresh();
+  }
+  function add(files) {
+    if (box.disabled || !files.length) return;
+    if (files.length + items.size > 3) {
+      error.textContent = "Choose up to 3 images. Remove an image before adding more.";
+      return;
+    }
+    if (files.some(file => !file.size || file.size > 5 * 1024 * 1024 ||
+      !["image/jpeg", "image/png", "image/webp"].includes(file.type))) {
+      error.textContent = "Nothing added. Choose JPG, PNG or WebP images up to 5 MB each.";
+      return;
+    }
+    for (const file of files) {
+      const url = URL.createObjectURL(file);
+      const preview = document.createElement("div");
+      const img = new Image();
+      const remove = document.createElement("button");
+      img.alt = file.name;
+      remove.type = "button";
+      remove.setAttribute("aria-label", "Remove " + file.name);
+      remove.textContent = "×";
+      function discard() {
+        URL.revokeObjectURL(url);
+        items.delete(preview);
+        preview.remove();
+        refresh();
+      }
+      remove.onclick = () => { discard(); input.focus(); };
+      img.onerror = () => {
+        if (!items.has(preview)) return;
+        discard();
+        error.textContent = "Could not read this image. Choose another JPG, PNG or WebP.";
+      };
+      items.set(preview, url);
+      preview.append(img, remove);
+      previews.append(preview);
+      img.src = url;
+      preview.file = file;
+    }
+    refresh();
+  }
+  input.onchange = () => { add([...input.files]); input.value = ""; };
+  box.ondragover = event => {
+    event.preventDefault();
+    if (!box.disabled) box.classList.add("dragging");
+  };
+  box.ondragleave = () => box.classList.remove("dragging");
+  box.ondrop = event => {
+    event.preventDefault();
+    box.classList.remove("dragging");
+    add([...event.dataTransfer.files]);
+  };
+  // The picker has no name. Only add the current selection for the project CTA.
+  form.addEventListener("formdata", event => {
+    if (!form.classList.contains("project-form")) return;
+    for (const preview of items.keys()) event.formData.append("images", preview.file);
+  });
+  form.addEventListener("nixia:open", () => {
+    if (!form.classList.contains("project-form")) clear();
+  });
+  form.addEventListener("nixia:images-sent", clear);
+})();
+</script>
+
+<style>
+  fieldset { display: none; border: 0; margin: 0; padding: 0; min-width: 0; grid-column: 1/-1; }
+  :global(.project-form) fieldset { display: block; }
+  .drop { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: center; padding: 9px 14px; border: 1px dashed #95a8be; border-radius: 8px; color: #142b4a; background: #f7f9fc; font-size: 13px; font-weight: 600; line-height: 1.4; }
+  .drop:is(:focus-within,:hover), .dragging .drop { background: #fff9eb; border-color: #936713; }
+  .drop:focus-within { outline: 2px solid #142b4a; }
+  svg { grid-row: span 2; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  small, #project-count, #project-error { color: #52637a; font-size: 12px; font-weight: 400; }
+  #project-error { color: #ae2121; display: block; }
+  .previews { display: flex; gap: 12px; }
+  .previews :global(div) { position: relative; margin-top: 10px; }
+  .previews :global(img) { width: 74px; height: 66px; object-fit: cover; border-radius: 6px; }
+  .previews :global(button) { position: absolute; right: -5px; top: -5px; width: 30px; height: 30px; padding: 0; border: 2px solid white; border-radius: 50%; background: #142b4a; color: white; cursor: pointer; font-size: 20px; line-height: 1; }
+  @media (max-width: 768px) { .desktop { display: none; } }
+</style>

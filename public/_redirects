@@ -1,4 +1,6 @@
 # Cloudflare Pages redirects
+/about /factory/ 301
+/about/ /factory/ 301
 # Redirect legacy sitemap URL to Astro-generated sitemap-index.xml (301)
 /sitemap.xml /sitemap-index.xml 301
 
@@ -16,12 +18,13 @@
 # Retired non-performance application pages
 /applications/holographic-fabric-for-stage-costumes/ /applications/foil-fabric-for-stage-costumes/ 301
 /applications/holographic-fabric-for-stage-costumes /applications/foil-fabric-for-stage-costumes/ 301
-/applications/custom-performance-fabric/ /applications/custom-foil-fabric-development/ 301
-/applications/custom-performance-fabric /applications/custom-foil-fabric-development/ 301
+/applications/custom-performance-fabric/ /custom-fabric/ 301
+/applications/custom-performance-fabric /custom-fabric/ 301
 /applications/foil-fabric-for-stage-costumes /applications/foil-fabric-for-stage-costumes/ 301
-/applications/custom-foil-fabric-development /applications/custom-foil-fabric-development/ 301
-/applications/custom-glitter-fabric/ /applications/custom-foil-fabric-development/ 301
-/applications/custom-glitter-fabric /applications/custom-foil-fabric-development/ 301
+/applications/custom-foil-fabric-development/ /custom-fabric/ 301
+/applications/custom-foil-fabric-development /custom-fabric/ 301
+/applications/custom-glitter-fabric/ /custom-fabric/ 301
+/applications/custom-glitter-fabric /custom-fabric/ 301
 
 # Renamed US buyer RFQ template
 /blog/foil-fabric-rfq-template-us-buyers/ /blog/what-to-include-in-a-custom-fabric-rfq/ 301

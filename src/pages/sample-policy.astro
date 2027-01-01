@@ -1,9 +1,10 @@
 ---
 /**
  * Sample Policy Page — /sample-policy
- * Independent page explaining stock and custom sample policies
+ * Independent page explaining standard and custom sample policies
  * CTA priority: Request Samples > Get Custom Quote
  */
+import { sampleFees, sampleNote, sampleTiming } from "../data/samplePolicy.js";
 import Layout from "@layouts/Layout.astro";
 import CTAButton from "@components/CTAButton.astro";
 
@@ -22,10 +23,10 @@ const faqData = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "Are the swatch samples free?",
+      name: "Are color cards and small swatches free if the fabric is made to order?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Standard stock swatches are free. Custom samples require a customization fee. The buyer covers international shipping. Sample size and availability are confirmed before dispatch.",
+        text: sampleNote,
       },
     },
     {
@@ -33,7 +34,7 @@ const faqData = {
       name: "How long does sample preparation take?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Standard stock swatches are prepared in 1-3 working days. Custom samples are prepared in 3-5 calendar days after details are confirmed. International transit time is separate and depends on the destination and shipping method.",
+        text: sampleTiming + " International transit time is separate and depends on the destination and shipping method.",
       },
     },
     {
@@ -46,10 +47,10 @@ const faqData = {
     },
     {
       "@type": "Question",
-      name: "What backing options are available?",
+      name: "Is there a fee for a sample on a different base fabric?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Base fabric and available samples are confirmed for the selected product. Send the product code and intended use so we can confirm the composition, stretch and sampling options.",
+        text: "Yes. Changing the base fabric requires a custom sample. Send the fabric code, target composition, weight and stretch so we can confirm feasibility and the fee before sampling.",
       },
     },
   ],
@@ -69,7 +70,7 @@ const sampleSteps = [
   {
     step: "03",
     title: "Prepare & Dispatch",
-    desc: "Stock swatches: 1-3 working days preparation. Custom samples: 3-5 calendar days preparation. International transit is additional.",
+    desc: "We confirm preparation time for your selections. Allow extra time for international delivery.",
   },
   {
     step: "04",
@@ -79,6 +80,7 @@ const sampleSteps = [
 ];
 
 const sampleIncludes = [
+  "Standard color cards for your chosen styles",
   "Iridescent hot-stamping foil fabric swatches",
   "Full-print foil performance fabric swatches (multiple metallic tones)",
   "Base fabric and stretch reference where applicable",
@@ -89,7 +91,7 @@ const sampleIncludes = [
 
 <Layout
   title="Fabric Samples & Policy | Nixia Fabric"
-  description="Request foil fabric swatches for stage costumes, performance wear, dancewear and party apparel before placing a bulk order."
+  description="Request free standard color cards and small fabric swatches, including for made-to-order styles. See custom sample fees, preparation times and shipping terms."
   keywords="foil fabric sample, foil fabric swatch, stage costume fabric sample, dancewear fabric sample, performance wear fabric sample"
   canonical="https://nixiafabric.com/sample-policy/"
   structuredData={[breadcrumbData, faqData]}
@@ -104,10 +106,9 @@ const sampleIncludes = [
         <span class="breadcrumb__current">Sample Policy</span>
       </nav>
       <span class="eyebrow">Sample Policy</span>
-      <h1>Request Samples</h1>
+      <h1>Fabric Samples &amp; Fees</h1>
       <p class="page-hero__desc">
-        Request foil fabric swatches to review color, shine, stretch and surface effect before bulk
-        production. Custom color, foil effect and base fabric references can be discussed by project.
+        {sampleFees}
       </p>
     </div>
   </section>
@@ -116,21 +117,21 @@ const sampleIncludes = [
     <h2 id="sample-route">Which sample do you need?</h2>
     <div class="sample-options__grid">
       <article>
-        <h3>Standard stock swatch</h3>
-        <p><strong>Free</strong> · 1–3 working days to prepare</p>
-        <p>Send the fabric code and preferred color. We’ll check availability and swatch size.</p>
-        <CTAButton data-cta-location="policy_stock_sample" href="/contact/?subject=Stock%20swatch" variant="dark" rfq rfqIntent="sample">Request a stock swatch</CTAButton>
-        <a class="text-link" href="/products/#in-stock">Browse in-stock fabrics →</a>
+        <h3>Standard color cards &amp; small swatches</h3>
+        <p><strong>Free</strong> · In stock or made to order</p>
+        <p>Choose an existing color and base fabric. Send the fabric code and preferred shade so we can confirm swatch size and timing.</p>
+        <CTAButton data-cta-location="policy_stock_sample" href="/contact/?subject=Standard%20color%20card%20or%20swatch" variant="dark" rfq rfqIntent="sample">Request free samples</CTAButton>
+        <a class="text-link" href="/products/">Browse all fabrics →</a>
       </article>
       <article>
         <h3>Custom sample</h3>
         <p><strong>Fee applies</strong> · 3–5 calendar days after confirmation</p>
-        <p>Describe the base fabric, foil effect and target color. Include a Pantone code if available.</p>
+        <p>For a new color or a different base fabric, send a Pantone code or fabric reference. We’ll confirm the fee before making the sample.</p>
         <CTAButton data-cta-location="policy_custom_sample" href="/contact/?subject=Custom%20sample" variant="dark" rfq rfqIntent="custom-development">Discuss a custom sample</CTAButton>
-        <a class="text-link" href="/applications/custom-foil-fabric-development/">Review custom options →</a>
+        <a class="text-link" href="/custom-fabric/">Review custom options →</a>
       </article>
     </div>
-    <p>Buyers pay international shipping. Transit time depends on the destination and shipping method.</p>
+    <p><strong>Buyers pay international shipping.</strong> Stock swatches take 1–3 working days to prepare. Transit time is separate.</p>
     <p>For bulk orders, the minimum is 50m for stock and 200m for made-to-order or custom fabric.
       <a class="text-link" href="/factory/#order-terms">Check production timing →</a>
     </p>
@@ -191,15 +192,15 @@ const sampleIncludes = [
             <span class="include-card__label">Shipping</span>
             <span class="include-card__value">Customer bears cost</span>
             <p class="include-card__desc">
-              Standard stock swatches are free; custom samples require a customization fee.
+              Standard color cards and small swatches are free. Only custom samples carry a fee.
               The buyer pays international shipping.
               Express shipping available via DHL, FedEx, or UPS.
             </p>
             <div class="include-card__divider"></div>
             <span class="include-card__label">Sample Preparation</span>
-            <span class="include-card__value">Stock: 1–3 working days</span>
+            <span class="include-card__value">Stock swatches · 1–3 working days</span>
             <p class="include-card__desc">
-              Custom samples: 3–5 calendar days after details are confirmed.
+              Ask us to confirm timing for other standard samples. Custom samples take 3–5 calendar days after confirmation.
               Preparation and international transit are separate; confirm shipping time for your destination.
             </p>
           </div>
@@ -247,6 +248,8 @@ const sampleIncludes = [
   .sample-options { padding-block: clamp(1.5rem, 4vw, 3rem) 0; }
   .sample-options__grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin: 1.25rem 0; }
   .sample-options article { display: flex; flex-direction: column; align-items: start; gap: .75rem; padding: clamp(1rem, 3vw, 2rem); background: #f5f8fb; border-top: 3px solid var(--color-primary); }
+  .sample-options article:first-child {border-color:#23724a;background:#f2f8f4}
+  .sample-options article:first-child strong {color:#18633d}
   .sample-options article p:last-of-type { flex: 1; }
   .sample-options p { color: #42536a; line-height: 1.55; }
   .sample-options > p { margin-top: .35rem; font-size: .95rem; }

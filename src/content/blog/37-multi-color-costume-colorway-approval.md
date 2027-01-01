@@ -26,7 +26,7 @@ Do not treat an assembled prototype photo as an exact color standard; camera and
 
 The buyer identifies which sample IDs are approved. The supplier confirms the product, color route, quantity, availability and price for each line. If any part changes, update only the affected line but review adjacent seams if the visual relationship depends on both panels. Archive the superseded card as obsolete rather than deleting its history.
 
-See the [purple foil color approval guide](/blog/purple-foil-color-matching/) and [gradient placement guide](/blog/gradient-foil-placement/). Browse [custom foil development](https://nixiafabric.com/applications/custom-foil-fabric-development/). [Request a colorway sample set](https://nixiafabric.com/contact/#inquiry) with the garment sketch, color list, product references and order quantity.
+See the [purple foil color approval guide](/blog/purple-foil-color-matching/) and [gradient placement guide](/blog/gradient-foil-placement/). Browse [custom foil development](https://nixiafabric.com/custom-fabric/). [Request a colorway sample set](https://nixiafabric.com/contact/#inquiry) with the garment sketch, color list, product references and order quantity.
 
 **Can the buyer approve a colorway from a screen image?** Use the image to communicate layout. Use labeled physical cuttings to approve the fabric colors and finish.
 

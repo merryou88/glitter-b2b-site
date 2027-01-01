@@ -1,4 +1,5 @@
 ---
+import FabricPhotos from "./FabricPhotos.astro";
 /**
  * ProductDetail.astro — Single product detail UI component.
  * ---------------------------------------------------------------------------
@@ -10,6 +11,7 @@
  *
  * The route passes buildProductSchema() to Layout with the other page schemas.
  */
+import { sampleTiming } from "../data/samplePolicy.js";
 import { productAnswer } from "../data/productAnswer";
 import { teamFabricChecks } from "../data/teamFabricChecks";
 import { comparisonCollectionsFor, collectionPath } from "../data/fabricCollections";
@@ -125,21 +127,11 @@ export function buildProductSchema(product: Props["product"], canonicalUrl: stri
 
 const { product, optimizedGallery = [] } = Astro.props;
 const isInquiryFocusedProduct = product.slug === "plain-iridescent-laser-spandex-4-way-stretch";
-const showExpandedHeroDescription = [
-  "plain-iridescent-laser-spandex-4-way-stretch",
-  "full-print-hot-stamping-spandex-milk-silk",
-  "iridescent-laser-hot-stamping-stretch-ice-silk",
-  "iridescent-gradient-laser-ice-silk",
-].includes(product.slug);
 const isFullPrintHotStampingMilkSilk = product.slug === "full-print-hot-stamping-spandex-milk-silk";
 const showTestingChecklist = ["H2013120107", "H2013120106", "H2013060105"].includes(product.sku ?? "");
 const isMadeToOrder = product.inStock !== true;
 const madeToOrderAvailability = "Made to Order";
 const stockAvailability = "In Stock";
-const stockSamplePolicy =
-  "Free standard stock swatch; preparation in 1-3 working days. Buyer covers international shipping.";
-const customSamplePolicy =
-  "Custom sample; customization fee applies; preparation in 3-5 calendar days. Buyer covers international shipping.";
 const standardBulkLeadTime = "7-15 days";
 const standardPackaging =
   "Roll packing with paper tube inside, plastic bag outside; can follow customer requirement";
@@ -165,8 +157,8 @@ const hideProductDescription = [
 const dispatchLabel = "LEAD TIME";
 const dispatchUnit = "production";
 const displayLeadTime = standardBulkLeadTime;
-const displaySampleNote = isMadeToOrder ? customSamplePolicy : product.sampleNote || stockSamplePolicy;
-const samplePolicyIntro = displaySampleNote;
+const displaySampleNote = product.sampleNote;
+
 const whyChooseHeading = product.whyChooseHeading ?? "Why Choose This Fabric?";
 const applicationsHeading = product.applicationsHeading ?? "Perfect For";
 
@@ -432,7 +424,7 @@ const b2bRows = [
   { label: "Stock Dispatch", value: isMadeToOrder ? "" : "3-5 days after order and stock confirmation" },
   { label: "Available Colors", value: availableColors },
   { label: "Sample", value: displaySampleNote },
-  { label: "OEM / ODM", value: b2bValue(["OEM / ODM", "OEM/ODM"]) },
+  { label: "OEM / ODM", value: productCustomizationInfo },
   { label: "Packaging", value: standardPackaging },
   { label: "Standard Roll Length", value: "50 m per roll" },
   {
@@ -454,6 +446,20 @@ const b2bRows = [
   { label: "Trade Terms", value: b2bValue(["Trade Terms"]) || product.tradeTerms },
   { label: "Country of Origin", value: "China" },
 ].filter((row) => row.value);
+
+const fabricRows = productSpecRows.filter(row =>
+  !["MOQ", "Supply Type"].includes(row.label) || !b2bRows.some(other =>
+    other.label === row.label && other.value.toLowerCase() === row.value.toLowerCase()));
+const orderRows = b2bRows.filter(row =>
+  ["Availability", "MOQ", "Lead Time", "Stock Dispatch", "Sample", "Available Colors", "OEM / ODM"].includes(row.label)
+  && !(row.label === "Available Colors" && fabricRows.some(spec => spec.label === "Color" && spec.value === row.value)));
+const shippingRows = b2bRows.filter(row =>
+  !["Product Name / SKU", "Surface / Pilling", "Wash Care", "Batch Color", "Testing & Compliance", "Available Colors"].includes(row.label)
+  && !orderRows.includes(row)
+  && !(row.label === "Supply Type" && row.value.toLowerCase() === productAvailability.toLowerCase()));
+const features = product.whyChoose?.length ? product.whyChoose : fallbackDifferentiators;
+const buyingAdvice = [...features, ...decisionGuide].filter((item, index, items) =>
+  items.findIndex(other => other.desc.trim() === item.desc.trim()) === index);
 
 // Video poster is required and read from the product's main/ directory.
 const heroVideo = product.video
@@ -479,47 +485,49 @@ const heroVideo = product.video
   <div class="container">
     <div class="detail-layout">
       <div class="detail-summary">
+        <div class="sample-tools">
+          <span>SKU <strong>{product.sku}</strong></span>
+          {product.stockStatus?.trim() && (
+            <span class:list={["detail-info__badge", { stocked: product.inStock }]}>{product.stockStatus}</span>
+          )}
+          <button hidden type="button" data-save-fabric={product.sku}>+ Add to sample list</button>
+        </div>
         <div class="detail-info__heading">
           <h1 class={`detail-info__title ${isInquiryFocusedProduct ? "detail-info__title--focused" : ""}`}>
             {product.title}
           </h1>
         </div>
+        <dl class="quick-specs">
+          <div><dt>Weight</dt><dd>{productWeight}</dd></div>
+          <div><dt>Width</dt><dd>{productWidth}</dd></div>
+          <div><dt>Base material</dt><dd>{productMaterial}</dd></div>
+          <div><dt>Stretch</dt><dd>{findRowValue(product.specTable, ["Stretch", "Elasticity"]) || "Confirm by sample"}</dd></div>
+        </dl>
         <div class="detail-decision">
-          {product.stockStatus?.trim() && (
-            <span class="detail-info__badge">{product.stockStatus}</span>
-          )}
           {productMoq && (
             <div>
               <span class="detail-decision__label">MOQ</span>
               <strong>{productMoq}</strong>
             </div>
           )}
-          {typeof product.inStock === "boolean" && product.sampleNote?.trim() && (
-            <div>
-              {isMadeToOrder ? (
-                <><span>Custom sample ·</span> 3–5 days after details confirmed</>
-              ) : (
-                <><span>Free stock swatch ·</span> 1–3 working days</>
-              )}
-            </div>
-          )}
+          <div>
+            <span>Free samples</span>
+            <strong>Standard color cards &amp; small swatches</strong>
+          </div>
+          <div>
+            <span>Sample fee</span>
+            <span>Custom samples only · <a href="/sample-policy/">See sample policy</a></span>
+          </div>
           {product.specs.leadTime?.trim() && (
             <div>
               <span class="detail-decision__label">{dispatchLabel}</span>
-              <strong>{displayLeadTime}</strong> {dispatchUnit}
+              <strong>{displayLeadTime} {dispatchUnit}</strong>
             </div>
           )}
-          <p class="detail-cta__note">
-            <svg class="detail-cta__note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m13 2-9 12h7l-1 8 9-12h-7z" />
-            </svg>
-            <span>Reply within 24 hours</span>
-          </p>
         </div>
-        <p class="detail-info__desc direct-answer" data-answer="direct">{productAnswer(product)}</p>
         {quoteQuantities.length > 0 && (
           <div class="detail-pricing">
-            <p>Pricing depends on stock vs custom route, color, quantity and shipping. Send your quantity and destination for a quote within 24 hours.</p>
+            <p>Reply within 24 hours</p>
             {quoteQuantities.map(quantity => (
               <a
                 class="btn"
@@ -531,7 +539,7 @@ const heroVideo = product.video
                 data-rfq-intent="quote"
                 data-rfq-quantity={quantity}
                 data-cta-location={"product_quote_" + quantity}
-              >{product.wholesaleEstimateUsdPerMeter ? "Get quote for" : "Request price for"} {quantity}</a>
+              >Quote {quantity} →</a>
             ))}
           </div>
         )}
@@ -545,7 +553,7 @@ const heroVideo = product.video
               <path d="M16 13H8" />
               <path d="M16 17H8" />
             </svg>
-            {isFullPrintHotStampingMilkSilk ? "Request a Quote" : "Request Sample & Quote"}
+            {isFullPrintHotStampingMilkSilk ? "Request a Quote" : "Request Samples & a Quote"}
           </a>
           <a data-cta-location="product_sample" href={isFullPrintHotStampingMilkSilk ? `/contact/?sku=${encodeURIComponent(product.title)}` : "/sample-policy/"} data-rfq-open data-rfq-sku={product.title} data-rfq-intent="sample" class="btn detail-cta__btn detail-cta__btn--sample">
             <svg class="detail-cta__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -562,16 +570,8 @@ const heroVideo = product.video
             WhatsApp
           </a>
         </div>
-        <div class="sample-tools">
-          <span>SKU <strong>{product.sku}</strong></span>
-          <button hidden type="button" data-save-fabric={product.sku}>+ Add to sample list</button>
-        </div>
-        {!product.heroHighlights?.length && <dl class="quick-specs">
-          <div><dt>Weight</dt><dd>{productWeight}</dd></div>
-          <div><dt>Width</dt><dd>{productWidth}</dd></div>
-          <div><dt>Composition / Base</dt><dd>{product.specs.baseMaterial}</dd></div>
-          <div><dt>Stretch</dt><dd>{findRowValue(product.specTable, ["Stretch", "Elasticity"]) || "Confirm by sample"}</dd></div>
-        </dl>}
+        <a class="text-link" href="/custom-fabric/#existing" data-rfq-open data-custom-method="existing" data-fabric-code={product.sku} data-rfq-intent="custom-development" data-cta-location="product_customize">Customize This Fabric →</a>
+        <p class="detail-info__desc direct-answer" data-answer="direct">{productAnswer(product)}</p>
         <nav class="detail-jumps" aria-label="Fabric buying information">
           <a href={isFullPrintHotStampingMilkSilk ? "#ordering" : "#specifications"}>Specifications</a>
           {productDetailImages.length > 0 && <a href="#product-details">Photos</a>}
@@ -685,15 +685,6 @@ const heroVideo = product.video
             )
           }
         </div>
-        {product.heroHighlights && product.heroHighlights.length > 0 && (
-          <div class="detail-highlights">
-            {!product.heroHighlights.some(item => /stretch|elastic|confirm by sample/i.test(item)) &&
-              <div class="detail-highlights__item">Stretch · {findRowValue(product.specTable, ["Stretch", "Elasticity"]) || "Confirm by sample"}</div>}
-            {product.heroHighlights.map((item) => (
-              <div class="detail-highlights__item">{item}</div>
-            ))}
-          </div>
-        )}
         <div class="detail-feature-tags">
           {showTestingChecklist ? (
             <a class="feature-tag feature-tag--blue" href="/certifications/#report-checklist">Fabric testing &amp; compliance checklist →</a>
@@ -716,64 +707,6 @@ const heroVideo = product.video
         </div>
       </div>
 
-      <!-- Product Info -->
-      <div class="detail-info">
-        {isFullPrintHotStampingMilkSilk ? (
-          <><p class="detail-info__desc">This full-print metallic foil spandex fabric has an all-over hot-stamped finish on a smooth base of 95% polyester and 5% spandex. The 160 GSM fabric measures 59 inches wide and has 4-way stretch. Stretch a swatch over a curved seam to see how the metallic shine changes on a fitted panel. Used by customers for swimwear, swim caps, dancewear, and stage costumes, it is also an option for costume leggings and party slip dresses. Available in 22 stock colors, with custom colors supported.</p><p class="full-print-summary">{productWidth} wide · {productWeight} · {availableColors}</p></>
-        ) : showExpandedHeroDescription ? (
-          <div class="detail-info__desc detail-info__desc--expanded">
-            {product.fullDescription.split("\n\n").slice(0, 2).map((para: string) => (
-              <p>{para}</p>
-            ))}
-          </div>
-        ) : (
-          <p class="detail-info__desc">{product.shortIntro}</p>
-        )}
-
-        {!isFullPrintHotStampingMilkSilk && (<>
-        <!-- B2B Buying Details -->
-        <div class="detail-buying" id="buying-terms">
-          <div class="detail-buying__card">
-            <h2 class="detail-buying__title">B2B Buying Information</h2>
-            <div class="detail-buying__grid">
-              <div class="detail-buying__item">
-                <h3 class="detail-buying__item-title">SAMPLE</h3>
-                <p class="detail-buying__item-text">{displaySampleNote}</p>
-              </div>
-              <div class="detail-buying__item">
-                <h3 class="detail-buying__item-title">CUSTOMIZATION</h3>
-                <p class="detail-buying__item-text">{product.customizationNote}</p>
-              </div>
-              <div class="detail-buying__item">
-                <h3 class="detail-buying__item-title">PACKAGING</h3>
-                <p class="detail-buying__item-text">{standardPackaging}</p>
-              </div>
-              <div class="detail-buying__item">
-                <h3 class="detail-buying__item-title">TRADE TERMS</h3>
-                <p class="detail-buying__item-text">{product.tradeTerms}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Quote Information Tips -->
-        <details class="detail-quote-tips">
-          <summary class="detail-quote-tips__title">What to include in your quote request</summary>
-          <div class="detail-quote-tips__grid">
-            <div class="detail-quote-tips__item">Target quantity(Meters)</div>
-            <div class="detail-quote-tips__item">Destination country</div>
-            <div class="detail-quote-tips__item">Application / end product</div>
-            <div class="detail-quote-tips__item">Base material</div>
-            <div class="detail-quote-tips__item">Customization requirement</div>
-            <div class="detail-quote-tips__item">Target delivery date</div>
-            <div class="detail-quote-tips__item">Color and sample requirement</div>
-            <div class="detail-quote-tips__item">Preferred shipping method</div>
-          </div>
-        </details>
-
-        </>)}
-        {isFullPrintHotStampingMilkSilk && <p class="full-print-inquiry-note">For a quote, share your preferred color, estimated quantity and delivery country.</p>}
-      </div>
     </div>
   </div>
 </section>
@@ -794,7 +727,7 @@ const heroVideo = product.video
       <path d="M16 13H8" />
       <path d="M16 17H8" />
     </svg>
-    Request Sample &amp; Quote
+    Request Samples &amp; a Quote
   </a>
   <a data-cta-location="product_mobile_whatsapp" href={whatsappHref} data-product-contact="whatsapp" class="mobile-inquiry-bar__whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Contact Nixia Fabric on WhatsApp">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -810,194 +743,82 @@ const heroVideo = product.video
 <section class="section detail-content-section--compact">
   <div class="container">
     <div class="detail-body detail-body--plain detail-body--wide">
-      {!isInquiryFocusedProduct && !hideProductDescription && (
-        <!-- Description -->
-        <div class="detail-body__text">
-          <h2 class="section-title-with-icon">
-            <span class="section-title-with-icon__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6 3h9l3 3v15H6z" />
-                <path d="M15 3v4h4" />
-                <path d="M8 11h8" />
-                <path d="M8 15h8" />
-              </svg>
-            </span>
-            <span>Product Description</span>
-          </h2>
-          {product.fullDescription.split("\n\n").map((para: string) => (
-            <p>{para}</p>
-          ))}
-        </div>
-      )}
-
-      {product.whyChoose && product.whyChoose.length > 0 && (
-        <div class="detail-body__section" id="why-choose">
-          <h2 class="section-title-with-icon">
-            <span class="section-title-with-icon__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.8 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3z" />
-              </svg>
-            </span>
-            <span>{whyChooseHeading}</span>
-          </h2>
-          <div class="why-choose-grid">
-            {product.whyChoose.map((item) => (
-              <div class="why-choose-card">
-                <h3>{item.title}</h3>
-                <p>{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {(!product.whyChoose || product.whyChoose.length === 0) && (
-        <div class="detail-body__section" id="why-choose">
-          <h2 class="section-title-with-icon">
-            <span class="section-title-with-icon__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.8 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3z" />
-              </svg>
-            </span>
-            <span>What Makes This Fabric Different</span>
-          </h2>
-          <div class="why-choose-grid">
-            {fallbackDifferentiators.map((item) => (
-              <div class="why-choose-card">
-                <h3>{item.title}</h3>
-                <p>{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {decisionGuide.length > 0 && (
-        <div class="detail-body__section" id="buyer-decision">
-          <h2 class="section-title-with-icon">
-            <span class="section-title-with-icon__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 5h16v14H4z" />
-                <path d="M8 9h8M8 13h5" />
-                <path d="m15 17 2 2 3-3" />
-              </svg>
-            </span>
-            <span>Buyer Decision Guide</span>
-          </h2>
-          <div class="why-choose-grid">
-            {decisionGuide.map((item) => (
-              <div class="why-choose-card">
-                <h3>{item.title}</h3>
-                <p>{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {product.valueStory && (
-        <div class="detail-body__section" id="fabric-value">
-          <h2 class="section-title-with-icon">
-            <span class="section-title-with-icon__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.8 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3z" />
-              </svg>
-            </span>
-            <span>{product.valueStory.title}</span>
-          </h2>
-          <div class="sample-policy-content">
-            <p>{product.valueStory.body}</p>
-          </div>
-        </div>
-      )}
-
-      <!-- Product Details -->
-      {productDetailImages.length > 0 && (
-        <div class="detail-body__section" id="product-details">
-          <h2 class="section-title-with-icon">
-            <span class="section-title-with-icon__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="4" y="4" width="16" height="16" rx="2" />
-                <path d="M8 12h8" />
-                <path d="M8 16h5" />
-              </svg>
-            </span>
-            <span>Product Details</span>
-          </h2>
-          {product.detailImageContext && (
-            <p class="detail-image-context">{product.detailImageContext}</p>
-          )}
-          <div class={isFullPrintHotStampingMilkSilk ? "detail-images-grid detail-images-grid--full-print" : "detail-images-grid"}>
-            {productDetailImages.map((img, index) => (
-              <picture class={isFullPrintHotStampingMilkSilk && index === 0 ? "detail-images-grid__item detail-images-grid__item--wide" : "detail-images-grid__item"}>
-                {img.webp && <source srcset={img.webp} type="image/webp" />}
-                <img src={img.src} alt={img.alt} loading="lazy" width="1200" height="1200" class="detail-image" decoding="async" onerror="this.style.display='none'" />
-              </picture>
-            ))}
-          </div>
-        </div>
-      )}
-
-      <!-- Product Specifications -->
-      <div class="detail-body__section" id="specifications">
-        <h2 class="section-title-with-icon">
-          <span class="section-title-with-icon__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 20h16" />
-              <path d="M7 16V8" />
-              <path d="M12 16V5" />
-              <path d="M17 16v-4" />
-            </svg>
-          </span>
-          <span>Product Specifications</span>
-        </h2>
-        <div class="table-scroll">
-          <table class="param-table">
-            <thead>
-              <tr><th>Parameter</th><th>Value</th></tr>
-            </thead>
-            <tbody>
-              {productSpecRows.map((spec) => (
-                <tr><th scope="row">{spec.label}</th><td>{spec.value}</td></tr>
-              ))}
-            </tbody>
+      <div class="spec-pair">
+        <section id="specifications">
+          <h2>Product Specifications</h2>
+          <table class="param-table" aria-label="Product specifications">
+            <tbody>{fabricRows.map(row => (
+              <tr><th scope="row">{row.label}</th><td>{row.value}</td></tr>
+            ))}</tbody>
           </table>
+        </section>
+        <section id="buying-terms">
+          <h2 id="b2b-specifications">Samples &amp; Ordering</h2>
+          <table class="param-table b2b-table" aria-label="Samples and ordering">
+            <tbody>{orderRows.map(row => (
+              <tr><th scope="row">{row.label}</th><td>{row.value}</td></tr>
+            ))}</tbody>
+          </table>
+        </section>
+      </div>
+      <details class="buying-fold detail-body__section">
+        <summary><h2>Pricing, packaging &amp; shipping</h2></summary>
+        <table class="param-table" aria-label="Commercial terms">
+          <tbody>{shippingRows.map(row => (
+            <tr><th scope="row">{row.label}</th><td>{row.value}</td></tr>
+          ))}</tbody>
+        </table>
+        <p>For a quote, include the fabric, color, quantity in meters, end use, destination, delivery date, shipping preference and any sample or customization needs.</p>
+      </details>
+
+      <div class:list={["fabric-review", { paired: productDetailImages.length === 1 }]}>
+        {productDetailImages.length > 0 && (
+          <div class="detail-body__section" id="product-details">
+            <h2>Fabric Photos</h2>
+            {product.detailImageContext && <p class="detail-image-context">{product.detailImageContext}</p>}
+            <FabricPhotos images={productDetailImages} />
+          </div>
+        )}
+        <div class="detail-body__section" id="why-choose">
+          <h2 id="buyer-decision">{decisionGuide.length ? "Fabric Features & Sample Checks" : whyChooseHeading}</h2>
+          <div class="why-choose-grid">
+            {buyingAdvice.map(item => (
+              <div class="why-choose-card"><h3>{item.title}</h3><p>{item.desc}</p></div>
+            ))}
+          </div>
         </div>
+
       </div>
 
-      <!-- Specifications Table for B2B Buyers -->
-      <div class="detail-body__section" id="b2b-specifications">
-        <div class="b2b-card">
-          <div class="b2b-card__head">
-            <div>
-              <h2 class="section-title-with-icon">
-                <span class="section-title-with-icon__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="4" y="4" width="16" height="16" rx="2" />
-                    <path d="M4 9h16" />
-                    <path d="M9 4v16" />
+      <!-- SKU Color Gallery -->
+      {product.skuImages.length > 0 && (
+        <div class="detail-body__section" id="sku-colors">
+          <h2 class="section-title-with-icon">
+            <span class="section-title-with-icon__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="7" cy="12" r="3" />
+                <circle cx="12" cy="7" r="3" />
+                <circle cx="17" cy="12" r="3" />
+              </svg>
+            </span>
+            <span>Color Options ({product.skuImages.length})</span>
+          </h2>
+          <div class="sku-grid">
+            {product.skuImages.map((img) => (
+              <div class="sku-item">
+                <img src={img.src} alt={img.alt} loading="lazy" width="200" height="200" decoding="async" onerror="this.style.display='none';this.parentElement.querySelector('.sku-item__placeholder').style.display='flex'" />
+                <div class="sku-item__placeholder" style="display:none">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                    <polyline points="21 15 16 10 5 21"/>
                   </svg>
-                </span>
-                <span>Specifications Table for B2B Buyers</span>
-              </h2>
-              <p class="b2b-card__subtitle">Key factory details for wholesale and OEM/ODM buyers</p>
-            </div>
-            <span class="b2b-card__tag">Factory sourcing details</span>
-          </div>
-          <div class="table-scroll">
-            <table class="param-table b2b-table">
-              <thead>
-                <tr><th>Parameter</th><th>Factory Specification</th></tr>
-              </thead>
-              <tbody>
-                {b2bRows.map((spec) => (
-                  <tr><td>{spec.label}</td><td>{spec.value}</td></tr>
-                ))}
-              </tbody>
-            </table>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
-      </div>
+      )}
 
       <!-- Application Scenarios -->
       {product.applications.length > 0 && (
@@ -1061,11 +882,47 @@ const heroVideo = product.video
           <p class="detail-section-intro">Compare this fabric with the sourcing considerations for its main end uses.</p>
           <div class="application-cluster-links">
             {applicationClusters.map((cluster) => (
-              <a href={`/applications/${cluster.slug}/`} class="application-cluster-link">
+              <a href={cluster.href} class="application-cluster-link">
                 <span>{cluster.title}</span>
                 <span aria-hidden="true">View guide &#8594;</span>
               </a>
             ))}
+          </div>
+        </div>
+      )}
+
+      {!isInquiryFocusedProduct && !hideProductDescription && (
+        <!-- Description -->
+        <div class="detail-body__text">
+          <h2 class="section-title-with-icon">
+            <span class="section-title-with-icon__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 3h9l3 3v15H6z" />
+                <path d="M15 3v4h4" />
+                <path d="M8 11h8" />
+                <path d="M8 15h8" />
+              </svg>
+            </span>
+            <span>Product Description</span>
+          </h2>
+          {product.fullDescription.split("\n\n").map((para: string) => (
+            <p>{para}</p>
+          ))}
+        </div>
+      )}
+
+      {product.valueStory && (
+        <div class="detail-body__section" id="fabric-value">
+          <h2 class="section-title-with-icon">
+            <span class="section-title-with-icon__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.8 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3z" />
+              </svg>
+            </span>
+            <span>{product.valueStory.title}</span>
+          </h2>
+          <div class="sample-policy-content">
+            <p>{product.valueStory.body}</p>
           </div>
         </div>
       )}
@@ -1093,29 +950,35 @@ const heroVideo = product.video
         </div>
       )}
 
-      {product.sampleCta && (
-        <div class="detail-body__section detail-sample-policy" id="request-sample">
-          <h2 class="section-title-with-icon">
-            <span class="section-title-with-icon__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6 3h12v18H6z" />
-                <path d="M9 8h6" />
-                <path d="M9 12h6" />
-                <path d="M9 16h4" />
-              </svg>
-            </span>
-            <span>{product.sampleCta.title}</span>
-          </h2>
-          <div class="sample-policy-content">
-            <p>{product.sampleCta.body}</p>
+      <details class="buying-fold detail-body__section" id="testing-buyer-documentation">
+        <summary><h2 class="section-title-with-icon">
+          <span class="section-title-with-icon__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3 4 7v6c0 5 3.5 7.5 8 8 4.5-.5 8-3 8-8V7z" />
+              <path d="m9.5 12 1.8 1.8 3.7-4" />
+            </svg>
+          </span>
+          <span>Testing, wash care &amp; batch color</span>
+        </h2></summary>
+          <div class="sustainability-grid">
+            <div class="sustainability-card">
+              <h3>Testing Support</h3>
+              <p>{productTestingInfo}</p><p>SGS / REACH testing and buyer-specific reports can be arranged according to product, application and destination market.</p>
+            </div>
+            <div class="sustainability-card">
+              <h3>Surface &amp; Pilling Review</h3>
+              <p>{surfaceDurabilityInfo}</p>
+            </div>
+            <div class="sustainability-card">
+              <h3>Wash Care</h3>
+              <p>{washCareInfo}</p>
+            </div>
+            <div class="sustainability-card">
+              <h3>Batch Color Control</h3>
+              <p>{batchColorInfo}</p>
+            </div>
           </div>
-          <div class="policy-cta">
-            <a data-cta-location="product_policy_sample" href={`/contact/?sku=${encodeURIComponent(product.title)}`} data-rfq-open data-rfq-sku={product.title} data-rfq-intent="sample" class="btn detail-cta__btn detail-cta__btn--gold policy-cta__btn">
-              {product.sampleCta.buttonLabel}
-            </a>
-          </div>
-        </div>
-      )}
+      </details>
 
       <details class="buying-fold detail-body__section" id="buyer-confirm">
         <summary><h2 class="section-title-with-icon">
@@ -1164,7 +1027,7 @@ const heroVideo = product.video
           </div>
           <div class="sample-workflow__step">
             <span class="sample-workflow__number">2</span>
-            <div><h3>Review the sample</h3><p>{productSampleInfo}</p></div>
+            <div><h3>Review the sample</h3><p>{sampleTiming}</p></div>
           </div>
           <div class="sample-workflow__step">
             <span class="sample-workflow__number">3</span>
@@ -1182,36 +1045,6 @@ const heroVideo = product.video
           </div>
         </div>
       </details>
-
-      <div class="detail-body__section" id="testing-buyer-documentation">
-        <h2 class="section-title-with-icon">
-          <span class="section-title-with-icon__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3 4 7v6c0 5 3.5 7.5 8 8 4.5-.5 8-3 8-8V7z" />
-              <path d="m9.5 12 1.8 1.8 3.7-4" />
-            </svg>
-          </span>
-          <span>Testing &amp; Buyer Documentation</span>
-        </h2>
-          <div class="sustainability-grid">
-            <div class="sustainability-card">
-              <h3>Testing Support</h3>
-              <p>{productTestingInfo}</p>
-            </div>
-            <div class="sustainability-card">
-              <h3>Surface &amp; Pilling Review</h3>
-              <p>{surfaceDurabilityInfo}</p>
-            </div>
-            <div class="sustainability-card">
-              <h3>Wash Care</h3>
-              <p>{washCareInfo}</p>
-            </div>
-            <div class="sustainability-card">
-              <h3>Batch Color Control</h3>
-              <p>{batchColorInfo}</p>
-            </div>
-          </div>
-      </div>
 
       {false && isInquiryFocusedProduct && (
         <div class="detail-body__section" id="buyer-confirm">
@@ -1359,31 +1192,43 @@ const heroVideo = product.video
         </div>
       </details>
 
-      <!-- SKU Color Gallery -->
-      {product.skuImages.length > 0 && (
-        <div class="detail-body__section" id="sku-colors">
+      <div class="detail-body__section detail-sample-policy" id="request-sample">
+        <h2>{product.sampleCta?.title || "Request a fabric sample"}</h2>
+        <p>{product.sampleCta?.body || "Share your preferred color, end use and delivery destination."}</p>
+        <div class="policy-cta">
+          <a data-cta-location="product_policy_sample" href={`/contact/?sku=${encodeURIComponent(product.title)}`} data-rfq-open data-rfq-sku={product.title} data-rfq-intent="sample" class="btn detail-cta__btn detail-cta__btn--gold policy-cta__btn">
+            {product.sampleCta?.buttonLabel || "Get Sample"}
+          </a>
+          <a data-cta-location="product_policy_quote" href={`/contact/?sku=${encodeURIComponent(product.title)}`} data-rfq-open data-rfq-sku={product.title} data-rfq-intent="quote" class="btn detail-cta__btn detail-cta__btn--sample policy-cta__btn">
+            Get a Quote
+          </a>
+          <a data-cta-location="product_policy_whatsapp" href={whatsappHref} data-product-contact="whatsapp" target="_blank" rel="noopener noreferrer" class="btn detail-cta__btn detail-cta__btn--wa policy-cta__btn">
+            <svg class="detail-cta__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z" />
+            </svg>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+      <!-- FAQ -->
+      {product.faqList.length > 0 && (
+        <div class="detail-body__section" id="faq">
           <h2 class="section-title-with-icon">
             <span class="section-title-with-icon__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="7" cy="12" r="3" />
-                <circle cx="12" cy="7" r="3" />
-                <circle cx="17" cy="12" r="3" />
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9.5 9a2.5 2.5 0 1 1 3.8 2.1c-.8.5-1.3 1-1.3 2.4" />
+                <path d="M12 17h.01" />
               </svg>
             </span>
-            <span>Color Options ({product.skuImages.length})</span>
+            <span>Frequently Asked Questions</span>
           </h2>
-          <div class="sku-grid">
-            {product.skuImages.map((img) => (
-              <div class="sku-item">
-                <img src={img.src} alt={img.alt} loading="lazy" width="200" height="200" decoding="async" onerror="this.style.display='none';this.parentElement.querySelector('.sku-item__placeholder').style.display='flex'" />
-                <div class="sku-item__placeholder" style="display:none">
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                    <circle cx="8.5" cy="8.5" r="1.5"/>
-                    <polyline points="21 15 16 10 5 21"/>
-                  </svg>
-                </div>
-              </div>
+          <div class="faq-list">
+            {product.faqList.map((item) => (
+              <details class="faq-item">
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
             ))}
           </div>
         </div>
@@ -1419,70 +1264,6 @@ const heroVideo = product.video
         </details>
       </div>
 
-      <!-- FAQ -->
-      {product.faqList.length > 0 && (
-        <div class="detail-body__section" id="faq">
-          <h2 class="section-title-with-icon">
-            <span class="section-title-with-icon__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M9.5 9a2.5 2.5 0 1 1 3.8 2.1c-.8.5-1.3 1-1.3 2.4" />
-                <path d="M12 17h.01" />
-              </svg>
-            </span>
-            <span>Frequently Asked Questions</span>
-          </h2>
-          <div class="faq-list">
-            {product.faqList.map((item) => (
-              <details class="faq-item">
-                <summary>{item.question}</summary>
-                <p>{item.answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      )}
-
-      <!-- Sample Policy -->
-      <div class="detail-body__section detail-sample-policy">
-        <h2 class="section-title-with-icon">
-          <span class="section-title-with-icon__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 3h12v18H6z" />
-              <path d="M9 8h6" />
-              <path d="M9 12h6" />
-              <path d="M9 16h4" />
-            </svg>
-          </span>
-          <span>Our Policy</span>
-        </h2>
-        <div class="sample-policy-content">
-          <p>{samplePolicyIntro}</p>
-          <p>
-            SGS / REACH testing and buyer-specific reports can be arranged according to
-            product, application and destination market.
-            OEM / ODM development can be discussed according to project requirements.
-          </p>
-          <p>
-            Price is quoted according to quantity, color, customization requirements,
-            destination and shipping method. Standard roll length is approximately 50 m.
-          </p>
-        </div>
-        <div class="policy-cta">
-          <a data-cta-location="product_policy_sample" href={`/contact/?sku=${encodeURIComponent(product.title)}`} data-rfq-open data-rfq-sku={product.title} data-rfq-intent="sample" class="btn detail-cta__btn detail-cta__btn--gold policy-cta__btn">
-            Get Sample
-          </a>
-          <a data-cta-location="product_policy_quote" href={`/contact/?sku=${encodeURIComponent(product.title)}`} data-rfq-open data-rfq-sku={product.title} data-rfq-intent="quote" class="btn detail-cta__btn detail-cta__btn--sample policy-cta__btn">
-            Get a Quote
-          </a>
-          <a data-cta-location="product_policy_whatsapp" href={whatsappHref} data-product-contact="whatsapp" target="_blank" rel="noopener noreferrer" class="btn detail-cta__btn detail-cta__btn--wa policy-cta__btn">
-            <svg class="detail-cta__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z" />
-            </svg>
-            WhatsApp
-          </a>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -1537,7 +1318,7 @@ const heroVideo = product.video
           </span>
           <span>Compare Related Fabrics</span>
         </h2>
-        <p>Compare surface effect, base fabric and stretch for your project. Review physical samples before choosing a material.</p>
+
         {teamFabricChecks.some(check => check.sku === product.sku) && (
           <p>
             <a class="text-link" href={`/factory/#check-${product.sku}`}>Factory approval checks for {product.sku}</a>
@@ -1560,6 +1341,7 @@ const heroVideo = product.video
             </div>
             <div class="related-card__body">
               <h3>{/^[a-z0-9-]+$/.test(rel.title) ? rel.metaTitle.replace(/ \| .+$/, "") : rel.title}</h3>
+              <p>{rel.sku} · {rel.specs.weight} · {rel.specs.width}</p>
               <span class="related-card__meta">MOQ {relatedMoq(rel)}</span>
               <span class="related-card__link">View Details ›</span>
             </div>
@@ -1571,6 +1353,14 @@ const heroVideo = product.video
 )}
 
 <script>
+  function revealBuyingSection() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement && target.classList.contains("buying-fold")) {
+      target.open = true;
+    }
+  }
+  revealBuyingSection();
+  window.addEventListener("hashchange", revealBuyingSection);
   const gallery = document.getElementById('p-hero-gallery');
   if (gallery) {
     const heroImg = document.getElementById('p-hero-img');
@@ -1684,20 +1474,18 @@ const heroVideo = product.video
   }
 
   .detail-hero {
-    padding-top: var(--space-2xl);
-    padding-bottom: var(--space-3xl);
+    padding-block: 24px;
   }
 
   .detail-layout {
     display: grid;
     grid-template-columns: minmax(0, 47%) minmax(0, 53%);
-    grid-template-rows: auto 1fr;
-    gap: var(--space-md) var(--space-3xl);
+    gap: 12px 40px;
     align-items: start;
   }
 
   .p-hero-gallery {
-    grid-area: 1 / 1 / 3 / 2;
+    grid-area: 1 / 1;
   }
 
   .detail-layout > * {
@@ -1820,11 +1608,10 @@ const heroVideo = product.video
   }
 
   /* ===== Product Info ===== */
-  .detail-summary,
-  .detail-info {
+  .detail-summary {
     display: flex;
     flex-direction: column;
-    gap: var(--space-md);
+    gap: 10px;
   }
 
   .detail-info__heading {
@@ -1902,37 +1689,6 @@ const heroVideo = product.video
     overflow-wrap: anywhere;
   }
 
-  .detail-info__desc--expanded {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-  }
-
-  .detail-info__desc--expanded p {
-    margin: 0;
-    color: inherit;
-    line-height: inherit;
-  }
-
-  .detail-highlights {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.5rem;
-    margin-top: var(--space-sm);
-  }
-
-  .detail-highlights__item {
-    padding: 0.6rem 0.75rem;
-    border: 1px solid #dde5ee;
-    border-radius: var(--radius-sm);
-    background: #f7f9fc;
-    color: var(--color-primary);
-    font-size: var(--text-sm);
-    font-weight: 700;
-    line-height: 1.25;
-    text-align: center;
-  }
-
   .detail-cta {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1953,65 +1709,9 @@ const heroVideo = product.video
     flex: 0 0 auto;
   }
 
-  .detail-cta__note {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.35rem;
-    margin: 0;
-    padding: 0.375rem;
-    border-top: 1px solid var(--color-border);
-    color: var(--color-text-secondary);
-  }
-
-  .detail-cta__note-icon {
-    width: 16px;
-    height: 16px;
-    flex: 0 0 auto;
-    color: #c18a2b;
-  }
-
-  .detail-cta__btn--gold {
-    grid-column: 1 / -1;
-    background-color: #b89430;
-    border-color: #b89430;
-    color: var(--color-white);
-    font-weight: 700;
-  }
-
-  .detail-cta__btn--gold:hover {
-    background-color: #a07e28;
-    border-color: #a07e28;
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-md);
-  }
-
-  .detail-cta__btn--sample {
-    background-color: var(--color-white);
-    border-color: #b89430;
-    color: #b89430;
-    font-weight: 700;
-  }
-
-  .detail-cta__btn--sample:hover {
-    background-color: rgba(184, 148, 48, 0.06);
-  }
-
-  .detail-cta__btn--wa {
-    background-color: #25d366;
-    border-color: #25d366;
-    color: var(--color-white);
-    font-weight: 700;
-  }
-
-  .detail-cta__btn--wa:hover {
-    background-color: #20bd5a;
-    border-color: #20bd5a;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 16px rgba(37, 211, 102, 0.35);
-  }
-
+  .detail-cta__btn--gold {grid-column:1/-1}
+  .detail-cta__btn--sample {background:white}
+  .detail-cta__btn--sample:hover {background:#f2f5fa}
   .detail-cta--bottom {
     margin-top: var(--space-xl);
   }
@@ -2020,161 +1720,24 @@ const heroVideo = product.video
     display: none;
   }
 
-  .detail-decision {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1.35fr 1fr;
-    align-items: center;
-    text-align: center;
-    background: var(--color-bg-alt);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-    font-size: var(--text-sm);
-    line-height: 1.35;
-    color: var(--color-primary);
-  }
-
-  .detail-decision .detail-info__badge {
-    margin: var(--space-xs);
-    white-space: normal;
-    text-wrap: balance;
-    letter-spacing: 0.03em;
-  }
-
-  .detail-decision > div {
-    padding: var(--space-sm) var(--space-xs);
-    text-wrap: balance;
-  }
-
-  .detail-decision > div > span,
-  .detail-decision > div > strong {
-    display: inline-block;
-  }
-
-  .detail-decision__label {
-    width: 100%;
-    font-size: var(--text-xs);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--color-text-muted);
-  }
-
-  .detail-pricing {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-xs);
-  }
-
-  .detail-pricing p {
-    flex-basis: 100%;
-    margin: 0;
-    font-size: var(--text-sm);
-    line-height: 1.5;
-  }
-
-  .detail-pricing .btn {
-    flex: 1 1 9rem;
-    padding: var(--space-xs) 0.25rem;
-    border: 1px solid var(--color-border);
-    background: var(--color-bg-alt);
-    color: var(--color-primary);
-    font-size: 0.8125rem;
-  }
-
-  .detail-pricing .btn:hover,
-  .detail-pricing .btn:focus-visible {
-    border-color: var(--color-primary);
-  }
-
-  /* B2B Buying Details */
-  .detail-buying {
-    margin-top: var(--space-sm);
-  }
-
-  .detail-buying__card {
-    background: var(--color-white);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-    overflow: hidden;
-  }
-
-  .detail-buying__title {
-    margin: 0;
-    padding: 0.875rem var(--space-md);
-    border-bottom: 1px solid var(--color-border);
-    font-size: 0.9375rem;
-    font-weight: 700;
-    letter-spacing: 0;
-    color: var(--color-primary);
-  }
-
-  .detail-buying__grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: var(--color-border);
-  }
-
-  .detail-buying__item {
-    background: var(--color-white);
-    padding: 0.75rem var(--space-md);
-  }
-
-  .detail-buying__item-title {
-    display: block;
-    margin: 0 0 var(--space-xs);
-    font-size: var(--text-xs);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-text-muted);
-  }
-
-  .detail-buying__item-text {
-    margin: 0;
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: #273447;
-    line-height: 1.45;
-  }
-
-  /* Quote Information Tips */
-  .detail-quote-tips {
-    margin-top: var(--space-sm);
-    background: #f7f8fa;
-    border: 1px solid #e3e7ed;
-    border-left: 3px solid #c09a3e;
-    border-radius: var(--radius-sm);
-    padding: var(--space-md);
-  }
-
-  .detail-quote-tips__title {
-    margin: 0 0 var(--space-sm);
-    font-size: 0.875rem;
-    font-weight: 700;
-    color: var(--color-primary);
-  }
-
-  .detail-quote-tips__grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-sm);
-  }
-
-  .detail-quote-tips__item {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    padding: 0.125rem 0;
-    font-size: 0.8125rem;
-    color: #667386;
-    line-height: 1.4;
-  }
-
-  .detail-quote-tips__item::before {
-    content: "•";
-    margin-right: 0.45rem;
-    color: #c09a3e;
-    font-weight: 700;
+  .sample-tools .detail-info__badge {margin-right:auto;letter-spacing:.02em;white-space:normal}
+  .stocked {background:#edf7f0;color:#22623d;border-color:#d2e6d9}
+  .detail-decision {font-size:14px;color:var(--color-primary)}
+  .detail-decision > div {display:grid;grid-template-columns:30% 1fr;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--color-border)}
+  .detail-decision > div > span {color:#53647b}
+  .detail-decision a {color:var(--color-primary);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+  .detail-pricing {display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;font-size:13px;color:#53647b}
+  .detail-pricing p {margin:0 auto 0 0}
+  .detail-pricing .btn {padding:6px 0;min-height:38px;font-size:14px;color:var(--color-primary);text-decoration:underline;text-underline-offset:4px}
+  .detail-cta__btn--gold {background:#d8b54d;border-color:#d8b54d;color:#102648}
+  .detail-cta__btn--gold:hover {background:#ebc963;border-color:#ebc963}
+  .detail-cta__btn--sample {border-color:#b9c8da;color:var(--color-primary)}
+  .detail-cta__btn--wa {background:#f3faf6;border-color:#badbca;color:#176344;box-shadow:none}
+  .detail-cta__btn--wa:hover {background:#daf2e4}
+  .detail-cta .detail-cta__btn {padding:10px 6px;font-size:15px;min-height:44px}
+  @media(min-width:1150px) {
+    .detail-cta {grid-template-columns:1.8fr 1fr 1fr}
+    .detail-cta .detail-cta__btn--gold {grid-column:auto}
   }
 
   /* Why Choose / Applications */
@@ -2486,76 +2049,15 @@ const heroVideo = product.video
     background: var(--color-accent);
   }
 
-  /* ===== Plain iridescent: reordered body stack (flex order) ===== */
+  /* Buyer sections */
   .detail-body--plain {
     display: flex;
     flex-direction: column;
   }
 
-  .detail-body--plain > * {
-    order: 50;
-  }
-
-  .detail-body--plain .detail-body__text {
-    order: 10;
-  }
-
-  .detail-body--plain #why-choose {
-    order: 50;
-  }
-
-  .detail-body--plain #b2b-specifications {
-    order: 25;
-  }
-
-  .detail-body--plain #specifications {
-    order: 20;
-  }
-
-  .detail-body--plain #applications {
-    order: 40;
-  }
-
-  .detail-body--plain #buyer-confirm {
-    order: 60;
-  }
-
-  .detail-body--plain #sustainability-certifications {
-    order: 55;
-  }
-
-  .detail-body--plain #oem-manufacturing {
-    order: 70;
-  }
-
-  .detail-body--plain .buyer-notice {
-    order: 100;
-  }
-
-  .detail-body--plain #faq {
-    order: 90;
-  }
-
-  .detail-body--plain #sku-colors {
-    order: 35;
-  }
-
-  .detail-body--plain #product-details {
-    order: 30;
-  }
-
-  .detail-body--plain #product-video {
-    order: 92;
-  }
-
-  .detail-body--plain .detail-sample-policy {
-    order: 80;
-  }
-
-  .detail-body--plain #sample-review-workflow {order:61}
-  .detail-body--plain #oem-manufacturing {order:62}
+  .detail-body--plain > * {min-width:0}
   .detail-body--plain > .buying-fold {margin-bottom:12px;border:1px solid #dae2ec;border-radius:10px;padding:0 18px;background:white}
-  .buying-fold summary, .detail-quote-tips summary {cursor:pointer}
+  .buying-fold summary {cursor:pointer}
   .detail-body--plain :is(summary,button,a), .sample-tools button, .detail-jumps a {
     scroll-margin-block:calc(var(--header-height) + 16px) calc(var(--inquiry-clearance, 0px) + 16px);
   }
@@ -2569,7 +2071,7 @@ const heroVideo = product.video
   .sample-tools {justify-content:space-between}
   .sample-tools button {border:1px solid #b9c8da;background:#fff;color:var(--color-primary);font-weight:600;border-radius:6px;min-height:42px;padding:6px 12px;cursor:pointer}
   .sample-tools button[aria-pressed=true] {background:#edf5ef;color:#205638;border-color:#a2c5ac}
-  .quick-specs {display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;padding:14px;background:#f4f7fb;border-radius:8px}
+  .quick-specs {display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;padding:14px;background:#f4f7fb;border-radius:8px;margin:0}
   .quick-specs dt {font-size:12px;color:#53647b}
   .quick-specs dd {font-size:14px;font-weight:650;color:var(--color-primary);line-height:1.4;margin-top:2px}
   .detail-jumps a {font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
@@ -2645,104 +2147,6 @@ const heroVideo = product.video
   .table-scroll {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
-  }
-
-  .param-table {
-    width: 100%;
-    min-width: 560px;
-    border-collapse: collapse;
-    font-size: var(--text-base);
-    background: var(--color-white);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-  }
-
-  .param-table thead th {
-    text-align: left;
-    font-size: var(--text-xs);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    color: var(--color-text-muted);
-    padding: 0.875rem var(--space-md);
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .param-table tbody td {
-    padding: 0.8125rem var(--space-md);
-    border-bottom: 1px solid var(--color-border);
-    vertical-align: top;
-    color: var(--color-text);
-  }
-
-  .param-table tbody tr:last-child td {
-    border-bottom: none;
-  }
-
-  .param-table tbody td:first-child,
-  .param-table tbody th[scope="row"] {
-    font-weight: 600;
-    color: var(--color-primary);
-  }
-
-  .param-table tbody th[scope="row"] {
-    text-align: left;
-    padding: 0.8125rem var(--space-md);
-    border-bottom: 1px solid var(--color-border);
-    vertical-align: top;
-  }
-
-  .param-table tbody tr:last-child th[scope="row"] {
-    border-bottom: none;
-  }
-
-  .b2b-card {
-    background: #fbf3e0;
-    border: 1px solid var(--color-accent-light);
-    border-radius: var(--radius-lg);
-    padding: var(--space-md);
-  }
-
-  .b2b-card__head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--space-sm);
-    flex-wrap: wrap;
-    padding: 0 var(--space-sm) var(--space-sm);
-  }
-
-  .b2b-card__head h2 {
-    font-size: var(--text-xl);
-    font-weight: 800;
-    color: var(--color-primary);
-    margin: 0 0 0.25rem;
-  }
-
-  .b2b-card__subtitle {
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-    margin: 0;
-  }
-
-  .b2b-card__tag {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.3125rem 0.75rem;
-    font-size: var(--text-xs);
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    color: #8a6d1f;
-    background: var(--color-white);
-    border: 1px solid var(--color-accent-light);
-    border-radius: var(--radius-full);
-    white-space: nowrap;
-  }
-
-  .b2b-card .param-table {
-    border-color: var(--color-accent-light);
   }
 
   /* ===== OEM / ODM ===== */
@@ -2939,7 +2343,7 @@ const heroVideo = product.video
   }
 
   .related-card__visual {
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     background: var(--color-bg);
   }
@@ -3096,11 +2500,6 @@ const heroVideo = product.video
   }
 
   /* Detail Images */
-  .detail-images-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-md);
-  }
 
   .detail-image-context {
     margin: calc(var(--space-xs) * -1) 0 var(--space-md);
@@ -3110,19 +2509,8 @@ const heroVideo = product.video
     line-height: 1.65;
   }
 
-  .detail-images-grid--full-print {
-    grid-template-columns: repeat(2, 1fr);
-  }
 
-  .detail-images-grid picture {
-    display: block;
-    overflow: hidden;
-    background: var(--color-white);
-  }
 
-  .detail-images-grid__item--wide {
-    grid-column: 1 / -1;
-  }
 
   /* Application scenario images */
   .detail-apps-grid {
@@ -3164,13 +2552,6 @@ const heroVideo = product.video
     background: var(--color-white);
   }
 
-  .detail-images-grid .detail-image {
-    width: 100%;
-    height: 100%;
-    aspect-ratio: auto;
-    object-fit: contain;
-    background: var(--color-white);
-  }
 
   /* Video */
   .detail-video {
@@ -3254,11 +2635,7 @@ const heroVideo = product.video
       grid-template-columns: repeat(3, 1fr);
     }
 
-    .detail-images-grid {
-      grid-template-columns: 1fr 1fr;
-    }
 
-    .detail-highlights,
     .why-choose-grid,
     .application-cards,
     .application-cluster-links,
@@ -3278,7 +2655,6 @@ const heroVideo = product.video
   @media (max-width: 768px) {
     .detail-layout,
     .sku-grid,
-    .detail-images-grid,
     .oem-grid,
     .related-grid,
     .product-blog-guides__list {
@@ -3290,11 +2666,8 @@ const heroVideo = product.video
       flex-direction: column;
     }
 
-    .detail-decision {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 
-    .detail-highlights,
+
     .why-choose-grid,
     .application-cards,
     .application-cluster-links,
@@ -3341,14 +2714,6 @@ const heroVideo = product.video
       font-size: var(--text-sm);
       gap: 0.25rem;
       padding-block: var(--space-xs);
-    }
-
-    .detail-buying__grid {
-      grid-template-columns: 1fr;
-    }
-
-    .detail-quote-tips__grid {
-      grid-template-columns: 1fr;
     }
 
     .detail-apps__list {
@@ -3445,10 +2810,6 @@ const heroVideo = product.video
       font-size: 0.8125rem;
     }
 
-    .detail-decision .detail-cta__note {
-      padding-block: 0.125rem;
-    }
-
     .direct-answer {
       padding: var(--space-xs);
     }
@@ -3490,9 +2851,6 @@ const heroVideo = product.video
       grid-template-columns: repeat(2, 1fr);
     }
 
-    .detail-images-grid {
-      grid-template-columns: 1fr;
-    }
 
     .detail-gallery__thumbs {
       gap: var(--space-xs);
@@ -3651,6 +3009,73 @@ const heroVideo = product.video
     .p-hero-carousel__arrow--prev { left: 6px; }
     .p-hero-carousel__arrow--next { right: 6px; }
   }
+  .detail-content-section--compact {padding-block:12px 30px}
+  .detail-body--plain :is(.detail-body__section,.detail-body__text) {margin-bottom:24px}
+  .detail-body--plain .detail-body__text p {margin-bottom:0}
+  .detail-body--plain h2 {font-size:20px;margin:0 0 14px;padding:0;border:0;color:var(--color-primary)}
+  .detail-body--plain > .buying-fold {margin-bottom:8px}
+  .detail-body--plain > .buying-fold[open] {padding-bottom:16px}
+  .detail-body--plain .buying-fold summary {padding:11px 0}
+  .detail-body--plain .buying-fold summary h2 {font-size:16px}
+  .spec-pair, .fabric-review.paired {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+  .spec-pair {margin-bottom:16px}
+  .spec-pair [id], #buyer-decision {scroll-margin-top:calc(var(--header-height) + 16px)}
+  .param-table {width:100%;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.5}
+  .param-table :is(th,td) {padding:9px 12px;border-block:1px solid var(--color-border);vertical-align:top;overflow-wrap:anywhere}
+  .param-table th {width:31%;background:#f5f8fb;color:var(--color-primary);font-weight:600}
+  .buying-fold > p {font-size:14px;margin-top:12px}
+  .fabric-review {margin-top:20px}
+  .fabric-review.paired {grid-template-columns:minmax(0,36%) 1fr}
+  .paired .why-choose-grid {grid-template-columns:1fr;gap:0;margin:0}
+  .why-choose-card {padding:12px 0;border:0;border-top:1px solid var(--color-border)}
+  .detail-body--plain #request-sample {margin-block:16px 30px;padding:22px;background:#f5f8fb}
+  #request-sample .policy-cta {margin-top:14px}
+  .faq-list {gap:0}
+  .faq-item {border:0;border-radius:0;border-bottom:1px solid var(--color-border)}
+  .faq-item summary {padding:12px 4px;font-size:15px}
+  .faq-item p {padding:0 4px 14px}
+  .detail-related, .product-blog-guides {padding-block:32px}
+  .detail-related .section-header {margin-bottom:20px}
+  .detail-related h2 {font-size:26px;margin-bottom:8px}
+  .related-card__body {padding:14px}
+  .related-card__body p {font-size:13px;color:#52647d;margin-bottom:6px}
+  .detail-body--plain .sku-grid {grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+  @media(max-width:968px) {
+    .detail-layout {gap:12px;grid-template-columns:minmax(0,1fr)}
+    .detail-summary {display:contents}
+    .detail-layout .p-hero-gallery {grid-row:3;max-width:480px;justify-self:center}
+    .detail-layout .detail-feature-tags {gap:6px;margin-top:6px}
+    .detail-layout .feature-tag {font-size:11px;padding:4px 6px}
+    .detail-summary .detail-info__title {font-size:23px}
+    .sample-tools {display:grid;grid-template-columns:1fr auto;gap:3px}
+    .sample-tools button {grid-column:2;grid-row:1/3}
+    .sample-tools .detail-info__badge {padding:2px 5px}
+    .detail-layout .p-hero-gallery {display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:8px}
+    .p-hero-gallery .p-hero-gallery__thumbs {flex-direction:column;gap:8px;margin:0;height:0;min-height:100%;overflow:auto}
+    .p-hero-gallery .p-hero-gallery__thumb {width:100%}
+    .p-hero-gallery .detail-feature-tags {grid-column:1/-1}
+    .p-hero-gallery .feature-tag svg {display:none}
+    .detail-layout .quick-specs {padding:10px;gap:6px}
+    .detail-layout .detail-decision {font-size:14px}
+    .detail-layout .detail-decision > div {padding-block:5px}
+    .sample-tools .detail-info__badge {font-size:11px}
+    .detail-jumps {gap:0 14px}
+  }
+  @media(max-width:768px) {
+    .spec-pair, .fabric-review.paired {grid-template-columns:minmax(0,1fr);gap:16px}
+    .param-table :is(th,td) {padding:8px;overflow-wrap:anywhere}
+    .param-table th {width:34%}
+    .detail-decision > div {grid-template-columns:35% 1fr}
+    .detail-body--plain .sku-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+    .related-card {display:grid;grid-template-columns:31% 1fr;align-items:center}
+    .related-card__visual {aspect-ratio:auto;height:100%}
+    .related-card__body h3 {font-size:14px}
+    .related-grid {gap:10px}
+    .detail-related h2 {font-size:21px}
+    .detail-body--plain #request-sample {padding:14px}
+    .detail-body--plain > .buying-fold {padding-inline:12px}
+    .detail-pricing p:not(:nth-last-child(2)) {flex-basis:100%}
+  }
 </style>
 
 <style>
@@ -3658,6 +3083,4 @@ const heroVideo = product.video
   .detail-hero--full-print .detail-info__title { font-size:clamp(1.7rem,2.7vw,2.6rem); line-height:1.2; }
 }
 .detail-hero--full-print .detail-info__desc { font-size:1.05rem; line-height:1.75; }
-.full-print-summary { padding:16px 0; border-block:1px solid #e2e8f0; font-weight:600; color:var(--color-primary,#0a2040); }
-.full-print-inquiry-note { color:#536174; line-height:1.6; }
 </style>

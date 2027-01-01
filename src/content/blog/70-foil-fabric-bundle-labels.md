@@ -20,7 +20,7 @@ If the unlabelled stack also sticks, investigate [contact between stored layers]
 
 Specify the approved location on a panel sketch, identify the ticket stock and name the station responsible for removal. Run one trial bundle through the actual route. Ask the last operator to reconstruct its lot and size from the records before authorizing the rest.
 
-For [custom foil finishes](https://nixiafabric.com/applications/custom-foil-fabric-development/), [request matching offcuts](https://nixiafabric.com/contact/#inquiry) with the finish reference, label type and planned holding time.
+For [custom foil finishes](https://nixiafabric.com/custom-fabric/), [request matching offcuts](https://nixiafabric.com/contact/#inquiry) with the finish reference, label type and planned holding time.
 
 **Is the seam allowance always suitable?** Check whether the label extends past the stitch line or enters a folded edge. Remove it before sewing and inspect the finished face on a trial seam.
 

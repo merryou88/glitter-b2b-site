@@ -34,7 +34,7 @@ Save the reviewed document with the product code, color, order number and approv
 
 Before release, record one of three outcomes for each required document: accepted for the stated requirement, clarification pending, or not applicable to the offered material. The supplier can provide product and sample traceability details; the buyer's compliance owner decides whether the evidence meets the purchase requirement. Keep the decision with the PO and do not describe an unresolved report as a pass.
 
-Visit [custom foil fabric development](https://nixiafabric.com/applications/custom-foil-fabric-development/) and review the [recycled polyester evidence checklist](https://nixiafabric.com/blog/recycled-polyester-foil-fabric-sourcing-checklist/). Send the requested requirement, product references, destination market and required documents through the [inquiry form](https://nixiafabric.com/contact/#inquiry).
+Visit [custom foil fabric development](https://nixiafabric.com/custom-fabric/) and review the [recycled polyester evidence checklist](https://nixiafabric.com/blog/recycled-polyester-foil-fabric-sourcing-checklist/). Send the requested requirement, product references, destination market and required documents through the [inquiry form](https://nixiafabric.com/contact/#inquiry).
 
 **Does a test report for a base fabric automatically cover the foil finish?** Not necessarily. Check the report's sample description and process scope, then confirm applicability with the issuer or responsible compliance contact.
 

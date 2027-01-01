@@ -25,7 +25,7 @@ Lift each tab slowly in the same direction. Record whether the lower piece rises
 
 Suppose only the face-to-face pair sticks and the tissue releases cleanly. Inspect garment folds for hidden face contact, then repeat the complete packing trial with tissue at those points. Inspect the tissue too. If it picks up finish, hold the packing change for review. Check [fold recovery](/blog/foil-fabric-packing-crease-trial/) separately on the packed garment.
 
-For [custom foil development](https://nixiafabric.com/applications/custom-foil-fabric-development/), [send the contact map](https://nixiafabric.com/contact/#inquiry) with the lot, finish revision, separator specification and paired photos.
+For [custom foil development](https://nixiafabric.com/custom-fabric/), [send the contact map](https://nixiafabric.com/contact/#inquiry) with the lot, finish revision, separator specification and paired photos.
 
 **Is a faint sound on opening proof of damage?** No. Record it separately from resistance, visible transfer and changes in reflection against the untouched reference.
 

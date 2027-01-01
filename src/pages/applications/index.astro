@@ -2,46 +2,34 @@
 import { responsiveImage } from "../../lib/responsive-image";
 import Layout from "@layouts/Layout.astro";
 
-const applications = [
-  {
-    href: "/applications/foil-fabric-for-stage-costumes/",
-    title: "Foil Fabric for Stage & Dancewear",
-    description: "Hot-stamping foil and iridescent stretch fabrics for stage costumes, dancewear and performance outfits. Match finishes to panels and check glare under stage lights.",
-    image: "/shots/application-costume-foil.webp",
-    alt: "Foil fabric for stage costumes",
-  },
-  {
-    href: "/applications/custom-foil-fabric-development/",
-    title: "Custom Foil Fabric Development",
-    description: "Custom development for foil, iridescent and stretch fabrics for costume production. Compare your swatch with reference fabrics before requesting a quote.",
-    image: "/images/process/hot_stamping_foil_transfer.webp",
-    alt: "Custom hot-stamping foil fabric manufacturing",
-  },
-  {
-    href: "/applications/holographic-fabric-wholesale/",
-    title: "Holographic Fabric Wholesale",
-    description: "Holographic stretch and foil fabrics for dancewear, stage costumes and performance apparel buyers. Compare motif size and color shift across your wholesale range.",
-    image: "/images/products/H2013090102/application/plain-iridescent-laser-spandex-4-way-stretch-application-2.webp",
-    alt: "Wholesale holographic stretch fabric",
-  },
-  {
-    href: "/applications/dancewear-fabric-supplier/",
-    title: "Dancewear Fabric Supplier",
-    description: "4-way stretch foil, iridescent and holographic fabrics for bodysuits and competition costumes. Check coverage and recovery in motion.",
-    image: "/images/products/H2013120101/main/rainbow-iridescent-laser-foil-nylon-spandex-fabric-main-1.webp",
-    alt: "Rainbow iridescent stretch fabric shown in a dancewear application",
-  },
-  {
-    href: "/applications/cheerleading-performance-costume-fabric/",
-    title: "Cheerleading & Performance Costume Fabric",
-    description: "Stretch foil fabrics for cheerleading uniforms, team costumes and performance collections. Plan stripe placement, team colors and repeat orders.",
-    image: "/images/products/H2013120107/application/iridescent-laser-hot-stamping-stretch-ice-silk-application-1.webp",
-    alt: "Foil fabric for cheerleading and performance costumes",
-  },
-];
+import CTAButton from "@components/CTAButton.astro";
+import { performanceProducts } from "../../data/allProducts.js";
 
-const covers = await Promise.all(applications.map(item => responsiveImage(item.image)));
-const coverSizes = "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(50vw - 32px), (max-width: 1280px) calc(33.33vw - 32px), 395px";
+function fabric(sku: string) {
+  const product = performanceProducts.find(item => item.sku === sku);
+  if (!product) throw new Error(`Missing application fabric ${sku}`);
+  return { ...product, href: `/products/${product.slug}/` };
+}
+
+const scenes = [
+  { title: "Stage Costumes", note: "Metallic shine under stage lights", image: "/shots/application-costume-foil.webp", href: "/applications/foil-fabric-for-stage-costumes/" },
+  { title: "Dancewear", note: "Four-way stretch for movement", image: "/images/applications/dance.webp", href: "/applications/dancewear-fabric-supplier/" },
+  { title: "Cheerleading", note: "Team colors and foil accents", image: "/images/applications/cheer.webp", href: "/applications/cheerleading-performance-costume-fabric/" },
+  { title: "Gymnastics", note: "Fine holographic dots for leotards", image: "/images/applications/gymnastics.webp", href: fabric("H2015030110").href },
+  { title: "Festival & Rave Wear", note: "Color shifts in changing light", image: "/images/applications/festival.webp", href: fabric("H2013090102").href },
+  { title: "Fashion Apparel", note: "Iridescent finishes for dresses and skirts", image: "/images/applications/fashion.webp", href: fabric("H2015030101").href },
+];
+const picks = [
+  { ...fabric("H2013060101"), label: "Full-Print Metallic Foil" },
+  { ...fabric("H2015030116"), label: "Holographic Mirror Squares" },
+  { ...fabric("H2013090102"), label: "Iridescent Laser Spandex" },
+  { ...fabric("H2015030136"), label: "Metallic Stretch Rib Knit" },
+];
+const hero = "/images/products/H2013090102/application/plain-iridescent-laser-spandex-4-way-stretch-application-2.webp";
+const factory = "/images/process/hot_stamping_foil_transfer.webp";
+const [banner, processPhoto, ...covers] = await Promise.all(
+  [hero, factory, ...picks.map(item => item.mainImageWebp)].map(src => responsiveImage(src))
+);
 
 const pageSchema = {
   "@context": "https://schema.org",
@@ -69,154 +57,152 @@ const breadcrumbData = {
   structuredData={[breadcrumbData, pageSchema]}
   footerFocus="foil"
 >
-  <section class="applications-index-hero">
+  <section class="intro">
+    <img src={hero} srcset={banner.srcSet.attribute} sizes="(max-width: 700px) 100vw, 62vw" alt="" fetchpriority="high" />
     <div class="container">
-      <span class="eyebrow">B2B SOURCING GUIDES</span>
-      <h1>Choose Performance Costume & Dancewear Fabrics by Application</h1>
-      <p>
-        Explore foil fabric, holographic fabric and iridescent stretch fabric guidance
-        for stage costumes, dancewear and performance apparel. Each guide links to
-        relevant products, samples and practical buyer specifications.
-      </p>
+      <span class="eyebrow">Fabric Applications</span>
+      <h1>Fabrics for Every<br />Performance</h1>
+      <p>Explore metallic, holographic and iridescent stretch fabrics for stage costumes, dancewear and performance apparel.</p>
+      <div class="actions">
+        <CTAButton href="#by-use" data-cta-location="applications_explore">Explore Applications ↓</CTAButton>
+        <CTAButton href="/contact/" variant="secondary" data-cta-location="applications_hero_sample" rfq rfqIntent="sample">Request Samples</CTAButton>
+      </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="container block" id="by-use">
+    <h2>Explore by Application</h2>
+    <div class="scenes">
+      {scenes.map((item, i) => (
+        <a class="scene" href={item.href}>
+          <!-- High-quality landscape masters. Avoid a second lossy WebP encode. -->
+          <img src={`${item.image}?v=landscape-1`} width="768" height="432" alt="" loading={i === 0 ? "eager" : "lazy"} decoding="async" />
+          <div>
+            <h3>{item.title}</h3>
+            <p>{item.note}</p>
+            <span>{item.href.startsWith("/products/") ? "View fabric" : "Explore guide"} <b aria-hidden="true">→</b></span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="recommended block">
     <div class="container">
-      <div class="applications-index-grid">
-        {applications.map((application, index) => (
-          <a href={application.href} class="applications-index-card">
-            <div class="applications-index-card__image">
-              <img src={application.image} srcset={covers[index].srcSet.attribute} sizes={coverSizes}
-                alt={application.alt} width="1200" height="800" loading={index === 0 ? "eager" : "lazy"} decoding="async" />
-            </div>
-            <div class="applications-index-card__body">
-              <h2>{application.title}</h2>
-              <p>{application.description}</p>
-              <span>View sourcing guide</span>
-            </div>
+      <h2>Recommended Fabrics</h2>
+      <div class="swatches">
+        {picks.map((item, i) => (
+          <a href={item.href}>
+            <img src={item.mainImageWebp} srcset={covers[i].srcSet.attribute} sizes="(max-width: 960px) 46vw, (max-width: 1280px) 23vw, 290px" loading="lazy" alt="" />
+            <small>{item.sku}</small>
+            <h3>{item.label} <span aria-hidden="true">→</span></h3>
           </a>
         ))}
       </div>
-      <p class="applications-index-footer">
-        Need a product shortlist? <a href="/products/">Browse all foil fabrics</a> or
-        <a href="/blog/">read our buyer guides</a> before requesting samples.
-      </p>
+      <div class="actions">
+        <CTAButton href="/products/" data-cta-location="applications_catalog" variant="dark">View All Fabrics →</CTAButton>
+        <a href="/applications/holographic-fabric-wholesale/">Holographic fabric wholesale guide</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container development block">
+    <img src={factory} srcset={processPhoto.srcSet.attribute} sizes="(max-width: 700px) 100vw, 48vw" loading="lazy" alt="Foil transfer equipment on the factory floor" />
+    <div>
+      <span class="eyebrow">From swatch to sample</span>
+      <h2>Custom Fabric Development</h2>
+      <p>Send a reference swatch or sketch. We’ll help you compare base fabrics, colors and foil patterns before you request a sample.</p>
+      <div class="actions">
+        <CTAButton href="/contact/" variant="dark" data-cta-location="applications_custom" rfq rfqIntent="custom-development">Discuss Your Project →</CTAButton>
+        <a href="/custom-fabric/">Explore three ways to customize</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="help block">
+    <div class="container">
+      <h2>Need Help Choosing the Right Fabric?</h2>
+      <p>Tell us what you’re making and how it needs to move, or browse our <a href="/blog/">buyer guides</a>.</p>
+      <div class="actions">
+        <CTAButton href="/contact/" data-cta-location="applications_final_sample" rfq rfqIntent="sample">Request Fabric Samples</CTAButton>
+        <CTAButton href="/contact/" variant="secondary" data-cta-location="applications_contact">Contact Our Team</CTAButton>
+      </div>
     </div>
   </section>
 </Layout>
 
 <style>
-  .applications-index-hero {
-    padding-block: var(--space-xl);
-    background: var(--color-primary);
-    border-bottom: 1px solid var(--color-border);
+  .block { padding-block: clamp(40px, 5vw, 76px); }
+  #by-use { scroll-margin-top: 76px; }
+  h2, h3, p { margin: 0; }
+  h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); text-align: center; line-height: 1.16; }
+  .intro, .help { color: white; background: var(--color-primary); }
+  .intro { position: relative; isolation: isolate; }
+  .intro img, .intro::after { position: absolute; inset: 0 0 0 auto; width: 62%; height: 100%; z-index: -1; }
+  .intro img { object-fit: cover; object-position: 25% 13%; transform: scaleX(-1); }
+  .intro::after { content: ""; background: linear-gradient(90deg, var(--color-primary), transparent 62%); }
+  .intro .container { padding-block: 46px; }
+  .intro .eyebrow, .scene span { color: #ffda78; }
+  .intro h1 { margin: 14px 0; font-size: clamp(2.5rem, 4.5vw, 3.75rem); line-height: 1.05; color: white; }
+  .intro p, .help p, .development p { font-size: 1.1rem; line-height: 1.6; }
+  .intro p { width: min(48%, 540px); color: #e1e7f1; }
+  .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 20px; margin-top: 26px; }
+  .actions :global(.btn) { padding: 12px 20px; }
+  .actions :global(.btn--secondary) { color: white; border: 1px solid #ffffffb0; background: #10234566; }
+  .actions :global(.btn--secondary:hover) { background: white; color: var(--color-primary); }
+  .actions :global(.btn--primary) { color: #101f37; background: #e9bf58; border-color: transparent; }
+  .actions :global(.btn--primary:hover) { background: #ffda78; }
+  .scenes, .swatches { display: grid; gap: 24px; margin-top: 32px; }
+  /* The smallest original has 765 usable pixels across at 16:9. */
+  .scenes { grid-template-columns: repeat(3, minmax(0, 382px)); justify-content: center; }
+  .scene { display: flex; flex-direction: column; overflow: hidden; border-radius: 12px; background: var(--color-primary); color: white; }
+  .scene img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; }
+  .scene div { display: flex; flex-direction: column; flex: 1; padding: 20px 6%; }
+  .scene h3 { font-size: clamp(1.5rem, 2vw, 2rem); color: white; }
+  .scene p { font-size: .96rem; margin: 4px 0 20px; color: #f1f4fc; }
+  .scene span { margin-top: auto; display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
+  .scene b { font-size: 1.45rem; line-height: 1; }
+  .scene:hover, .swatches a:hover { text-decoration: none; }
+  .scene:focus-visible, .swatches a:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 4px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .scene b { transition: transform .25s ease; }
+    .scene:is(:hover, :focus-visible) b { transform: translateX(4px); }
   }
-
-  .applications-index-hero .eyebrow {
-    color: var(--color-accent-light);
+  .recommended { background: #f6f7fa; }
+  .swatches { grid-template-columns: repeat(4, 1fr); }
+  .swatches img, .development img { display: block; width: 100%; aspect-ratio: 5/4; object-fit: cover; border-radius: 10px; }
+  .swatches small { display: block; margin: 14px 0 5px; color: var(--color-text-secondary); letter-spacing: .05em; }
+  .swatches h3 { font-size: 1.1rem; }
+  .swatches a:hover h3, .actions > a, .help p a { text-decoration: underline; text-underline-offset: 4px; }
+  .recommended .actions, .help .actions { justify-content: center; }
+  .development { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 6%; }
+  .development img { aspect-ratio: 16/10; }
+  .development h2 { text-align: left; margin: 12px 0 16px; }
+  .development .eyebrow { color: #886411; }
+  .help { text-align: center; background: linear-gradient(#102342df, #102342ef), url('/images/home/foil-fabric-background.webp') center/cover; }
+  .help h2, .help p a { color: white; }
+  .help p { color: #e1e7f1; margin-top: 14px; }
+  @media (max-width: 960px) {
+    .scenes { grid-template-columns: repeat(2, minmax(0, 382px)); gap: 18px; }
+    .swatches { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .intro img, .intro::after { width: 56%; }
+    .intro .actions { gap: 10px; }
+    .intro .actions :global(.btn) { padding-inline: 12px; font-size: .9rem; }
   }
-
-  .applications-index-hero h1 {
-    margin: var(--space-sm) 0 var(--space-md);
-    color: var(--color-white);
-    font-size: clamp(2rem, 4vw, 3.25rem);
-    line-height: 1.12;
+  @media (max-width: 700px) {
+    .intro img, .intro::after { width: 100%; height: clamp(230px, 65vw, 320px); }
+    .intro::after { background: linear-gradient(transparent 40%, var(--color-primary)); }
+    .intro .container { padding-block: clamp(166px, 47vw, 235px) 32px; }
+    .intro h1 { font-size: clamp(2rem, 9vw, 2.6rem); }
+    .intro p, .help p, .development p { width: 100%; font-size: 1rem; }
+    .development { grid-template-columns: 1fr; gap: 24px; }
+    .swatches h3 { font-size: 1rem; }
+    .actions { margin-top: 20px; }
   }
-
-  .applications-index-hero p {
-    max-width: 720px;
-    margin: 0;
-    color: rgba(255, 255, 255, 0.78);
-    font-size: var(--text-lg);
-    line-height: 1.7;
-  }
-
-  .applications-index-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-lg);
-  }
-
-  .applications-index-card {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    background: var(--color-white);
-    color: inherit;
-    text-decoration: none;
-    transition: transform var(--transition-base), box-shadow var(--transition-base);
-  }
-
-  .applications-index-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lg);
-  }
-
-  .applications-index-card__image {
-    aspect-ratio: 3 / 2;
-    overflow: hidden;
-    background: var(--color-bg);
-  }
-
-  .applications-index-card__image img {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-  }
-
-  .applications-index-card__body {
-    padding: var(--space-lg);
-  }
-
-  .applications-index-card h2 {
-    margin: 0 0 var(--space-sm);
-    color: var(--color-primary);
-    font-size: var(--text-lg);
-    line-height: 1.3;
-  }
-
-  .applications-index-card p {
-    margin: 0 0 var(--space-md);
-    color: var(--color-text-secondary);
-    font-size: var(--text-sm);
-    line-height: 1.55;
-  }
-
-  .applications-index-card span {
-    color: var(--color-accent-dark);
-    font-size: var(--text-sm);
-    font-weight: 700;
-  }
-
-  @media (max-width: 900px) {
-    .applications-index-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 768px) {
-    .applications-index-hero {
-      padding-block: var(--space-md);
-    }
-
-    .applications-index-hero h1 {
-      margin-top: var(--space-xs);
-      margin-bottom: var(--space-sm);
-    }
-
-    .applications-index-hero p {
-      font-size: var(--text-base);
-      line-height: 1.5;
-    }
-  }
-
   @media (max-width: 600px) {
-    .applications-index-grid {
-      grid-template-columns: 1fr;
-    }
+    .scenes { grid-template-columns: minmax(0, 382px); }
+    .scenes, .swatches { margin-top: 24px; }
+    .actions :global(.btn) { width: 100%; }
+    .actions { justify-content: center; }
   }
 </style>

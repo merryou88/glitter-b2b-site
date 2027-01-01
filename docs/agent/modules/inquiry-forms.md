@@ -7,6 +7,7 @@ paths:
   - src/components/ContactForm.astro
   - src/components/InquiryNextSteps.astro
   - src/pages/thank-you.astro
+  - src/components/ProjectImages.astro
   - src/components/RfqQuoteForm.astro
   - src/components/RFQQuoteModal.astro
   - src/pages/contact.astro
@@ -43,7 +44,7 @@ requirement_docs:
 - `src/pages/index.astro`
 
 ## 关键调用关系
-- `ContactForm` 和 `RfqQuoteForm` 都用 `FormData` 组装 JSON 后 `fetch()` 到 Worker
+- `ContactForm` 和 `RfqQuoteForm` 都用 `FormData` 组装 JSON 后 `fetch()` 到 Worker。ProjectImages 在 Applications、定制页及产品详情定制模式使用，带图时改用 multipart，文件仅保存在当前页内存。
 - `RFQQuoteModal` 在按钮实际打开弹窗时统一发送 `rfq_open`。它与 Layout 的 `cta_click` 读取同一触发元素的 `data-cta-location`。产品页保留原产品与路径参数，ProductDetail 仅单独记录产品专属事件。
 - `RFQQuoteModal` 提供移动端左下方浮动询盘按钮，复用 `data-rfq-open`；首页也挂载该弹窗，但通过 floatingOnly 绑定浮动表单图标及首屏 `Request Sample & Quote`（`data-rfq-home-open`）入口，其他 CTA 链接与内联表单保留原行为。
 - `MobileInquiryBar` 在应用页和博客文章页 ≤768px 显示底部固定询盘栏，主按钮复用 `data-rfq-open` 打开共享 RFQ 弹窗，`data-cta-location="mobile_inquiry_bar"`，WhatsApp 为次入口；产品页继续使用 ProductDetail 自带的 `mobile-inquiry-bar`。
@@ -82,7 +83,7 @@ requirement_docs:
 
 ## 跨页面选样
 My samples 在同源 localStorage 中仅保存最多三个公开 SKU，目录、详情、系列和应用页共享并按选择顺序对比。可从有清单的公共页头查看、移除、索样。仅当选中款式均在当前应用表内时自动预填该用途。单款入口不自动带入清单。提交失败保留，受理后只移除本次已提交的选样。
-姓名和邮箱必填，公司和询盘类型保持可见。样品优先显示目的国和用途，报价优先显示数量和目的国，定制优先显示用途、数量、目的国、交期和留言。普通与多款颜色参考分开，其他选填项折叠。切换类型保留输入。
+姓名和邮箱必填。Applications 的 Discuss Your Project 固定定制类型，省略类型选择，桌面双列、移动单列。优先展示姓名、邮箱、公司、目的国、用途、数量和项目描述，电话、色号及交期折叠。交易条件位于桌面侧栏或手机顶部。其他普通入口公司和询盘类型保持可见。样品优先显示目的国和用途，报价优先显示数量和目的国，定制优先显示用途、数量、目的国、交期和留言。普通与多款颜色参考分开，其他选填项折叠。切换类型保留输入。
 
 ## 推荐卡片共享选样
 首页精选、应用推荐和博客卡片按公开 SKU 复用 My samples，最多三款，同一款在不同入口状态同步。单款询样与多款清单分开。无脚本时隐藏选样按钮并保留详情链接。（REQ-FORM-017）
@@ -95,3 +96,10 @@ CTAButton 可指定询盘类型，工厂与样品页按索样或定制打开。R
 
 ## 询盘邮件核对编号
 带监控上下文且未排除的正式站询盘在内部通知邮件中附 Inquiry ID，供业务人员对照判定。收件地址、用户表单、成功响应不变。（REQ-FORM-020）
+
+## 标准样和定制样（REQ-FORM-021）
+
+单款询盘、混合选样清单、表单与询盘正文共享样品说明，不按库存推断收费。统一政策见 src/data/samplePolicy.js。现货和按单生产款的标准色卡和小样均免费。仅定制样收费，如改色或换底布。买家承担国际运费。现货布样准备需 1–3 个工作日，其他标准样按款确认，定制样在确认后需 3–5 个自然日。
+
+### REQ-FORM-022：定制项目询盘
+RFQQuoteModal 与 RfqQuoteForm 在定制页和产品定制入口提供三种方式，支持切换。仅现有款提交货号，来样和来图可填性能要求。底布、颜色与图片可选，说明合并到 message。沿用 custom-development 和原图片限制，普通询盘不得携带隐藏字段或附件。

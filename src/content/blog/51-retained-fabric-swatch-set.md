@@ -23,7 +23,7 @@ Suppose a buyer approves a color transition but is still deciding on lining. The
 
 If the incoming roll appears different at one factory, ask for the roll ID, the copy ID and a side-by-side photograph under the agreed light. Compare the disputed copy with the retained master before deciding whether the difference is in the roll or the reference. If a revised swatch is accepted, mark the old copy superseded and notify every holder. The [purchase-order revision guide](/blog/fabric-purchase-order-spec-revision-control/) covers changes to the accompanying written specification.
 
-For [custom foil development](https://nixiafabric.com/applications/custom-foil-fabric-development/), [request a sample length](https://nixiafabric.com/contact/#inquiry) with the number of receiving sites, required motif coverage and intended approval scope.
+For [custom foil development](https://nixiafabric.com/custom-fabric/), [request a sample length](https://nixiafabric.com/contact/#inquiry) with the number of receiving sites, required motif coverage and intended approval scope.
 
 **Can an emailed photograph stand in for a missing swatch?** A photograph can identify the set and the area to inspect. Ask the approval owner to decide whether work can proceed while a matching physical copy is issued.
 

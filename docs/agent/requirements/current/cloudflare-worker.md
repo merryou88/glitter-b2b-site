@@ -15,23 +15,23 @@ status: current
 
 ### REQ-WORKER-002：Worker 要做基础防滥用和校验
 - 状态：active
-- 当前规则：Worker 需要处理 CORS、Origin 白名单、JSON 解析、honeypot `website`、必填字段和邮箱格式校验。
+- 当前规则：Worker 需要处理 CORS、Origin 白名单、JSON 解析、定制 RFQ multipart 请求体大小及附件数量、大小、类型与文件签名校验、honeypot `website`、必填字段和邮箱格式校验。
 - RFQ 传入 sampleSkus 时验证 1–3 个不重复的公开 SKU，顺序和 productSku 必须一致，使用目录重建品名。旧请求不强制新增字段。邮件保留品名及款号。
 - 验收条件：非法 Origin、坏 JSON、缺字段都能返回稳定错误 JSON。
 - 影响模块：`cloudflare-worker`
 - 代码路径：`rfq-worker/src/index.ts`、`rfq-worker/wrangler.toml`
 - 测试路径：`wrangler dev`
-- 最后变更编号：CHG-20261231-004-shared-samples
+- 最后变更编号：CHG-20270101-005-project-images
 - 待确认事项：`TURNSTILE_SECRET` 已声明但当前逻辑未调用 Turnstile
 
 ### REQ-WORKER-003：邮件发送必须走 Cloudflare 原生 binding
 - 状态：active
-- 当前规则：Worker 通过 `env.EMAIL.send()` 发送邮件，并使用 `ctx.waitUntil()` 让前端尽快收到响应。
-- 验收条件：前端先拿到成功 JSON，邮件在后台异步发送。
+- 当前规则：Worker 通过 `env.EMAIL.send()` 发送邮件，无图通过 ctx.waitUntil() 后台发送。带图使用生成的安全文件名和二进制邮件附件，等待服务受理，不建公开图床。
+- 验收条件：无图异步发信。带图受理成功后返回成功 JSON，拒收 502，超时 504。
 - 影响模块：`cloudflare-worker`
 - 代码路径：`rfq-worker/src/index.ts`
 - 测试路径：`wrangler dev` 后观察日志
-- 最后变更编号：待确认
+- 最后变更编号：CHG-20270101-005-project-images
 - 待确认事项：`RECIPIENT_EMAIL` 需要是可投递收件箱
 
 ### REQ-WORKER-004：Worker 环境变量名必须稳定
@@ -57,13 +57,13 @@ status: current
 
 ### REQ-WORKER-006：服务端受理、邮件结果和独立日汇总
 - 状态：active
-- 当前规则：同一 Worker 接收正式站 /api/contact 和 /api/rfq。校验及蜜罐通过后仅对携带有效监控上下文的正式站请求异步计数。邮件服务返回成功、失败、10 秒超时分别记录，不能推断收件箱送达。目录白名单映射型号。原始记录滚动 5000 条，日汇总 180 天，次日活动时清除前日会话去重表。
+- 当前规则：同一 Worker 接收正式站 /api/contact 和 /api/rfq。校验及蜜罐通过后仅对携带有效监控上下文的正式站请求异步计数。邮件服务返回成功、失败、超时（无图 10 秒，带图 25 秒）分别记录，不能推断收件箱送达。目录白名单映射型号。原始记录滚动 5000 条，日汇总 180 天，次日活动时清除前日会话去重表。
 - 已排除的浏览器即使附带旧的监控上下文也不记录受理及邮件事件，保留校验和发信。
 - 验收条件：公共统计 POST 不能写入受理和邮件事件。统计异常不阻止发信。日汇总不受原始记录滚动淘汰影响。
 - 影响模块：cloudflare-worker
 - 代码路径：rfq-worker/src/{index,monitor}.ts、rfq-worker/wrangler.toml
 - 测试路径：node scripts/test-monitor.mjs、node scripts/test-monitor-conversions.mjs、npm run build、离线浏览器
-- 最后变更编号：CHG-20261230-001-monitor-browser-exclusion
+- 最后变更编号：CHG-20270101-005-project-images
 - 待确认事项：实际邮箱送达与 GSC 自动同步不在此验收范围。
 
 ### REQ-WORKER-007：采购事件与询盘判定

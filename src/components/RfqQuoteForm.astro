@@ -7,10 +7,13 @@
  * Success → /thank-you; failure → inline error message.
  */
 
+import { sampleNote } from "../data/samplePolicy.js";
+import ProjectImages from "./ProjectImages.astro";
 import MoqAvailability from "@components/MoqAvailability.astro";
 import InquiryNextSteps from "@components/InquiryNextSteps.astro";
 // Backend endpoint comes from environment — NEVER hard-code the domain.
 // Set WORKER_URL in .env (dev) / .env.production (prod) or as a build var.
+const customBrief = /^\/(custom-fabric\/?$|products\/[^/]+\/?$)/.test(Astro.url.pathname);
 const WORKER_URL = (import.meta.env.WORKER_URL ?? "").replace(/\/$/, "");
 const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric.com/api/rfq";
 ---
@@ -32,7 +35,7 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
     <section id="rfq-sample-selection" class="rfq-sample-selection" aria-label="Your selected samples" hidden>
       <h3>Your selected samples</h3>
       <ul id="rfq-sample-list"></ul>
-      <p>International shipping is paid by the buyer; transit time is additional. We will confirm colors, sample dimensions and any charges before proceeding.</p>
+      <p>{sampleNote}</p>
       <button type="button" id="rfq-edit-samples">Change selected fabrics</button>
       <div class="rfq-field">
         <label for="rfq-sample-colors" class="rfq-field__label">Colors / reference (optional)</label>
@@ -67,11 +70,30 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
       <span class="rfq-field__error" id="rfq-email-error"></span>
     </div>
 
+    {customBrief && <>
+      <label class="rfq-field rfq-field__label custom-field" hidden>How would you like to start?
+        <select id="custom-method" name="customMethod" class="rfq-field__input">
+          <option value="existing">Customize a catalog fabric</option>
+          <option value="sample">Match a physical sample</option>
+          <option value="design">Develop from my design</option>
+        </select>
+      </label>
+      <label class="rfq-field rfq-field__label custom-field" hidden>Fabric code (optional)
+        <input class="rfq-field__input" id="custom-code" name="fabricCode" maxlength="60" placeholder="e.g. H2015030106" />
+      </label>
+      <label class="rfq-field rfq-field__label custom-field" hidden>Base fabric (optional)
+        <input class="rfq-field__input" name="customBase" maxlength="180" placeholder="Fiber content, GSM, width or stretch" />
+      </label>
+      <label class="rfq-field rfq-field__label custom-field" hidden>Performance requirements (optional)
+        <input class="rfq-field__input" name="customTests" maxlength="240" placeholder="Wash cycles, recovery or eco standards" />
+      </label>
+    </>}
     <div id="rfq-priority"></div>
     <div class="rfq-field" id="rfq-color-row">
       <label for="rfq-color" class="rfq-field__label">Color or reference (optional)</label>
       <input type="text" id="rfq-color" name="colorReference" class="rfq-field__input" placeholder="Color name, code or Pantone reference" />
     </div>
+    {(customBrief || Astro.url.pathname.replace(/\/$/, "") === "/applications") && <ProjectImages />}
     <details class="rfq-form__optional">
       <summary class="rfq-form__optional-toggle" aria-label="Expand or collapse optional inquiry details">
         <span class="rfq-form__optional-icon" aria-hidden="true"></span>
@@ -153,7 +175,7 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
   </div>
 </div>
 
-<script define:vars={{ RFQ_ENDPOINT }}>
+<script define:vars={{ RFQ_ENDPOINT, sampleNote }}>
 (function () {
   const form = document.getElementById("rfq-form");
   const success = document.getElementById("rfq-success");
@@ -164,17 +186,69 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
   const intent = document.getElementById("rfq-inquiry-select");
   const fields = ["quantity", "destination", "application", "delivery-date", "message"];
   const containers = new Map(fields.map(id => [id, document.getElementById("rfq-" + id).closest(".rfq-field")]));
+  const priority = document.getElementById("rfq-priority");
+  const companyRow = form.elements.company.closest(".rfq-field");
+  const emailRow = form.elements.email.closest(".rfq-field");
+  const colorRow = document.getElementById("rfq-color-row");
+  const messageLabel = form.querySelector('label[for="rfq-message"]');
+  const originalLabel = messageLabel.textContent;
+  const originalPlaceholder = form.elements.message.placeholder;
+  const application = form.elements.application;
+  const originalApplication = application.placeholder;
+  const originalQuantity = quantity.placeholder;
+  function submitLabel() {
+    return form.classList.contains("project-form") ? "Send Project Inquiry" : "Send Inquiry";
+  }
+  const method = document.getElementById("custom-method");
+  function updateBrief() {
+    if (!method) return;
+    const active = form.classList.contains("project-form");
+    for (const field of form.querySelectorAll(".custom-field")) {
+      const input = field.querySelector("input,select");
+      field.hidden = input.disabled = !active ||
+        (input.name === "fabricCode" && method.value !== "existing") ||
+        (input.name === "customTests" && method.value === "existing");
+    }
+    if (active) form.elements.message.placeholder = {
+      existing: "Which color or base fabric would you like to change?",
+      sample: "Which features must match? Attach a photo before mailing your swatch.",
+      design: "Describe the motif, repeat size, colors and finish. Attach your artwork below."
+    }[method.value];
+  }
+  method?.addEventListener("change", updateBrief);
   function prioritizeFields() {
+    const project = Boolean(form.closest(".is-project"));
+    const changed = form.classList.contains("project-form") !== project;
+    form.classList.toggle("project-form", project);
+    if (changed || project) optional.open = false;
+    if (project) {
+      companyRow.before(emailRow);
+      optional.append(colorRow);
+    } else {
+      priority.before(emailRow);
+      optional.before(colorRow);
+    }
+    intent.closest(".rfq-field").hidden = project;
+    application.placeholder = project ? "e.g. Dancewear" : originalApplication;
+    quantity.placeholder = project ? "e.g. 200 m" : originalQuantity;
+    messageLabel.textContent = project ? "Project Details" : originalLabel;
+    form.elements.message.placeholder = project
+      ? "Describe the color, stretch or finish you need, or paste a reference link."
+      : originalPlaceholder;
+    const submit = form.querySelector('button[type="submit"]');
+    if (!submit.disabled) submit.querySelector(".rfq-form__submit-text").textContent = submitLabel();
     const color = document.getElementById("rfq-color");
     const multi = !document.getElementById("rfq-sample-selection").hidden;
     document.getElementById("rfq-color-row").hidden = color.disabled = multi;
-    const primary = {
+    updateBrief();
+    if (project && method) priority.before(colorRow);
+    const primary = project ? ["destination", "application", "quantity", "message"] : {
       "sample": ["destination", "application"],
       "quote": ["quantity", "destination"],
       "sample-and-quote": ["quantity", "destination"],
       "custom-development": ["application", "quantity", "destination", "delivery-date", "message"],
     }[intent.value] || [];
-    for (const id of primary) document.getElementById("rfq-priority").append(containers.get(id));
+    for (const id of primary) priority.append(containers.get(id));
     for (const id of fields) if (!primary.includes(id)) optional.append(containers.get(id));
   }
   intent.addEventListener("nixia:intent", prioritizeFields);
@@ -331,7 +405,9 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
     if (!submitBtn) return;
     submitBtn.classList.toggle("is-loading", loading);
     submitBtn.disabled = loading;
-    if (submitText) submitText.textContent = loading ? "Sending..." : "Send Inquiry";
+    const images = form.querySelector("#project-images");
+    if (images) images.disabled = loading;
+    if (submitText) submitText.textContent = loading ? "Sending..." : submitLabel();
     if (submitSpinner) submitSpinner.hidden = !loading;
     const arrow = submitBtn ? submitBtn.querySelector(".rfq-form__submit-arrow") : null;
     if (arrow) arrow.hidden = loading;
@@ -362,7 +438,12 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
     e.preventDefault();
     hideError();
 
-    if (!validateStep1()) return;
+    if (submitBtn.disabled || !validateStep1()) return;
+    const pending = form.querySelector("#project-images .previews img");
+    if (pending && [...form.querySelectorAll("#project-images .previews img")].some(img => !img.naturalWidth)) {
+      showError("Please wait for the image previews before sending.");
+      return;
+    }
 
     const formData = new FormData(form);
     const phone = String(formData.get("phone") || "").trim();
@@ -389,21 +470,27 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
     const sampleColors = String(formData.get("sampleColors") || "").trim();
     const sampleMessage = samples.length ? [
       "Fabric sample selection:",
-      ...samples.map(product => `${product.sku} — ${product.name} | ${product.weight} | ${product.width}\nSample terms: ${product.sampleNote}`),
-      "International shipping paid by buyer; transit is additional. Colors, sample dimensions and charges to be confirmed.",
+      ...samples.map(product => `${product.sku} — ${product.name} | ${product.weight} | ${product.width}`),
+      sampleNote,
       sampleColors ? `Colors / reference: ${sampleColors}` : "",
       generatedMessage,
       enteredMessage ? `Buyer message: ${enteredMessage}` : "",
     ].filter(Boolean).join("\n") : "";
 
+    const brief = formData.has("customMethod") ? [
+      "Custom request: " + method.selectedOptions[0].textContent,
+      formData.get("fabricCode") && "Fabric code: " + formData.get("fabricCode"),
+      formData.get("customBase") && "Base fabric: " + formData.get("customBase"),
+      formData.get("customTests") && "Performance: " + formData.get("customTests"),
+    ].filter(Boolean).join("\n") : "";
     const payload = {
       monitor: window.__nixiaMonitorContext?.("rfq"),
       name: String(formData.get("fullName") || "").trim(),
       company: String(formData.get("company") || "").trim(),
       email: String(formData.get("email") || "").trim(),
       phone,
-      message: sampleMessage || [color ? `Color / reference: ${color}` : "", enteredMessage || generatedMessage].filter(Boolean).join("\n"),
-      productSku: samples.length ? samples.map(p => p.sku).join(", ") : document.getElementById("rfq-sku").dataset.code || selectedName,
+      message: sampleMessage || [brief, color ? `Color / reference: ${color}` : "", enteredMessage || generatedMessage].filter(Boolean).join("\n"),
+      productSku: samples.length ? samples.map(p => p.sku).join(", ") : formData.get("fabricCode") || document.getElementById("rfq-sku").dataset.code || selectedName,
       ...(samples.length ? { sampleSkus: samples.map(p => p.sku) } : {}),
       productName: samples.length ? samples.map(p => p.name).join("; ") : selectedName,
       productWeight: weight,
@@ -424,13 +511,19 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
       website: String(formData.get("website") || "").trim(),
     };
 
+    const images = formData.getAll("images");
+    const upload = images.length ? new FormData() : null;
+    if (upload) {
+      upload.append("payload", JSON.stringify(payload));
+      for (const file of images) upload.append("images", file, "reference." + file.type.split("/")[1]);
+    }
     setLoading(true);
 
     try {
       const res = await fetch(RFQ_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        headers: upload ? undefined : { "Content-Type": "application/json" },
+        body: upload || JSON.stringify(payload),
       });
 
       let data = {};
@@ -445,6 +538,7 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
       }
 
       if (res.ok && data.success) {
+        if (upload) form.dispatchEvent(new Event("nixia:images-sent"));
         if (samples.length) form.dispatchEvent(new CustomEvent("nixia:samples-sent", { detail: samples.map(p => p.sku) }));
         success.hidden = false;
         success.scrollIntoView({ block: "center", behavior: "instant" });
@@ -737,5 +831,36 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
 
   .rfq-form__error svg {
     flex-shrink: 0;
+  }
+
+  .project-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px 16px;
+    align-items: start;
+  }
+  .custom-field[hidden] { display: none; }
+  .project-form .custom-field:has(select), .project-form:has(.custom-field) #rfq-color-row { grid-column: 1/-1; }
+  .project-form .custom-field select { width: 100%; background: white; }
+  .project-form #rfq-priority { display: contents; }
+  .project-form .rfq-field[hidden], .project-form .rfq-field__error:empty,
+  .project-form .rfq-quantities, .project-form #rfq-quantity-hint,
+  .project-form .rfq-field:has(textarea) .rfq-field__hint { display: none; }
+  .project-form .rfq-field { gap: 5px; min-width: 0; margin: 0; }
+  .project-form .rfq-field__label { font-size: 13px; text-transform: none; letter-spacing: 0; color: var(--color-primary); }
+  .project-form .rfq-field__hint { color: #52637a; }
+  .project-form .rfq-field__input { height: 44px; min-width: 0; padding: 0 12px; }
+  .project-form .rfq-field__textarea { min-height: 84px; height: 92px; padding: 10px 12px; border-color: #cdd5e0; }
+  .project-form .rfq-field__input::placeholder, .project-form .rfq-field__textarea::placeholder { color: #68758a; font-size: 14px; }
+  .project-form .rfq-field:has(textarea), .project-form .rfq-form__optional,
+  .project-form .rfq-form__actions { grid-column: 1 / -1; }
+  .project-form .rfq-form__optional-toggle { flex-direction: row; padding: 0; font-weight: 600; min-height: 32px; }
+  .project-form .rfq-form__optional .rfq-field { margin-top: 12px; }
+  .project-form .rfq-form__actions { margin: 0; }
+  .project-form .rfq-form__submit { justify-content: center; width: 100%; min-height: 50px; background: #edc460; color: #102345; font-size: 15px; letter-spacing: 0; text-transform: none; }
+  .project-form .rfq-form__submit:hover:not(:disabled) { background: #ffda78; }
+  @media (max-width: 768px) {
+    .project-form { grid-template-columns: minmax(0, 1fr); }
+    .project-form .rfq-form__optional-toggle { min-height: 44px; }
   }
 </style>

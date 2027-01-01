@@ -17,11 +17,11 @@ const navItems = [
     ...fabricCollections.map(item => ({ label: item.name, href: `/collections/${item.slug}/` })),
     { label: "Sample policy", href: "/sample-policy/" },
   ] },
+  { label: "Custom Fabric", href: "/custom-fabric/" },
   { label: "Applications", href: "/applications/", links: Object.entries(applicationTitles).map(([slug, label]) => ({
     label, href: `/applications/${slug}/`,
   })) },
-  { label: "Factory", href: "/factory/" },
-  { label: "About Us", href: "/about/" },
+  { label: "About Us", href: "/factory/" },
   { label: "Blog", href: "/blog/" },
 ];
 
@@ -73,7 +73,7 @@ const isProductSectionActive = currentPath.startsWith("/products");
     <div class="header__actions">
       <SocialLinks variant="header" />
       <a data-cta-location="header_rfq" href="/contact/" data-rfq-open class="btn btn--dark header__btn">
-        Request Sample &amp; Quote →
+        Request Samples &amp; a Quote →
       </a>
     </div>
 
@@ -116,7 +116,7 @@ const isProductSectionActive = currentPath.startsWith("/products");
     <div class="header__mobile-actions">
       <SocialLinks variant="header" />
       <a data-cta-location="header_mobile_rfq" href="/contact/" data-rfq-open class="btn btn--dark btn--block">
-        Request Sample &amp; Quote →
+        Request Samples &amp; a Quote →
       </a>
     </div>
   </div>
@@ -415,6 +415,9 @@ const isProductSectionActive = currentPath.startsWith("/products");
   #open-list:hover {background:#e5edf8}
   .header__inner:has(#open-list:not([hidden])) {gap:12px}
   @media(min-width:1101px) and (max-width:1260px) {
+    .header__inner { gap:12px }
+    .header__nav-list { gap:16px }
+    .header__btn { padding-inline:10px }
     .header__inner:has(#open-list:not([hidden])) .header__nav-list {gap:14px}
     .header__inner:has(#open-list:not([hidden])) .header__nav-link {font-size:14px}
     .header__inner:has(#open-list:not([hidden])) .header__btn {padding-inline:10px}

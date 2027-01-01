@@ -1,7 +1,8 @@
 ---
 change_id: CHG-20261011-016-applications-hero-primary-color
 date: 2026-10-11
-status: implemented
+status: superseded
+superseded_by: CHG-20270101-002-applications
 requirements:
   - REQ-SHELL-020
 modules:

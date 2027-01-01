@@ -118,3 +118,18 @@ teamFabricChecks.js 以正式款号查询 allProducts.js，供 CheerleadingBuyer
 
 ## 产品采购答案（REQ-PRODUCT-073）
 每个产品详情页输出一个可独立阅读的英文采购答案。productAnswer 优先使用编辑文案，默认使用目录规格与用途。新增面料时核对成分、单位、现货条件与 MOQ，并通过 validate-ai-readiness.mjs 校验。
+
+## 产品详情阅读顺序（REQ-PRODUCT-083）
+
+ProductDetail.astro 使用产品原始字段生成概览、规格及订货信息。商业条款与测试资料使用原生 details，测试锚点会展开目标。FabricPhotos.astro 供常规款和 FullPrintBuyingDetails.astro 共用，图片全部输出到静态 HTML。任何规格和样品变更需同步核对直接答案与 FAQ。
+
+## 标准样和定制样（REQ-PRODUCT-084）
+
+详情页、目录、集合页、应用页与采购答案按统一样品政策展示，库存与起订量按各款原数据保留。统一政策见 src/data/samplePolicy.js。现货和按单生产款的标准色卡和小样均免费。仅定制样收费，如改色或换底布。买家承担国际运费。现货布样准备需 1–3 个工作日，其他标准样按款确认，定制样在确认后需 3–5 个自然日。
+
+## 详情页首屏简介（REQ-PRODUCT-085）
+
+首屏只输出 productAnswer(product)。保留 shortIntro 供 Product JSON-LD 和应用页使用。面料表现与选样建议维护在 whyChoose 和 productDecisionGuides，满版款在 FullPrintBuyingDetails.astro 单独展示。构建校验排除报价回复时间后，首屏应只有采购答案一段正文。
+
+### REQ-PRODUCT-086：产品定制入口
+ProductDetail 在各款主操作下提供 Customize This Fabric，预填当前 SKU。应用关联中的定制链接直达 /custom-fabric/。

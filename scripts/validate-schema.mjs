@@ -47,7 +47,7 @@ function requireOne(file, type) {
 const apps = Object.keys(applicationTitles);
 for (const [name, list, expected] of [
   ["products", performanceProducts, 52],
-  ["applications", apps, 5],
+  ["applications", apps, 4],
   ["collections", fabricCollections, 2],
 ]) {
   if (list.length !== expected) errors.push(name + ": expected " + expected + " entries, found " + list.length);
@@ -67,6 +67,8 @@ for (const { slug, sku } of performanceProducts) {
   }
   if (skus && !skus.has(sku)) errors.push(catalog + ": missing SKU " + sku);
 }
+requireOne("custom-fabric/index.html", "Service");
+requireOne("custom-fabric/index.html", "FAQPage");
 for (const slug of apps) requireOne("applications/" + slug + "/index.html", "FAQPage");
 for (const { slug } of fabricCollections) requireOne("collections/" + slug + "/index.html", "FAQPage");
 

@@ -24,7 +24,7 @@ Separate three numbers in the request: the estimated consumption from the approv
 
 An estimated demand is not a confirmed allocation. Reconcile the quantity against the current marker and size mix, then confirm the supplier's offer and written terms. If a custom effect or color is involved, resolve feasibility and sample approval before treating a general MOQ as project acceptance.
 
-Read the [stock versus custom development guide](https://nixiafabric.com/blog/custom-foil-fabric-development-stock-vs-custom/) and visit [custom foil fabric development](https://nixiafabric.com/applications/custom-foil-fabric-development/). Send the product references, color plan, target meters and required delivery date through the [inquiry form](https://nixiafabric.com/contact/#inquiry).
+Read the [stock versus custom development guide](https://nixiafabric.com/blog/custom-foil-fabric-development-stock-vs-custom/) and visit [custom foil fabric development](https://nixiafabric.com/custom-fabric/). Send the product references, color plan, target meters and required delivery date through the [inquiry form](https://nixiafabric.com/contact/#inquiry).
 
 **Is the MOQ always 50 meters for stock and 200 meters for custom?** Those are the current general policy figures. Confirm the exact product, color, availability and any special development conditions in the quotation.
 

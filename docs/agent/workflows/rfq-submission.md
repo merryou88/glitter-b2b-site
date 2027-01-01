@@ -7,8 +7,8 @@
 1. `RFQQuoteModal` 打开并注入当前产品信息。
 2. `RfqQuoteForm` 校验姓名、邮箱、消息。
 3. 组装 `productSku`、`productName`、`productWeight`、`productWidth` 和 `website`。
-4. `fetch()` 到 `${WORKER_URL}/api/rfq`。
-5. 成功则跳转 `/thank-you/`。
+4. 无图按 JSON 发送。Applications、定制页及产品详情的项目表单可附图，按 multipart 发送 payload（原 JSON）和重复的 images 字段。由 `fetch()` 到 `${WORKER_URL}/api/rfq`。
+5. 带图等待邮件服务确认，失败保留所选图片供修改。成功则跳转 `/thank-you/`。
 
 ## 涉及模块
 - `inquiry-forms`
