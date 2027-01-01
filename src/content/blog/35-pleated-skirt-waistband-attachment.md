@@ -8,6 +8,8 @@ Use the planned waistband length, pleat depth, seam allowance and lining. Mark q
 
 The [double-layer pleated foil knit](https://nixiafabric.com/products/double-layer-pleated-foil-knit-fabric/) is listed as a 200 GSM, 58-inch fabric. Compare it with [full-print metallic stretch fabric](https://nixiafabric.com/products/full-print-hot-stamping-spandex-milk-silk/) only if the design calls for a different skirt or waistband construction. The listings describe different product facts, not proven compatibility as one garment.
 
+For a contrast waistband, fold the [160 and 200 GSM metallic spandex options](/collections/metallic-spandex-fabric/#compare) over the same elastic. Check the thickness where the pleats meet the band.
+
 ## Review the waist at rest and during movement
 
 Fit the sample over the intended base layer. Check the seam at front, side and back while standing, sitting and turning. Observe whether pleats release from the seam, whether the waistband rolls, and whether the lining catches in the fold. Photograph each quarter point. If the skirt uses a closure, repeat while dressing and removing the sample.

@@ -29,7 +29,7 @@ const factoryPageData = {
   "@context": "https://schema.org",
   "@type": "AboutPage",
   name: "Foil Fabric Manufacturer in China | About Nixia Fabric",
-  description: "Meet Nixia Fabric, a foil fabric manufacturer since 2013. Explore our Guangzhou factory, find our Yiwu showroom and see how we check each order.",
+  description: "Visit Nixia Fabric, a foil fabric manufacturer in Guangzhou, China. See how we match swatches, check foil coverage and inspect rolls before shipment.",
   url: "https://nixiafabric.com/factory/",
   mainEntity: {
     "@type": "Organization",
@@ -135,9 +135,10 @@ const mapUrl = "https://maps.google.com/maps?q=No.63%20Chuangqi%20Road%2C%20Shil
 
     <section class="container block" id="foil-approval" aria-labelledby="foil-approval-title">
       <div class="row">
-        <h2 id="foil-approval-title">Foil finishes we produce</h2>
+        <h2 id="foil-approval-title">How we check the first piece of foil fabric</h2>
         <a href="/products/">View all fabrics →</a>
       </div>
+      <p class="approval-intro">The first piece is the first section of fabric we finish on the production line. We compare it with your approved swatch before continuing the run. Choose a finish below to see what we check.</p>
       <div class="swatches">
         {teamFabricChecks.map(({ product, name, control }) => (
           <article id={`check-${product.sku}`}>
@@ -147,22 +148,33 @@ const mapUrl = "https://maps.google.com/maps?q=No.63%20Chuangqi%20Road%2C%20Shil
               <span>{product.sku} · Specifications →</span>
             </a>
             <SaveFabricButton sku={product.sku} />
-            <details><summary>First-piece check</summary><p>{control}</p></details>
+            <p class="control">{control}</p>
           </article>
         ))}
       </div>
       <div id="custom-order">
-        <p><strong>Matching a custom design?</strong> Send a photo or swatch, intended use and quantity. We’ll review the base fabric, weight, usable width and foil effect.</p>
+        <p><strong>Matching a custom design?</strong> Send photos of the face and reverse, the intended use and the quantity. We’ll review feasibility before you ship a physical sample.</p>
         <a href="/custom-fabric/">Prepare a custom brief →</a>
       </div>
     </section>
 
     <section class="band" id="production">
       <div class="container">
-        <h2>From sample to shipment</h2>
+        <h2>How we manufacture and inspect foil fabric</h2>
         <ol>{steps.map(([title, desc], i) => (
           <li><span aria-hidden="true">0{i+1}</span><h3>{title}</h3><p>{desc}</p></li>
         ))}</ol>
+        <section id="approval-record" aria-labelledby="approval-title">
+          <div>
+            <h3 id="approval-title">What should the factory match on a repeat order?</h3>
+            <p>For a gradient skirt, two rolls can show the same colors but place the transition at different heights. Keep a full-width reference with one edge marked. Measure from that edge to the color change and agree on a tolerance before production.</p>
+          </div>
+          <div class="record-links">
+            <a href="/blog/gradient-foil-placement/" data-cta-location="factory_gradient">Plan gradient placement →</a>
+            <a href="/resources/sample-test-checklist/" data-cta-location="factory_checklist">Print a swatch checklist →</a>
+            <a href="/blog/fabric-shade-continuity-roll-lots/" data-cta-location="factory_shade">Compare shade across rolls →</a>
+          </div>
+        </section>
         <div id="inspection">
           <details>
             <summary>Quality checks and third-party testing</summary>
@@ -171,7 +183,7 @@ const mapUrl = "https://maps.google.com/maps?q=No.63%20Chuangqi%20Road%2C%20Shil
           </details>
           <details>
             <summary>Roll dimensions and packaging</summary>
-            <p>A typical packed roll measures 160–180 cm end to end and 25–30 cm in diameter. The plastic core is about 5 cm in diameter and weighs 0.5 kg. We confirm the final dimensions, wrapping and carton size for each order.</p>
+            <p>A typical packed roll measures 160–180 cm end to end and 25–30 cm in diameter. The plastic core is about 5 cm in diameter and weighs 0.5 kg. We confirm the final dimensions, wrapping and carton size for each order. <a href="/blog/fabric-roll-packing-list-reconciliation/">Match roll labels to the packing list →</a></p>
           </details>
         </div>
       </div>
@@ -269,7 +281,13 @@ const mapUrl = "https://maps.google.com/maps?q=No.63%20Chuangqi%20Road%2C%20Shil
   article a span { color: #50647e; font-size: .83rem }
   article :global(button) { width: 100% }
   summary { cursor: pointer; padding: 15px 0; font-weight: 600 }
-  article summary { font-size: .88rem }
+  .approval-intro { max-width:80ch; margin-top:14px }
+  .control { margin-top:12px; font-size:.93rem }
+  #approval-record { display:grid; grid-template-columns: 2fr 1fr; gap:1.5rem; align-items:center; margin-top:28px; padding:22px; border-left:3px solid #c59f39; background:white }
+  #approval-record p { margin-top:.5rem; font-size:.95rem }
+  .record-links { display:grid; gap:.6rem }
+  .record-links a { text-decoration:underline }
+  @media(max-width:760px){ #approval-record { grid-template-columns:1fr; gap:1rem; padding:16px } }
   details p { max-width: 84ch; margin-bottom: 14px; font-size: .94rem }
   #custom-order { padding: 18px 22px; background: #f4f6f9; border-left: 3px solid #c59f39; margin-top: 16px; font-size: .94rem }
   ol { padding: 0; list-style: none; grid-template-columns: repeat(5,1fr) }

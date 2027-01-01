@@ -38,7 +38,7 @@ requirement_docs:
 - `src/legacy/[id].astro.bak` 仍引用 `src/data/products.json`，但不在当前路由图里
 
 ## 数据与状态
-- 当前产品数：52
+- 当前产品数：65
 - 当前博客文章数：25
 - 当前博客分类数：6
 - 产品 slug、文章 slug、图片路径都是强约束
@@ -67,3 +67,13 @@ requirement_docs:
 - 图片文件存在但路径拼错
 - slug 改了但页面或导航没同步
 - 误把 `products.json` 当成当前站点主数据源
+
+REQ-DATA-008。三款使用各自 video/1.mp4，说明仅描述画面。
+
+### REQ-DATA-009 商品实拍描述
+
+- 状态：active
+- 当前规则与验收条件：H2013090102、H2013120103、H2013090104 按实拍描述颜色、折叠、花型和手拉动作。主图库每张图需有独立说明，详情图按文件名匹配非空说明。缺失规格不能从照片推断。
+- 实现：src/data/allProducts.js、src/data/productRecommendations.js、src/components/ProductDetail.astro、scripts/validate-products.mjs
+- 验证：npm run build、node scripts/check-buyer-paths.mjs、node scripts/check-internal-links.mjs
+- 最后变更编号：CHG-20270101-036-product-intent

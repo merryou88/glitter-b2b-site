@@ -14,6 +14,10 @@ Slide the small window across the swatch without rotating it. Photograph the bes
 |A motif split by the zipper|Choose the center line before grading the front|
 |Only fragments behind the lettering|Try a smoother finish or enlarge the uninterrupted area|
 
+Try the same window on [leopard spot foil rib knit](/products/leopard-spot-sequin-effect-rib-knit/). Shift it by one spot and check whether the narrow lines between spots still show. For smaller panels, compare the [fine and mixed-size holographic dots](/applications/holographic-fabric-wholesale/#holographic-warp-knits).
+
+[Compare two holographic clothing materials](/applications/holographic-fabric-wholesale/#holographic-panels) through the same window. For a gradient, mark where the color changes. For scales, count the complete shapes that remain visible.
+
 ## Estimate the room available
 
 For illustration, an 80 mm opening with a 20 mm border on each side leaves 40 mm. If the proposed motif spans 32 mm, one complete motif could fit when centered. Two cannot sit side by side without overlap. This is a paper exercise, not a published repeat size. Ask for a ruler photo in both directions and check a physical piece under garment tension.

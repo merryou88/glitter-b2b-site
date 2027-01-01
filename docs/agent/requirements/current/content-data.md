@@ -25,12 +25,12 @@ status: current
 
 ### REQ-DATA-003：公开产品集合聚焦表演服装
 - 状态：active
-- 当前规则：`performanceProducts` 是当前公开产品集合，只包含适用于舞台服装、舞蹈服、表演服、Performance & Party Wear、舞台道具、背景布、活动装饰、泳装、cosplay、dresses、tops、formalwear、mermaid skirts、lingerie、Halloween costumes 和服装网眼里料的 52 个产品。其他历史产品数据保留在 `allProducts` 中供历史路由迁移参考，但不得进入公开目录、产品详情静态路由、询盘产品选择或相关推荐。
+- 当前规则：`performanceProducts` 是当前公开产品集合，只包含适用于舞台服装、舞蹈服、表演服、Performance & Party Wear、舞台道具、背景布、活动装饰、泳装、cosplay、dresses、tops、formalwear、mermaid skirts、lingerie、Halloween costumes 和服装网眼里料的 65 个产品。其他历史产品数据保留在 `allProducts` 中供历史路由迁移参考，但不得进入公开目录、产品详情静态路由、询盘产品选择或相关推荐。
 - 验收条件：公开产品目录、详情页、首页推荐、应用页相关推荐和询盘产品数据都只使用 `performanceProducts`，并包含已确认的 H2015030102、H2015030101、H2015030103、H2015030105 和 H2015030106。
 - 影响模块：`content-data`、`product-catalog`、`inquiry-forms`
 - 代码路径：`src/data/allProducts.js`、`src/pages/products/[slug].astro`、`src/components/ProductDetail.astro`、`src/components/RFQQuoteModal.astro`
 - 测试路径：`npm run validate:products`、`npm run build`
-- 最后变更编号：CHG-20261231-002-six-foil-fabrics
+- 最后变更编号：CHG-20270101-024-foil-fabrics
 - 待确认事项：历史产品图片和历史数据暂不删除
 
 ### REQ-DATA-004：指定产品展示图使用品牌水印
@@ -65,6 +65,21 @@ status: current
 
 ### REQ-DATA-007：新增产品图裁剪与归档
 - 状态：active
-- 当前规则：H2015030123 至 H2015030138 的公开展示图只保留裁剪后的面料主体。首图须重新选图或裁剪构图，避免与来源首图一致。源 ZIP 和登记 JSON 按 SKU 存放于内部 products-data/original-images/<SKU>/。公开 WebP 小于 150,000 bytes。
+- 当前规则：H2015030123 至 H2015030138 及 H2017030101 至 H2017030113 的公开展示图只保留裁剪后的面料主体。首图须重新选图或裁剪构图，避免与来源首图一致。源 ZIP 和登记 JSON 按 SKU 存放于内部 products-data/original-images/<SKU>/。公开 WebP 小于 150,000 bytes。
 - 验收条件：图片路径可解析，详情图和首图不含标签、中文、供应商资料或公司信息。
-- 最后变更编号：CHG-20261231-002-six-foil-fabrics
+- 最后变更编号：CHG-20270101-024-foil-fabrics
+
+### REQ-DATA-008：视频与索样
+- 状态：active
+- 当前规则与验收条件：三款使用各自 video/1.mp4，说明仅描述画面。
+- 实现：src/data/allProducts.js
+- 测试：npm run build、node scripts/test-fabric-videos.cjs
+- 最后变更编号：CHG-20270101-025-video-samples
+
+### REQ-DATA-009 商品实拍描述
+
+- 状态：active
+- 当前规则与验收条件：H2013090102、H2013120103、H2013090104 按实拍描述颜色、折叠、花型和手拉动作。主图库每张图需有独立说明，详情图按文件名匹配非空说明。缺失规格不能从照片推断。
+- 实现：src/data/allProducts.js、src/data/productRecommendations.js、src/components/ProductDetail.astro、scripts/validate-products.mjs
+- 验证：npm run build、node scripts/check-buyer-paths.mjs、node scripts/check-internal-links.mjs
+- 最后变更编号：CHG-20270101-036-product-intent

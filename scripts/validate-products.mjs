@@ -1,3 +1,4 @@
+import { getRelatedProducts, sampleComparisons } from "../src/data/productRecommendations.js";
 import fs from "node:fs";
 import path from "node:path";
 import { performanceProducts } from "../src/data/allProducts.js";
@@ -64,7 +65,21 @@ for (const product of performanceProducts) {
   checkAsset(`${product.slug} main image`, product.mainImageUrl);
   checkAsset(`${product.slug} WebP main image`, product.mainImageWebp);
 
+  const note = sampleComparisons[product.sku];
+  if (note) {
+    const targets = getRelatedProducts(product, performanceProducts).map(item => item.sku);
+    const mentions = note.match(/H[0-9]{10}/g) ?? [];
+    if (!mentions.length || mentions.some(sku => !targets.includes(sku))) {
+      errors.push(product.sku + ": comparison must point to a related fabric card");
+    }
+  }
+
+  const galleryAlts = new Set();
   for (const file of product.galleryImages ?? []) {
+    const src = product.galleryMainPath + file;
+    const alt = product.imageList?.find(item => item.src === src || item.webp === src)?.alt?.trim();
+    if (!alt || galleryAlts.has(alt)) errors.push(product.sku + ": missing or repeated gallery alt for " + file);
+    galleryAlts.add(alt);
     checkAsset(`${product.slug} gallery image`, `${product.galleryMainPath}${file}`);
   }
 
@@ -83,6 +98,7 @@ for (const product of performanceProducts) {
   }
 
   for (const file of product.detailImages ?? []) {
+    if (!product.detailImageAlts?.[file]?.trim()) errors.push(product.sku + ": missing detail alt for " + file);
     checkAsset(`${product.slug} detail image`, `${product.detailImagePath}${file}`);
   }
 

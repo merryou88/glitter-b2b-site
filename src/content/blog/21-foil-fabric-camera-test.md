@@ -8,6 +8,10 @@ Mount a sample over the intended underlayer and curve it around a form. Put the 
 
 Compare [rainbow dot laser foil knit](https://nixiafabric.com/products/rainbow-dot-laser-foil-knit-fabric/) with [full-print metallic stretch fabric](https://nixiafabric.com/products/full-print-hot-stamping-spandex-milk-silk/). One offers spaced dots and the other a continuous metallic area. Use the same visible panel size for both. Keep the original clips: phone screenshots can hide the brief flash that first obscured a logo.
 
+To compare finishes at the same weight, film these [three 195 GSM metallic spandex fabrics](/collections/metallic-spandex-fabric/#metallic-warp-knits). Put the trim in the same position each time and note which reflection obscures it first.
+
+Use the [pink iridescent foil stretch video](/collections/iridescent-stretch-fabric/#stretch-demo) to plan a close shot. Keep the camera still and record the same fold before and during the pull.
+
 ## Choose using one named shot
 
 |What the director sees|What to try next|

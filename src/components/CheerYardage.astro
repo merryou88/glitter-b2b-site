@@ -1,0 +1,78 @@
+---
+import { teamFabricChecks } from "@data/teamFabricChecks";
+---
+<section id="cheer-yardage" aria-labelledby="yardage-title">
+  <div>
+    <h2 id="yardage-title">Planning cheerleading fabric by the yard?</h2>
+    <p>Our wholesale minimums are in meters. Convert the total for one fabric and one team color at a time. Include the cutting allowance and any extra panels for replacements.</p>
+    <p>For example, 55 yd of body fabric equals 50.292 m. That clears a 50 m stock minimum. A matching sleeve stripe ordered separately has its own minimum.</p>
+    <a href="/blog/how-to-calculate-fabric-moq-yards-meters/">See the yard and meter conversion table</a>
+  </div>
+  <div class="calculator" hidden data-yardage>
+    <label>Fabric and order type
+      <select>
+        {teamFabricChecks.map(({ sku, name, product }) => (
+          <>
+            {product.inStock && <option value={sku} data-route="Stock" data-min="50">Stock · {name}</option>}
+            <option value={sku} data-route={product.inStock ? "Custom" : "Made to order"} data-min="200">{product.inStock ? "Custom" : "Made to order"} · {name}</option>
+          </>
+        ))}
+      </select>
+    </label>
+    <small data-terms></small>
+    <label>Total yards for this color
+      <input type="number" min="0.01" step="0.01" inputmode="decimal" required placeholder="e.g. 55" />
+    </label>
+    <output aria-live="polite"></output>
+    <button type="button" class="btn btn--primary" data-rfq-open data-rfq-intent="quote" data-cheer-rfq
+      aria-haspopup="dialog" aria-controls="rfq-quote-modal" data-cta-location="cheer_yardage_quote" disabled>Use this quantity in a quote request</button>
+    <small>We confirm the shade, available length and order increment before quoting.</small>
+  </div>
+</section>
+<script>
+  const box = document.querySelector<HTMLElement>("[data-yardage]");
+  if (box) {
+    const select = box.querySelector("select")!;
+    const yards = box.querySelector("input")!;
+    const output = box.querySelector("output")!;
+    const button = box.querySelector("button")!;
+    const terms = box.querySelector<HTMLElement>("[data-terms]")!;
+    function update() {
+      const item = select.selectedOptions[0];
+      const minimum = Number(item.dataset.min);
+      terms.textContent = item.value + " · " + item.dataset.route + " · " + minimum + " m minimum";
+      // Hundredths of a yard to micrometers. Compare before any display rounding.
+      const length = Math.round(yards.valueAsNumber * 100) * 9144;
+      button.disabled = !yards.validity.valid || !Number.isSafeInteger(length) || length <= 0;
+      if (button.disabled) {
+        delete button.dataset.rfqQuantity;
+        delete button.dataset.rfqSku;
+        delete button.dataset.fabricCode;
+        output.textContent = "Enter a positive yardage with up to two decimal places.";
+        return;
+      }
+      const amount = yards.valueAsNumber + " yd = " + length / 1e6 + " m";
+      output.textContent = amount + (length < minimum * 1e6 ? ". Below" : ". Meets") + " the " + minimum + " m minimum.";
+      button.dataset.rfqQuantity = amount + " (" + item.dataset.route + ")";
+      button.dataset.rfqSku = button.dataset.fabricCode = item.value;
+    }
+    box.addEventListener("input", update);
+    window.addEventListener("pageshow", update);
+    update();
+    box.hidden = false;
+  }
+</script>
+<style>
+  #cheer-yardage {scroll-margin-top:calc(var(--header-height) + 1rem);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;align-items:center;margin-bottom:2rem}
+  h2 {font-size:clamp(1.35rem,2.5vw,1.9rem);line-height:1.22}
+  p {margin:.8rem 0;line-height:1.6}
+  a {text-decoration:underline;color:var(--color-primary);font-weight:600}
+  .calculator:not([hidden]) {display:grid;gap:.8rem;background:white;padding:1.15rem;border:1px solid var(--color-border);border-radius:12px}
+  label {display:grid;gap:.35rem;min-width:0;font-size:.92rem;font-weight:600}
+  select,input {min-width:0;width:100%;min-height:44px;padding:.55rem;background:white;color:var(--color-primary);border:1px solid #91a1b4;border-radius:6px;font-size:1rem}
+  output {font-weight:600;color:var(--color-primary)}
+  small {font-size:.86rem}
+  button {white-space:normal;text-align:center;line-height:1.4}
+  button:disabled {background:#dce3ec;color:#44566c;cursor:not-allowed}
+  @media(max-width:800px){#cheer-yardage{grid-template-columns:minmax(0,1fr);gap:1rem}}
+</style>

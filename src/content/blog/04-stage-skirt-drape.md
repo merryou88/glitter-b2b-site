@@ -8,6 +8,10 @@ Start with a section long enough to reach the intended hem. Gather it into the s
 
 Compare the [double-layer pleated foil knit](https://nixiafabric.com/products/double-layer-pleated-foil-knit-fabric/) at 200 GSM with the [gradient rainbow dot knit](https://nixiafabric.com/products/gradient-rainbow-dot-foil-knit-fabric/) at 90 GSM. The first lets you consider established folds; the second gives you a lighter patterned option. Both construction and weight change, so use the comparison to choose a look, not to isolate the effect of weight.
 
+For a closer comparison at 200 GSM, fold [glossy copper rib knit](/products/glossy-copper-foil-stretch-rib-knit/) to the same pleat depth. Film the first still count and check whether the bright edge stays on the fold or swings past it.
+
+To isolate the effect of reflected light, film the same turn with [three 195 GSM metallic warp knits](/collections/metallic-spandex-fabric/#metallic-warp-knits). Watch the edge of the skirt as it settles.
+
 ## Run the same short sequence twice
 
 Film from a fixed audience position. Keep the waistband, underlayer, music and camera framing the same. Repeat the sequence after adding the proposed hem treatment. Compare the clips at three points:

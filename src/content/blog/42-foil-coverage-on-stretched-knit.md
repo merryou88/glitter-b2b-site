@@ -6,6 +6,8 @@ Foil coverage under stretch depends on how the surface and the underlying knit l
 
 Set a [rainbow dot foil knit](https://nixiafabric.com/products/rainbow-dot-laser-foil-knit-fabric/) beside a [full-print hot-stamping stretch fabric](https://nixiafabric.com/products/full-print-hot-stamping-spandex-milk-silk/). On a spaced design, inspect the ground between dots. On a more continuous-looking face, watch for lines or breaks in the reflection. Catalog names alone cannot predict how either sample will look on the body.
 
+In the [pink iridescent foil video](/collections/iridescent-stretch-fabric/#stretch-demo), follow one bright fold as the hands pull the fabric. A moving highlight alone cannot tell you whether the lining will show.
+
 Distinguish ground showing *between* reflective elements from a lining showing *through* the textile. To investigate the second question, keep extension fixed and change only the backing color. The [lining opacity guide](/blog/dancewear-lining-opacity/) explains how to review the garment stack.
 
 For [holographic stretch mesh](/products/holographic-foil-stretch-mesh-fabric/), photograph the same openings over both backings so the sample room can distinguish a change in coverage from a change in reflection.

@@ -6,6 +6,8 @@ A color shown on a product page is not confirmation that the quantity is availab
 
 List the product code, color reference, required meters, destination and date the cutting room needs the goods. Ask whether the quantity is currently on hand, already committed to another order or dependent on replenishment. If the order includes several colors, keep each color on its own line rather than combining the total.
 
+For a costume run, [estimate meters per color](/applications/dancewear-fabric-supplier/#dancewear-order) before asking for a stock hold. Include the extra fabric needed for test seams in the request.
+
 For example, [plain iridescent laser spandex](https://nixiafabric.com/products/plain-iridescent-laser-spandex-4-way-stretch/) lists stock and custom routes in its product data. [Full-print metallic foil stretch fabric](https://nixiafabric.com/products/full-print-hot-stamping-spandex-milk-silk/) also has stock/custom MOQ information. Product-page policy does not confirm the live balance of a requested color; ask for current order-specific availability.
 
 ## Separate minimums, reservation and dispatch

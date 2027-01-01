@@ -8,6 +8,8 @@ Record the finished opening target, sleeve length, garment size, fabric directio
 
 Use the production pattern for at least one representative size. If the smallest and largest sizes have materially different sleeve geometry, make a second endpoint sample before approving the graded run. The purpose is to approve a construction and fit condition, not to create a universal cuff measurement for every design.
 
+For a cuff in [microdot foil rib knit](/products/high-shine-microdot-foil-rib-knit/), mark the direction across the roll. This knit stretches more across its width. Check that the finished opening passes over the hand after you add the seam and binding.
+
 ## Sew a representative cuff sample
 
 Cut the sleeve in the marked direction and keep the face, back and seam locations identified. Join the sleeve to the bodice using the planned seam allowance and construction. Mark the cuff opening at four points so the team can see whether one section feeds longer than another. Record the relaxed opening and the opening required for dressing over the hand.
@@ -40,7 +42,7 @@ For example, record sample A as 20 cm and sample B as 21 cm, then enter the actu
 
 Write the approved sample ID, product code, color, size, cuff construction, finished opening, fabric direction and any fitting limitation on the pattern or sample record. If the cuff is approved only for a particular lining or stitch, state that condition. The buyer approves the intended fit requirement, while the sample room records the construction that was actually trialed.
 
-For the [dancewear fabric supplier application](https://nixiafabric.com/applications/dancewear-fabric-supplier/), include the sleeve pattern, size range, lining details, movement sequence and photos when using the [fabric inquiry path](https://nixiafabric.com/contact/#inquiry) to request a sample review.
+[Choose dancewear swatches for a sleeve trial](/applications/dancewear-fabric-supplier/#dancewear-samples). Include the sleeve pattern, size range, lining and photos of the movement when you [request a sample review](/contact/#inquiry).
 
 **Can a cuff opening be approved from the fabric stretch percentage alone?** No. Stretch information can help shortlist a material, but the finished opening also depends on the pattern, seam, edge treatment, lining and dressing method.
 

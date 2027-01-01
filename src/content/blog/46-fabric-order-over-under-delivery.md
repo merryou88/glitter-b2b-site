@@ -8,6 +8,8 @@ Suppose a buyer orders 600 m of navy and 200 m of gold with a hypothetical toler
 
 Ask the cutting room what minimum quantity each color needs after approved allowances. If the lower bound would prevent completion of the size run, negotiate a different lower bound or adjust the ordered quantity before confirmation.
 
+If a uniform order is planned in yards and quoted in meters, [convert each team color separately](/applications/cheerleading-performance-costume-fabric/#cheer-yardage) before applying the delivery tolerance. Record the unit on the cutting sheet and the purchase order.
+
 ## Specify which quantity triggers invoicing
 
 The order should say whether meters are reconciled against roll tickets, an agreed receiving measurement or another basis. Keep quantity and quality dispositions separate. If a roll is held for a finish issue, record its measured length and held status so purchasing can reconcile it without counting it twice.

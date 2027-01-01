@@ -32,7 +32,7 @@ Divide the confirmed fabric cost by the number of complete garments produced und
 
 The buyer supplies the approved pattern and size ratio. The cutting team or supplier confirms which offered width and direction rules were used in the marker. Before bulk release, both sides should record the marker revision, fabric reference and any excluded areas. If the production roll differs from the sample or usable-width assumption, pause the yield estimate and update the marker before promising a number of complete sets.
 
-See the [guide to fabric quote comparison](https://nixiafabric.com/blog/compare-fabric-quotes/) and review the [dancewear fabric range](https://nixiafabric.com/applications/dancewear-fabric-supplier/). Share your pattern marker, size ratio, target usable width and quantity through the [fabric inquiry form](https://nixiafabric.com/contact/#inquiry) to confirm the specifications relevant to a quotation.
+See the [guide to fabric quote comparison](https://nixiafabric.com/blog/compare-fabric-quotes/) and review the [dancewear order calculator](/applications/dancewear-fabric-supplier/#dancewear-order). Share your pattern marker, size ratio, target usable width and quantity through the [fabric inquiry form](https://nixiafabric.com/contact/#inquiry) to confirm the specifications relevant to a quotation.
 
 **Does the listed width guarantee marker yield?** No. Yield depends on usable width, pattern pieces, direction, size mix and approved exclusions. Validate it with the production marker.
 

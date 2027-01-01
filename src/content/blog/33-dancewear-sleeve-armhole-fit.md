@@ -8,6 +8,8 @@ Use the production pattern for one size that represents the intended fit. Cut th
 
 Compare [plain iridescent laser spandex](https://nixiafabric.com/products/plain-iridescent-laser-spandex-4-way-stretch/) and [rainbow stripe foil stretch fabric](https://nixiafabric.com/products/rainbow-stripe-foil-4-way-stretch-fabric/) as sample candidates only after confirming the selected color and specification. Their visual effects and listed bases differ, so approve each construction separately rather than transferring one sleeve result to another.
 
+For a dotted sleeve, try [holographic warp knits with different stretch directions](/applications/holographic-fabric-wholesale/#holographic-warp-knits). Mark the underarm seam on each swatch before testing the reach.
+
 ## Use the same movement sequence
 
 Ask the wearer or fitting team to raise both arms, reach forward, cross the arms and return to a neutral pose. Observe the sleeve hem, underarm seam, shoulder seam and bodice lift. Repeat the sequence consistently. Photograph the sleeve at rest and in the position where the fit concern appears.

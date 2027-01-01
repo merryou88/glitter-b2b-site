@@ -10,6 +10,8 @@ If [plain iridescent foil](https://nixiafabric.com/products/plain-iridescent-las
 
 ## Put both deliveries on the confirmation
 
+For a dance team, [estimate the full order by color](/applications/dancewear-fabric-supplier/#dancewear-order) before splitting it into deliveries. Confirm whether the minimum applies to each shipment.
+
 For each dispatch, list product, color, meters, roll IDs when available, destination and the latest acceptable receipt date. Distinguish a proposed dispatch date from arrival at the cutting room. Have the buyer confirm freight scope and receiving hours for each shipment. Have the supplier acknowledge any balance reservation and its expiry.
 
 If the accent slips, the production planner can switch to a complete style already on hand or revise the first run with the buyer. Keep that decision on the schedule sent to sewing. Review [stock and custom order minimums](/blog/fabric-moq-stock-custom-order-planning/) and [team uniform fabric options](https://nixiafabric.com/applications/cheerleading-performance-costume-fabric/). [Ask about split dispatch](https://nixiafabric.com/contact/#inquiry) with the two sets of quantities and required receipt dates.

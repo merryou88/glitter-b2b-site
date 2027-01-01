@@ -46,7 +46,7 @@ function requireOne(file, type) {
 
 const apps = Object.keys(applicationTitles);
 for (const [name, list, expected] of [
-  ["products", performanceProducts, 52],
+  ["products", performanceProducts, 65],
   ["applications", apps, 4],
   ["collections", fabricCollections, 2],
 ]) {
@@ -58,7 +58,7 @@ const skus = fs.existsSync(catalog)
   ? new Set(fs.readFileSync(catalog, "utf8").split(/\r?\n/).map(line => line.split("|", 1)[0].trim()))
   : null;
 if (!skus) errors.push("Missing " + catalog);
-if (new Set(performanceProducts.map(item => item.sku)).size !== 52) errors.push("Expected 52 distinct SKUs");
+if (new Set(performanceProducts.map(item => item.sku)).size !== 65) errors.push("Expected 65 distinct SKUs");
 for (const { slug, sku } of performanceProducts) {
   const file = "products/" + slug + "/index.html";
   const product = requireOne(file, "Product");
@@ -93,5 +93,5 @@ if (errors.length) {
   process.exitCode = 1;
 } else {
   console.log("Schema validation passed: " + pages.size + " HTML pages, " + blocks +
-    " JSON-LD blocks, 52 products and SKUs in llms.txt, 7 FAQ pages and homepage Organization.");
+    " JSON-LD blocks, 65 products and SKUs in llms.txt, 7 FAQ pages and homepage Organization.");
 }

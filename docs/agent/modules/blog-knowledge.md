@@ -96,3 +96,67 @@ Article 机构署名见 REQ-BLOG-015。采购算例使用报价变量与实物�
 
 ## 指南逐款选材说明
 每篇正文后提供 2–4 款实际产品，逐款说明选材依据或验样动作，保留原编辑说明和原推荐顺序，支持进入详情和跨页选样。避免承诺未验证的测试结果。（REQ-BLOG-033）
+
+## REQ-BLOG-036 采购与验样入口
+
+采购指南按验样环节链接工厂。索样邮件保留换行并支持整段选中，示例区分大货起订量与小样费用。
+
+- 实现：src/data/blogArticles.js、src/content/blog、src/pages/blog/[slug].astro
+- 验证：npm run build、买家路径与双宽度浏览器测试
+- 最后变更编号：CHG-20270101-029-supplier-links
+
+### REQ-BLOG-037 幻彩布拉伸实拍
+
+- 状态：active
+- 当前规则与验收条件：五篇选料与测试文章按语境直达幻彩分类的 #stretch-demo。回弹测量与目视观察分开说明。
+- 实现：blogArticles.js、42-foil-coverage-on-stretched-knit.md
+- 验证：npm run build、scripts/test-fabric-videos.cjs、全站正文锚点核查
+- 最后变更编号：CHG-20270101-031-iridescent-demo
+
+### REQ-BLOG-038 舞服批发用量估算
+
+- 状态：active
+- 当前规则与验收条件：用量、报价、可用幅宽、起订和库存五篇指南链接舞服页 #dancewear-order。
+- 实现：blogArticles.js、src/content/blog/{06,11,15,36}-*.md
+- 验证：npm run build、scripts/test-dancewear-order.cjs、全站正文锚点核查
+- 最后变更编号：CHG-20270101-032-dancewear-order
+
+### REQ-BLOG-039 全息面料对照样
+
+- 状态：active
+- 当前规则与验收条件：规格、裆片、接缝指南直达 #holographic-spandex。裁片、罩层、配色指南直达 #holographic-panels。
+- 实现：src/content/blog/{02,14,31,34,37,45}-*.md
+- 验证：npm run build、scripts/test-holographic-pairs.cjs、全站正文锚点核查
+- 最后变更编号：CHG-20270101-033-holographic-pairs
+
+### REQ-BLOG-040 啦啦队服用量与起订量核对
+
+- 状态：active
+- 当前规则与验收条件：啦啦队选材指南按胸前装饰、袖条、裙片及补单组织。起订量指南提供码米换算、整数码示例及分色核对。两篇与卷长、数量公差、计价文章直达换算区。
+- 实现：blogArticles.js、src/content/blog/{27,46,69}-*.md
+- 验证：npm run build、scripts/test-cheer-yardage.cjs、全站正文锚点核查
+- 最后变更编号：CHG-20270101-034-cheer-yardage
+
+### REQ-BLOG-041 博客主题与询价内容对应
+
+- 状态：active
+- 当前规则与验收条件：根据每篇的采购问题编写侧栏和结尾提示。换算文章区分平方码与线性码，表面对比使用同规格货号，定制询价模板保留分段并可整段选中。常见问答与结构化数据一致。
+- 实现：src/data/{editorialArticles,blogArticles}.js、src/pages/blog/[slug].astro、scripts/check-blog-content.mjs、package.json
+- 验证：npm run build 包含 validate:blog。新增文章应分别设置 quoteAngle、ctaHeading、ctaText，并人工核对标题是否得到回答。
+- 最后变更编号：CHG-20270101-035-blog-intent
+
+### REQ-BLOG-042 选材段落直达商业页
+
+- 状态：active
+- 当前规则与验收条件：16 篇文章按具体选样任务链接到全息、金属、幻彩、舞服的对应段落。保留原有产品推荐和正文链接。
+- 实现：src/content/blog/*.md、src/data/editorialArticles.js
+- 验证：npm run build、node scripts/check-internal-links.mjs --main、node scripts/test-commercial-links.cjs
+- 最后变更编号：CHG-20270101-037-commercial-links
+
+### REQ-BLOG-043 舞服分色采购与报价
+
+- 状态：active
+- 当前规则与验收条件：补单、卷间色差、分批交付、多色审批及留样五篇指南直达 #dancewear-order。
+- 实现：src/content/blog、src/data/editorialArticles.js
+- 验证：npm run build、node scripts/test-dancewear-order.cjs、node scripts/check-internal-links.mjs --main
+- 最后变更编号：CHG-20270101-039-dancewear-colors

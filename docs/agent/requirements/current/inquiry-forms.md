@@ -215,3 +215,49 @@ status: current
 - REQ-FORM-022（CHG-20270101-013-sample-matching）：来样询盘提示等待工厂确认后再寄样，保留现有图片附件功能，不增加视频上传。
 
 - REQ-FORM-022（CHG-20270101-015-inline-custom-inquiry）：定制页复用唯一的 RfqQuoteForm。姓名、邮箱必填，方式、适用的货号、用途、数量、描述和图片直接展示，公司、电话、底布、颜色、性能、目的地和交期可展开。通用询盘暂用同一表单，关闭后恢复定制方式，普通询盘不发送定制专属字段或图片。
+
+### REQ-FORM-023：视频与索样
+- 状态：active
+- 当前规则与验收条件：仅同页同款已播放时给询盘附加 video_status，复用成功事件。
+- 实现：RFQQuoteModal、RfqQuoteForm
+- 测试：npm run build、node scripts/test-fabric-videos.cjs
+- 最后变更编号：CHG-20270101-025-video-samples
+
+### REQ-FORM-024：按款号预填克重问题
+- 状态：active
+- 当前规则与验收条件：目录 Inquire 入口复用单款 RFQ，预选商品并将可编辑留言移到首要字段区，初始问题为 Could you please confirm the fabric weight (GSM) for this product? 同页按款号分别保留克重草稿，与普通询盘、选样留言分开。保持既有提交接口。
+- 实现：src/pages/products.astro、src/lib/catalog.ts
+- 验证：npm run build、浏览器单款和多款询盘切换、离线拦截提交检查。
+- 最后变更编号：CHG-20270101-030-weight-inquiry
+
+### REQ-FORM-025 舞服批发用量估算
+
+- 状态：active
+- 当前规则与验收条件：估算有效时，按所选款号与供货方式预填可编辑的报价数量。无效时禁用，切换索样清除未改动的估算预填。复用原 RFQ 接口。
+- 实现：DancewearOrderPlanner.astro、scripts/test-dancewear-order.cjs
+- 验证：npm run build、scripts/test-dancewear-order.cjs、全站正文锚点核查
+- 最后变更编号：CHG-20270101-032-dancewear-order
+
+### REQ-FORM-026 全息面料对照样
+
+- 状态：active
+- 当前规则与验收条件：全息页可直接申请两款对照样，分别为 H2013090102 与 H2013090101、H2013120102 与 H2013120105。复用多款询价，不覆盖已保存的样品。自行选样仍限三款。
+- 实现：HolographicSamplePairs.astro、applications/[slug].astro、scripts/test-holographic-pairs.cjs
+- 验证：npm run build、scripts/test-holographic-pairs.cjs、全站正文锚点核查
+- 最后变更编号：CHG-20270101-033-holographic-pairs
+
+### REQ-FORM-027 啦啦队服用量与起订量核对
+
+- 状态：active
+- 当前规则与验收条件：换算报价预填货号、原始码数、换算米数及供货方式。保留实际需求和已编辑的留言。输入无效时禁止从换算入口发起报价。
+- 实现：CheerYardage.astro、CheerleadingBuyerGuide.astro、scripts/test-cheer-yardage.cjs
+- 验证：npm run build、scripts/test-cheer-yardage.cjs、全站正文锚点核查
+- 最后变更编号：CHG-20270101-034-cheer-yardage
+
+### REQ-FORM-028 舞服分色采购与报价
+
+- 状态：active
+- 当前规则与验收条件：预填货号、供货方式、合计与逐色实际米数。重复色名、缺失或无效数量禁止预填。沿用 estimatedQuantity。
+- 实现：DancewearOrderPlanner.astro、scripts/test-dancewear-order.cjs
+- 验证：npm run build、node scripts/test-dancewear-order.cjs、node scripts/check-internal-links.mjs --main
+- 最后变更编号：CHG-20270101-039-dancewear-colors

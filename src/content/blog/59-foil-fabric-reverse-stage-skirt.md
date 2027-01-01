@@ -8,6 +8,10 @@ A contrasting reverse can be part of the choreography. Ask the designer to choos
 
 With [rainbow stripe foil](https://nixiafabric.com/products/rainbow-stripe-foil-4-way-stretch-fabric/), fold the sample back and check where the color sequence ends. With [shiny foil stretch knit](https://nixiafabric.com/products/shiny-foil-4-way-stretch-knit-fabric/), compare the reflection from the face and reverse at the same angle. Request the intended finished color for each comparison.
 
+Fold a strip of [pearl pink rib knit](/products/pearl-pink-foil-stretch-rib-knit/) back over the face. If the matte pink reverse is visible during the turn, pin a temporary facing at two depths and film the same step again.
+
+For a liquid metal skirt, use the [mirror and liquid metal swatches](/collections/metallic-spandex-fabric/#metallic-warp-knits) to mark the point where the shiny face turns away from the audience. Request a reverse-side view of each finalist.
+
 ## Measure the visible return during movement
 
 Make a trial section with the production flare, seam position and hem depth. On the inside of the trial garment, use removable thread marks at known distances from the finished edge, following the curve. Keep the marks off the approval garment. Film from the lowest relevant audience position and from the front at normal viewing height.

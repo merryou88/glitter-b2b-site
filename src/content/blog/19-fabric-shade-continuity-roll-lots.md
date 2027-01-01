@@ -6,7 +6,7 @@ To control shade continuity, compare rolls under the same viewing conditions, gr
 
 **Short answer:** For [metallic spandex fabrics](/collections/metallic-spandex-fabric/), line up labeled roll cuttings with the approved sample under the same light, at the same angle and distance. Record which rolls can supply adjacent panels, keep paired pieces together and hold any disputed roll until the reviewer documents a decision.
 
-Use the approved color sample as the reference and identify its version. Compare roll cuttings under consistent lighting, orientation and viewing distance. Allow the fabric to rest or relax when required by the agreed process. Record roll IDs, lot references, date, reviewer and the reference used. Keep photos as supporting records, while recognizing that screens and camera settings can alter perceived color.
+For gradients, [record the color transition from a marked edge](/factory/#approval-record) so you compare the same area on each roll. Identify the approved color sample by its revision. Compare roll cuttings under consistent lighting, orientation and viewing distance. Allow the fabric to rest or relax when required by the agreed process. Record roll IDs, lot references, date, reviewer and the reference used. Keep photos as supporting records, while recognizing that screens and camera settings can alter perceived color.
 
 For a [purple foil color approval](https://nixiafabric.com/blog/purple-foil-color-matching/), labeled cuttings and repeatable lighting notes provide a useful workflow. A [rainbow iridescent foil stretch fabric](https://nixiafabric.com/products/rainbow-iridescent-laser-foil-nylon-spandex-fabric/) may change appearance with angle, so compare samples in matching orientation and inspect the finished panel under the intended viewing conditions. It is one of four [iridescent stretch fabrics](/collections/iridescent-stretch-fabric/) grouped by effect.
 
@@ -32,7 +32,7 @@ When a roll appears outside the agreed visual range, isolate it and share labele
 
 The supplier can identify the supplied lot and provide a comparison cutting when available. The buyer or designated quality reviewer determines whether the shade is acceptable for the garment program. Record conditional acceptance by roll and intended use so a later reorder does not treat it as an unrestricted approval.
 
-Use the [dancewear supplier application page](https://nixiafabric.com/applications/dancewear-fabric-supplier/) and [fabric reorder review](https://nixiafabric.com/blog/dancewear-fabric-reorder/). Submit target colors, reference sample, roll count and inspection plan through the [inquiry form](https://nixiafabric.com/contact/#inquiry).
+For a team order, [check dancewear minimums by shade](/applications/dancewear-fabric-supplier/#dancewear-order) and follow the [fabric reorder review](https://nixiafabric.com/blog/dancewear-fabric-reorder/). Submit target colors, reference sample, roll count and inspection plan through the [inquiry form](https://nixiafabric.com/contact/#inquiry).
 
 **Can photos determine whether two fabric rolls match?** Photos can support a record, but display and lighting differences make direct physical comparison more reliable.
 

@@ -520,3 +520,40 @@ status: current
 - 当前规则及验收条件：宽屏展示品牌、产品、应用、公司与联系五栏。700px 及以下三个导航组独立折叠，无脚本时展开。保留品牌归属、社媒、广州工厂与义乌展厅，邮箱、WhatsApp、电话和询盘可直接点击。版权年份按构建时间生成。
 - 首页首屏使用 Request Samples & Quote。页脚、页头、产品通用询盘、定制页末尾及通用弹窗使用 Request Samples & a Quote。专项询盘保留原意图。
 - 变更记录：CHG-20270101-011-footer
+
+### REQ-SHELL-054：首页应用卡直达选样和对比区
+- 状态：active
+- 当前规则及验收条件：舞蹈服、全息和舞台服卡片分别直达 #dancewear-samples、#holographic-effects 和 #stage-costume-fabric-comparison，保留 home_applications 统计。 手机和桌面点击后目标标题可见。
+- 代码路径：src/pages/index.astro
+- 测试路径：npm run build、node scripts/check-buyer-paths.mjs、浏览器验证
+- 最后变更编号：CHG-20270101-022-sample-links
+
+### REQ-SHELL-055：视频与索样
+- 状态：active
+- 当前规则与验收条件：按页面及款号记录视频开始与完播，博客正文到产品详情点击单列。
+- 实现：src/layouts/Layout.astro
+- 测试：npm run build、node scripts/test-fabric-videos.cjs
+- 最后变更编号：CHG-20270101-025-video-samples
+
+## REQ-SHELL-056 采购与验样入口
+
+首页按采购需求分流，直达金属与幻彩分类、首件检查和英文索样邮件。
+
+- 实现：src/pages/index.astro
+- 验证：npm run build、买家路径与双宽度浏览器测试
+- 最后变更编号：CHG-20270101-029-supplier-links
+
+### REQ-SHELL-057 正文来源和页内目标检查
+
+- 状态：active
+- 当前规则与验收条件：内链脚本默认按全页计数，--main 仅输出主内容来源数。两种模式都检查站点地图网址之间及同页的锚点。
+- 实现：scripts/check-internal-links.mjs
+- 验证：npm run build、node scripts/check-internal-links.mjs --main、node scripts/test-commercial-links.cjs
+- 最后变更编号：CHG-20270101-037-commercial-links
+
+### REQ-SHELL-058 首页批发采购词与工厂入口
+
+- 状态：active
+- 当前规则与验收条件：首页保留既定首屏 H1 与按钮，搜索标题突出 Wholesale Foil Fabric Supplier。推荐区直达四向弹力筛选，金属和幻彩入口定位到对比段落，制造商介绍链接工厂。实现见 index.astro、HomeHero.astro。
+- 验证：npm run build、node scripts/check-internal-links.mjs --main、node scripts/test-home-sourcing.cjs
+- 最后变更编号：CHG-20270101-038-home-sourcing

@@ -1,0 +1,59 @@
+---
+import VideoSample from "./VideoSample.astro";
+import { performanceProducts } from "@data/allProducts";
+import { responsiveImage } from "../lib/responsive-image";
+
+interface Props { context: "collection" | "holographic" }
+const collection = Astro.props.context === "collection";
+const Heading = collection ? "h2" : "h3";
+const demo = performanceProducts.find(p => p.sku === "H2013120107");
+if (!demo?.video?.src) throw new Error("Missing H2013120107 stretch demonstration");
+const demoPhotos = await Promise.all([0, 3].map(async index => {
+  const photo = demo.imageList[index];
+  return { alt: photo.alt, image: await responsiveImage(photo.src) };
+}));
+---
+<section id="stretch-demo" aria-labelledby="stretch-demo-title">
+  <Heading id="stretch-demo-title">{collection ? "Iridescent stretch fabric in motion" : "How iridescent laser foil looks under stretch"}</Heading>
+  <p>{collection
+    ? "Follow the bright bands across the folds of H2013120107. Compare the draped fabric with the hand pull, then watch the video to see the pink foil face and the reverse."
+    : "Compare the folds and highlights on H2013120107, a pink iridescent laser foil with a four-way stretch base. This example uses a different fabric from the four finishes above."}</p>
+  <div class="stretch-media">
+    {demoPhotos.map(({ image, alt }, index) => (
+      <figure>
+        <img src={image.src} srcset={image.srcSet.attribute} sizes="(max-width: 700px) 42vw, 360px" {...image.attributes} alt={alt} loading="lazy" />
+        <figcaption>{index === 0 ? "Draped over an edge" : "Stretched by hand"}</figcaption>
+      </figure>
+    ))}
+    <figure>
+      <video data-video-sku={demo.sku} controls muted playsinline preload="none" poster={demoPhotos[1].image.src} aria-label="H2013120107 hand stretch and reverse side">
+        <source src={demo.video.src} type="video/mp4" />
+      </video>
+      <figcaption>Watch the foil stretch, then see the reverse side.</figcaption>
+    </figure>
+  </div>
+  <VideoSample product={demo} location={collection ? "iridescent_video" : "holographic_video"} details />
+  {collection ? (
+    <p>For a fitted dance bodice, pin the swatch over the intended lining. Keep the light fixed and stretch the panel to its working width. Check whether the lining shows through. To <a href="/blog/stretch-recovery-vs-stretch-amount-fabric-buyers/">measure recovery</a>, mark the fabric before pulling and measure again after release. The hand pull alone cannot give a recovery percentage.</p>
+  ) : (
+    <>
+      <p>The hand pull shows how the finish moves. To check recovery, mark a length on your chosen swatch, stretch it to the intended garment width and measure again after release. Repeat in the other direction with the same rest time.</p>
+      <p>For a specific code and color, ask for a fixed-light video showing the swatch before, during and after stretching. Check a sewn sample for distortion or cracking before approving bulk production.</p>
+      <a href="/sample-policy/">Review sample costs and shipping policy</a>
+    </>
+  )}
+</section>
+<style>
+  a{color:var(--color-accent-dark);font-weight:700;text-decoration:underline}
+  p{color:var(--color-text-secondary);line-height:1.7}
+  figure{margin:0;min-width:0}figure img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:8px}
+  figcaption{font-size:var(--text-xs);color:var(--color-text-secondary);margin-top:8px}
+  #stretch-demo{scroll-margin-top:calc(var(--header-height) + var(--space-md))}
+  .stretch-media{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-block:var(--space-lg)}
+  .stretch-media video{display:block;width:100%;aspect-ratio:1;border-radius:8px;background:#18161b}
+  @media(max-width:700px){
+    .stretch-media{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stretch-media figure:last-child{grid-column:1/-1}
+  }
+  #stretch-demo{margin-top:var(--space-xl);padding:var(--space-lg);border-left:3px solid var(--color-accent);background:var(--color-bg,#fff)}
+</style>

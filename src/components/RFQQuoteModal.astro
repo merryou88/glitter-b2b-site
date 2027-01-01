@@ -569,7 +569,14 @@ const productLookup = performanceProducts.map((p) => ({
     }
     if (lastTrigger) {
       const pageProduct = document.querySelector(".detail-hero [data-rfq-sku]")?.dataset.rfqSku;
+      const sku = document.getElementById("rfq-sku")?.dataset.code;
+      const videoContext = window.__nixiaVideoContext?.(sku) || {};
+      if (videoContext.video_status) {
+        document.querySelectorAll("video[data-video-sku]").forEach(video => video.pause());
+      }
       window.__nixiaTrack?.("rfq_open", {
+        ...(sku ? { fabric_sku: sku } : {}),
+        ...videoContext,
         cta_location: lastTrigger.dataset.ctaLocation,
         cta: lastTrigger.getAttribute("aria-label") || lastTrigger.textContent.trim() || "unknown",
         inquiry_type: lastTrigger.dataset.rfqIntent || "sample-and-quote",

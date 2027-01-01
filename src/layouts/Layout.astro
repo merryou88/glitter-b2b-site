@@ -349,6 +349,39 @@ const allStructuredData = structuredData
           window.gtag("event", eventName, eventParams);
         };
 
+        // Per-page playback. Pausing, resuming or replaying does not count as another viewer.
+        var watched = new Map();
+        function trackFabricVideo(event) {
+          var video = event.target;
+          if (!(video instanceof HTMLVideoElement) || !video.dataset.videoSku) return;
+          var sku = video.dataset.videoSku;
+          var data = { fabric_sku: sku, page_path: window.location.pathname };
+          if (event.type === "playing" && !watched.has(sku)) {
+            watched.set(sku, "started");
+            window.__nixiaTrack("fabric_video_start", data);
+          }
+          if (event.type === "ended" && watched.get(sku) === "started") {
+            var seconds = 0;
+            for (var i = 0; i < video.played.length; i++) seconds += video.played.end(i) - video.played.start(i);
+            if (seconds >= video.duration * 0.95) {
+              watched.set(sku, "completed");
+              window.__nixiaTrack("fabric_video_complete", data);
+            }
+          }
+        }
+        document.addEventListener("playing", trackFabricVideo, true);
+        document.addEventListener("ended", trackFabricVideo, true);
+        window.__nixiaVideoContext = function (sku) {
+          return watched.has(sku) ? { fabric_sku: sku, video_status: watched.get(sku) } : {};
+        };
+        if (window.location.pathname.startsWith("/blog/")) {
+          document.addEventListener("click", function (event) {
+            var link = event.target instanceof Element && event.target.closest("main a[href]");
+            if (!link || link.origin !== location.origin || !/^\/products\/[^/]+\/?$/.test(link.pathname)) return;
+            window.__nixiaTrack("guide_product_click", { page_path: location.pathname, product_path: link.pathname });
+          });
+        }
+
         function describeCta(element) {
           var label = (element.getAttribute("aria-label") || element.textContent || "").replace(/\s+/g, " ").trim();
           return label.slice(0, 100) || "unnamed_cta";

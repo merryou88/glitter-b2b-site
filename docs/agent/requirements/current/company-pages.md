@@ -208,3 +208,11 @@ status: current
 - REQ-COMPANY-025（CHG-20270101-013-sample-matching）：来样详情保留上述四步顺序，三种定制方式统一使用圆点列表（CHG-20270101-014-custom-list），不限定照片和视频的联系渠道。
 
 - REQ-COMPANY-025（CHG-20270101-015-inline-custom-inquiry）：Custom Fabric 页底直接展示定制询盘，首屏和三个案例的定制入口定位到 #custom-inquiry 并选中对应方式。手机先展示表单，再展示交易条件。
+
+## REQ-COMPANY-026 采购与验样入口
+
+工厂页直接展示四款首件检查与渐变复单示例，验样清单仅在屏幕导航中增加回链。
+
+- 实现：src/pages/factory.astro、src/pages/resources/sample-test-checklist.astro
+- 验证：npm run build、买家路径与双宽度浏览器测试
+- 最后变更编号：CHG-20270101-029-supplier-links

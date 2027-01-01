@@ -21,6 +21,7 @@ export function catalogStretch(product: Product) {
 function stretchLabel(value: string) {
   if (/^(?:high stretch \/ )?4-way stretch/i.test(value)) return "4-way stretch";
   if (/^2-way stretch/i.test(value)) return "2-way stretch";
+  if (value === "Lengthwise and crosswise stretch") return value;
   if (/^non-stretch$/i.test(value)) return "Non-stretch";
   if (/^slight stretch$/i.test(value)) return "Slight stretch";
   if (/^slight lengthwise/i.test(value)) return "More stretch across width";

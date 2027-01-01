@@ -28,4 +28,4 @@ Keep one front and one side photo per approved size with a ruler in view. Use a 
 
 **Can we approve from one middle size?** Only for that sample. Check the sizes where the artwork or pattern changes before releasing the whole run.
 
-Review the [cheer fabric guide](https://nixiafabric.com/blog/best-fabric-for-cheerleading-and-performance-costumes/) and [uniform fabric options](https://nixiafabric.com/applications/cheerleading-performance-costume-fabric/). [Request a team sample](https://nixiafabric.com/contact/#inquiry) with the landmark, size range, artwork width and quantity per color.
+Review the [cheer fabric guide](https://nixiafabric.com/blog/best-fabric-for-cheerleading-and-performance-costumes/) and [compare cheerleading fabrics by uniform panel](/applications/cheerleading-performance-costume-fabric/#cheerleading-shortlist). [Request a team sample](https://nixiafabric.com/contact/#inquiry) with the landmark, size range, artwork width and quantity per color.

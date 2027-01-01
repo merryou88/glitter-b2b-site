@@ -1,0 +1,76 @@
+---
+import type { performanceProducts } from "@data/allProducts";
+import { responsiveImage } from "../lib/responsive-image";
+import { comparisonSpecs } from "@data/fabricComparison";
+
+interface Props { products: typeof performanceProducts }
+const { products } = Astro.props;
+const groups = [
+  {
+    id: "holographic-spandex",
+    heading: "How much stretch does holographic spandex have?",
+    summary: "Both fabrics contain 8% spandex. The smooth laser has four-way stretch for a fitted bodice. The snakeskin has slight stretch, so start with a loose insert.",
+    picks: [["H2013090102", "Smooth laser"], ["H2013090101", "Snakeskin"]],
+    test: "Pin equal widths over the same lining. Mark the direction of pull and compare how far each extends at the tension your pattern needs.",
+    guide: "stretch-recovery-vs-stretch-amount-fabric-buyers",
+    label: "Check recovery after release",
+    action: "Request laser and snakeskin samples",
+  },
+  {
+    id: "holographic-panels",
+    heading: "Which finish fits a skirt panel?",
+    summary: "Both fabrics weigh 180 GSM and stretch four ways. Check where the gradient changes color along the pattern piece and how many complete scales fit between seams.",
+    picks: [["H2013120102", "Blue-purple gradient"], ["H2013120105", "Mermaid scales"]],
+    test: "Lay a paper window the size of the finished panel over each swatch. Ask for a full-width photo of the gradient and a ruler beside two rows of scales.",
+    guide: "holographic-clothing-panel-scale",
+    label: "Make a panel template",
+    action: "Request gradient and scale samples",
+  },
+];
+const pairs = await Promise.all(groups.map(async group => {
+  const items = await Promise.all(group.picks.map(async ([sku, name]) => {
+    const product = products.find(p => p.sku === sku);
+    if (!product) throw new Error("Missing holographic fabric " + sku);
+    const stretch = comparisonSpecs(product).find(row => row.label === "Stretch")?.value;
+    return { product, name, stretch, photo: await responsiveImage(product.mainImageWebp) };
+  }));
+  return { ...group, items };
+}));
+---
+<div class="pairs">
+  {pairs.map(pair => (
+    <article id={pair.id}>
+      <h3>{pair.heading}</h3>
+      <p>{pair.summary}</p>
+      <div class="swatches">
+        {pair.items.map(({ product, photo, name, stretch }) => (
+          <div>
+            <a href={`/products/${product.slug}/`}>
+              <img src={photo.src} srcset={photo.srcSet.attribute} sizes="(max-width: 800px) 42vw, 260px" {...photo.attributes} alt={product.mainImageAlt} loading="lazy" />
+              {name}
+            </a>
+            <span>{product.sku}</span>
+            <span>{product.specs.weight} · {stretch}</span>
+          </div>
+        ))}
+      </div>
+      <p>{pair.test} <a href={`/blog/${pair.guide}/`}>{pair.label}</a>.</p>
+      <a href="#application-samples" class="btn btn--primary" data-rfq-open data-rfq-intent="sample"
+        data-cta-location={pair.id + "_pair"} data-rfq-selected-products={JSON.stringify(pair.items.map(item => item.product.sku))}
+        aria-haspopup="dialog" aria-controls="rfq-quote-modal">{pair.action}</a>
+    </article>
+  ))}
+</div>
+<style>
+  .pairs,.swatches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+  .pairs{margin-bottom:1.25rem}
+  article{display:flex;flex-direction:column;gap:1rem;padding:clamp(1rem,2vw,1.6rem);border:1px solid var(--color-border);border-radius:12px;scroll-margin-top:calc(var(--header-height) + 1rem)}
+  h3{font-size:1.3rem;line-height:1.25}
+  p{line-height:1.6;color:var(--color-text-secondary)}
+  a:not(.btn){color:var(--color-primary);font-weight:600;text-decoration:underline;text-underline-offset:.18em}
+  .swatches{gap:.85rem}
+  img{display:block;width:100%;height:auto;aspect-ratio:1.45;object-fit:cover;border-radius:8px;margin-bottom:.6rem}
+  span{display:block;font-size:.86rem;margin-top:.2rem}
+  .btn{margin-top:auto;white-space:normal;text-align:center;line-height:1.4}
+  @media(max-width:800px){.pairs{grid-template-columns:minmax(0,1fr)}}
+</style>

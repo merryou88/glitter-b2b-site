@@ -1,0 +1,159 @@
+---
+interface Props {
+  choices: { sku: string; effect: string; product: { inStock: boolean } }[];
+}
+const { choices } = Astro.props;
+---
+<section id="dancewear-order" aria-labelledby="order-heading">
+  <div>
+    <h2 id="order-heading">How much dancewear fabric should I order?</h2>
+    <p>When comparing dancewear fabric suppliers, use the same size mix and confirm the usable width for each fabric. Use a cutting layout for one shade or enter known quantities for up to three colors of the same fabric.</p>
+    <p><strong>Example for 24 costumes</strong><br />A 4.2 m cutting layout (marker) for eight costumes repeated three times takes 12.6 m. With 2 m for trials, you need 14.6 m. That leaves 35.4 m unused if you buy the 50 m stock minimum.</p>
+    <p>Use a separate layout for any remaining sizes. Ask whether colors can share a minimum before combining them.</p>
+    <a href="/blog/how-much-fabric-needed-dancewear-costumes/">Check the marker and size mix</a>
+  </div>
+  <div class="planner" hidden data-planner>
+    <label>Fabric and order type
+      <select id="plan-fabric">
+        {choices.map(({ sku, effect, product }) => (
+          <>
+            {product.inStock && <option value={sku} data-minimum="50" data-route="stock">Stock · {effect} · {sku}</option>}
+            <option value={sku} data-minimum="200" data-route={product.inStock ? "custom" : "made to order"}>{product.inStock ? "Custom" : "Made to order"} · {effect} · {sku}</option>
+          </>
+        ))}
+      </select>
+    </label>
+    <small data-terms></small>
+    <label>Calculate from
+      <select id="plan-mode">
+        <option value="layout">Cutting layout</option>
+        <option value="colors">Meters by color</option>
+      </select>
+    </label>
+    <div data-layout>
+    <div class="inputs">
+      <label>Marker (m)<input type="number" min="0.01" step="0.01" inputmode="decimal" required placeholder="4.2" /></label>
+      <label>Copies<input type="number" min="1" step="1" inputmode="numeric" required placeholder="3" /></label>
+      <label>Extra (m)<input type="number" min="0" step="0.01" inputmode="decimal" value="0" required /></label>
+    </div>
+    <small>Include samples and cutting allowances in extra meters.</small>
+    </div>
+    <div data-colors hidden>
+      <small>Enter one to three colors. Leave unused rows blank. We check each color separately until a shared minimum is confirmed.</small>
+      {[1,2,3].map(i => (
+        <div class="shade">
+          <label>Color {i} or code<input maxlength="24" type="text" /></label>
+          <label>Meters<input aria-label={'Meters for color ' + i} type="number" min="0.01" step="0.01" inputmode="decimal" /></label>
+          <small></small>
+        </div>
+      ))}
+    </div>
+    <output aria-live="polite"></output>
+    <button class="btn btn--primary" type="button" data-rfq-open data-rfq-intent="quote" data-cta-location="dancewear_order_estimate" aria-haspopup="dialog" aria-controls="rfq-quote-modal" disabled>Use estimate in quote request</button>
+    <small>You can edit the quantity before sending. We confirm color availability and minimums by fabric code.</small>
+  </div>
+</section>
+<script>
+  const planner = document.querySelector<HTMLElement>("[data-planner]");
+  if (planner) {
+    const fabric = planner.querySelector("select")!;
+    const inputs = [...planner.querySelectorAll<HTMLInputElement>(".inputs input")];
+    const mode = planner.querySelector<HTMLSelectElement>("#plan-mode")!;
+    const layout = planner.querySelector<HTMLElement>("[data-layout]")!;
+    const colors = planner.querySelector<HTMLElement>("[data-colors]")!;
+    const rows = [...colors.querySelectorAll(".shade")].map(row => ({
+      name: row.querySelector("input")!,
+      amount: row.querySelectorAll("input")[1],
+      note: row.querySelector("small")!,
+    }));
+    const result = planner.querySelector("output")!;
+    const terms = planner.querySelector<HTMLElement>("[data-terms]")!;
+    const quote = planner.querySelector("button")!;
+    const meters = (cm: number) => (cm / 100) + " m";
+    function calculate() {
+      const option = fabric.selectedOptions[0];
+      const minimum = Number(option.dataset.minimum) * 100;
+      terms.textContent = option.value + " · " + option.dataset.route + " · " + meters(minimum) + " minimum";
+      layout.hidden = mode.value === "colors";
+      colors.hidden = !layout.hidden;
+      quote.dataset.ctaLocation = layout.hidden ? "dancewear_color_quote" : "dancewear_order_estimate";
+      if (layout.hidden) {
+        const names = new Set<string>();
+        const lines: string[] = [];
+        let total = 0;
+        let below = 0;
+        let invalid = false;
+        for (const { name, amount, note } of rows) {
+          const shade = name.value.trim().replace(/\s+/g, " ");
+          const key = shade.toLowerCase();
+          note.textContent = "";
+          if (!shade && !amount.value && !amount.validity.badInput) continue;
+          const cm = Math.round(amount.valueAsNumber * 100);
+          if (!shade || shade.includes("|")) note.textContent = "Enter a color or code without a vertical bar.";
+          else if (names.has(key)) note.textContent = "Combine duplicate colors in one row.";
+          else if (!amount.validity.valid || !Number.isSafeInteger(cm) || cm <= 0)
+            note.textContent = "Enter positive meters with up to two decimal places.";
+          if (note.textContent) {
+            invalid = true;
+            continue;
+          }
+          names.add(key);
+          total += cm;
+          lines.push(shade + " " + meters(cm));
+          if (cm < minimum) below++;
+          note.textContent = cm < minimum ? meters(minimum - cm) + " below minimum. Ask for confirmation." : "Meets the listed minimum.";
+        }
+        quote.disabled = invalid || !total || !Number.isSafeInteger(total);
+        if (quote.disabled) {
+          delete quote.dataset.rfqSku;
+          delete quote.dataset.rfqQuantity;
+          result.textContent = invalid ? "Check the quantities and color names above." : total ? "Check the total quantity." : "Add a color and its quantity to begin.";
+          return;
+        }
+        result.textContent = meters(total) + " total. " + (below ? below + (below === 1 ? " color falls" : " colors fall") + " below the minimum." : "All colors meet the listed minimum.");
+        quote.dataset.rfqSku = option.value;
+        quote.dataset.rfqQuantity = [meters(total) + " (" + option.dataset.route + " estimate)", ...lines].join(" | ");
+        return;
+      }
+      const [length, copies, extra] = inputs.map(input => input.valueAsNumber);
+      const need = Math.round(length * 100) * copies + Math.round(extra * 100);
+      quote.disabled = inputs.some(input => !input.validity.valid) || !Number.isSafeInteger(need) || need <= 0;
+      if (quote.disabled) {
+        delete quote.dataset.rfqQuantity;
+        delete quote.dataset.rfqSku;
+        result.textContent = inputs.some(input => !input.validity.valid && !input.validity.valueMissing)
+          ? "Use whole copies, a positive marker length and nonnegative extra meters. Enter meters to two decimal places."
+          : "Enter the marker length, copies and extra meters to see your estimate.";
+        return;
+      }
+      const difference = need < minimum
+        ? meters(minimum - need) + " below the listed minimum of " + meters(minimum) + "."
+        : "Meets the listed minimum of " + meters(minimum) + ".";
+      result.textContent = meters(need) + " needed. " + difference;
+      quote.dataset.rfqSku = option.value;
+      quote.dataset.rfqQuantity = meters(need) + " (" + option.dataset.route + " estimate)";
+    }
+    planner.addEventListener("input", calculate);
+    window.addEventListener("pageshow", calculate);
+    calculate();
+    planner.hidden = false;
+  }
+</script>
+<style>
+  #dancewear-order {scroll-margin-top:calc(var(--header-height) + 1rem);display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2rem;align-items:center}
+  h2 {font-size:clamp(1.45rem,2.4vw,2rem);line-height:1.2}
+  p {margin:.8rem 0;line-height:1.6}
+  a {text-decoration:underline;color:var(--color-primary);font-weight:600}
+  .planner:not([hidden]) {display:grid;gap:.85rem;padding:1.25rem;border:1px solid var(--color-border);background:var(--color-bg-alt);border-radius:12px}
+  .planner,label,#dancewear-order>div {min-width:0}
+  label {display:grid;gap:.35rem;font-size:.88rem;font-weight:600}
+  select,input {box-sizing:border-box;width:100%;min-width:0;background:white;color:var(--color-primary);border:1px solid #91a1b4;border-radius:6px;font-size:1rem;padding:.55rem;min-height:44px}
+  .shade {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:.25rem .65rem;margin-top:.8rem;align-items:end}
+  .shade small {grid-column:1/-1}
+  .inputs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;align-items:end}
+  output {font-weight:600;color:var(--color-primary);line-height:1.45}
+  small {font-size:.85rem;line-height:1.45}
+  button {white-space:normal;text-align:center}
+  button:disabled {background:#dce3ec;color:#44566c;cursor:not-allowed}
+  @media(max-width:900px){#dancewear-order{grid-template-columns:minmax(0,1fr);gap:1rem}.planner:not([hidden]){padding:1rem}}
+</style>

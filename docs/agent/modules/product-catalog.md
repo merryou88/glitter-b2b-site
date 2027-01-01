@@ -47,14 +47,14 @@ requirement_docs:
 - 目录主图按 `main/*-main-1.webp` 命名约定通过 `astro:assets` 在构建时生成 360/540/720px WebP，通过 `srcset/sizes` 适配屏幕；非约定命名回退原图。首卡以匹配的响应式预加载及 eager/high 优先获取，其余卡片保持懒加载；产品详情原图不变。生产构建内联目录 CSS，移除阻塞样式请求。
 - 列表页首屏以 Wholesale Foil & Metallic Fabrics、B2B 介绍、MOQ/色卡/定制颜色四项事实和双 CTA 面向产品特性采购，优先露出产品；quote/sample 双 CTA 复用 `RFQQuoteModal` 的 `data-rfq-intent`，无 JavaScript 时分别回退到联系页与样品政策页；不将全部目录产品统一称为四面弹，长样品条件置于底部 CTA。
 - fabricTaxonomy.ts 构建筛选分组，catalog.ts 负责交互及选样。默认按首次上架批次倒序展示全部产品，可按现货或最低 MOQ 优先排列。同组多选取并集，组间与多词搜索取交集。用途分八组并可展开细项，另有表面效果、供货、弹力、克重、纤维、底布。只依据已知规格分类，不推断弹性或换算未标明面积的盎司。≤968px 使用筛选抽屉。计数、移除条件及零结果恢复同步。清空筛选恢复默认排序，保留选样。不生成筛选 URL。
-- 卡片展示正式 SKU、完整短标题、幅宽、克重、成分、原始弹力、MOQ、供货、颜色和用途。≥1280px 四列，1121–1279px 三列，769–1120px 两列，其余单列。保留单款询盘和静态详情链接。
+- 卡片展示正式 SKU 和完整短标题，幅宽、克重与 MOQ 同排，成分或底布、弹力各占一行。仅 inStock 为真时左上角标记 In stock，其他款不标记供货状态。图片不重复克重。颜色与用途收在默认折叠的 Colors & uses，保留选样、询价和详情入口。供货状态仍用于筛选、排序及选样对比。材料值含百分比时，卡片显示 Composition，否则显示 Base Fabric。选样对比表沿用统一的 Composition / Base 行。≥1280px 四列，1121–1279px 三列，769–1120px 两列，其余单列。保留单款询盘和静态详情链接。
 - 详情页用 `getStaticPaths()` 为每个产品生成静态页面
 - `ProductDetail` 在 H1 后渲染采购决策条和原有询盘入口。决策条读取 `stockStatus`、`productMoq`、`displayLeadTime` 和 `dispatchUnit`，样品摘要与 `displaySampleNote` 共用 `isMadeToOrder` 分支。桌面图库居左，单栏时排在询盘按钮后。详见 REQ-PRODUCT-069。
 - 全部产品由动态路由按 REQ-PRODUCT-057 生成响应式候选和 160px 缩略图，通过 `optimizedGallery` 传给 `ProductDetail`。预加载与实际候选匹配，视频 poster 使用首张缩略图。
 - `ProductDetail` 统一承载产品正文、图库、FAQ 和 CTA；Full-Print 样板正文由 `FullPrintBuyingDetails.astro` 渲染，也接收统一的应用页入口。`productRecommendations.js` 按正式 SKU 提供人工审核的三款比较对象，过滤退出目录和自身/重复产品；推荐不依赖目录顺序。
 
 ## 数据与状态
-- 当前产品数据数：52；`/products/` 当前展示 `performanceProducts` 中的 52 个产品
+- 当前产品数据数：65；`/products/` 当前展示 `performanceProducts` 中的 65 个产品
 - MOQ 以每款产品的 `inStock` 状态为准：现货款 `50m Stock / 200m Custom`，按需生产款 `200m`；特殊定制项目按底布、烫印效果、颜色和图案要求单独确认，不附加未经确认的每色起订条件
 - `ProductDetail` 会根据产品对象读取 `specs`、`faqList`、`imageList`、`galleryImages`、`detailImages`
 - `src/pages/products/[slug].astro` 调用 `ProductDetail.astro` 的 `buildProductSchema(product, productUrl)`，通过 `Layout` 的 `structuredData` 数组输出 Product、FAQPage 和 BreadcrumbList 各一份。
@@ -133,3 +133,72 @@ ProductDetail.astro 使用产品原始字段生成概览、规格及订货信息
 
 ### REQ-PRODUCT-086：产品定制入口
 ProductDetail 在各款主操作下提供 Customize This Fabric，预填当前 SKU。应用关联中的定制链接直达 /custom-fabric/。
+
+REQ-PRODUCT-088。三款图库视频排第二。舞台服及全息页展示对应视频。按需播放并支持同款索样。
+
+REQ-PRODUCT-089。全息和金属分类各补三款经编选料区，复用真实资料、响应式图片和共享选样。舞服页按颜色询价并链接两组对比。
+
+克重未填或为 To be confirmed 的卡片在 Weight 下显示 Inquire，关联该款询盘。已知克重保留实际值和单位。详情、比较、筛选与原始数据继续使用真实规格。（REQ-PRODUCT-090）
+
+### REQ-PRODUCT-091 幻彩布拉伸实拍
+
+- 状态：active
+- 当前规则与验收条件：幻彩弹力面料分类首屏可直达 H2013120107 垂放、手拉实拍与按需加载的视频。与全息页共用实拍组件，保留全息页原锚点和询盘来源。手拉演示仅说明外观。
+- 实现：IridescentStretchDemo.astro、HolographicBuyerGuide.astro、DancewearSampleGuide.astro、collections/[slug].astro、fabricCollections.js
+- 验证：npm run build、scripts/test-fabric-videos.cjs、全站正文锚点核查
+- 最后变更编号：CHG-20270101-031-iridescent-demo
+
+### REQ-PRODUCT-092 舞服批发用量估算
+
+- 状态：active
+- 当前规则与验收条件：舞服采购页首屏直达单色排料估算器。排料长度乘整数份数，再加额外用量。三款按现货、定制或按单生产核对起订量，不自动增加采购米数。
+- 实现：DancewearOrderPlanner.astro、DancewearSampleGuide.astro、applications/[slug].astro
+- 验证：npm run build、scripts/test-dancewear-order.cjs、全站正文锚点核查
+- 最后变更编号：CHG-20270101-032-dancewear-order
+
+### REQ-PRODUCT-093 全息面料对照样
+
+- 状态：active
+- 当前规则与验收条件：全息批发页保留四款规格和实拍，首屏链接至两组对照样。光面与蛇纹按弹力比较，渐变与鳞片按裁片可见范围比较。选样表合并四款与原三款并按 SKU 去重。
+- 实现：HolographicSamplePairs.astro、HolographicBuyerGuide.astro、applications/[slug].astro
+- 验证：npm run build、scripts/test-holographic-pairs.cjs、全站正文锚点核查
+- 最后变更编号：CHG-20270101-033-holographic-pairs
+
+### REQ-PRODUCT-094 啦啦队服用量与起订量核对
+
+- 状态：active
+- 当前规则与验收条件：啦啦队服页在手机上按款纵向展示规格，保留四款实拍和询价入口。首屏直达 #cheer-yardage，按货号和供货方式核对码数与米制起订量。
+- 实现：CheerYardage.astro、CheerleadingBuyerGuide.astro、applications/[slug].astro
+- 验证：npm run build、scripts/test-cheer-yardage.cjs、全站正文锚点核查
+- 最后变更编号：CHG-20270101-034-cheer-yardage
+
+### REQ-PRODUCT-095 同类产品选样对比
+
+- 状态：active
+- 当前规则与验收条件：本批 23 款以具体花型、克重和裁片场景区分搜索摘要。9 款更新搜索标题，保留 H1、网址和原采购参数。对比说明提到的款号须出现在当前三张相关卡片中。H2013090102 与 H2013120107 直达幻彩集合拉伸实拍区。
+- 实现：src/data/allProducts.js、src/data/productRecommendations.js、src/components/ProductDetail.astro、scripts/validate-products.mjs
+- 验证：npm run build、node scripts/check-buyer-paths.mjs、node scripts/check-internal-links.mjs
+- 最后变更编号：CHG-20270101-036-product-intent
+
+### REQ-PRODUCT-096 跨页比较与选样
+
+- 状态：active
+- 当前规则与验收条件：产品的对比入口按款号配置。金属和全息经编区双向直达，样品列表保留两款微点货号。全息页可进入舞服选样区。集合对比标题定位时留出固定页头高度。
+- 实现：productRecommendations.js、ProductDetail.astro、WarpKnitComparison.astro、HolographicBuyerGuide.astro、collections/[slug].astro
+- 验证：npm run build、node scripts/check-internal-links.mjs --main、node scripts/test-commercial-links.cjs
+- 最后变更编号：CHG-20270101-037-commercial-links
+
+### REQ-PRODUCT-097 四向弹力筛选与全息询价
+
+- 状态：active
+- 当前规则与验收条件：目录搜索标题突出 Wholesale Stretch Fabric，保留原 H1 和首屏简介。#four-way-stretch 使用现有 Stretch 分类，清除后可恢复完整目录，保留 #in-stock 逻辑。全息页摘要和 FAQ 说明询价所需信息，H2013090102 比例待核实。实现见 products.astro、catalog.ts、applications/[slug].astro。
+- 验证：npm run build、node scripts/check-internal-links.mjs --main、node scripts/test-home-sourcing.cjs
+- 最后变更编号：CHG-20270101-038-home-sourcing
+
+### REQ-PRODUCT-098 舞服分色采购与报价
+
+- 状态：active
+- 当前规则与验收条件：舞服批发页保留排料估算，新增同款一至三色米数核对。逐色提示差额，不承诺拼色或库存。
+- 实现：DancewearOrderPlanner.astro、DancewearSampleGuide.astro、src/pages/applications/[slug].astro
+- 验证：npm run build、node scripts/test-dancewear-order.cjs、node scripts/check-internal-links.mjs --main
+- 最后变更编号：CHG-20270101-039-dancewear-colors

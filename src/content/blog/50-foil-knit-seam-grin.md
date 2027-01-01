@@ -12,6 +12,8 @@ Mark the spot that shows during a lunge or arm lift. Inspect it at rest and repe
 
 On a [rainbow dot foil knit](https://nixiafabric.com/products/rainbow-dot-laser-foil-knit-fabric/), the spaces between reflective dots can resemble tiny gaps. A smooth [shiny foil stretch knit](https://nixiafabric.com/products/shiny-foil-4-way-stretch-knit-fabric/) gives a different visual reference. Keep each trial tied to its own shell, lining, thread and seam direction.
 
+For a fitted costume, [select two dancewear swatches](/applications/dancewear-fabric-supplier/#dancewear-samples) and sew matching seams. Keep an unsewn strip of each beside the seam to separate stitch gaps from general show-through.
+
 ## Give the machinist a controlled comparison
 
 Keep a sample sewn to the current specification. On a second sample change one factor selected by the sewing technician, such as stitch formation or thread tension. Mark equal gauge lengths on either side of the comparison, use the same loading direction and photograph both at the buyer's agreed wearing condition.

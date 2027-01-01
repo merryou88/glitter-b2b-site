@@ -8,6 +8,8 @@ View a sample from both ends under the lighting used for approval. Some effects 
 
 For a [gradient rainbow dot foil knit](https://nixiafabric.com/products/gradient-rainbow-dot-foil-knit-fabric/), ask the supplier to identify the gradient direction and usable repeat on the proposed color. A [holographic mermaid-scale fabric](https://nixiafabric.com/products/holographic-mermaid-scale-milk-silk-stretch-fabric/) should also be reviewed for scale orientation and the intended top of each panel.
 
+For [diamond and circle foil velvet](/products/iridescent-diamond-and-circle-foil-velvet/), place two pieces side by side and turn one through 180 degrees. Brush the pile in the same direction on both pieces. If the panels look different, mark the nap direction on every pattern piece before estimating yardage.
+
 ## Make a marker with rotation rules
 
 Lay out the largest and smallest sizes, left and right pieces, sleeves, gussets and any mirrored panels. Test two versions when appropriate: all pieces aligned in one direction, and selected pieces rotated 180 degrees. Inspect the sewn samples under consistent lighting. A mathematically efficient marker may create a visibly inconsistent costume if shine or motif direction reverses.

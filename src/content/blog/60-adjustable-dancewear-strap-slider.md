@@ -8,6 +8,8 @@ Trace the strap from its fixed end through the slider and ring and back to the a
 
 Consider a hypothetical 12 mm strap in a slider with 13 mm of clear width. The straight section has 1 mm of total sideways clearance. If the strap spreads to 14 mm at a join, that join cannot pass flat through the same slot. Find out whether the join ever reaches the slot before changing the hardware. Even a narrow strap can bind if the folded stack is too thick.
 
+Cut a window the width of the finished strap and slide it over [two sizes of holographic dots](/applications/holographic-fabric-wholesale/#holographic-warp-knits). Check the repeat beside the slider, where the strap folds back.
+
 ## Track the slider and the fabric separately
 
 Make two straps from adjacent cuttings in the same direction. Keep the stitch, internal support and strap length fixed while trying two slider sizes. Compare [shiny foil knit](https://nixiafabric.com/products/shiny-foil-4-way-stretch-knit-fabric/) and [plain iridescent spandex](https://nixiafabric.com/products/plain-iridescent-laser-spandex-4-way-stretch/) in separate trials so the trim comparison stays easy to interpret. The plain iridescent spandex is listed among four [iridescent stretch fabrics](/collections/iridescent-stretch-fabric/) with effect, base and MOQ by code.

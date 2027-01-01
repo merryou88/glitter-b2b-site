@@ -10,6 +10,8 @@ Use [iridescent gradient foil](https://nixiafabric.com/products/iridescent-gradi
 
 For a [gold rainbow gradient foil](/products/gold-rainbow-gradient-metallic-foil-4-way-stretch-fabric/), mark the gold band on a full-width reference before placing the waistband seam.
 
+The [iridescent stretch fabric comparison](/collections/iridescent-stretch-fabric/#compare) shows why placement matters. A widthwise gradient has a physical color boundary, while a highlight on plain laser foil moves as the fabric turns.
+
 ## Choose between a fixed and proportional position
 
 Imagine a designer wants the transition halfway down two finished panels. For a 40 cm panel that means 20 cm below the waistband. For a 60 cm panel it means 30 cm. If the team wants a single uninterrupted line in a group photo, a fixed distance from the waistband may matter more than a halfway point.

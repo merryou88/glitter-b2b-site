@@ -12,6 +12,8 @@ Build a quantity plan that covers the marker estimate, sample and setup needs, a
 
 Separate three numbers in the request: the estimated consumption from the approved marker, the quantity you intend to buy, and the supplier's minimum for the confirmed supply route. They answer different questions. Ask whether minimums apply per product, color or custom development, and request written confirmation before consolidating colors or styles to meet a threshold.
 
+For a team order, [check dancewear fabric quantities against the listed minimum](/applications/dancewear-fabric-supplier/#dancewear-order) for each shade. A 60 m blue run and a 40 m silver run can have different purchasing options even on the same base.
+
 | Order field | Confirm in writing |
 |---|---|
 | Product and color | Exact code, color reference and sample approval |

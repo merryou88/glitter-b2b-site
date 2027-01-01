@@ -550,7 +550,11 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
         if (samples.length) form.dispatchEvent(new CustomEvent("nixia:samples-sent", { detail: samples.map(p => p.sku) }));
         success.hidden = false;
         success.scrollIntoView({ block: "center", behavior: "instant" });
+        const matchedVideo = window.__nixiaVideoContext?.(payload.productSku) || {};
         redirectAfterSuccessfulLead({
+          ...matchedVideo,
+          ...(payload.productSku === document.getElementById("rfq-sku").dataset.code && payload.productSku
+            ? { fabric_sku: payload.productSku } : {}),
           product: selectedName,
           product_path: window.location.pathname,
           inquiry_type: payload.inquiryType,

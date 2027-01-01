@@ -6,6 +6,8 @@ Specify the shortest continuous length your cutting room can use alongside the o
 
 Suppose one uninterrupted lay needs 8 meters including its agreed end allowances, and your cutting rules prohibit joins within it. A continuous 24-meter piece yields three lays. Three separate pieces of 10, 7 and 7 meters also total 24 meters, but only the first piece yields a complete lay. These are hypothetical lengths. Recalculate using your own marker and spreading method.
 
+For a team uniform run, [check the total yardage against the fabric minimum](/applications/cheerleading-performance-costume-fabric/#cheer-yardage) first. Then ask for individual roll lengths so the cutting room can count complete lays.
+
 List each proposed piece separately. Divide its usable length by the required lay length and round down before adding the counts. Keep short balances on a separate line. Ask the cutter whether smaller styles can use them and whether mixing lots is allowed.
 
 ## Request the breakdown that the cutter needs

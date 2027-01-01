@@ -10,6 +10,8 @@ On [rainbow stripe foil](https://nixiafabric.com/products/rainbow-stripe-foil-4-
 
 Even on the same base fabric, different foil application methods and post-foiling treatments can change the sheen and clarity of stripe edges, so buyers should check a finished sample made with the processes planned for bulk production.
 
+With [rainbow holographic bands](/applications/holographic-fabric-wholesale/#holographic-warp-knits), follow one color boundary from selvage to selvage. Mark it on the back before moving the panel to the cutting table.
+
 ## Separate fabric distortion from foil placement
 
 A stretchy knit can change shape as it relaxes after handling. Check whether the stripe still looks tilted or curved after the fabric has rested. The panel checks below help locate a problem. Agree on a formal method and acceptance limits separately if the order requires testing.

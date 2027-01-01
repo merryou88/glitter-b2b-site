@@ -1,4 +1,5 @@
 ---
+import CheerYardage from "./CheerYardage.astro";
 import SaveFabricButton from "./SaveFabricButton.astro";
 import { comparisonSpecs, specColumns } from "@data/fabricComparison";
 import { teamFabricChecks as choices } from "@data/teamFabricChecks";
@@ -11,8 +12,8 @@ import { teamFabricChecks as choices } from "@data/teamFabricChecks";
       <h2 id="cheer-shortlist-title">How do the four cheerleading fabrics compare?</h2>
       <p>Compare the four fabrics by panel, from the bodice and sleeves to the skirt. These are starting points for sampling, not a guarantee of finished-uniform performance. Check recovery, opacity, seams and foil appearance in your own garment construction before bulk approval.</p>
     </div>
-    <div class="cheer-table" role="region" aria-label="Cheerleading fabric specifications" tabindex="0">
-      <table>
+    <div class="cheer-table spec-scroll" role="region" aria-label="Cheerleading fabric specifications" tabindex="0">
+      <table class="application-fabric-table">
         <caption>Current catalog specifications — confirm the selected color and order details in your quotation.</caption>
         <thead>
           <tr>
@@ -26,7 +27,7 @@ import { teamFabricChecks as choices } from "@data/teamFabricChecks";
             <tr>
               <th scope="row"><a href={`/products/${product.slug}/`}>{product.title}</a></th>
               {comparisonSpecs(product).map(({ label, value }) => <td data-label={label}>{value}</td>)}
-              <td>{use}</td>
+              <td data-label="Why compare it">{use} <a href={`#sample-${product.sku}`}>See photos and request a sample</a></td>
             </tr>
           ))}
         </tbody>
@@ -54,6 +55,7 @@ import { teamFabricChecks as choices } from "@data/teamFabricChecks";
     </div>
     <p class="cheer-note">These existing catalog photos show appearance only. They are not stretch-test, reverse-side, colorfastness or finished cheerleading-uniform evidence. Request reverse-side and stretched-sample views for your chosen code, and approve a physical sample.</p>
 
+    <CheerYardage />
     <div class="cheer-procurement" id="team-order">
       <div>
         <h3>How do I estimate fabric for cheerleading uniforms?</h3>
@@ -102,16 +104,17 @@ import { teamFabricChecks as choices } from "@data/teamFabricChecks";
 </script>
 
 <style>
+  #cheerleading-shortlist { scroll-margin-top: calc(var(--header-height) + var(--space-md)); }
   .cheer-card, #team-order { scroll-margin-top: 7rem; }
   .cheer-procurement a { text-decoration: underline; }
   .cheer-table { overflow-x: auto; border: 1px solid var(--color-border); border-radius: 12px; }
-  table { width: 100%; border-collapse: collapse; min-width: 80rem; text-align: left; font-size: 0.9rem; }
-  caption { padding: 1rem; text-align: left; color: var(--color-text-muted); background: #fff; }
-  th, td { padding: 1rem; vertical-align: top; border-bottom: 1px solid var(--color-border); }
-  thead { background: var(--color-primary); color: #fff; }
-  tbody { background: #fff; }
-  th[scope="row"] { min-width: 220px; }
-  td:last-child { min-width: 15rem; }
+  caption { display:block; padding:1rem; text-align:left; color:var(--color-text-secondary); background:#fff; }
+  @media (min-width:901px) {caption{display:table-caption}td:last-child{min-width:15rem}}
+  @media (max-width:900px) {
+    .cheer-table td:last-child {display:block}
+    .cheer-table td:last-child::before {display:block;margin-bottom:.4rem}
+    .cheer-table td:last-child a {display:block;margin-top:.65rem}
+  }
   .cheer-note { margin-block: 1rem 2rem; font-size: 0.9rem; color: var(--color-text-muted); }
   .cheer-cards, .cheer-procurement { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
   .cheer-card { min-width: 0; padding: 1.5rem; background: #fff; border: 1px solid var(--color-border); border-radius: 12px; }

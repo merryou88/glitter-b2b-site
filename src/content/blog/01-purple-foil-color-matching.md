@@ -14,6 +14,8 @@ Start with the part the buyer cannot compromise on. If the costume has to sit be
 
 These are example preferences. A team with a strict single-color requirement might reject the third option entirely. Find that out before spending time matching a gradient.
 
+Compare [iridescent laser foil and a widthwise gradient](/collections/iridescent-stretch-fabric/#compare) before choosing a purple reference. Specify whether the purple should appear as the wearer turns or stay in one part of the panel.
+
 ## Order two different kinds of reference
 
 The [blue-purple gradient foil](https://nixiafabric.com/products/blue-purple-gradient-laser-foil-spandex-fabric/) gives the supplier a specific transition to discuss. Ask how much of the repeat actually falls within the purple range. The [full-print metallic stretch knit](https://nixiafabric.com/products/full-print-hot-stamping-spandex-milk-silk/) is a construction reference for an all-over alternative. Ask for available shades separately. Neither link confirms a solid purple lot is ready to ship.

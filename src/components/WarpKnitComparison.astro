@@ -1,0 +1,70 @@
+---
+import { performanceProducts } from "@data/allProducts";
+import { responsiveImage } from "../lib/responsive-image";
+import SaveFabricButton from "./SaveFabricButton.astro";
+
+interface Props { finish: "holographic" | "metallic" }
+const { finish } = Astro.props;
+const holographic = finish === "holographic";
+const id = finish + "-warp-knits";
+const options = holographic ? [
+  ["H2017030107", "Fine holographic dots", "Pin a swatch over the smallest panel. Check whether the shimmer stays visible from the back row."],
+  ["H2017030108", "Mixed-size dots", "This knit stretches more across the width. Mark the roll direction before testing how the larger dots spread on a sleeve."],
+  ["H2017030110", "Rainbow bands", "Lay a full-width cutting under the skirt pattern and mark where each color falls at the side seams."],
+] : [
+  ["H2017030109", "Metallic microdots", "Place a strip of trim across the dots. Film a turn to check whether the outline of the trim stays visible."],
+  ["H2017030112", "Mirror finish", "Fold the swatch along the planned seam. Check where the broad reflection falls as the wearer turns."],
+  ["H2017030113", "Liquid metal finish", "Gather the fabric to the finished width. Compare the shadows between folds under the intended stage lights."],
+];
+const items = await Promise.all(options.map(async ([sku, name, check]) => {
+  const product = performanceProducts.find(p => p.sku === sku);
+  if (!product) throw new Error("Unknown warp knit " + sku);
+  return { product, name, check, image: await responsiveImage(product.mainImageUrl) };
+}));
+---
+<section class="knits" id={id} aria-labelledby={id + "-title"}>
+  <h2 id={id + "-title"}>{holographic ? "Which holographic spandex fabric suits your panel?" : "How do three 195 GSM metallic knits reflect light?"}</h2>
+  {holographic ? (
+    <p>Cut a paper window the size of the finished panel. Slide it over each swatch to see how much of the pattern fits. For a narrow strap, start with fine dots. For a full skirt, check where the color bands meet.</p>
+  ) : (
+    <p>These warp knits share the same weight and fiber blend. Pin equal lengths over the same curved form and compare the highlights from one fixed camera position.</p>
+  )}
+  <div class="options">
+    {items.map(({ product, name, check, image }) => (
+      <article>
+        <a href={`/products/${product.slug}/`}>
+          <img src={image.src} srcset={image.srcSet.attribute} sizes="(max-width: 700px) 90vw, 360px" {...image.attributes} loading="lazy" alt={product.mainImageAlt} />
+          <h3>{name} ↗</h3>
+        </a>
+        <strong>{product.sku} · {product.specs.weight}</strong>
+        <span>{product.specs.baseMaterial}</span>
+        <span>Minimum order: {product.specs.moq}</span>
+        <p>{check}</p>
+        <SaveFabricButton sku={product.sku} />
+      </article>
+    ))}
+  </div>
+  <p class="finish-pair">
+    {holographic ? (
+      <a data-cta-location="holographic_to_metallic" href="/collections/metallic-spandex-fabric/#metallic-warp-knits">Compare H2017030107 with metallic microdots at 195 GSM →</a>
+    ) : (
+      <a data-cta-location="metallic_to_holographic" href="/applications/holographic-fabric-wholesale/#holographic-warp-knits">Compare H2017030109 with holographic microdots at 195 GSM →</a>
+    )}
+  </p>
+</section>
+<style>
+  .knits { margin-block:2.25rem; scroll-margin-top:calc(var(--header-height) + 1rem); }
+  h2 { font-size:clamp(1.3rem,2.2vw,1.65rem); line-height:1.25; margin-bottom:.65rem; }
+  .finish-pair { margin-top:1rem; }
+  .finish-pair a { text-decoration:underline; text-underline-offset:.2em; font-weight:600; }
+  .knits > p { max-width:80ch; }
+  .options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem; margin-top:1rem; }
+  article { display:flex; flex-direction:column; align-items:flex-start; font-size:.925rem; line-height:1.55; }
+  a { width:100%; color:var(--color-primary); }
+  a:hover h3 { text-decoration:underline; }
+  img { display:block; width:100%; height:auto; aspect-ratio: 16/10; object-fit:cover; border-radius:8px; }
+  h3 { font-size:1.1rem; margin:.7rem 0 .3rem; }
+  p,span { color:var(--color-text-secondary); }
+  article p { margin:.65rem 0 0; flex:1; }
+  @media(max-width:700px){.options{grid-template-columns:1fr;gap:1.75rem}}
+</style>

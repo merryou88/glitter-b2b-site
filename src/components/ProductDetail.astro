@@ -1,4 +1,5 @@
 ---
+import VideoSample from "./VideoSample.astro";
 import FabricPhotos from "./FabricPhotos.astro";
 /**
  * ProductDetail.astro — Single product detail UI component.
@@ -16,7 +17,7 @@ import { productAnswer } from "../data/productAnswer";
 import { teamFabricChecks } from "../data/teamFabricChecks";
 import { comparisonCollectionsFor, collectionPath } from "../data/fabricCollections";
 import FullPrintBuyingDetails from "./FullPrintBuyingDetails.astro";
-import { getRelatedProducts } from "../data/productRecommendations";
+import { getRelatedProducts, sampleComparisons, sampleComparisonLinks } from "../data/productRecommendations";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { performanceProducts } from "../data/allProducts";
@@ -44,7 +45,7 @@ export interface Props {
     galleryMainPath: string;
     galleryImages: string[];
     detailImagePath: string;
-    video: { src: string; poster: string } | null;
+    video: { src: string; poster: string; label: string; description: string; duration: string } | null;
     shortIntro: string;
     directAnswer?: string;
     wholesaleEstimateUsdPerMeter?: { low: number; high: number };
@@ -215,6 +216,8 @@ const applicationImages = (() => {
 
 // Reviewed comparisons use current SKUs rather than catalog position.
 const relatedProducts = getRelatedProducts(product, performanceProducts);
+const comparisonLink = sampleComparisonLinks[product.sku as keyof typeof sampleComparisonLinks];
+const comparisonNote = sampleComparisons[product.sku as keyof typeof sampleComparisons];
 const relatedBlogGuides = blogArticles
   .filter((article) => article.focusProducts.includes(product.slug))
   .slice(0, 2);
@@ -462,8 +465,10 @@ const buyingAdvice = [...features, ...decisionGuide].filter((item, index, items)
   items.findIndex(other => other.desc.trim() === item.desc.trim()) === index);
 
 // Video poster is required and read from the product's main/ directory.
+const thumbnails = galleryImages.slice(1);
+if (product.sku === "H2013120107" && thumbnails.length >= 3) thumbnails.unshift(...thumbnails.splice(2, 1));
 const heroVideo = product.video
-  ? { src: product.video.src, poster: galleryMainPath + product.video.poster }
+  ? { ...product.video, poster: galleryMainPath + product.video.poster }
   : null;
 ---
 
@@ -615,7 +620,7 @@ const heroVideo = product.video
           </picture>
           {
             heroVideo && (
-              <video id="p-hero-video" controls preload="none" muted playsinline poster={optimizedGallery[0]?.thumbnail ?? heroVideo.poster} style="display:none">
+              <video id="p-hero-video" data-video-sku={product.sku} aria-label={heroVideo.label} aria-describedby="fabric-video-caption" controls preload="none" muted playsinline poster={optimizedGallery[0]?.thumbnail ?? heroVideo.poster} style="display:none">
                 <source src={heroVideo.src} type="video/mp4" />
               </video>
             )
@@ -648,7 +653,13 @@ const heroVideo = product.video
               />
             </picture>
           </button>
-          {galleryImages.slice(1).map((img) => (
+          {heroVideo && (
+            <button type="button" class="p-hero-gallery__thumb video-thumb" data-type="video" aria-controls="p-hero-video" title={heroVideo.label} aria-label={heroVideo.label}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              <span>Video</span>
+            </button>
+          )}
+          {thumbnails.map((img) => (
             <button
               class="p-hero-gallery__thumb"
               data-type="image"
@@ -665,26 +676,13 @@ const heroVideo = product.video
               </picture>
             </button>
           ))}
-          {
-            heroVideo && (
-              <button class="p-hero-gallery__thumb" data-type="video" aria-label="View product video">
-                <picture>
-                  <img
-                    src={galleryImages[0]?.optimized?.thumbnail ?? galleryImages[0]?.src}
-                    alt={galleryImages[0]?.alt ?? product.mainImageAlt}
-                    width="120"
-                    height="80"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-                <span class="p-hero-gallery__play-icon" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-                </span>
-              </button>
-            )
-          }
         </div>
+        {heroVideo && (
+          <div class="video-details" hidden>
+            <div id="fabric-video-caption">{heroVideo.description}</div>
+            <VideoSample product={product} location="product_video" />
+          </div>
+        )}
         <div class="detail-feature-tags">
           {showTestingChecklist ? (
             <a class="feature-tag feature-tag--blue" href="/certifications/#report-checklist">Fabric testing &amp; compliance checklist →</a>
@@ -1319,6 +1317,14 @@ const heroVideo = product.video
           <span>Compare Related Fabrics</span>
         </h2>
 
+        {comparisonNote && (
+          <p class="sample-comparison">
+            {comparisonNote}
+            {comparisonLink && (
+              <a class="text-link" data-cta-location="product_sample_comparison" href={comparisonLink[0]}>{comparisonLink[1]} →</a>
+            )}
+          </p>
+        )}
         {teamFabricChecks.some(check => check.sku === product.sku) && (
           <p>
             <a class="text-link" href={`/factory/#check-${product.sku}`}>Factory approval checks for {product.sku}</a>
@@ -1374,11 +1380,14 @@ const heroVideo = product.video
         thumb.classList.add('p-hero-gallery__thumb--active');
         const type = thumb.dataset.type;
 
+        const details = gallery.querySelector('.video-details');
+        if (details) details.hidden = type !== 'video';
         if (type === 'video') {
           heroImg.style.display = 'none';
           if (heroVid) {
             heroVid.style.display = 'block';
-            heroVid.currentTime = 0;
+            if (heroVid.ended) heroVid.currentTime = 0;
+            heroVid.play().catch(() => {});
           }
         } else {
           heroVid?.pause();
@@ -2979,16 +2988,22 @@ const heroVideo = product.video
     display: block;
   }
 
-  .p-hero-gallery__play-icon {
-    position: absolute;
-    inset: 0;
+  .p-hero-gallery__thumb.video-thumb {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: rgba(0,0,0,.35);
-    color: #fff;
-    pointer-events: none;
+    gap: 3px;
+    background: #162e52;
+    color: white;
+    font-size: 12px;
+    line-height: 1.15;
+    font-weight: 600;
+    padding: 3px;
   }
+  .video-details { grid-column: 1 / -1; }
+  #fabric-video-caption { margin: .65rem 0; color: var(--color-text-secondary); }
+  .p-hero-gallery:has(.video-thumb.p-hero-gallery__thumb--active) .detail-info__badge--gallery { display: none; }
 
   @media (max-width: 768px) {
     .p-hero-carousel {
@@ -3036,6 +3051,8 @@ const heroVideo = product.video
   .faq-item p {padding:0 4px 14px}
   .detail-related, .product-blog-guides {padding-block:32px}
   .detail-related .section-header {margin-bottom:20px}
+  .detail-related .sample-comparison {max-width:68ch;margin:8px auto 12px;line-height:1.6;color:#425570}
+  .sample-comparison a {display:block;margin-top:6px}
   .detail-related h2 {font-size:26px;margin-bottom:8px}
   .related-card__body {padding:14px}
   .related-card__body p {font-size:13px;color:#52647d;margin-bottom:6px}

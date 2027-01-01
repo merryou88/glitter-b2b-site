@@ -38,9 +38,8 @@ const heroSizes = "100vw";
 const webPageData = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: "Foil Fabric Supplier | Wholesale Foil Fabrics | Nixia Fabric",
-  description:
-  "Specialist foil fabric supplier with ready-stock and custom wholesale foil fabrics for stage costumes, performance wear, dancewear and party apparel.",
+  name: "Wholesale Foil Fabric Supplier | Nixia Fabric",
+  description: "Wholesale foil fabric supplier in Guangzhou for dancewear and stage costumes. Free standard swatches. Stock from 50 m and custom orders from 200 m.",
   url: "https://nixiafabric.com",
 };
 
@@ -80,12 +79,12 @@ const popularProducts = await Promise.all(
 const whyNixiaBenefits = [
   {
     title: "10+ Years of Foil Fabric Experience",
-    desc: "Focused on foil fabric development and supply for more than 10 years.",
+    desc: "We’ve developed and supplied foil fabrics for more than 10 years.",
     icon: "boxes",
   },
   {
     title: "Ready Stock",
-    desc: "Selected styles and colors are available from stock to help buyers move faster from sampling to production.",
+    desc: "Send the fabric code, color and meters needed so we can check available roll lengths.",
     icon: "swatch",
   },
   {
@@ -94,8 +93,8 @@ const whyNixiaBenefits = [
     icon: "certificate",
   },
   {
-    title: "B2B-Focused Supply",
-    desc: "We work with buyers and manufacturers who need practical foil fabric solutions for production.",
+    title: "Bulk Order Checks",
+    desc: "Before dispatch, we check the foil finish against the approved sample and inspect the rolls.",
     icon: "shipping",
   },
 ];
@@ -104,29 +103,29 @@ const applications = [
   {
     title: "Stage Costumes",
     linkLabel: "Compare stage fabrics",
-    desc: "Stage costumes and show outfits that need strong shine and visual impact.",
-    href: "/applications/foil-fabric-for-stage-costumes/",
+    desc: "Compare a solid metallic reflection with scattered dots under the same stage lights.",
+    href: "/applications/foil-fabric-for-stage-costumes/#stage-costume-fabric-comparison",
     featured: true,
   },
   {
     title: "Performance Wear",
     linkLabel: "See cheerleading fabrics",
-    desc: "Performance garments designed for movement, lighting and visual effects.",
+    desc: "Match team colors across lettering, sleeve stripes and skirt panels before ordering.",
     href: "/applications/cheerleading-performance-costume-fabric/",
     featured: true,
   },
   {
     title: "Dancewear",
     linkLabel: "Select dancewear samples",
-    desc: "Stretch foil fabrics for dance costumes, competition wear and performance outfits.",
-    href: "/applications/dancewear-fabric-supplier/",
+    desc: "Test stretch foil fabric over your lining. Check coverage at full reach and recovery at the elbows.",
+    href: "/applications/dancewear-fabric-supplier/#dancewear-samples",
     featured: true,
   },
   {
-    title: "Show Costumes",
+    title: "Holographic Show Costumes",
     linkLabel: "Compare holographic effects",
-    desc: "Distinctive fabrics for entertainment, show and event costume production.",
-    href: "/applications/holographic-fabric-wholesale/",
+    desc: "Compare smooth laser foil, gradients, snakeskin and mermaid scales at the size of your costume panel.",
+    href: "/applications/holographic-fabric-wholesale/#holographic-effects",
   },
   {
     title: "Party Wear",
@@ -187,8 +186,8 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
 ---
 
 <Layout
-  title="Foil Fabric Supplier | Wholesale Foil Fabrics | Nixia Fabric"
-  description="Specialist foil fabric supplier with ready-stock and custom wholesale foil fabrics for stage costumes, performance wear, dancewear and party apparel."
+  title={webPageData.name}
+  description={webPageData.description}
   keywords="foil fabric supplier, wholesale foil fabric, foil stretch fabric, laser foil fabric, iridescent foil fabric, performance fabric, stage costume fabric"
   structuredData={[webPageData]}
   footerFocus="foil"
@@ -224,10 +223,11 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
       <div class="section-header section-header--row">
         <div>
           <h2>Featured Foil Fabrics</h2>
-          <p>Compare finishes and save up to three fabrics for samples.</p>
+          <p>Select up to three swatches. Standard swatches are free. You pay international shipping.</p>
         </div>
         <div class="section-header__links">
           <a data-cta-location="home_view_products" href="/products/" class="view-all-link">View all fabrics →</a>
+          <a data-cta-location="home_four_way" href="/products/#four-way-stretch" class="view-all-link">4-way stretch fabrics →</a>
         </div>
       </div>
 
@@ -263,7 +263,7 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
     <div class="container">
       <div class="section-header section-header--center section-header--compact">
         <h2>Find foil fabrics by application</h2>
-        <p>Foil fabrics for costumes and garments designed to stand out on stage, at events and in performance settings.</p>
+        <p>Choose the part of the costume you need to test, from a fitted sleeve to a full skirt.</p>
       </div>
 
       <div class="applications-grid" aria-label="Foil fabric applications">
@@ -326,7 +326,7 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
         <div class="rfq-card rfq-card--light">
           <span class="rfq-card__eyebrow rfq-card__eyebrow--warm">BUYER RESOURCE</span>
           <h2>Request Foil Fabric Suggestions</h2>
-          <p>Use the catalog request to receive foil fabric suggestions, sample guidance and recommended existing styles for your application.</p>
+          <p>Tell us the garment, desired finish and quantity by color. We’ll suggest fabric codes to sample and confirm availability.</p>
 
           <ul class="buyer-resource-list" aria-label="Buyer resources">
             <li>Foil fabric product range</li>
@@ -345,12 +345,12 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
   <section class="section" id="foil-value">
     <div class="container">
       <div class="section-header section-header--center section-header--compact">
-        <span class="eyebrow">FOIL FABRIC SUPPLY</span>
-        <h2>Foil Fabrics Built for Strong Visual Impact</h2>
-        <p>Designed for costumes and performance garments that need shine, movement and a distinctive visual effect.</p>
+        <span class="eyebrow">WHOLESALE SOURCING</span>
+        <h2>How to choose wholesale foil fabric</h2>
+        <p>Start with the finish you want, then check the base fabric, stretch direction and minimum for each color.</p>
       </div>
 
-      <div class="capability-bar" aria-label="Foil fabric value points">
+      <div class="capability-bar" aria-label="Compare foil finishes and order options">
         <div class="capability-item">
           <span class="capability-item__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -359,8 +359,8 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
             </svg>
           </span>
           <div>
-            <h3>Stage-Ready Visual Effects</h3>
-            <p>Foil surfaces designed to create strong shine and visual impact under stage and event lighting.</p>
+            <h3><a href="/collections/metallic-spandex-fabric/#metallic-warp-knits" data-cta-location="home_metallic">Metallic spandex fabric →</a></h3>
+            <p>Compare fine dots, mirror and liquid metal finishes under the same stage light.</p>
           </div>
         </div>
 
@@ -373,8 +373,8 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
             </svg>
           </span>
           <div>
-            <h3>Stretch &amp; Flexible Bases</h3>
-            <p>Selected stretch and flexible fabric bases for fitted costumes, dancewear and performance garments.</p>
+            <h3><a href="/collections/iridescent-stretch-fabric/#compare" data-cta-location="home_iridescent">Iridescent stretch fabric →</a></h3>
+            <p>Compare color shifts as a bodice turns and see where a gradient falls on a skirt.</p>
           </div>
         </div>
 
@@ -387,8 +387,8 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
             </svg>
           </span>
           <div>
-            <h3>Ready Stock</h3>
-            <p>Selected styles and colors are available from stock for faster sampling and production planning.</p>
+            <h3><a href="/products/#in-stock" data-cta-location="home_stock_options">In-stock foil fabrics →</a></h3>
+            <p>Stock orders start at 50 m. Confirm the fabric code, color and available length before cutting.</p>
           </div>
         </div>
 
@@ -401,8 +401,8 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
             </svg>
           </span>
           <div>
-            <h3><a href="/custom-fabric/">Custom Development →</a></h3>
-            <p>Send us your fabric sample, photo or design reference for matching and custom development.</p>
+            <h3><a href="/custom-fabric/" data-cta-location="home_custom_options">Custom foil fabric →</a></h3>
+            <p>Custom orders start at 200 m. Send photos of both sides and tell us which details to match.</p>
           </div>
         </div>
       </div>
@@ -416,7 +416,7 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
         <div class="why-nixia-copy">
           <span class="eyebrow">WHY NIXIA</span>
           <h2>Why Buyers Choose Nixia</h2>
-          <p>Specialist foil fabric support for buyers and manufacturers who need practical sourcing, sampling and production development.</p>
+          <p>As a <a class="sample-email" href="/factory/" data-cta-location="home_manufacturer">foil fabric manufacturer in Guangzhou</a>, we match your reference, apply the foil and check the finish before shipping.</p>
 
           <div class="why-nixia-advantages" aria-label="Core advantages">
             {whyNixiaBenefits.map((item) => (
@@ -481,7 +481,7 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
       <div class="section-header section-header--center section-header--compact">
         <span class="eyebrow">PRODUCTION</span>
         <h2>Production &amp; Quality Control</h2>
-        <p>nixiafabric is the fabric brand of Guangzhou Jiahong Fabric Co., Ltd. Our own production facility handles foil fabric processing, quality inspection and roll packing.</p>
+        <p>Nixia Fabric is the fabric brand of Guangzhou Jiahong Fabric Co., Ltd. Our Guangzhou factory transfers the foil, inspects the finish and packs the rolls.</p>
       </div>
 
       <div class="capability-bar" aria-label="Manufacturing capabilities">
@@ -548,8 +548,8 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
       </div>
 
       <div class="credential-cta production-cta">
-        <CTAButton data-cta-location="home_production" href="/factory/" variant="outline" size="lg">
-          Explore Our Production →
+        <CTAButton data-cta-location="home_production" href="/factory/#foil-approval" variant="outline" size="lg">
+          See first-piece checks by finish →
         </CTAButton>
       </div>
     </div>
@@ -561,7 +561,7 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
       <div class="section-header section-header--center section-header--compact">
         <span class="eyebrow">SAMPLE TO PRODUCTION</span>
         <h2>From Sample to Production</h2>
-        <p>A simple process for sourcing, matching and developing foil fabrics for your production.</p>
+        <p>Have a design in mind? Use our <a class="sample-email" href="/blog/how-to-request-fabric-sample-from-china-supplier/#fabric-sample-request-email" data-cta-location="home_sample_email">fabric sample request email</a> to share your brief.</p>
       </div>
 
       <div class="sample-process-grid" aria-label="Sample to production process">
@@ -581,32 +581,32 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
     <div class="container">
       <div class="section-header section-header--left section-header--compact">
         <span class="eyebrow">B2B SUPPORT</span>
-        <h2>Practical Support for Foil Fabric Buyers</h2>
-        <p>We keep the buying process focused on product fit, sample confirmation and production requirements.</p>
+        <h2>What to ask a foil fabric supplier</h2>
+        <p>Use the same fabric code, color quantities and delivery destination when you compare quotes.</p>
       </div>
 
       <details class="support-details">
-        <summary>How we review samples, orders and shipments</summary>
+        <summary>Four questions to ask before placing a bulk order</summary>
         <div class="support-grid grid grid--4">
           <article class="support-card">
-            <span class="support-card__eyebrow">ENTITY</span>
-            <h3>Business Communication</h3>
-            <p>Clear product, sample and order information for fabric buyers and manufacturers.</p>
+            <span class="support-card__eyebrow">QUOTE</span>
+            <h3>What does the price cover?</h3>
+            <p>Ask for the price per meter, usable width and freight separately. <a href="/blog/compare-fabric-quotes/">Compare cost per costume</a>.</p>
           </article>
           <article class="support-card">
             <span class="support-card__eyebrow">SAMPLE</span>
-            <h3>Sample Confirmation</h3>
-            <p>Review color, surface effect, stretch and hand-feel before bulk production.</p>
+            <h3>Which samples are free?</h3>
+            <p>Standard color cards and small swatches are free. Custom samples cost extra. <a href="/sample-policy/">Check shipping and timing</a>.</p>
           </article>
           <article class="support-card">
             <span class="support-card__eyebrow">QC</span>
-            <h3>Quality Review</h3>
-            <p>Foil effect, fabric condition and order requirements are reviewed before dispatch.</p>
+            <h3>How do I approve the finish?</h3>
+            <p>Keep a labeled swatch and record the lighting, stretch and seam checks on the <a href="/resources/sample-test-checklist/">printable sample checklist</a>.</p>
           </article>
           <article class="support-card">
             <span class="support-card__eyebrow">EXPORT</span>
-            <h3>Order Coordination</h3>
-            <p>Specifications, quantity, packing and delivery requirements are confirmed by order.</p>
+            <h3>How do I check the shipment?</h3>
+            <p>Match each roll label to the fabric code, lot and length on the <a href="/blog/fabric-roll-packing-list-reconciliation/">packing list</a>.</p>
           </article>
         </div>
 
@@ -622,7 +622,7 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
       </details>
       <div class="credential-cta">
         <CTAButton data-cta-location="home_manufacturing" href="/factory/" variant="outline" size="lg">
-          View Full Manufacturing Page →
+          Visit our Guangzhou foil fabric factory →
         </CTAButton>
       </div>
     </div>
@@ -991,6 +991,9 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
     background: #f7f5ef;
   }
 
+  #foil-value, #verified-factory { scroll-margin-top: calc(var(--header-height) + 1rem); }
+  #foil-value h3 a, .support-card a, .sample-email { color:var(--color-primary); text-decoration:underline; text-underline-offset:.2em; }
+  #foil-value h3 a { display:inline-block; padding-block:.4rem; }
   .capability-bar {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));

@@ -4,16 +4,16 @@ const orderingFaqs = (fabric) => [
   ["Are samples free?", "Standard color cards and small swatches are free for all styles. Stock swatches take 1–3 working days to prepare. You pay for international shipping. Custom samples carry a fee."],
 ];
 
-const dancewear = { slug: "dancewear-fabric-supplier", label: "Select samples for dancewear" };
+const dancewear = { slug: "dancewear-fabric-supplier", label: "Select samples for dancewear", fragment: "#dancewear-samples" };
 const cheerleading = { slug: "cheerleading-performance-costume-fabric", label: "Estimate fabric for a cheerleading team order", fragment: "#team-order" };
 
 export const fabricCollections = [
   {
     slug: "metallic-spandex-fabric",
-    updatedDate: "2026-12-27",
+    updatedDate: "2027-01-01",
     name: "Metallic Spandex Fabric",
     h1: "Metallic Spandex Fabric for Dancewear & Stage Costumes",
-    compareFrom: ["H2013060104", "H2013060105", "H2013060106", "H2015030105", "H2015030106", "H2015030107", "H2015030108", "H2015030110", "H2015030112", "H2015030113", "H2015030114", "H2015030115", "H2015030118", "H2015030120", "H2015030122", "H2015030123", "H2015030124", "H2015030125", "H2015030126", "H2015030127", "H2015030131", "H2015030136", "H2015030137"],
+    compareFrom: ["H2013060104", "H2013060105", "H2013060106", "H2015030105", "H2015030106", "H2015030107", "H2015030108", "H2015030110", "H2015030112", "H2015030113", "H2015030114", "H2015030115", "H2015030118", "H2015030120", "H2015030122", "H2015030123", "H2015030124", "H2015030125", "H2015030126", "H2015030127", "H2015030131", "H2015030136", "H2015030137", "H2017030102", "H2017030103", "H2017030104", "H2017030105", "H2017030106", "H2017030109", "H2017030111", "H2017030112", "H2017030113"],
     title: "Metallic Spandex Fabric Wholesale | Nixia Fabric",
     description: "Compare metallic foil spandex fabric on polyester and nylon bases for dancewear. Check four-way stretch, GSM, minimum orders and request samples by style.",
     intro: "For shiny metallic fabric with an even reflection, start with the full-print finish. Choose a gradient for a band of color or shattered glass dots for separate points of light.",
@@ -35,7 +35,7 @@ export const fabricCollections = [
       ["Which base should I sample first?", "Start with the 160 GSM polyester blend if you need an all-over finish. For a heavier panel, compare the three 200 GSM nylon blends. Sew the same seam in both weights and check bulk at the binding."],
       ["Will a metallic finish change under tension?", "Pin a relaxed swatch beside a panel stretched to the pattern’s working width. Look for gaps in the reflection and exposed base yarn. Release the panel and check recovery before approving a color."],
       ...orderingFaqs("metallic spandex fabric"),
-      ["Is metallic spandex fabric the same as metallic foil?", "The terms overlap in this range: the metallic effect is a foil or hot-stamping finish on a stretch base. Check each fabric code for base composition, GSM, stretch and MOQ rather than relying on the finish name."],
+      ["Is metallic spandex fabric the same as metallic foil?", "Metallic foil describes the surface finish. Spandex is a fiber in the stretch base. If your brief says “metallic lycra fabric,” specify the base and finish separately and confirm any fiber brand requirement by code. For an even reflection, try the 160 GSM polyester blend H2013060101. For scattered highlights, compare the 200 GSM nylon blend H2015030103."],
       ["Which metallic spandex fabric should I sample for a stage costume?", "Compare the four finishes under the lighting used on stage and request a swatch by fabric code. H2013060101 is a 160 GSM polyester-spandex with an all-over finish. H2015030102, H2015030101 and H2015030103 are 200 GSM nylon-spandex options with different surface effects."],
     ],
     guide: "nylon-spandex-vs-polyester-spandex-foil-fabric",
@@ -48,12 +48,12 @@ export const fabricCollections = [
   },
   {
     slug: "iridescent-stretch-fabric",
-    updatedDate: "2026-12-27",
+    updatedDate: "2027-01-01",
     name: "Iridescent Stretch Fabric",
     h1: "Iridescent Stretch Fabric for Costumes & Dancewear",
-    compareFrom: ["H2013060102", "H2013120103", "H2013120104", "H2013120105", "H2013090104", "H2013120102", "H2013090101", "H2015030109", "H2015030111", "H2015030116", "H2015030117", "H2015030119", "H2015030121", "H2015030128", "H2015030129", "H2015030130", "H2015030132", "H2015030133", "H2015030134", "H2015030135", "H2015030138"],
+    compareFrom: ["H2013060102", "H2013120103", "H2013120104", "H2013120105", "H2013090104", "H2013120102", "H2013090101", "H2015030109", "H2015030111", "H2015030116", "H2015030117", "H2015030119", "H2015030121", "H2015030128", "H2015030129", "H2015030130", "H2015030132", "H2015030133", "H2015030134", "H2015030135", "H2015030138", "H2017030101", "H2017030107", "H2017030108", "H2017030110"],
     title: "Iridescent Stretch Fabric Wholesale | Nixia Fabric",
-    description: "Source iridescent spandex fabric for costumes and dancewear. Compare laser foil, rainbow and gradient effects, stretch, weight and wholesale sample options.",
+    description: "Compare iridescent spandex fabric for dancewear and costumes. Watch a laser foil stretch demo, check weights and wholesale minimums, and request swatches.",
     intro: "Choose how color moves across the garment. Compare angle-dependent reflections on a plain surface with a gradient that changes across the width of the roll.",
     introExtra: "Turn a swatch of laser foil fabric under one light to see how the reflection moves across a fitted bodice. For a skirt in gradient iridescent fabric, ask for a full-width view to plan the position of each shade.",
     directAnswer: "Nixia Fabric supplies iridescent stretch fabric wholesale for costumes and dancewear. Choose laser foil, gradient, plain laser or rainbow finishes. All four styles are in stock from 50m. Custom orders start at 200m. Standard color cards and small swatches are free. Only custom samples carry a fee.",
@@ -71,7 +71,7 @@ export const fabricCollections = [
     ],
     faqs: [
       ["Will a small swatch show the whole gradient?", "A small cutting may show only one color band. For H2013120106, request a photo from edge to edge with a ruler and mark the intended front and back panels. Confirm the stretch direction separately."],
-      ["How do I compare color shift across sizes?", "Use the same light, camera angle and garment orientation. Compare a relaxed swatch with the smallest and largest fitted panels, then rotate each panel through the same movement. Keep a labeled cutting as the color reference."],
+      ["How do I compare color shift across sizes?", "Compare the smallest and largest fitted panels under one fixed light. Rotate each through the same angle beside a relaxed swatch. With laser foil H2013120107, track the moving highlight. With gradient H2013120106, mark where each color band falls on the pattern before cutting. If your brief specifies “iridescent lycra,” confirm the fiber requirements separately."],
       ...orderingFaqs("iridescent stretch fabric"),
       ["What is the difference between iridescent and holographic fabric?", "Both describe color-shifting surfaces. In this catalog, iridescent fabrics include laser foil, rainbow and gradient effects, while holographic fabrics include smooth laser, gradient, snakeskin and scale finishes. Compare a swatch of each under the same light and check the base, GSM, stretch and MOQ by fabric code."],
       ["Is iridescent stretch fabric available in stock?", "All four styles on this page list a 50 m stock route and a 200 m custom route. Confirm stock and color availability before ordering. Standard color cards and small swatches are free. Stock swatches take 1–3 working days to prepare. Buyers pay international shipping."],
@@ -80,7 +80,7 @@ export const fabricCollections = [
     guideLabel: "Compare finishes under stage lighting",
     applications: [
       dancewear,
-      { slug: "holographic-fabric-wholesale", label: "Explore holographic scales and patterned foil" },
+      { slug: "holographic-fabric-wholesale", label: "Compare holographic dots and rainbow bands", fragment: "#holographic-warp-knits" },
       { slug: "foil-fabric-for-stage-costumes", label: "Choose finishes for stage costumes" },
       cheerleading,
     ],

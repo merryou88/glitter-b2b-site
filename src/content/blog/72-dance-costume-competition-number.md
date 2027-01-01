@@ -8,6 +8,8 @@ Ask the organizer for the required location, actual bib dimensions, permitted fa
 
 Place the duplicate on the smallest size first. Mark the neckline, zipper path and edges of any open back on a photograph. Check whether a dresser can operate the closure with the number attached. If the bib bridges a zipper, plan the order of dressing and removal before approving the sample.
 
+If the bib sits on reflective fabric, place the same printed digit over [metallic microdots and mirror foil](/collections/metallic-spandex-fabric/#metallic-warp-knits). Check whether glare crosses the digit as the dancer turns.
+
 ## Measure the span before attaching the bib
 
 On the unrestrained fitting garment, mark the proposed upper attachment points with contrasting thread. Measure the straight distance between them at rest and as the dancer reaches forward. Repeat at the lower pair and across both diagonals during a twist. A helper can hold a ruler beside the marks without flattening the fabric.

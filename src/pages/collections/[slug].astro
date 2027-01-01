@@ -1,4 +1,6 @@
 ---
+import WarpKnitComparison from "@components/WarpKnitComparison.astro";
+import IridescentStretchDemo from "@components/IridescentStretchDemo.astro";
 import Layout from "@layouts/Layout.astro";
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
@@ -54,6 +56,9 @@ const other = fabricCollections.find(entry => entry.slug !== group.slug);
         <p>{group.intro}</p>
         {group.introExtra && <p>{group.introExtra}</p>}
         <p class="direct-answer" data-answer="direct">{group.directAnswer}</p>
+        {group.slug === "iridescent-stretch-fabric" && (
+          <a class="jump" style="margin-right:1rem" data-cta-location="collection_stretch_demo" href="#stretch-demo">Watch the hand stretch video ↓</a>
+        )}
         <a data-cta-location="collection_hero" class="jump" href="#specifications">Compare specifications ↓</a>
       </div>
       <aside>
@@ -93,6 +98,7 @@ const other = fabricCollections.find(entry => entry.slug !== group.slug);
         ))}
       </div>
     </section>
+    {group.slug === "iridescent-stretch-fabric" && <IridescentStretchDemo context="collection" />}
     <section class="specs" aria-labelledby="specifications">
       <h2 id="specifications">Fabric specifications by SKU</h2>
       <p class="scroll-hint">Scroll across to compare all eight columns.</p>
@@ -129,6 +135,7 @@ const other = fabricCollections.find(entry => entry.slug !== group.slug);
         {group.stockParagraphs.map(text => <p>{text}</p>)}
       </section>
     )}
+    {group.slug === "metallic-spandex-fabric" && <WarpKnitComparison finish="metallic" />}
     <section id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">{group.name} FAQ</h2>
       {group.faqs.map(([question, answer], i) => (
@@ -181,7 +188,7 @@ const other = fabricCollections.find(entry => entry.slug !== group.slug);
   .collection .request:hover { background:#285082; color:white; }
   .terms { margin-top:1rem; }
   .specs, #faq { margin-block: 2.25rem; }
-  #specifications, #faq { scroll-margin-top: calc(var(--header-height) + 1rem); }
+  #compare, #specifications, #faq { scroll-margin-top: calc(var(--header-height) + 1rem); }
   .scroll-hint { display: none; font-size: .85rem; margin-bottom: .65rem; }
   .table-wrap { overflow-x: auto; border: 1px solid var(--color-border); border-radius: .5rem; }
   table { width: 100%; min-width: 62rem; border-spacing: 0; font-size: .875rem; text-align: left; line-height: 1.45; }

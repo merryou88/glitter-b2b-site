@@ -6,7 +6,7 @@ Before fabric is released to cutting, match each roll to the purchase record, co
 
 Compare the roll label with the purchase order and supplier packing record. Check product code, color, roll or lot reference, stated length and quantity. Note missing, duplicate or inconsistent identifiers before opening multiple rolls. Take clear photos of labels and record the date, inspector and order number.
 
-Use the agreed inspection method and acceptance criteria. Do not create a defect tolerance after delivery. If the order does not define a measurement method or limits, photograph and describe the observation, hold the affected material and obtain a written disposition from the responsible buyer and supplier.
+Ask for the [inspection and packing details](/factory/#inspection) agreed before dispatch. Use the same measurement method and acceptance criteria when you check the delivery. Do not create a defect tolerance after delivery. If the order does not define a measurement method or limits, photograph and describe the observation, hold the affected material and obtain a written disposition from the responsible buyer and supplier.
 
 ## Inspect a controlled sample of the roll
 

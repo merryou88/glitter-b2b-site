@@ -119,3 +119,28 @@ requirement_docs:
 
 ### REQ-SHELL-052：独立定制页
 桌面和移动主导航在 Products 后显示 Custom Fabric。/custom-fabric/ 作为独立服务页生成 Service 与 FAQPage。Applications 只生成四个应用子页。旧定制路径及历史别名由 public/_redirects 直接 301 到新页。首页、页脚、目录、工厂、样品政策、博客、产品和 llms.txt 使用新地址。
+
+REQ-SHELL-055。按页面及款号记录视频开始与完播，博客正文到产品详情点击单列。
+
+## REQ-SHELL-056 采购与验样入口
+
+首页按采购需求分流，直达金属与幻彩分类、首件检查和英文索样邮件。
+
+- 实现：src/pages/index.astro
+- 验证：npm run build、买家路径与双宽度浏览器测试
+- 最后变更编号：CHG-20270101-029-supplier-links
+
+### REQ-SHELL-057 正文来源和页内目标检查
+
+- 状态：active
+- 当前规则与验收条件：内链脚本默认按全页计数，--main 仅输出主内容来源数。两种模式都检查站点地图网址之间及同页的锚点。
+- 实现：scripts/check-internal-links.mjs
+- 验证：npm run build、node scripts/check-internal-links.mjs --main、node scripts/test-commercial-links.cjs
+- 最后变更编号：CHG-20270101-037-commercial-links
+
+### REQ-SHELL-058 首页批发采购词与工厂入口
+
+- 状态：active
+- 当前规则与验收条件：首页保留既定首屏 H1 与按钮，搜索标题突出 Wholesale Foil Fabric Supplier。推荐区直达四向弹力筛选，金属和幻彩入口定位到对比段落，制造商介绍链接工厂。实现见 index.astro、HomeHero.astro。
+- 验证：npm run build、node scripts/check-internal-links.mjs --main、node scripts/test-home-sourcing.cjs
+- 最后变更编号：CHG-20270101-038-home-sourcing

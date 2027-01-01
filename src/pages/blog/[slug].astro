@@ -250,7 +250,7 @@ const faqSchema = {
         </div>}
         <div class="article-aside__block article-aside__block--cta">
           <span class="eyebrow">Next Step</span>
-          <h2>Ready to compare materials?</h2>
+          <h2>What to include in your request</h2>
           <p>{article.quoteAngle}</p>
           <CTAButton data-cta-location="blog_aside" href={contactHref} variant="primary" block rfq>Send an RFQ</CTAButton>
         </div>
@@ -918,6 +918,7 @@ const faqSchema = {
     border-bottom: 0;
   }
 
+  #custom-fabric-rfq-template .article-callout, #fabric-sample-request-email .article-callout { white-space: pre-line; user-select: all; }
   .article-callout {
     margin-top: var(--space-lg);
     padding: var(--space-lg);

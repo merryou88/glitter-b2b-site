@@ -8,6 +8,8 @@ Cut a rectangular sample with one edge parallel to the roll length and the other
 
 On [plain iridescent laser spandex](https://nixiafabric.com/products/plain-iridescent-laser-spandex-4-way-stretch/), the listing identifies a polyester-spandex base and four-way stretch. [Full-print metallic foil stretch fabric](https://nixiafabric.com/products/full-print-hot-stamping-spandex-milk-silk/) is another listed four-way-stretch option. You can compare all four [metallic spandex fabrics](/collections/metallic-spandex-fabric/) by base, weight and stretch before requesting swatches. The labels are useful for shortlisting, but the buyer should confirm orientation on a physical sample and match the selected color and construction.
 
+The [iridescent spandex hand-pull video](/collections/iridescent-stretch-fabric/#stretch-demo) shows the changing reflection. For a directional measurement, mark the grain and starting length on your own sample.
+
 ## Record the check, not just a percentage
 
 If the team uses a simple extension check, agree the starting gauge, applied condition, hold time and recovery observation before comparing samples. Record the initial and extended distance separately. A result without those conditions is difficult to repeat and should not be presented as a standardized test.

@@ -8,6 +8,8 @@ The flat strip includes two seam allowances and the fabric that wraps around the
 
 Wrap a trial strip around the intended cord and stitch it between two scraps of the actual costume panel. With the seam in its finished position, mark the limits of the visible surface with thread at several points. Unpick this disposable sample and lay it flat without stretching it. Measure between the marks and compare that band with the [spacing between motifs](/blog/pattern-repeat-measurement-foil-fabric/).
 
+For narrow piping, wrap [fine and mixed-size holographic dots](/applications/holographic-fabric-wholesale/#holographic-warp-knits) around the same cord. Count how many complete dots remain on the exposed ridge.
+
 ## Try a deliberate cutting offset
 
 For illustration, suppose the visible band measures 3 mm and the centers of parallel dot rows are 6 mm apart. Center one strip on a row and shift the next strip sideways by 3 mm. Depending on dot diameter, the second band could show only the edges of two rows or miss both. Check the space between dots along the seam as well.

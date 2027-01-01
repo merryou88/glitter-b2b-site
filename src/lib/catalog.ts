@@ -176,23 +176,47 @@ get("#clear-set").onclick = () => {
 get("#compare-request").onclick = () => { comparison.close(); request.click(); };
 get(".catalog-toolbar").hidden = false;
 // Consume the shortcut once so removing the filter also survives a reload.
-function openStock() {
-  if (location.hash !== "#in-stock") return;
+function openCatalogShortcut() {
+  const filter = location.hash === "#in-stock" ? ["supply", "In stock"]
+    : location.hash === "#four-way-stretch" ? ["stretch", "4-way stretch"] : null;
+  if (!filter) return;
   search.value = "";
   sort.value = "default";
-  filters.forEach(input => input.checked = input.name === "supply" && input.value === "In stock");
+  filters.forEach(input => input.checked = input.name === filter[0] && input.value === filter[1]);
   applyFilters();
   trackFilter();
   history.replaceState(history.state, "", "#catalog");
   get("#in-stock").scrollIntoView();
 }
-window.addEventListener("hashchange", openStock);
+window.addEventListener("hashchange", openCatalogShortcut);
 window.addEventListener("pageshow", applyFilters);
 applyFilters();
-openStock();
+openCatalogShortcut();
 if (location.hash === "#sample-comparison" && selected().length) get("#compare").click();
 window.addEventListener("storage", () => {
   if (!comparison.open) return;
   if (selected().length) renderComparison();
   else comparison.close();
 });
+
+// Keep each fabric's weight question separate from the regular inquiry draft.
+const weightQuestion = "Could you please confirm the fabric weight (GSM) for this product?";
+const drafts = new Map<string, string>();
+let currentWeightSku = "";
+const message = document.querySelector<HTMLTextAreaElement>("#rfq-message");
+const priority = document.getElementById("rfq-priority");
+const messageField = message?.closest<HTMLElement>(".rfq-field");
+if (message && priority && messageField) {
+  // The shared modal sets the product and arranges fields before the click bubbles here.
+  document.addEventListener("click", event => {
+    const trigger = event.target instanceof Element && event.target.closest<HTMLElement>("[data-rfq-open]");
+    if (!trigger || trigger.matches(":disabled,[aria-disabled=true]")) return;
+    const sku = trigger.dataset.weightSku || "";
+    if (sku !== currentWeightSku) {
+      drafts.set(currentWeightSku, message.value);
+      currentWeightSku = sku;
+      message.value = drafts.get(sku) ?? (sku ? weightQuestion : "");
+    }
+    if (sku) priority.prepend(messageField);
+  });
+}

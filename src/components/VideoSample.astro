@@ -1,0 +1,24 @@
+---
+interface Props {
+  product: { sku: string; slug: string; specs: { weight: string }; specTable: { label: string; value: string }[] };
+  location: string;
+  details?: boolean;
+}
+const { product, location, details } = Astro.props;
+const composition = product.specTable.find(row => ["Composition", "Base Fabric"].includes(row.label))?.value;
+---
+<div class="video-sample">
+  <span><strong>{product.sku}</strong> · {product.specs.weight} · {composition}</span>
+  <div>
+    <a class="btn btn--primary" data-rfq-open data-rfq-sku={product.sku} data-rfq-intent="sample"
+      aria-haspopup="dialog" aria-controls="rfq-quote-modal" data-cta-location={location}
+      href={`/contact/?sku=${product.sku}`}>Request {product.sku} swatch</a>
+    {details && <a href={`/products/${product.slug}/`}>View fabric details</a>}
+  </div>
+</div>
+<style>
+  .video-sample { margin-block:1rem; line-height:1.6; font-size:.95rem; }
+  .video-sample div { display:flex; align-items:center; flex-wrap:wrap; gap:.75rem 1rem; margin-top:.75rem; }
+  .video-sample .btn { white-space:normal; text-align:center; color:white; }
+  .video-sample a:not(.btn) { font-weight:600; text-decoration:underline; text-underline-offset:.2em; }
+</style>

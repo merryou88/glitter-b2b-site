@@ -9,6 +9,8 @@ import Layout from "@layouts/Layout.astro";
 import ApplicationSampleSelector from "@components/ApplicationSampleSelector.astro";
 import { applicationTitles } from "@data/applicationClusters";
 import DancewearSampleGuide from "@components/DancewearSampleGuide.astro";
+import VideoSample from "@components/VideoSample.astro";
+import HolographicSamplePairs from "@components/HolographicSamplePairs.astro";
 import HolographicBuyerGuide from "@components/HolographicBuyerGuide.astro";
 import CheerleadingBuyerGuide from "@components/CheerleadingBuyerGuide.astro";
 import MobileInquiryBar from "@components/MobileInquiryBar.astro";
@@ -141,11 +143,11 @@ const applicationPages = [
     metaTitle: "Holographic Fabric Wholesale | 4 Effects",
     keywords: "holographic fabric wholesale, holographic fabric supplier, holographic spandex fabric, holographic stretch fabric supplier, holographic costume fabric",
     description:
-      "Compare laser, gradient, snakeskin and scale finishes. Check 4-way stretch options and MOQ by fabric code. Request free standard color cards and swatches.",
+      "Holographic fabric supplier for dancewear and stage costumes. Compare four finishes, check stretch and order minimums, and request swatches by fabric code.",
     intro:
       "See how laser, gradient, snakeskin and scale finishes shift in the light on dancewear and stage costumes.",
     directAnswer:
-      "When ordering holographic fabric wholesale, compare finishes on the same base under a single light source. Stretch each swatch and check how well it returns to shape. Confirm the minimum order for each fabric code before choosing colors for production.",
+      "For fitted dancewear, start with smooth laser, blue-purple gradient or mermaid scales. All three offer four-way stretch. For a loose insert, try slight-stretch snakeskin. Smooth laser starts at 50 m in stock. The other three start at 200 m each. Confirm your color before ordering.",
     heroActions: [
       { label: "Request Samples", href: "/contact/", intent: "sample" },
       { label: "Compare Effects", href: "#holographic-effects" },
@@ -197,12 +199,17 @@ const applicationPages = [
       {
         question: "What is the difference between holographic spandex fabric and hologram fabric?",
         answer:
-          "Spandex is a fiber in the base fabric. The hologram effect comes from the surface finish. Both the smooth laser fabric H2013090102 and the snakeskin fabric H2013090101 contain 92% polyester and 8% spandex. The smooth fabric has 4-way stretch, while the snakeskin fabric has only slight stretch. Compare swatches at the tension your pattern requires.",
+          "Spandex is a fiber in the base fabric. The hologram effect comes from the surface finish. Smooth laser H2013090102 and snakeskin H2013090101 both use polyester and spandex. The smooth fabric has 4-way stretch, while the snakeskin fabric has only slight stretch. Compare swatches at the tension your pattern requires.",
       },
       {
         question: "Is holographic fabric suitable for fitted dancewear?",
         answer:
           "Yes, holographic fabric can suit fitted dancewear when the stretch base has suitable recovery. Test a physical sample for movement, sewing and surface appearance before bulk production. Standard color cards and small swatches are free. Stock swatches take 1–3 working days to prepare. The buyer pays for international shipping.",
+      },
+      {
+        question: "What should I send a holographic fabric supplier for a wholesale quote?",
+        answer:
+          "Send a fabric code or a photo of the finish, the garment panel, the meters needed per color and your delivery destination. For a fitted sleeve, include the stretch direction. For a skirt, mark where each color should fall. Ask for the usable width, minimum per color and sample shipping cost.",
       },
       {
         question: "Can holographic colors or effects be customized?",
@@ -217,7 +224,7 @@ const applicationPages = [
       {
         question: "What is holographic spandex fabric used for?",
         answer:
-          "In this range, holographic spandex fabric and holographic foil finishes are listed for dancewear, stage costumes and performance wear. Check each fabric code for base, GSM, stretch and MOQ, then test a physical sample for recovery and appearance at the garment’s working stretch.",
+          "Try smooth laser H2013090102 for a fitted bodysuit, blue-purple gradient H2013120102 for a skirt, or mermaid scales H2013120105 for a patterned panel. Check the sample over the intended lining and sew a test seam before cutting the full order.",
       },
     ],
   },
@@ -228,9 +235,9 @@ const applicationPages = [
     metaTitle: "Dancewear Fabric Wholesale | 4-Way Stretch",
     keywords: "dancewear fabric supplier, dancewear fabric wholesale, 4-way stretch fabric for dancewear, foil spandex fabric, iridescent spandex fabric",
     description:
-      "Source dancewear fabric wholesale for bodysuits and competition costumes. Compare recovery, opacity, GSM and MOQ. Request free standard swatches.",
+      "Source dancewear fabric wholesale from 50 m for stock styles. Compare 4-way stretch fabrics and check minimums for up to three colors in one quote.",
     intro:
-      "Compare 4-way stretch fabrics for bodysuits and competition costumes. Check recovery and opacity at full stretch.",
+      "Compare 4-way stretch fabrics for bodysuits and competition costumes. Check recovery and opacity at full stretch, then plan your team order by color.",
     directAnswer:
       "For dancewear fabric wholesale orders, choose up to three samples from the metallic, rainbow and striped options. Stretch each over the same lining to check coverage, then release it and compare recovery. Confirm the width and weight of your preferred fabric before cutting a prototype.",
     heroActions: [
@@ -284,12 +291,12 @@ const applicationPages = [
       {
         question: "How do I choose dancewear spandex fabric for a fitted bodysuit?",
         answer:
-          "A 4-way stretch fabric with reliable recovery is usually the practical starting point. The final choice should also match the garment pattern, opacity, hand feel and required shine. Standard color cards and small swatches are free. Stock swatches take 1–3 working days to prepare.",
+          "Start with 4-way stretch dancewear fabric that recovers well after movement. Sew the same bodysuit panel in each fabric using your planned lining and elastic. Check for show-through at the hip during a lunge, then look for slack at the waist when the dancer stands up.",
       },
       {
         question: "What should I ask dancewear fabric suppliers about sample fees and timing?",
         answer:
-          "Ask which colors are in stock, what samples cost and who pays shipping. Standard color cards and small swatches are free. Stock swatches take 1–3 working days to prepare. Custom samples carry a fee and take 3–5 calendar days after confirmation. H2013060102 follows this made-to-order route. Buyers pay international shipping. Allow additional transit time. We confirm colors, sample dimensions and charges before proceeding.",
+          "Ask for preparation time by fabric code and a separate shipping estimate. Standard color cards and small swatches are free, including for made-to-order fabrics. Stock swatches take 1–3 working days to prepare. Only custom samples carry a fee and take 3–5 calendar days after confirmation. Buyers pay international shipping.",
       },
       {
         question: "How can I test dance costume fabric before placing a bulk order?",
@@ -297,9 +304,14 @@ const applicationPages = [
           "Test stretch, recovery, opacity, sewing and the foil effect under your performance lighting before approving production. Select 1–3 fabrics above and request your samples. Their fabric codes and names are included automatically. Standard color cards and small swatches are free. Stock swatches take 1–3 working days to prepare.",
       },
       {
+        question: "Can I combine team colors to meet the minimum?",
+        answer:
+          "Ask us to confirm the split for your fabric code. For example, 60 m of blue and 40 m of silver total 100 m, but silver is 10 m short if the 50 m stock minimum applies separately. Choose Meters by color to include both quantities in one quote request.",
+      },
+      {
         question: "What is the minimum order for dancewear fabric?",
         answer:
-          "The minimum order is 50 m for in-stock styles and 200 m for made-to-order or custom styles. Standard color cards and small swatches are free. Stock swatches take 1–3 working days to prepare. Buyers pay international shipping. Custom samples carry a fee and take 3–5 calendar days to prepare.",
+          "The minimum order is 50 m for in-stock styles and 200 m for made-to-order or custom styles. For example, the 180 GSM rainbow fabric H2013120101 starts at 50 m for stock colors. The 180 GSM rainbow stripe H2013060102 is made to order and starts at 200 m.",
       },
     ],
   },
@@ -385,7 +397,7 @@ const applicationPages = [
     metaTitle: "Cheerleading Fabric Wholesale | Team Colors",
     keywords: "cheerleading fabric wholesale, cheerleading uniform fabric supplier, performance costume fabric, stretch foil fabric",
     description:
-      "Wholesale stretch foil fabric for cheerleading uniforms and performance costumes. Compare recovery, shine, GSM, MOQ and team color matching. Free swatches.",
+      "Compare cheerleading fabric for uniform tops, sleeves and skirts. Convert yards to meters, check stock and custom minimums, and request team color swatches.",
     intro:
       "Match team colors across uniform panels and compare how stripes, gradients and foil accents look in motion.",
     directAnswer:
@@ -501,6 +513,11 @@ const routes = buying.routes.map(([sku, label, check]) => {
 });
 const isDancewear = page.slug === "dancewear-fabric-supplier";
 const hasSelector = !isDancewear;
+const isHolographic = page.slug === "holographic-fabric-wholesale";
+const comparisonProducts = routes.map(route => route.product);
+const sampleProducts = isHolographic
+  ? [...new Map([...comparisonProducts, ...relatedProducts].map(product => [product.sku, product])).values()]
+  : relatedProducts;
 const heroActions = page.heroActions ?? [
   { label: "Request Samples & Quote", href: "/contact/", intent: "sample-and-quote" },
   { label: "Compare Fabrics", href: page.slug === "cheerleading-performance-costume-fabric" ? "#cheerleading-shortlist" : "#recommended-materials" },
@@ -513,6 +530,7 @@ const stageFinishes = await Promise.all((page.stageFinishes ?? []).map(async (fi
   }));
   return { ...finish, products };
 }));
+const gradientDemo = stageFinishes.flatMap(f => f.products).find(({ product }) => product.sku === "H2013120106");
 if (relatedProducts.length !== page.productSlugs.length) throw new Error("Unknown product on " + page.slug);
 const shortlistProducts = page.shortlist.map((item) => ({
   ...item,
@@ -586,6 +604,9 @@ const faqSchema = {
         </div>
         <div class="hero-support">
           <span>We reply within 24 hours.</span>
+          {page.slug === "cheerleading-performance-costume-fabric" && <a class="sample-jump" href="#cheer-yardage" data-cta-location="cheer_hero_yardage">Check yardage and minimums ↓</a>}
+          {isDancewear && <a data-cta-location="dancewear_hero_estimate" class="sample-jump" href="#dancewear-order">Estimate meters per color ↓</a>}
+          {isHolographic && <a class="sample-jump" href="#fabric-routes" data-cta-location="holographic_hero_pairs">Compare sample pairs ↓</a>}
           {hasSelector && <a data-cta-location={page.slug + "_hero_selection"} class="sample-jump" href="#application-samples">Select up to 3 samples ↓</a>}
         </div>
       </div>
@@ -598,7 +619,7 @@ const faqSchema = {
   <nav class="container buyer-nav" aria-label="Buying guide">
     <a href="#buyer-scenario">Project brief</a>
     <a href="#recommended-materials">Selection criteria</a>
-    <a href="#fabric-routes">Fabric picks</a>
+    <a href="#fabric-routes">{isHolographic ? "Sample pairs" : "Fabric picks"}</a>
     <a href={"#" + buying.comparison}>Compare specs</a>
     <a href="#sample-checks">Sample checks</a>
     <a href="#order-terms">MOQ &amp; quote</a>
@@ -647,7 +668,7 @@ const faqSchema = {
 
   <section class="container fabric-routes" id="fabric-routes">
     <h2>Which fabrics should I sample first?</h2>
-    {routes.map(({product, label, check}) => (
+    {isHolographic ? <HolographicSamplePairs products={comparisonProducts} /> : routes.map(({product, label, check}) => (
       <div class="fabric-route">
         <h3>{label}</h3>
         <a class="text-link" href={`/products/${product.slug}/`}>{product.sku} · {product.title}</a>
@@ -732,6 +753,20 @@ const faqSchema = {
     </section>
   )}
 
+  {gradientDemo?.product.video && (
+    <section class="container stage-video" aria-labelledby="gradient-title">
+      <video controls muted playsinline preload="none" data-video-sku={gradientDemo.product.sku}
+        poster={gradientDemo.image.src} aria-label={gradientDemo.product.video.label}>
+        <source src={gradientDemo.product.video.src} type="video/mp4" />
+      </video>
+      <div>
+        <h2 id="gradient-title">How does gradient foil look in motion?</h2>
+        <p>{gradientDemo.product.video.description}</p>
+        <VideoSample product={gradientDemo.product} location="stage_video" details />
+      </div>
+    </section>
+  )}
+
   {stageFinishes.length > 0 && (
     <section class="section">
       <div class="container application-content stage-uses">
@@ -739,7 +774,7 @@ const faqSchema = {
           <span class="eyebrow">FABRIC FOR PERFORMANCE COSTUMES</span>
           <h2>Which fabric fits each part of the costume?</h2>
           <p>For a fitted bodysuit, mark the relaxed width on a swatch. Stretch it to the width needed for a full reach, then measure it again after release. Compare <a href="/applications/dancewear-fabric-supplier/">dancewear fabrics for fitted costumes</a> if recovery is critical.</p>
-          <p>For a flowing cape or skirt, hang a folded sample under the planned lights. If the design needs a visible motif from the back row, compare <a href="/applications/holographic-fabric-wholesale/">smooth, snakeskin and scale holographic fabrics</a> at that distance.</p>
+          <p>For a flowing cape or skirt, hang a folded sample under the planned lights. If the design needs a visible motif from the back row, compare <a href="/applications/holographic-fabric-wholesale/#holographic-spandex">smooth laser and snakeskin fabrics</a> at that distance.</p>
           <p>For a solid metallic surface instead of a color-shifting effect, compare <a href="/collections/metallic-spandex-fabric/">metallic spandex fabrics</a> by base, weight and finish.</p>
         </div>
         <aside class="application-note">
@@ -790,7 +825,7 @@ const faqSchema = {
   {hasSelector && (
     <section class="section section--alt" id="application-samples" aria-labelledby="sample-heading">
       <div class="container">
-        <ApplicationSampleSelector slug={page.slug} application={page.applications[0]} products={relatedProducts} />
+        <ApplicationSampleSelector slug={page.slug} application={page.applications[0]} products={sampleProducts} />
       </div>
     </section>
   )}
@@ -909,6 +944,10 @@ const faqSchema = {
 </Layout>
 
 <style>
+  .stage-video { display:grid; grid-template-columns:minmax(0, 360px) 1fr; gap:var(--space-xl); align-items:center; padding-block:var(--space-xl); }
+  .stage-video video { display:block; width:100%; aspect-ratio:1; border-radius:12px; background:#162e52; }
+  .stage-video p { margin-block:1rem; line-height:1.6; }
+  @media(max-width:700px){ .stage-video { grid-template-columns:1fr; gap:1rem; } }
   #buyer-scenario, #recommended-materials, #fabric-routes, #custom-comparison, #sample-checks, #order-terms {
     scroll-margin-top: calc(var(--header-height) + 1rem);
   }

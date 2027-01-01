@@ -16,6 +16,8 @@ export function productAnswer(product) {
     details = `The fabric is ${width} wide. Confirm the fiber content before ordering.`;
   } else if (material.endsWith(" face")) {
     details = `The fabric is ${width} wide with a ${material}.`;
+  } else if (!weight && width.includes("/")) {
+    details = `It contains ${material}. Confirm weight and usable width (listed as ${width}) before ordering.`;
   } else if (width.includes("/")) {
     details = `The fabric contains ${material}. Confirm the usable width before cutting (listed as ${width}).`;
   } else if (!weight) {

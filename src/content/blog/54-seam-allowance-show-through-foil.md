@@ -8,6 +8,8 @@ Hang the sample skirt as it will be worn. View the front panel under the intende
 
 If the gap appears at the stitches only when the wearer moves, use the [seam grin guide](/blog/foil-knit-seam-grin/) instead. If the line persists on an unsewn part of the same cutting, keep that piece for a surface or handling review.
 
+When the allowance shows on a fitted bodice, use the [dancewear fabric opacity checks](/applications/dancewear-fabric-supplier/#dancewear-samples) to choose a second sample. Test it over the same lining with the seam pressed in the same direction.
+
 ## Compare two seam constructions before trimming bulk
 
 Sew a control with the current allowance, lining and finish. Make a second panel in the same direction with one proposed change, such as laying the allowance toward the adjoining panel or staggering the edges of enclosed layers. Mark the stitch lines before assembly so the finished panel dimensions remain comparable.
