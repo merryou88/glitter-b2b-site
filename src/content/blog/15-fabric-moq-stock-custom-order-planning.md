@@ -24,6 +24,8 @@ For a team order, [check dancewear fabric quantities against the listed minimum]
 
 ## Avoid committing from an unverified estimate
 
+For a 60 m team run, [compare two stock dancewear fabrics with a made-to-order stripe](/applications/dancewear-fabric-supplier/#supplier-quotes). Write the minimum purchase and leftover meters on separate lines.
+
 An estimated demand is not a confirmed allocation. Reconcile the quantity against the current marker and size mix, then confirm the supplier's offer and written terms. If a custom effect or color is involved, resolve feasibility and sample approval before treating a general MOQ as project acceptance.
 
 Read the [stock versus custom development guide](https://nixiafabric.com/blog/custom-foil-fabric-development-stock-vs-custom/) and visit [custom foil fabric development](https://nixiafabric.com/custom-fabric/). Send the product references, color plan, target meters and required delivery date through the [inquiry form](https://nixiafabric.com/contact/#inquiry).

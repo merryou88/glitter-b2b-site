@@ -2,7 +2,7 @@
 import WarpKnitComparison from "@components/WarpKnitComparison.astro";
 import IridescentStretchDemo from "./IridescentStretchDemo.astro";
 import SaveFabricButton from "./SaveFabricButton.astro";
-import { comparisonSpecs, specColumns } from "@data/fabricComparison";
+import { comparisonBase, comparisonSpecs, specColumns } from "@data/fabricComparison";
 import { performanceProducts } from "@data/allProducts";
 import { responsiveImage } from "../lib/responsive-image";
 const options = [
@@ -44,7 +44,7 @@ const choices = await Promise.all(options.map(async option => {
   const product = performanceProducts.find(p => p.slug === option.slug);
   if (!product) throw new Error(`Missing holographic comparison product: ${option.slug}`);
   const photos = await Promise.all([option.view, option.detail].map(async index => ({ ...product.imageList[index], optimized: await responsiveImage(product.imageList[index].src) })));
-  const base = field(product, ["Base Fabric", "Material"], product.specs.baseMaterial);
+  const base = comparisonBase(product);
   return { ...option, product, photos, base };
 }));
 ---
@@ -52,7 +52,7 @@ const choices = await Promise.all(options.map(async option => {
   <div class="container">
     <div class="section-header">
       <h2 id="holo-effects-title">Compare holographic clothing material</h2>
-      <p>Compare the stretch and bulk minimum for each fabric code. Choose an effect in the table to see close-ups, or <a href="#application-samples">select up to three swatches</a> for your own comparison.</p>
+      <p>For a fitted costume, compare <a href="#holographic-spandex">four-way and slight stretch</a>. For a skirt, check <a href="#holographic-panels">gradient placement and scale size</a>. Choose a finish below to see close-ups, or <a href="#application-samples">select up to three swatches</a> for your own comparison.</p>
       <p class="holo-guide__link"><a href="#stretch-demo">Watch the H2013120107 stretch demo</a> · <a href="#holographic-warp-knits">Compare dots and rainbow bands</a></p>
     </div>
     <div class="spec-scroll" role="region" tabindex="0" aria-label="Holographic fabric comparison">
@@ -110,14 +110,19 @@ const choices = await Promise.all(options.map(async option => {
     <IridescentStretchDemo context="holographic" />
     <WarpKnitComparison finish="holographic" />
     <div class="holo-meaning">
+      <h2 id="supplier-swatch">What should I ask a holographic fabric supplier to show?</h2>
+      <p>Ask for the same swatch flat, tilted and stretched under one fixed light. Include the fabric code and a ruler in the frame. For a moving skirt, film the panel from the audience’s distance as well as close up.</p>
+      <p class="holo-guide__link">Compare the <a href="/products/iridescent-laser-hot-stamping-stretch-ice-silk/#fabric-scenes">pink laser hand pull</a> with the <a href="/products/holographic-snakeskin-stretch-fabric/#fabric-scenes">snakeskin drape</a>. These clips show different swatches. For a matched test, <a href="#holographic-spandex">request the smooth laser and snakeskin pair</a> and repeat the same movement on both.</p>
       <h2>What does holographic fabric mean?</h2>
-      <p>Holographic fabric describes a surface finish that shifts color or reflection as the light or viewing angle changes. It is a finish, not a fiber: the base fabric, weight, stretch and MOQ are listed by fabric code. In this range, holographic spandex fabric and foil finishes are available on polyester-spandex stretch bases for dancewear and stage costumes.</p>
+      <p>Holographic fabric reflects different colors as the light or viewing angle changes. On clothing, a laser finish can create a moving band of light. A patterned foil can also trace individual scales. The base knit determines how far the panel can stretch.</p>
+      <p class="holo-guide__link">For an evening skirt, <a href="/collections/iridescent-stretch-fabric/#iridescent-fabric-pair">compare two 160 GSM iridescent fabrics</a> if you want color without a repeated motif. For a visible pattern, <a href="#holographic-panels">check the scale size against the panel</a>.</p>
       <p class="holo-guide__link">For a fitted leotard, <a data-cta-location="holographic_to_dancewear" href="/applications/dancewear-fabric-supplier/#dancewear-samples">compare dancewear samples for opacity and recovery</a> over the lining you plan to use.</p>
       <p>If a specification calls for hologram spandex fabric or “holographic lycra fabric,” include the fabric code, garment panel and stretch direction. If you need a specific fiber brand, ask for documentation for that code before ordering.</p>
     </div>
   </div>
 </section>
 <style>
+  #supplier-swatch {scroll-margin-top:calc(var(--header-height) + 1rem)}
   .holo-guide {
     scroll-margin-top: var(--header-height);
     padding-top: var(--space-2xl);

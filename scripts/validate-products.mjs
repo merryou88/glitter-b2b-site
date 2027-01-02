@@ -39,7 +39,12 @@ const slugs = new Set();
 const titles = new Set();
 
 for (const product of performanceProducts) {
-  const expectedMoq = product.inStock ? "50m Stock / 200m Custom" : "200m";
+  if (product.sku === "H2013090102") {
+    const composition = "92% Polyester, 8% Spandex";
+    if (product.specs.baseMaterial !== composition || product.specTable.find(row => row.label === "Material")?.value !== composition)
+      errors.push(product.sku + ": expected " + composition);
+  }
+  const expectedMoq = product.inStock ? "50m" : "200m";
   for (const [label, value] of [
     ["specs", product.specs.moq],
     ["specTable", product.specTable.find((row) => row.label === "MOQ")?.value],

@@ -101,6 +101,10 @@ const choices = await Promise.all(routes.map(async (route) => {
         <p>Custom development starts at 200 m and depends on the base fabric, foil effect, color and design. For swatch costs and preparation times, see the <a href="/sample-policy/">sample policy</a>.</p>
       </div>
       <div>
+        <h3 id="supplier-quotes">How do I compare dancewear fabric suppliers?</h3>
+        <p>For a 60 m run in one shade, ask each supplier to quote the same usable width, color reference and delivery address. Both H2013060101 (160 GSM metallic) and H2013120101 (180 GSM rainbow) start at 50 m for available stock colors.</p>
+        <p>If a stripe is essential, H2013060102 starts at 200 m. That leaves 140 m beyond this run. Include the full purchase, freight and any matching waste when you compare cost per finished costume.</p>
+        <a class="btn btn--primary" data-cta-location="dancewear_stock_pair" href="#dancewear-samples" data-rfq-open data-rfq-intent="sample-and-quote" data-rfq-selected-products={JSON.stringify(["H2013060101","H2013120101"])} aria-haspopup="dialog" aria-controls="rfq-quote-modal">Sample metallic and rainbow fabrics</a>
         <h3>What should I send for a wholesale quote?</h3>
         <p>List the fabric code and meters needed for each color. Ask for the price and available length of each shade, plus the earliest date all colors can ship together.</p>
         <p>For a team reorder, send the previous order number and compare a new cutting with the <a href="/blog/retained-fabric-swatch-set/">approved swatch</a> under stage lighting.</p>
@@ -114,6 +118,8 @@ const choices = await Promise.all(routes.map(async (route) => {
 </section>
 
 <style>
+  #supplier-quotes {scroll-margin-top:calc(var(--header-height) + 1rem)}
+  [data-cta-location="dancewear_stock_pair"] {white-space:normal;text-align:center;margin:.6rem 0;line-height:1.4}
   [hidden] { display: none !important; }
   .dance-samples {
     padding-top: var(--space-2xl);

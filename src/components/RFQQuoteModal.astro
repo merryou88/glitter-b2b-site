@@ -404,6 +404,9 @@ const productLookup = performanceProducts.map((p) => ({
 
   const sampleGuide = document.querySelector("[data-sample-guide]");
   const pageCodes = new Set(Array.from(sampleGuide?.querySelectorAll("[data-sample-choice]") || [], input => input.value));
+  // Collection requests are restricted to the SKUs displayed on this page.
+  document.querySelectorAll(".collection [data-style]").forEach(card => pageCodes.add(card.dataset.style));
+  document.querySelectorAll("#finish-swatches [data-finish-sku]").forEach(card => pageCodes.add(card.dataset.finishSku));
   const publicCodes = new Set(productLookup.map(p => p.sku));
   function setSampleSelection(rawCodes, shared) {
     const sampleCodes = shared ? publicCodes : pageCodes;

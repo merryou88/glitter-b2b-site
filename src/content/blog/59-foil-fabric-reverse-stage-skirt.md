@@ -6,6 +6,8 @@ Fit a skirt section with the planned hem and have the performer repeat the turn 
 
 A contrasting reverse can be part of the choreography. Ask the designer to choose an intended result for the turn, such as a continuous metallic edge, a deliberate second color or a quiet matte interior. Keep a cutting with both sides labeled. A face photograph alone cannot establish how the reverse will look under stage lights.
 
+For a festival skirt with a gradient, [check the color at the hem in daylight and under colored lights](/applications/fashion-fabrics/#fabric-routes). Film the reverse as the hem lifts.
+
 With [rainbow stripe foil](https://nixiafabric.com/products/rainbow-stripe-foil-4-way-stretch-fabric/), fold the sample back and check where the color sequence ends. With [shiny foil stretch knit](https://nixiafabric.com/products/shiny-foil-4-way-stretch-knit-fabric/), compare the reflection from the face and reverse at the same angle. Request the intended finished color for each comparison.
 
 Fold a strip of [pearl pink rib knit](/products/pearl-pink-foil-stretch-rib-knit/) back over the face. If the matte pink reverse is visible during the turn, pin a temporary facing at two depths and film the same step again.

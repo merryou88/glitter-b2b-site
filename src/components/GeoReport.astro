@@ -1,0 +1,68 @@
+---
+import questions from "../../scripts/buyer-questions.tsv?raw";
+const rows = questions.trim().split(/\r?\n/).slice(1).map(line => line.split("\t")[1]);
+const sample = ["日期","平台","问题","提及","推荐","准确","引用网址"].join("\t") + "\n" +
+  rows.map(q => ["","",q,"","","",""].join("\t")).join("\n");
+---
+<details id="geo-report">
+  <summary>GEO · AI 引用与采购询盘</summary>
+  <p>以下为所选周期内全部可识别的 AI 引荐，独立于采购渠道筛选。有效询盘需人工判定。</p>
+  <div data-geo-traffic class="monitor-table-wrap"></div>
+  <h3>其中来自 ChatGPT 的访问</h3>
+  <p data-geo-since></p>
+  <div data-geo-chatgpt class="monitor-table-wrap"></div>
+  <p>仅统计来源可识别且无广告标记的访问，已计入上方 AI 汇总。加入选样和打开表单按会话去重，询盘按受理编号统计。无法据此判断未点击的引用或推荐。</p>
+  <h3>独立问答抽测</h3>
+  <p><a download="nixia-geo.tsv" href={"data:text/tab-separated-values;charset=utf-8,%EF%BB%BF"+encodeURIComponent(sample)}>下载 {rows.length} 题模板</a>。填写日期（YYYY-MM-DD）和平台。提及填 1 或 0，推荐与准确仅在适用时填 1 或 0。引用填本站完整网址，多个用空格分开，无本站引用填 0。未测行留空。</p>
+  <label>导入 UTF-8 TSV <input type="file" accept=".tsv,.txt" /></label>
+  <p role="status">文件仅在当前浏览器解析。抽测按文件日期分组，独立于上方流量周期。</p>
+  <div class="monitor-table-wrap" data-results></div>
+</details>
+<script>
+  const panel = document.querySelector("#geo-report")!;
+  const input = panel.querySelector("input")!;
+  const output = panel.querySelector("[data-results]")!;
+  const status = panel.querySelector("[role=status]")!;
+  const rate = (values:string[]) => values.length ? values.filter(v=>v==="1").length + "/" + values.length + " (" + Math.round(values.filter(v=>v==="1").length*100/values.length) + "%)" : "—";
+  input.onchange = async () => {
+    output.replaceChildren();
+    const file = input.files?.[0];
+    if (!file) return;
+    try {
+      const lines = (await file.text()).replace(/^\uFEFF/,"").split(/\r?\n/);
+      if (lines.shift() !== "日期\t平台\t问题\t提及\t推荐\t准确\t引用网址") throw Error("请保留模板表头");
+      const groups = new Map<string,string[][]>();
+      const seen = new Set<string>();
+      lines.forEach((line,i)=>{
+        const [date,platform,q,m,r,a,url,...extra] = line.split("\t").map(s=>s.trim());
+        if (!m && !r && !a && !url) return;
+        const key = date+" · "+platform;
+        const id = JSON.stringify([date,platform,q]);
+        const urls = url==="0" ? [] : (url||"").split(/\s+/);
+        if (!/^\d{4}-\d\d-\d\d$/.test(date) || !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0,10)!==date ||
+          !platform || !q || !/^[01]$/.test(m) || !/^[01]?$/.test(r) || !/^[01]?$/.test(a) || extra.length ||
+          urls.some(u=>!/^https?:\/\/(www\.)?nixiafabric\.com(\/\S*)?$/i.test(u)) || seen.has(id))
+          throw Error("请检查第 "+(i+2)+" 行的格式或重复记录");
+        seen.add(id);
+        if (!groups.has(key)) groups.set(key,[]);
+        groups.get(key)!.push([m,r,a,urls.length?"1":"0",...urls]);
+      });
+      const table = document.createElement("table");
+      table.className="rank-table";
+      function add(values:string[]) {
+        const tr = table.insertRow();
+        values.forEach(value=>tr.insertCell().textContent=value);
+      }
+      add(["日期 · 平台","提及率","推荐率","准确率","本站引用率","引用网址"]);
+      for (const [key,items] of groups) add([key,...[0,1,2,3].map(i=>rate(items.map(row=>row[i]).filter(Boolean))),[...new Set(items.flatMap(row=>row.slice(4)))].join(" ")]);
+      if (seen.size) output.append(table);
+      status.textContent="已统计 "+seen.size+" 条回答。各项分母仅含已填写的记录。";
+    } catch (e) { status.textContent=String(e); }
+  };
+</script>
+<style>
+  a { color:#175e9f; text-decoration:underline }
+  input { max-width:100% }
+  [data-results] { overflow:auto }
+  [data-results] :global(td:last-child) { white-space:normal; overflow-wrap:anywhere; min-width:14rem }
+</style>

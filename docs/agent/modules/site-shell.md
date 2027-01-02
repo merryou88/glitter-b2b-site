@@ -97,7 +97,7 @@ requirement_docs:
 有已选样品时，页头显示 My samples 和件数，可打开清单。
 
 ## 首页和主导航采购入口
-首页信任条提供精选款、现货、定制和用途链接。桌面及移动端保留 Products 和 Applications 原链接，旁边的独立展开控件展示系列、现货、样品政策和四个应用页。支持键盘、Escape 和外部点击关闭。（REQ-SHELL-046）
+首页信任条提供精选款、现货、定制和用途链接。桌面及移动端保留 Products 和 Applications 原链接，旁边的独立展开控件展示系列、现货、样品政策和五个应用页。支持键盘、Escape 和外部点击关闭。（REQ-SHELL-046）
 
 ## 首页采购阅读顺序与页内导航
 信任条后依次展示四款精选、应用和询盘。精选区标题旁只保留 View all fabrics，快捷导航保留应用入口，询盘区位于应用区之后。图片不添加调色滤镜。采购支持细节用原生 details，保留静态正文。普通页面页脚可返回主内容，键���聚焦保留滚动间距，尊重减少动态效果设置。（REQ-SHELL-047）
@@ -118,7 +118,7 @@ requirement_docs:
 首页静态面料背景全宽铺开，唯一 H1 和推荐区左对齐。按钮前展示现货 50 米、定制 200 米起订、免费标准布样及 24 小时回复。下方四个单行图标入口直达推荐款、现货、定制及应用。移动端宽度不超过 640px 且主操作在可视区时隐藏未展开、未聚焦的浮钮。
 
 ### REQ-SHELL-052：独立定制页
-桌面和移动主导航在 Products 后显示 Custom Fabric。/custom-fabric/ 作为独立服务页生成 Service 与 FAQPage。Applications 只生成四个应用子页。旧定制路径及历史别名由 public/_redirects 直接 301 到新页。首页、页脚、目录、工厂、样品政策、博客、产品和 llms.txt 使用新地址。
+桌面和移动主导航在 Products 后显示 Custom Fabric。/custom-fabric/ 作为独立服务页生成 Service 与 FAQPage。Applications 只生成五个应用子页。旧定制路径及历史别名由 public/_redirects 直接 301 到新页。首页、页脚、目录、工厂、样品政策、博客、产品和 llms.txt 使用新地址。
 
 REQ-SHELL-055。按页面及款号记录视频开始与完播，博客正文到产品详情点击单列。
 
@@ -128,7 +128,7 @@ REQ-SHELL-055。按页面及款号记录视频开始与完播，博客正文到�
 
 - 实现：src/pages/index.astro
 - 验证：npm run build、买家路径与双宽度浏览器测试
-- 最后变更编号：CHG-20270101-029-supplier-links
+- 最后变更编号：CHG-20270102-005-fashion-stage
 
 ### REQ-SHELL-057 正文来源和页内目标检查
 
@@ -159,3 +159,62 @@ REQ-SHELL-055。按页面及款号记录视频开始与完播，博客正文到�
 - 实现：Layout.astro、Footer.astro、index.astro、validate-schema.mjs
 - 验证：npm run build、node scripts/test-fabric-videos.cjs、node scripts/check-internal-links.mjs --main
 - 最后变更编号：CHG-20270101-041-brand-scenes
+
+### REQ-SHELL-061 面料对比与产品数据
+
+- 状态：active
+- llms.txt 在产品行末尾增加表面效果。以 validate-schema.mjs 核对 65 个独立货号、九列索引以及 Product 的七项采购属性。
+- 验证：npm run build、node scripts/test-holographic-pairs.cjs、node scripts/check-internal-links.mjs --main
+- 最后变更编号：CHG-20270101-042-finish-comparison
+
+### REQ-SHELL-062 GEO 抽测与询盘
+
+- 状态：active
+- monitor.astro 由 GeoReport.astro 展示当前周期 AI 渠道汇总。抽测模板取自 scripts/buyer-questions.tsv，按日期、平台与问题去重。提及和本站引用以完成数为分母，准确和推荐只统计填值记录。导入内容仅在浏览器解析。
+- 验证：npm run build、node scripts/check-internal-links.mjs --main、node scripts/test-buyer-monitor.cjs
+- 最后变更编号：CHG-20270102-001-geo
+
+### REQ-SHELL-063 ChatGPT 引荐分项
+
+- 状态：active
+- 当前规则与验收条件：监控页单列可识别的 ChatGPT 非广告会话、加入选样、打开表单、受理、待判和有效询盘。旧服务提示尚未统计，抽测独立。
+- 实现：src/pages/monitor.astro、src/components/GeoReport.astro
+- 验证：npm run build、LOCAL_DIST=1 node scripts/test-buyer-monitor.cjs、node scripts/check-internal-links.mjs --main
+- 最后变更编号：CHG-20270102-003-supplier-quotes
+
+### REQ-SHELL-064 采购问题与抽测模板
+
+- 状态：active
+- scripts/buyer-questions.tsv 增加半平方米重量和 100 件服装的用量两题，llms.txt 链接至对应正文。GeoReport.astro 的题数由题库生成，空白记录不参与统计。
+- 验证：npm run build、node scripts/check-internal-links.mjs --main、LOCAL_DIST=1 node scripts/test-buyer-monitor.cjs、node scripts/test-dancewear-order.cjs
+- 最后变更编号：CHG-20270102-004-stock-weights
+
+### REQ-SHELL-065 时装与舞台双入口
+
+- 状态：active
+- 当前规则与验收条件：首页优先呈现时装、舞台和全息。导航、应用索引、页脚、llms.txt 指向五个应用专题。保留舞服原地址。
+- 实现：src/components/{HomeHero,Footer}.astro、src/pages/{index.astro,applications/,llms.txt.ts}
+- 验证：npm run build、node scripts/check-buyer-paths.mjs、node scripts/check-internal-links.mjs --main、LOCAL_DIST=1 node scripts/test-buyer-monitor.cjs
+- 最后变更编号：CHG-20270102-005-fashion-stage
+
+### REQ-SHELL-066 面料目录入口
+
+- 状态：active
+- 当前规则与验收条件：首页采购段直达 /products/#foil-fabric。目录保留四面弹与现货快捷筛选，新增全息拼片入口。
+- 实现：src/pages/index.astro、src/pages/products.astro
+- 验证：npm run build、node scripts/check-internal-links.mjs --main、node scripts/test-finish-pairs.cjs
+- 最后变更编号：CHG-20270102-007-finish-pairs
+
+### REQ-SHELL-067 面料采购指南及效果选样
+
+- 状态：active
+- /resources/foil-fabric-guide/ 按成衣部位组织底布、效果、核样及报价路径。目录、工厂、原有定义文章与 llms.txt 提供入口。四个新增采购问题覆盖工厂核实、三款效果、时装选样和团队补单。
+- 验证：npm run build、node scripts/check-internal-links.mjs --main、LOCAL_DIST=1 node scripts/test-buyer-monitor.cjs、node scripts/test-finish-pairs.cjs
+- 最后变更编号：CHG-20270102-008-foil-guide
+
+### REQ-SHELL-068 采购词搜索与效果筛选
+
+- 状态：active
+- 选料指南 #finish 静态输出三种效果的目录链接和实时构建款数，款式可跨组。scripts/buyer-questions.tsv 覆盖此入口。不新增索引页，不上报搜索原文。
+- 验证：npm run build、node scripts/test-catalog-search.cjs、LOCAL_DIST=1 node scripts/test-buyer-monitor.cjs
+- 最后变更编号：CHG-20270102-009-catalog-search

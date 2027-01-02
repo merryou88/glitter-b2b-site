@@ -29,6 +29,10 @@ function stretchLabel(value: string) {
   return "Confirm by sample";
 }
 
+export const finishShortcuts = ["Metallic", "Iridescent", "Holographic"].map(effect => ({
+  effect, id: effect.toLowerCase() + "-styles",
+}));
+
 export function buildCatalog(products: Product[]) {
   const labels = new Map(products.flatMap(p => catalogUses(p.applications).map(v => [key(v), v] as const)));
   const applications = Object.entries(groups).map(([name, keys]) => ({
@@ -47,7 +51,7 @@ export function buildCatalog(products: Product[]) {
     const effect = [p.title, p.shortIntro, ...p.tags, ...p.specTable.filter(row => /^Surface/.test(row.label)).map(row => row.value)].join(" ").toLowerCase();
     return {
       application: [...uses, ...applications.filter(group => group.options.some(v => uses.includes(v))).map(group => group.name)],
-      effect: ["Foil", "Metallic", "Holographic", "Iridescent"].filter(v => effect.includes(v.toLowerCase())),
+      effect: ["Foil", ...finishShortcuts.map(link => link.effect)].filter(v => effect.includes(v.toLowerCase())),
       supply: [p.inStock ? "In stock" : "Made to order"],
       stretch: [stretchLabel(catalogStretch(p))],
       weight: [!weight ? "GSM unconfirmed" : gsm < 100 ? "Under 100 GSM" : gsm < 150 ? "100–149 GSM" : gsm < 200 ? "150–199 GSM" : "200 GSM and up"],

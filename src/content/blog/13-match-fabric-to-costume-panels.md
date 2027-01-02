@@ -24,6 +24,8 @@ Create a sample with adjacent panels, actual seam allowance, thread, lining, ela
 
 Keep the fabric decision separate from the garment fit decision. If a panel fails, identify whether the cause is base fabric, construction, pattern geometry or lining before changing the entire material set. Record the approved product code, color, sample reference and construction revision.
 
+For a fitted torso with a loose side insert, [compare smooth laser foil and holographic snakeskin](/applications/holographic-fabric-wholesale/#holographic-spandex). Mark the shared seam on both pieces and bend the sample around the waist.
+
 The manufacturer can confirm which listed bases and samples are available for review. The buyer or garment maker supplies the pattern, movement requirement and acceptance decision. Keep any unverified requirement, such as opacity under a specific light, open until the actual joined sample is reviewed.
 
 The [dancewear fabric supplier page](https://nixiafabric.com/applications/dancewear-fabric-supplier/) provides the application route. Compare with the [lining opacity guide](https://nixiafabric.com/blog/dancewear-lining-opacity/) and send a panel map, sample construction, sizes and quantity using the [inquiry form](https://nixiafabric.com/contact/#inquiry).

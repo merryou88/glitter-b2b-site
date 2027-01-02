@@ -140,7 +140,7 @@ const articleSettings = {
     date: "2026-12-25",
   },
   "59-foil-fabric-reverse-stage-skirt.md": {
-    updatedDate: "2027-01-01",
+    updatedDate: "2027-01-02",
     ctaHeading: "Choosing a skirt fabric with a visible reverse?",
     quoteAngle: "Estimate how much of the underside shows during a turn.",
     ctaText: "Ask for face and reverse views in the chosen shade. Include the exposed depth and any lining you plan to use.",
@@ -303,6 +303,7 @@ const articleSettings = {
     date: "2026-12-20",
   },
   "41-pattern-repeat-measurement-foil-fabric.md": {
+    updatedDate: "2027-01-02",
     ctaHeading: "Measuring a fabric repeat?",
     quoteAngle: "Choose an identifiable point on the motif.",
     ctaText: "Request a ruler photo across several repeats in both directions. Include the seam or cut edge that must align.",
@@ -316,6 +317,7 @@ const articleSettings = {
     date: "2026-12-18",
   },
   "42-foil-coverage-on-stretched-knit.md": {
+    updatedDate: "2027-01-02",
     ctaHeading: "Checking foil coverage under stretch?",
     quoteAngle: "Identify the fitted width and backing color.",
     ctaText: "Request enough fabric to compare the same area relaxed and extended over the proposed lining.",
@@ -382,6 +384,7 @@ const articleSettings = {
     date: "2026-12-18",
   },
   "47-fabric-sample-meterage-size-set.md": {
+    updatedDate: "2027-01-02",
     ctaHeading: "Planning sample meterage for a size set?",
     quoteAngle: "List sizes, sample counts and any repeat fittings.",
     ctaText: "Send the marker length for each size group and separate allowances for tests and recuts. Ask which lengths can be supplied.",
@@ -435,6 +438,7 @@ const articleSettings = {
     date: "2026-12-18",
   },
   "31-foil-fabric-spec-sheet.md": {
+    updatedDate: "2027-01-02",
     ctaHeading: "Clarifying a fabric specification?",
     quoteAngle: "Highlight the field or unit that needs confirmation.",
     ctaText: "Send the fabric code and specification revision. Ask whether width and weight refer to the finished fabric and how they were measured.",
@@ -489,7 +493,7 @@ const articleSettings = {
     date: "2026-12-18",
   },
   "35-pleated-skirt-waistband-attachment.md": {
-    updatedDate: "2027-01-01",
+    updatedDate: "2027-01-02",
     ctaHeading: "Attaching pleats to a waistband?",
     quoteAngle: "Give the finished waist length and pleat depth.",
     ctaText: "Share the fold spacing, number of layers and waistband construction. Request a sample spanning several pleats.",
@@ -503,6 +507,7 @@ const articleSettings = {
     date: "2026-12-18",
   },
   "36-reserve-stock-color-fabric-order.md": {
+    updatedDate: "2027-01-02",
     ctaHeading: "Checking current stock by shade?",
     quoteAngle: "State the exact color, quantity and cutting date.",
     ctaText: "Ask for the available lot, meters that can be held and the reservation expiry date for each shade.",
@@ -556,6 +561,7 @@ const articleSettings = {
     date: "2026-12-18",
   },
   "40-first-cut-panel-bulk-release.md": {
+    updatedDate: "2027-01-01",
     ctaHeading: "Reviewing a first-cut panel?",
     quoteAngle: "Identify the approved pattern revision and reference cutting.",
     ctaText: "Send the panel measurements, roll number and photos of key landmarks. Mark any difference that needs review before the next lay.",
@@ -618,6 +624,7 @@ const articleSettings = {
     metaDesc: "Compare appliqué backing on a fitted foil cheer panel. Check lettering, puckering and movement before approving the decorated uniform.",
   },
   "25-stage-costume-quick-change-fasteners.md": {
+    updatedDate: "2027-01-02",
     ctaHeading: "Planning a quick-change closure?",
     quoteAngle: "Describe the opening movement and the number of changes per show.",
     ctaText: "Send the closure type, reinforcement and panel position. Allow enough fabric for repeated changes in rehearsal.",
@@ -691,7 +698,7 @@ const articleSettings = {
     metaDesc: "Trial a proposed fold or interleaf on a finished foil panel and distinguish temporary compression from a visible mark at the dressing deadline.",
   },
   "01-purple-foil-color-matching.md": {
-    updatedDate: "2027-01-01",
+    updatedDate: "2027-01-02",
     ctaHeading: "Matching a purple foil shade?",
     quoteAngle: "Identify the garment that needs to match and the lighting used for approval.",
     ctaText: "Send the shade reference, fabric code and a short description of the highlight you want when the dancer turns.",
@@ -728,7 +735,7 @@ const articleSettings = {
     metaDesc: "Plan foil stripe alignment across cheer uniform sizes, logos and seams with a clear sample approval process.",
   },
   "04-stage-skirt-drape.md": {
-    updatedDate: "2027-01-01",
+    updatedDate: "2027-01-02",
     ctaHeading: "Choosing a stage skirt fabric?",
     quoteAngle: "Describe the turn and how quickly the skirt should settle.",
     ctaText: "Send the skirt radius, layer count and hem treatment. Specify the length needed for a movement trial.",
@@ -844,6 +851,7 @@ const articleSettings = {
     metaDesc: "Plan one-way foil and motif direction across garment panels, sizes and marker layouts before bulk fabric approval.",
   },
   "13-match-fabric-to-costume-panels.md": {
+    updatedDate: "2027-01-01",
     ctaHeading: "Sourcing fabric by costume panel?",
     quoteAngle: "Separate the fitted, lined and decorative areas on the sketch.",
     ctaText: "Label each panel with its movement, coverage and finish requirements. Include the quantity needed for each fabric.",
@@ -869,6 +877,7 @@ const articleSettings = {
     metaDesc: "Compare stage costume overlay and fitted-panel requirements through drape, stretch, seams and sewn sample review.",
   },
   "15-fabric-moq-stock-custom-order-planning.md": {
+    updatedDate: "2027-01-02",
     ctaHeading: "Checking minimums by color?",
     quoteAngle: "Separate stock shades from colors that require development.",
     ctaText: "List meters per fabric code and shade. Ask whether any colors can share a minimum and which selling increments apply.",

@@ -6,6 +6,8 @@ Match purple foil dancewear to a labeled physical cutting in agreed lighting. Ap
 
 Start with the part the buyer cannot compromise on. If the costume has to sit beside an existing team uniform, send a physical piece of that uniform. If the brief calls for a blue flash as the dancer turns, send a short clip as well. Give the two references different jobs: the piece sets the color target and the clip describes the movement.
 
+If the shifting color matters most, [compare smooth and gradient iridescent fabric](/collections/iridescent-stretch-fabric/#iridescent-fabric-pair) under one fixed light. Mark the edge of the color band before you turn each sample.
+
 |Decision|Example instruction|What to send back|
 |---|---|---|
 |Resting color|Match the purple waistband in diffuse light|A labeled cutting beside the waistband|

@@ -122,3 +122,17 @@ src/pages/custom-fabric.astro 按现有款换色或换底布、寄样匹配、�
 - 实现：factory.astro、contact.astro、companyLocations.js
 - 验证：npm run build、node scripts/test-fabric-videos.cjs、node scripts/check-internal-links.mjs --main
 - 最后变更编号：CHG-20270101-041-brand-scenes
+
+### REQ-COMPANY-028 供应商采购事实
+
+- 状态：active
+- factory.astro 的 #supplier-facts 汇总品牌主体、工厂和展厅、现货与按单门槛、样品费用和时效。生产、发货与运输分开说明，llms.txt 提供入口。
+- 验证：npm run build、node scripts/check-internal-links.mjs --main、node scripts/test-buyer-monitor.cjs
+- 最后变更编号：CHG-20270102-001-geo
+
+### REQ-COMPANY-029 面料采购指南及效果选样
+
+- 状态：active
+- factory.astro 的 #verify-supplier 分别说明广州工厂及义乌展厅、指定颜色与报告范围、首件比对，支持预约、样布选型和定制。
+- 验证：npm run build、node scripts/check-internal-links.mjs --main、LOCAL_DIST=1 node scripts/test-buyer-monitor.cjs、node scripts/test-finish-pairs.cjs
+- 最后变更编号：CHG-20270102-008-foil-guide

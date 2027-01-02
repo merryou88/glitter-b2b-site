@@ -6,6 +6,8 @@ Two skirts can make equally impressive circles mid-turn. Only one may settle in 
 
 Start with a section long enough to reach the intended hem. Gather it into the same waistband length as the proposed pattern section. Mark the center and outside edges with contrasting thread. A loose square held by one corner gives little information about how the skirt hangs from the waist.
 
+For an evening skirt with a sheer outer layer, [compare star tulle and botanical chiffon](/applications/fashion-fabrics/#fabric-routes) over the same lining. Watch whether the two layers come to rest together.
+
 Compare the [double-layer pleated foil knit](https://nixiafabric.com/products/double-layer-pleated-foil-knit-fabric/) at 200 GSM with the [gradient rainbow dot knit](https://nixiafabric.com/products/gradient-rainbow-dot-foil-knit-fabric/) at 90 GSM. The first lets you consider established folds; the second gives you a lighter patterned option. Both construction and weight change, so use the comparison to choose a look, not to isolate the effect of weight.
 
 For a closer comparison at 200 GSM, fold [glossy copper rib knit](/products/glossy-copper-foil-stretch-rib-knit/) to the same pleat depth. Film the first still count and check whether the bright edge stays on the fold or swings past it.

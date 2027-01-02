@@ -8,6 +8,8 @@ Set a [rainbow dot foil knit](https://nixiafabric.com/products/rainbow-dot-laser
 
 In the [pink iridescent foil video](/collections/iridescent-stretch-fabric/#stretch-demo), follow one bright fold as the hands pull the fabric. A moving highlight alone cannot tell you whether the lining will show.
 
+To compare two metallic finishes at the same listed weight and fiber content, [test the 200 GSM gradient and dot swatches](/collections/metallic-spandex-fabric/#metallic-fabric-pair). Photograph both at the same working width.
+
 Distinguish ground showing *between* reflective elements from a lining showing *through* the textile. To investigate the second question, keep extension fixed and change only the backing color. The [lining opacity guide](/blog/dancewear-lining-opacity/) explains how to review the garment stack.
 
 For [holographic stretch mesh](/products/holographic-foil-stretch-mesh-fabric/), photograph the same openings over both backings so the sample room can distinguish a change in coverage from a change in reflection.

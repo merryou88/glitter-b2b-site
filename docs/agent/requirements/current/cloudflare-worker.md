@@ -73,3 +73,11 @@ status: current
 - 代码路径：rfq-worker/src/{buyerFunnel,monitor,index}.ts
 - 测试路径：npm run build、node scripts/test-monitor-conversions.mjs、node scripts/test-buyer-monitor.cjs
 - 最后变更编号：CHG-20261231-011-buyer-monitor
+
+### REQ-WORKER-008 ChatGPT 来源去重
+
+- 状态：active
+- 当前规则与验收条件：仅在 AI 渠道内按来源匹配。按中国日及会话去重，受理编号关联人工判定，180 天清理，不新增上报字段，不重复累计渠道。
+- 实现：rfq-worker/src/buyerFunnel.ts
+- 验证：node scripts/test-monitor-conversions.mjs、npm run deploy:dry-run（rfq-worker）
+- 最后变更编号：CHG-20270102-003-supplier-quotes

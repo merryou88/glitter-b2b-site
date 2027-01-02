@@ -1,7 +1,8 @@
 ---
 change_id: CHG-20261021-007-sitewide-stock-custom-moq
 date: 2026-10-21
-status: implemented
+status: superseded
+superseded_by: CHG-20270102-002-stock-moq
 requirements:
   - REQ-PRODUCT-042
   - REQ-PRODUCT-046

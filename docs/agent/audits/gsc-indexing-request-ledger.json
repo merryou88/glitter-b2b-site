@@ -1260,6 +1260,546 @@
       ],
       "result": "已请求编入索引；已将网址添加到优先抓取队列中",
       "finished_at": "2026-12-31T21:22:21+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/rainbow-snakeskin-foil-polyester-fabric/",
+      "shanghai_date": "2027-01-01",
+      "started_at": "2027-01-01T21:00:14+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/rainbow-snakeskin-foil-polyester-fabric/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2027-01-01T21:00:14+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2027-01-01T21:00:42+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2027-01-01T21:00:42+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/rainbow-square-foil-stretch-fabric/",
+      "shanghai_date": "2027-01-01",
+      "started_at": "2027-01-01T21:02:00+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/rainbow-square-foil-stretch-fabric/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2027-01-01T21:02:00+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2027-01-01T21:02:30+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2027-01-01T21:02:30+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/rectangular-foil-rib-knit-fabric/",
+      "shanghai_date": "2027-01-01",
+      "started_at": "2027-01-01T21:03:36+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/rectangular-foil-rib-knit-fabric/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2027-01-01T21:03:36+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2027-01-01T21:04:12+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2027-01-01T21:04:12+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/shattered-glass-triangle-foil-stretch-fabric/",
+      "shanghai_date": "2027-01-01",
+      "started_at": "2027-01-01T21:05:53+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/shattered-glass-triangle-foil-stretch-fabric/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2027-01-01T21:05:53+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2027-01-01T21:06:21+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2027-01-01T21:06:21+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/three-color-foil-print-nylon-tulle/",
+      "shanghai_date": "2027-01-01",
+      "started_at": "2027-01-01T21:07:31+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/three-color-foil-print-nylon-tulle/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2027-01-01T21:07:31+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2027-01-01T21:08:02+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2027-01-01T21:08:02+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/zebra-stripe-mirror-foil-fabric/",
+      "shanghai_date": "2027-01-01",
+      "started_at": "2027-01-01T21:14:02+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/zebra-stripe-mirror-foil-fabric/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2027-01-01T21:14:02+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2027-01-01T21:14:35+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2027-01-01T21:14:35+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/glossy-copper-foil-stretch-rib-knit/",
+      "shanghai_date": "2027-01-01",
+      "started_at": "2027-01-01T21:15:44+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/glossy-copper-foil-stretch-rib-knit/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2027-01-01T21:15:44+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2027-01-01T21:16:09+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2027-01-01T21:16:09+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/half-moon-sequin-effect-stretch-rib-knit/",
+      "shanghai_date": "2027-01-01",
+      "started_at": "2027-01-01T21:18:36+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/half-moon-sequin-effect-stretch-rib-knit/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2027-01-01T21:18:36+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2027-01-01T21:19:04+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2027-01-01T21:19:04+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/high-shine-microdot-foil-rib-knit/",
+      "shanghai_date": "2027-01-01",
+      "started_at": "2027-01-01T21:20:30+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/high-shine-microdot-foil-rib-knit/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2027-01-01T21:20:30+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2027-01-01T21:21:01+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2027-01-01T21:21:01+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/holographic-microdot-foil-warp-knit/",
+      "shanghai_date": "2027-01-01",
+      "started_at": "2027-01-01T21:22:24+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/holographic-microdot-foil-warp-knit/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2027-01-01T21:22:24+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2027-01-01T21:23:00+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2027-01-01T21:23:00+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/iridescent-diamond-and-circle-foil-velvet/",
+      "shanghai_date": "2027-01-02",
+      "started_at": "2027-01-02T21:08:55+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/iridescent-diamond-and-circle-foil-velvet/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2027-01-02T21:08:55+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2027-01-02T21:09:42+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2027-01-02T21:09:42+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/leopard-spot-sequin-effect-rib-knit/",
+      "shanghai_date": "2027-01-02",
+      "started_at": "2027-01-02T21:11:17+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/leopard-spot-sequin-effect-rib-knit/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2027-01-02T21:11:17+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2027-01-02T21:12:03+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2027-01-02T21:12:03+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/liquid-metal-foil-stretch-warp-knit/",
+      "shanghai_date": "2027-01-02",
+      "started_at": "2027-01-02T21:13:48+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/liquid-metal-foil-stretch-warp-knit/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2027-01-02T21:13:48+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2027-01-02T21:14:46+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2027-01-02T21:14:46+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/metallic-microdot-foil-warp-knit/",
+      "shanghai_date": "2027-01-02",
+      "started_at": "2027-01-02T21:16:35+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/metallic-microdot-foil-warp-knit/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2027-01-02T21:16:35+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2027-01-02T21:17:18+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2027-01-02T21:17:18+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/mirror-finish-metallic-foil-warp-knit/",
+      "shanghai_date": "2027-01-02",
+      "started_at": "2027-01-02T21:19:06+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/mirror-finish-metallic-foil-warp-knit/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2027-01-02T21:19:06+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2027-01-02T21:19:41+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2027-01-02T21:19:41+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/mixed-size-holographic-dot-warp-knit/",
+      "shanghai_date": "2027-01-02",
+      "started_at": "2027-01-02T21:21:59+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/mixed-size-holographic-dot-warp-knit/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2027-01-02T21:21:59+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2027-01-02T21:22:33+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2027-01-02T21:22:33+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/pearl-pink-foil-stretch-rib-knit/",
+      "shanghai_date": "2027-01-02",
+      "started_at": "2027-01-02T21:27:04+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/pearl-pink-foil-stretch-rib-knit/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2027-01-02T21:27:04+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2027-01-02T21:27:43+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2027-01-02T21:27:43+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/rainbow-holographic-foil-warp-knit/",
+      "shanghai_date": "2027-01-02",
+      "started_at": "2027-01-02T21:29:52+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/rainbow-holographic-foil-warp-knit/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2027-01-02T21:29:52+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2027-01-02T21:30:46+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2027-01-02T21:30:46+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/products/round-sequin-effect-stretch-rib-knit/",
+      "shanghai_date": "2027-01-02",
+      "started_at": "2027-01-02T21:32:38+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/products/round-sequin-effect-stretch-rib-knit/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2027-01-02T21:32:38+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2027-01-02T21:33:20+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2027-01-02T21:33:20+08:00"
+    },
+    {
+      "url": "https://nixiafabric.com/custom-fabric/",
+      "shanghai_date": "2027-01-02",
+      "started_at": "2027-01-02T21:36:16+08:00",
+      "gsc_before": "Google 无法识别此网址",
+      "technical_check": {
+        "http": 200,
+        "index_allowed": true,
+        "canonical": "https://nixiafabric.com/custom-fabric/",
+        "googlebot_robots_allowed": true,
+        "live_test": "网页可以编入索引"
+      },
+      "status": "success",
+      "history": [
+        {
+          "at": "2027-01-02T21:36:16+08:00",
+          "status": "attempt_started"
+        },
+        {
+          "at": "2027-01-02T21:37:06+08:00",
+          "status": "success",
+          "result": "已请求编入索引；已将网址添加到优先抓取队列中"
+        }
+      ],
+      "result": "已请求编入索引；已将网址添加到优先抓取队列中",
+      "finished_at": "2027-01-02T21:37:06+08:00"
     }
   ],
   "runs": [
@@ -1797,6 +2337,95 @@
       "updated_at": "2026-12-31T21:22:21+08:00",
       "completed_at": "2026-12-31T21:22:21+08:00",
       "notes": "All ten live tests passed with enhancement warnings. First local block occurred before transmission; after live verification Google confirmed one request per URL. Check remaining six via GSC next run."
+    },
+    {
+      "at": "2027-01-01T20:57:08+08:00",
+      "shanghai_date": "2027-01-01",
+      "sitemap_count": 181,
+      "unverified_queue": [
+        "https://nixiafabric.com/custom-fabric/",
+        "https://nixiafabric.com/products/iridescent-diamond-and-circle-foil-velvet/",
+        "https://nixiafabric.com/products/leopard-spot-sequin-effect-rib-knit/",
+        "https://nixiafabric.com/products/liquid-metal-foil-stretch-warp-knit/",
+        "https://nixiafabric.com/products/metallic-microdot-foil-warp-knit/",
+        "https://nixiafabric.com/products/mirror-finish-metallic-foil-warp-knit/",
+        "https://nixiafabric.com/products/mixed-size-holographic-dot-warp-knit/",
+        "https://nixiafabric.com/products/pearl-pink-foil-stretch-rib-knit/",
+        "https://nixiafabric.com/products/rainbow-holographic-foil-warp-knit/",
+        "https://nixiafabric.com/products/round-sequin-effect-stretch-rib-knit/"
+      ],
+      "gsc_inspections": {
+        "indexed": [],
+        "not_indexed": [
+          "https://nixiafabric.com/products/rainbow-snakeskin-foil-polyester-fabric/",
+          "https://nixiafabric.com/products/rainbow-square-foil-stretch-fabric/",
+          "https://nixiafabric.com/products/rectangular-foil-rib-knit-fabric/",
+          "https://nixiafabric.com/products/shattered-glass-triangle-foil-stretch-fabric/",
+          "https://nixiafabric.com/products/three-color-foil-print-nylon-tulle/",
+          "https://nixiafabric.com/products/zebra-stripe-mirror-foil-fabric/",
+          "https://nixiafabric.com/products/glossy-copper-foil-stretch-rib-knit/",
+          "https://nixiafabric.com/products/half-moon-sequin-effect-stretch-rib-knit/",
+          "https://nixiafabric.com/products/high-shine-microdot-foil-rib-knit/",
+          "https://nixiafabric.com/products/holographic-microdot-foil-warp-knit/"
+        ]
+      },
+      "successful_submissions": [
+        "https://nixiafabric.com/products/rainbow-snakeskin-foil-polyester-fabric/",
+        "https://nixiafabric.com/products/rainbow-square-foil-stretch-fabric/",
+        "https://nixiafabric.com/products/rectangular-foil-rib-knit-fabric/",
+        "https://nixiafabric.com/products/shattered-glass-triangle-foil-stretch-fabric/",
+        "https://nixiafabric.com/products/three-color-foil-print-nylon-tulle/",
+        "https://nixiafabric.com/products/zebra-stripe-mirror-foil-fabric/",
+        "https://nixiafabric.com/products/glossy-copper-foil-stretch-rib-knit/",
+        "https://nixiafabric.com/products/half-moon-sequin-effect-stretch-rib-knit/",
+        "https://nixiafabric.com/products/high-shine-microdot-foil-rib-knit/",
+        "https://nixiafabric.com/products/holographic-microdot-foil-warp-knit/"
+      ],
+      "successful_count": 10,
+      "status": "daily_target_reached",
+      "updated_at": "2027-01-01T21:23:00+08:00",
+      "completed_at": "2027-01-01T21:23:00+08:00",
+      "notes": "10 distinct requests confirmed. Live tests passed with enhancement warnings. Remaining 10 candidates need GSC inspection."
+    },
+    {
+      "at": "2027-01-02T21:03:44+08:00",
+      "shanghai_date": "2027-01-02",
+      "sitemap_count": 182,
+      "unverified_queue": [
+        "https://nixiafabric.com/blog/dance-costume-competition-number/"
+      ],
+      "gsc_inspections": {
+        "indexed": [],
+        "not_indexed": [
+          "https://nixiafabric.com/products/iridescent-diamond-and-circle-foil-velvet/",
+          "https://nixiafabric.com/products/leopard-spot-sequin-effect-rib-knit/",
+          "https://nixiafabric.com/products/liquid-metal-foil-stretch-warp-knit/",
+          "https://nixiafabric.com/products/metallic-microdot-foil-warp-knit/",
+          "https://nixiafabric.com/products/mirror-finish-metallic-foil-warp-knit/",
+          "https://nixiafabric.com/products/mixed-size-holographic-dot-warp-knit/",
+          "https://nixiafabric.com/products/pearl-pink-foil-stretch-rib-knit/",
+          "https://nixiafabric.com/products/rainbow-holographic-foil-warp-knit/",
+          "https://nixiafabric.com/products/round-sequin-effect-stretch-rib-knit/",
+          "https://nixiafabric.com/custom-fabric/"
+        ]
+      },
+      "successful_submissions": [
+        "https://nixiafabric.com/products/iridescent-diamond-and-circle-foil-velvet/",
+        "https://nixiafabric.com/products/leopard-spot-sequin-effect-rib-knit/",
+        "https://nixiafabric.com/products/liquid-metal-foil-stretch-warp-knit/",
+        "https://nixiafabric.com/products/metallic-microdot-foil-warp-knit/",
+        "https://nixiafabric.com/products/mirror-finish-metallic-foil-warp-knit/",
+        "https://nixiafabric.com/products/mixed-size-holographic-dot-warp-knit/",
+        "https://nixiafabric.com/products/pearl-pink-foil-stretch-rib-knit/",
+        "https://nixiafabric.com/products/rainbow-holographic-foil-warp-knit/",
+        "https://nixiafabric.com/products/round-sequin-effect-stretch-rib-knit/",
+        "https://nixiafabric.com/custom-fabric/"
+      ],
+      "successful_count": 10,
+      "status": "daily_target_reached",
+      "updated_at": "2027-01-02T21:37:06+08:00",
+      "completed_at": "2027-01-02T21:37:06+08:00",
+      "notes": "Nine product URLs passed with warnings; custom-fabric passed. All ten received priority crawl confirmations. Inspect the new guide next run."
     }
   ]
 }

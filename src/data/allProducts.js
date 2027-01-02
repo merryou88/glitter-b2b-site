@@ -28,7 +28,7 @@
  *        support, and key MOQ/stock facts when confirmed
  *      - keep hot-stamping as a supporting process term, not the primary phrase
  *      - use inches for width and meters for MOQ:
- *        MOQ: 50m Stock / 200m Custom for in-stock products; 200m for made-to-order products
+ *        MOQ: 50m for in-stock products; 200m for made-to-order products
  *   6. Save. The static site will automatically generate the new page at
  *      /products/{slug} and add it to the catalog listing — no page file needed.
  */
@@ -273,7 +273,7 @@ export const allProducts = [
       weight: "180 GSM",
       baseMaterial: "92% Polyester, 8% Spandex",
       thickness: "0.35–0.40 mm",
-      moq: "50m Stock / 200m Custom",
+      moq: "50m",
       leadTime: "7-15 days",
     },
     specTable: [
@@ -285,12 +285,12 @@ export const allProducts = [
       { label: "Thickness", value: "0.35–0.40 mm" },
       { label: "Stretch", value: "4-way stretch" },
       { label: "Color", value: "One standard color" },
-      { label: "MOQ", value: "50m Stock / 200m Custom" },
+      { label: "MOQ", value: "50m" },
       { label: "Sample", value: "Available" },
       { label: "Usage", value: "Dancewear, stage costumes, performance outfits" },
     ],
     b2bTable: [
-      { label: "MOQ", value: "50m Stock / 200m Custom" },
+      { label: "MOQ", value: "50m" },
       { label: "Supply type", value: "In-stock available" },
       { label: "Sample", value: sampleNote },
       { label: "Bulk Lead time", value: "7-15 days production" },
@@ -320,7 +320,7 @@ export const allProducts = [
       "Iridescent Laser Finish",
       "59\" Width",
       "180 GSM",
-      "MOQ 50m Stock / 200m Custom",
+      "MOQ 50m",
       "Sample Available",
     ],
     whyChoose: [
@@ -363,7 +363,7 @@ export const allProducts = [
       {
         question: "What is the MOQ?",
         answer:
-          "The MOQ is 50m Stock / 200m Custom.",
+          "The MOQ is 50m.",
       },
       {
         question: "Can I request a sample before placing a bulk order?",
@@ -446,7 +446,7 @@ export const allProducts = [
       weight: "180 GSM",
       baseMaterial: "92% Polyester 8% Spandex",
       thickness: "",
-      moq: "50m Stock / 200m Custom",
+      moq: "50m",
       leadTime: "7-15 days",
     },
     specTable: [
@@ -457,7 +457,7 @@ export const allProducts = [
       { label: "Width", value: "59\"" },
       { label: "Weight", value: "180 GSM" },
       { label: "Color", value: "15 colors available; custom colors on request" },
-      { label: "MOQ", value: "50m Stock / 200m Custom" },
+      { label: "MOQ", value: "50m" },
       { label: "Density", value: "110T" },
       { label: "Yarn Count", value: "75D*70D" },
       { label: "Finishing", value: "Hot-stamping foil" },
@@ -465,7 +465,7 @@ export const allProducts = [
       { label: "Typical Applications", value: "Bodysuits, swimwear, dancewear, stage costumes, performance outfits" },
     ],
     b2bTable: [
-      { label: "MOQ", value: "50m Stock / 200m Custom" },
+      { label: "MOQ", value: "50m" },
       { label: "Supply type", value: "Factory wholesale supply with OEM/ODM support" },
       { label: "Sample", value: sampleNote },
       { label: "Bulk Lead time", value: "7-15 days production" },
@@ -498,7 +498,7 @@ export const allProducts = [
       "4-Way Stretch",
       "59\" Width",
       "180 GSM Weight",
-      "MOQ 50m Stock / 200m Custom",
+      "MOQ 50m",
     ],
     whyChooseHeading: "Key Features",
     whyChoose: [
@@ -513,7 +513,7 @@ export const allProducts = [
     ],
     valueStory: {
       title: "Why Choose This Rainbow Iridescent Spandex Fabric?",
-      body: "This product combines a rainbow iridescent foil surface with a 4-way stretch polyester-spandex base, giving bodysuit, swimwear and stagewear buyers a reflective fabric direction with width, weight, density, yarn count and color policy from the product data sheet. In stock. MOQ: 50m Stock / 200m Custom.",
+      body: "This product combines a rainbow iridescent foil surface with a 4-way stretch polyester-spandex base, giving bodysuit, swimwear and stagewear buyers a reflective fabric direction with width, weight, density, yarn count and color policy from the product data sheet. In stock. MOQ: 50m.",
     },
     applicationsHeading: "Recommended Applications",
     buyerApplications: [
@@ -564,7 +564,7 @@ export const allProducts = [
       {
         question: "What is the MOQ?",
         answer:
-          "The confirmed MOQ is 50m Stock / 200m Custom.",
+          "The confirmed MOQ is 50m.",
       },
       {
         question: "Does this fabric have 4-way stretch?",
@@ -1273,7 +1273,7 @@ export const allProducts = [
     slug: "full-print-hot-stamping-spandex-milk-silk",
     metaTitle: "Full-Print Foil Spandex Fabric | Nixia Fabric",
     metaDesc:
-      "Full-print foil spandex milk-silk with 4-way stretch for stage costumes and dancewear. Ready stock, samples and 50m Stock / 200m Custom MOQ.",
+      "Full-print foil spandex milk-silk with 4-way stretch for stage costumes and dancewear. Ready stock, samples and 50m MOQ.",
     title: "Full-Print Metallic Foil 4-Way Stretch Fabric for Stage Costumes",
     sku: "H2013060101",
     legacySkus: ["P0002"],
@@ -1315,7 +1315,7 @@ export const allProducts = [
     shortIntro:
       "Full-print foil spandex milk-silk fabric with 4-way stretch, available in 22 stock colors for dancewear, stage costumes, performance costumes and festival apparel.",
     directAnswer:
-      "Nixia Fabric supplies H2013060101, a full-print foil milk-silk fabric for dancewear in 22 stock colors. Its 160 GSM, 59-inch base (95% polyester, 5% spandex) has 4-way stretch. MOQ is 50m in stock or 200m custom. Standard color cards and small swatches are free. Only custom samples cost extra.",
+      "Nixia Fabric supplies H2013060101, a full-print foil milk-silk fabric for dancewear in 22 stock colors. Its 160 GSM, 59-inch base (95% polyester, 5% spandex) has 4-way stretch. The stock MOQ is 50m. Confirm color availability before ordering. Standard color cards and small swatches are free. Only custom samples cost extra.",
     fullDescription:
       "Nixia Fabric brings you our full-print hot-stamping spandex milk-silk fabric — a stretchy base fabric finished with an all-over hot-stamping foil print. The milk-silk ground gives a soft, smooth hand-feel, while the foil surface delivers a bright metallic shine that holds up through wear.\n\nThe 4-way stretch construction recovers well after stretching, making it a practical choice for fitted dancewear, stage costumes and performance outfits.",
     specs: {
@@ -1323,7 +1323,7 @@ export const allProducts = [
       weight: "160 GSM",
       baseMaterial: "95% Polyester, 5% Spandex",
       thickness: "0.35‑0.4mm",
-      moq: "50m Stock / 200m Custom",
+      moq: "50m",
       leadTime: "7-15 days",
     },
     specTable: [
@@ -1334,13 +1334,13 @@ export const allProducts = [
       { label: "Stretch", value: "4-Way Stretch" },
       { label: "Surface Finish", value: "All-over hot-stamping foil print" },
       { label: "Hand-feel", value: "Soft, smooth, elastic recovery" },
-      { label: "MOQ", value: "50m Stock / 200m Custom" },
+      { label: "MOQ", value: "50m" },
       { label: "Stock Status", value: "In-stock, ready to ship" },
       { label: "Sampling", value: sampleNote },
       { label: "Customization", value: "Custom patterns, colors, width & backing on bulk orders" },
     ],
     b2bTable: [
-      { label: "MOQ", value: "50m Stock / 200m Custom" },
+      { label: "MOQ", value: "50m" },
       { label: "Supply type", value: "In-stock available" },
       { label: "Sample", value: sampleNote },
       { label: "Bulk Lead time", value: "7-15 days production" },
@@ -1687,7 +1687,7 @@ export const allProducts = [
       weight: "150 GSM",
       baseMaterial: "100% Polyester",
       thickness: "",
-      moq: "50m Stock / 200m Custom",
+      moq: "50m",
       leadTime: "7-15 days",
     },
     specTable: [
@@ -1698,14 +1698,14 @@ export const allProducts = [
       { label: "Width", value: "57\"" },
       { label: "Weight", value: "150 GSM" },
       { label: "Color", value: "30 colors available; custom colors on request" },
-      { label: "MOQ", value: "50m Stock / 200m Custom" },
+      { label: "MOQ", value: "50m" },
       { label: "Yarn Count", value: "90S" },
       { label: "Finishing", value: "Hot-stamping foil" },
       { label: "Supply Type", value: "Ready Stock & Custom Development" },
       { label: "Typical Applications", value: "Stage costumes, dancewear, performance wear, concert outfits, party wear, festival costumes, performance bodysuits" },
     ],
     b2bTable: [
-      { label: "MOQ", value: "50m Stock / 200m Custom" },
+      { label: "MOQ", value: "50m" },
       { label: "Supply type", value: "Ready stock available; custom development available" },
       { label: "Sample", value: sampleNote },
       { label: "Bulk Lead time", value: "7-15 days production" },
@@ -1865,7 +1865,7 @@ export const allProducts = [
     slug: "dense-dot-foil-suede-look-fabric",
     metaTitle: "Dense Dot Foil Suede-Look Fabric | Nixia Fabric",
     metaDesc:
-      "Dense dot foil suede-look fabric for stage props, backdrops and event decoration. Ready stock, samples and 50m Stock / 200m Custom MOQ. Custom colors available.",
+      "Dense dot foil suede-look fabric for stage props, backdrops and event decoration. Ready stock, samples and 50m MOQ. Custom colors available.",
     title: "Dense Dot Foil Suede-Look Fabric for Stage Props & Backdrops",
     sku: "H2013060106",
     mainImageUrl: "/images/products/H2013060106/main/dense-dot-foil-suede-look-fabric-main-1.webp",
@@ -1912,7 +1912,7 @@ export const allProducts = [
       weight: "130 GSM",
       baseMaterial: "95% Polyester, 5% Spandex",
       thickness: "",
-      moq: "50m Stock / 200m Custom",
+      moq: "50m",
       leadTime: "7-15 days",
     },
     specTable: [
@@ -1923,7 +1923,7 @@ export const allProducts = [
       { label: "Surface Effect", value: "Dense small-dot foil with laser foil effect" },
       { label: "Stretch", value: "Slight stretch" },
       { label: "Color", value: "16 colors available; custom colors on request" },
-      { label: "MOQ", value: "50m Stock / 200m Custom" },
+      { label: "MOQ", value: "50m" },
       { label: "Density", value: "210T" },
       { label: "Yarn Count", value: "75D*75DD" },
       { label: "Finishing", value: "Foil" },
@@ -1931,7 +1931,7 @@ export const allProducts = [
       { label: "Typical Applications", value: "Stage costumes, performance props, backdrops, event decoration" },
     ],
     b2bTable: [
-      { label: "MOQ", value: "50m Stock / 200m Custom" },
+      { label: "MOQ", value: "50m" },
       { label: "Supply type", value: "In-stock availability; custom development available" },
       { label: "Sample", value: sampleNote },
       { label: "Bulk Lead time", value: "7-15 days production" },
@@ -1965,7 +1965,7 @@ export const allProducts = [
       "Laser Foil Effect",
       "59\" Width",
       "130 GSM Weight",
-      "MOQ 50m Stock / 200m Custom",
+      "MOQ 50m",
     ],
     whyChooseHeading: "Key Features",
     whyChoose: [
@@ -2075,7 +2075,7 @@ export const allProducts = [
     slug: "iridescent-laser-hot-stamping-stretch-ice-silk",
     metaTitle: "Pink Iridescent Laser Foil Stretch Fabric | Nixia Fabric",
     metaDesc:
-      "Watch pink iridescent laser foil stretch in the video. Request a stock swatch of this 160 GSM four-way stretch fabric for a dance bodice.",
+      "Watch pink laser foil stretch in a hand-pull video. Request a stock swatch of 160 GSM four-way stretch fabric for a party dress or concert costume.",
     title: "Iridescent Laser Foil 4-Way Stretch Fabric",
     sku: "H2013120107",
     mainImageUrl: "/images/products/H2013120107/main/iridescent-laser-hot-stamping-stretch-ice-silk-main-1.webp",
@@ -2122,7 +2122,7 @@ export const allProducts = [
     shortIntro:
       "Iridescent laser foil shifts color as a fitted bodice turns under stage lights. The 160 GSM polyester-spandex base stretches in four directions.",
     directAnswer:
-      "Nixia Fabric supplies H2013120107, an iridescent laser foil fabric for dancewear and stage costumes. Its 160 GSM, 59-inch base (95% polyester, 5% spandex) has 4-way stretch. MOQ is 50m in stock or 200m custom. Standard color cards and small swatches are free. Only custom samples cost extra.",
+      "Nixia Fabric supplies H2013120107, an iridescent laser foil fabric for dancewear and stage costumes. Its 160 GSM, 59-inch base (95% polyester, 5% spandex) has 4-way stretch. The stock MOQ is 50m. Confirm color availability before ordering. Standard color cards and small swatches are free. Only custom samples cost extra.",
     fullDescription:
       "On a fitted bodice, the highlight on this 160 GSM iridescent laser foil spandex moves as the dancer turns. The 4-way stretch base contains 95% polyester and 5% spandex. Try the standard color over a curved seam under show lights, then check how the panel recovers after stretching.",
     specs: {
@@ -2130,7 +2130,7 @@ export const allProducts = [
       weight: "160 GSM",
       baseMaterial: "95% Polyester 5% Spandex",
       thickness: "0.3‑0.35mm",
-      moq: "50m Stock / 200m Custom",
+      moq: "50m",
       leadTime: "7-15 days",
     },
     specTable: [
@@ -2139,13 +2139,13 @@ export const allProducts = [
       { label: "Surface Finish", value: "Iridescent laser foil" },
       { label: "Stretch", value: "4-Way Stretch" },
       { label: "Color", value: "1 standard color" },
-      { label: "MOQ", value: "50m Stock / 200m Custom" },
+      { label: "MOQ", value: "50m" },
       { label: "Stock Status", value: "In-Stock" },
       { label: "Sampling", value: sampleNote },
       { label: "Customization", value: "Custom foil colors, width & backing on bulk orders" },
     ],
     b2bTable: [
-      { label: "MOQ", value: "50m Stock / 200m Custom" },
+      { label: "MOQ", value: "50m" },
       { label: "Supply type", value: "In-stock available" },
       { label: "Sample", value: sampleNote },
       { label: "Bulk Lead time", value: "7-15 days production" },
@@ -2232,7 +2232,7 @@ export const allProducts = [
     faqList: [
       {
         question: "What is the MOQ for this fabric?",
-        answer: "The MOQ is 50m for stock and 200m for custom orders. We confirm the custom minimum after reviewing your base, foil effect, color and design.",
+        answer: "The stock MOQ is 50m. Please confirm availability for your chosen color.",
       },
       sampleFaq,
       {
@@ -2270,7 +2270,7 @@ export const allProducts = [
     slug: "iridescent-gradient-laser-ice-silk",
     metaTitle: "Gradient Iridescent Foil Stretch Fabric | Nixia Fabric",
     metaDesc:
-      "Wholesale gradient iridescent foil stretch fabric for dancewear and stage skirts. 19 colors, 59 in, 160 GSM. Request a swatch and a full-width color reference.",
+      "Compare 160 GSM iridescent gradient foil for festival outfits and stage skirts. Ask for a full-width color reference and a swatch before placing your order.",
     title: "Iridescent Gradient Foil Stretch Fabric for Dancewear & Costumes",
     sku: "H2013120106",
     wholesaleEstimateUsdPerMeter: { low: 4.00, high: 8.00 },
@@ -2319,7 +2319,7 @@ export const allProducts = [
     shortIntro:
       "The gradient runs across the 59-inch width. Compare 19 colors and plan where each shade falls on a dance skirt or costume panel.",
     directAnswer:
-      "Nixia Fabric supplies H2013120106, a 160 GSM iridescent gradient foil stretch fabric for dancewear. The gradient runs across the 59-inch width of the 95% polyester and 5% spandex base. The MOQ is 50 meters for stock and 200 meters for custom orders. Standard color cards and small swatches are free. Only custom samples cost extra.",
+      "Nixia Fabric supplies H2013120106, a 160 GSM iridescent gradient foil stretch fabric for dancewear. The gradient runs across the 59-inch width of the 95% polyester and 5% spandex base. The stock MOQ is 50m. Confirm your color before ordering. Standard color cards and small swatches are free. Only custom samples cost extra.",
     fullDescription:
       "The colors on this 160 GSM gradient foil fabric run across the 59-inch width. The stretch base contains 95% polyester and 5% spandex. Choose from 19 colors and mark the waist and hem of each skirt panel on a full-width photo. Match the shade at adjoining seams and check the stretch direction before cutting.",
     specs: {
@@ -2327,7 +2327,7 @@ export const allProducts = [
       weight: "160 GSM",
       baseMaterial: "95% Polyester, 5% Spandex",
       thickness: "0.3‑0.35mm",
-      moq: "50m Stock / 200m Custom",
+      moq: "50m",
       leadTime: "7-15 days",
     },
     specTable: [
@@ -2336,13 +2336,13 @@ export const allProducts = [
       { label: "Surface Finish", value: "Gradient multi-color iridescent laser foil" },
       { label: "Stretch", value: "Elastic with good recovery" },
       { label: "Color", value: "19 colors, color card on request" },
-      { label: "MOQ", value: "50m Stock / 200m Custom" },
+      { label: "MOQ", value: "50m" },
       { label: "Stock Status", value: "In-Stock" },
       { label: "Sampling", value: sampleNote },
       { label: "Customization", value: "Custom gradient colors & direction on bulk orders" },
     ],
     b2bTable: [
-      { label: "MOQ", value: "50m Stock / 200m Custom" },
+      { label: "MOQ", value: "50m" },
       { label: "Supply type", value: "In-stock available" },
       { label: "Sample", value: sampleNote },
       { label: "Bulk Lead time", value: "7-15 days production" },
@@ -2425,7 +2425,7 @@ export const allProducts = [
       {
         question: "What is the MOQ for this fabric?",
         answer:
-          "The MOQ is 50m for in-stock products and 200m for custom development. Custom gradient projects are reviewed according to the fabric base, foil effect, color and design requirements.",
+          "The stock MOQ is 50m. Ask for a full-width color reference before planning your panels.",
       },
       sampleFaq,
       {
@@ -2497,7 +2497,7 @@ export const allProducts = [
       weight: "90 GSM",
       baseMaterial: "100% Polyester",
       thickness: "",
-      moq: "50m Stock / 200m Custom",
+      moq: "50m",
       leadTime: "7-15 days",
     },
     specTable: [
@@ -2508,7 +2508,7 @@ export const allProducts = [
       { label: "Width", value: "59\"" },
       { label: "Weight", value: "90 GSM" },
       { label: "Color", value: "28 colors available; custom colors on request" },
-      { label: "MOQ", value: "50m Stock / 200m Custom" },
+      { label: "MOQ", value: "50m" },
       { label: "Density", value: "To be confirmed" },
       { label: "Yarn Count", value: "90S" },
       { label: "Finishing", value: "Hot-stamping foil" },
@@ -2516,7 +2516,7 @@ export const allProducts = [
       { label: "Typical Applications", value: "Stage costumes, performance wear, dancewear, costume panels" },
     ],
     b2bTable: [
-      { label: "MOQ", value: "50m Stock / 200m Custom" },
+      { label: "MOQ", value: "50m" },
       { label: "Supply type", value: "28 colors available; custom colors on request" },
       { label: "Sample", value: sampleNote },
       { label: "Bulk Lead time", value: "7-15 days production" },
@@ -2548,7 +2548,7 @@ export const allProducts = [
       "Slight Stretch",
       "59\" Width",
       "90 GSM Weight",
-      "MOQ 50m Stock / 200m Custom",
+      "MOQ 50m",
     ],
     whyChooseHeading: "Key Features",
     whyChoose: [
@@ -2605,7 +2605,7 @@ export const allProducts = [
       {
         question: "What is the MOQ for this fabric?",
         answer:
-          "The confirmed MOQ is 50m Stock / 200m Custom.",
+          "The confirmed MOQ is 50m.",
       },
       {
         question: "What is the base material?",
@@ -3154,7 +3154,7 @@ export const allProducts = [
       weight: "200 GSM",
       baseMaterial: "80% Nylon 20% Spandex",
       thickness: "",
-      moq: "50m Stock / 200m Custom",
+      moq: "50m",
       leadTime: "7-15 days",
     },
     specTable: [
@@ -3165,14 +3165,14 @@ export const allProducts = [
       { label: "Width", value: "59\"" },
       { label: "Weight", value: "200 GSM" },
       { label: "Color", value: "41 stock colors or customized colors" },
-      { label: "MOQ", value: "50m Stock / 200m Custom" },
+      { label: "MOQ", value: "50m" },
       { label: "Yarn Count", value: "40D*40D" },
       { label: "Finishing", value: "Foil" },
       { label: "Pattern / Construction", value: "Foil" },
       { label: "Typical Applications", value: "Swimwear, underwear, lingerie, dancewear, dresses, T-shirts, skirts, performance dress" },
     ],
     b2bTable: [
-      { label: "MOQ", value: "50m Stock / 200m Custom" },
+      { label: "MOQ", value: "50m" },
       { label: "Supply type", value: "41 stock colors or customized colors" },
       { label: "Sample", value: sampleNote },
       { label: "Bulk Lead time", value: "7-15 days production" },
@@ -3283,7 +3283,7 @@ export const allProducts = [
       {
         question: "What is the MOQ?",
         answer:
-          "The confirmed MOQ is 50m Stock / 200m Custom.",
+          "The confirmed MOQ is 50m.",
       },
       {
         question: "Is the fabric suitable for fitted garments?",
@@ -3896,7 +3896,7 @@ export const allProducts = [
   {
     slug: "gold-silver-metallic-foil-denim-fabric",
     metaTitle: "Gold and Silver Foil Denim Fabric | Nixia Fabric",
-    metaDesc: "Compare gold and silver metallic foil denim for jackets, jeans and skirts. The non-stretch fabric is about 59 inches wide. Request a swatch of either finish.",
+    metaDesc: "Source metallic foil denim for fashion jackets and skirts. Compare gold and silver swatches on a non-stretch base about 59 inches wide.",
     title: "Gold and Silver Metallic Foil Denim Fabric",
     sku: "H2015030107",
     mainImageUrl: "/images/products/H2015030107/main/gold-silver-metallic-foil-denim-fabric-main-1.webp",
@@ -4290,7 +4290,7 @@ export const allProducts = [
       "weight": "220 GSM",
       "baseMaterial": "80% Nylon, 20% Spandex",
       "thickness": "Medium",
-      "moq": "50m Stock / 200m Custom",
+      "moq": "50m",
       "leadTime": "3–5 days for confirmed stock"
     },
     "specTable": [
@@ -4328,7 +4328,7 @@ export const allProducts = [
       },
       {
         "label": "MOQ",
-        "value": "50m Stock / 200m Custom"
+        "value": "50m"
       },
       {
         "label": "Typical Applications",
@@ -4338,7 +4338,7 @@ export const allProducts = [
     "b2bTable": [
       {
         "label": "MOQ",
-        "value": "50m Stock / 200m Custom"
+        "value": "50m"
       },
       {
         "label": "Supply type",
@@ -4656,7 +4656,7 @@ export const allProducts = [
   {
     slug: "holographic-mirror-square-stretch-fabric",
     metaTitle: "Holographic Mirror Square Stretch Fabric | Nixia Fabric",
-    metaDesc: "160 GSM, 147 cm wide. Reflective square foil on a weft knit for stage costumes and dancewear. Request a swatch and a quote for orders from 200 meters.",
+    metaDesc: "Compare mirror squares under concert lighting. This 160 GSM foil knit is 147 cm wide. Request a stage costume fabric sample before ordering from 200 m.",
     title: "Holographic Mirror Square Stretch Fabric",
     sku: "H2015030116",
     mainImageUrl: "/images/products/H2015030116/main/1.webp",
@@ -4816,7 +4816,7 @@ export const allProducts = [
   {
     slug: "gold-botanical-crinkle-chiffon",
     metaTitle: "Gold Botanical Foil Crinkle Chiffon Fabric | Nixia Fabric",
-    metaDesc: "75 GSM, 150 cm wide. Gold botanical foil on crinkled chiffon for evening dresses and skirt overlays. Request a swatch and a quote for orders from 200 meters.",
+    metaDesc: "Gold botanical foil on 75 GSM crinkle chiffon for eveningwear. Test a gathered dress overlay against your lining. Request a swatch before ordering from 200 m.",
     title: "Gold Botanical Foil Crinkle Chiffon Fabric",
     sku: "H2015030120",
     mainImageUrl: "/images/products/H2015030120/main/1.webp",
@@ -5256,7 +5256,7 @@ export const allProducts = [
   {
     slug: "leopard-print-mirror-foil-stretch-fabric",
     metaTitle: "Leopard Print Mirror Foil Stretch Fabric | Nixia Fabric",
-    metaDesc: "Compare dark leopard spots on blue, violet and pink mirror foil. This 200 GSM polyester spandex suits stage costumes, dress panels and skirts.",
+    metaDesc: "Compare leopard print mirror foil for fashion skirts and stage costumes. Check the pattern across a seam on this 200 GSM polyester spandex before ordering.",
     title: "Leopard Print Mirror Foil Stretch Fabric",
     sku: "H2015030131",
     mainImageUrl: "/images/products/H2015030131/main/leopard-print-mirror-foil-stretch-fabric-main-1.webp",
@@ -5336,7 +5336,7 @@ export const allProducts = [
   {
     slug: "iridescent-foil-faux-suede-fabric",
     metaTitle: "Iridescent Foil Faux Suede Wholesale Supplier",
-    metaDesc: "Source 118 GSM iridescent faux suede wholesale for structured costume panels. Check the color shift on a folded swatch. Non-stretch polyester, 200 m minimum.",
+    metaDesc: "Sample 118 GSM iridescent faux suede for evening dress panels and stage costumes. Check the color shift across a fold. Non-stretch polyester, 200 m minimum.",
     title: "Iridescent Foil Faux Suede Fabric",
     sku: "H2015030133",
     mainImageUrl: "/images/products/H2015030133/main/iridescent-foil-faux-suede-fabric-main-1.webp",
@@ -5376,7 +5376,7 @@ export const allProducts = [
   {
     slug: "iridescent-star-foil-nylon-tulle",
     metaTitle: "Star Foil Nylon Tulle Wholesale Supplier",
-    metaDesc: "Compare star foil on sheer 20 GSM nylon tulle over your dance skirt lining. Request a swatch for a single layer and gathered folds. Wholesale from 200 m.",
+    metaDesc: "Compare single and gathered layers of sheer 20 GSM star foil nylon tulle over your skirt lining. Request a swatch for a dress overlay. Wholesale from 200 m.",
     title: "Iridescent Star Foil Nylon Tulle",
     sku: "H2015030134",
     mainImageUrl: "/images/products/H2015030134/main/iridescent-star-foil-nylon-tulle-main-1.webp",
@@ -5616,7 +5616,7 @@ export const allProducts = [
   {
     slug: "round-sequin-effect-stretch-rib-knit",
     metaTitle: "Round Sequin Effect Knit Wholesale Supplier",
-    metaDesc: "Round foil discs give 75D stretch rib knit a sequin effect for dancewear. Request a swatch and confirm GSM and usable width. Wholesale from 200 m.",
+    metaDesc: "Round foil discs give 75D stretch rib knit a sequin effect for tops and stage costumes. Request a swatch and confirm weight and width. Wholesale from 200 m.",
     title: "Round Sequin Effect Stretch Rib Knit",
     sku: "H2017030102",
     mainImageUrl: "/images/products/H2017030102/main/round-sequin-effect-stretch-rib-knit-main-1.webp",

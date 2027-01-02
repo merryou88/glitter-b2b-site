@@ -1,3 +1,4 @@
+import { finishShortcuts } from "@data/fabricTaxonomy";
 import { samples } from "./sampleList";
 const root = document.querySelector<HTMLElement>("#catalog")!;
 const get = <T extends HTMLElement = HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
@@ -25,8 +26,43 @@ function trackFilter() {
   pendingFilter = undefined;
   (window as any).__nixiaMonitorTrack?.(results ? "catalog_filter" : "catalog_empty");
 }
+// Exact specification queries must not match a number in a SKU or a width.
+type Card = typeof cards[number];
+function catalogQuery(input: string) {
+  const terms = input.trim().toLowerCase()
+    .replace(/\b(\d+(?:\.\d+)?)\s*gsm\b/g, "$1gsm")
+    .replace(/\b(?:four|4)[\s-]*way(?:[\s-]+stretch)?\b/g, "4-way")
+    .replace(/\b(?:two|2)[\s-]*way(?:[\s-]+stretch)?\b/g, "2-way")
+    .replace(/\bnon[\s-]*stretch\b/g, "non-stretch")
+    .replace(/\bin[\s-]+stock\b/g, "in-stock")
+    .replace(/\bmade[\s-]+to[\s-]+order\b/g, "made-to-order")
+    .replace(/\bevening dress(?:es)?\b/g, "evening-dress")
+    .replace(/\bstage costumes?\b/g, "stage-costume")
+    .split(/\s+/);
+  const specific = terms.filter(term => !/^(?:fabrics?|wholesale|suppliers?|bulk|for)$/.test(term));
+  const tests = (specific.length ? specific : terms).map(term => {
+    const has = (key: string, value: string) => (item: Card) => item.facets[key].includes(value);
+    if (/^\d+(?:\.\d+)?gsm$/.test(term))
+      return (item: Card) => item.specs.Weight.toLowerCase().replace(/\s/g, "") === term;
+    if (term === "4-way" || term === "2-way") return has("stretch", term + " stretch");
+    if (term === "non-stretch") return has("stretch", "Non-stretch");
+    if (term === "in-stock") return has("supply", "In stock");
+    if (term === "made-to-order") return has("supply", "Made to order");
+    if (term === "evening-dress") return has("application", "Evening Dresses");
+    if (term === "stage-costume") return has("application", "Stage costumes");
+    if (term === "fashion") return has("application", "Fashion & dresses");
+    if (term === "dancewear") return has("application", "Dancewear");
+    if (term === "stretch") return (item: Card) =>
+      !item.facets.stretch.some(value => value === "Non-stretch" || value === "Confirm by sample");
+    const label = term.charAt(0).toUpperCase() + term.slice(1);
+    if (/^(foil|metallic|iridescent|holographic)$/.test(term)) return has("effect", label);
+    if (/^(polyester|spandex|nylon|cotton)$/.test(term)) return has("fiber", label);
+    return (item: Card) => item.text.includes(term);
+  });
+  return (item: Card) => tests.every(test => test(item));
+}
 function applyFilters() {
-  const words = search.value.trim().toLowerCase().split(/\s+/);
+  const matches = catalogQuery(search.value);
   const checked = filters.filter(input => input.checked);
   const groups = [...new Set(checked.map(input => input.name))].map(name => ({
     name, values: checked.filter(input => input.name === name).map(input => input.value),
@@ -41,7 +77,7 @@ function applyFilters() {
   const counts = new Map<string, number>();
   let visible = 0;
   for (const item of cards) {
-    const match = words.every(word => item.text.includes(word));
+    const match = matches(item);
     const failed = groups.filter(group => !group.values.some(value => item.facets[group.name].includes(value)));
     const show = match && !failed.length;
     item.card.classList.toggle("is-hidden", !show);
@@ -177,7 +213,8 @@ get("#compare-request").onclick = () => { comparison.close(); request.click(); }
 get(".catalog-toolbar").hidden = false;
 // Consume the shortcut once so removing the filter also survives a reload.
 function openCatalogShortcut() {
-  const filter = location.hash === "#in-stock" ? ["supply", "In stock"]
+  const finish = finishShortcuts.find(link => location.hash === "#" + link.id);
+  const filter = finish ? ["effect", finish.effect] : location.hash === "#in-stock" ? ["supply", "In stock"]
     : location.hash === "#four-way-stretch" ? ["stretch", "4-way stretch"] : null;
   if (!filter) return;
   search.value = "";

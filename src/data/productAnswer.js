@@ -24,7 +24,7 @@ export function productAnswer(product) {
     details += " Confirm the weight before ordering.";
   }
   const terms = inStock
-    ? "MOQ is 50m for stock or 200m for custom orders. Standard color cards and small swatches are free. Only custom samples carry a fee."
+    ? "The stock MOQ is 50m. Confirm availability for your preferred color. Standard color cards and small swatches are free. Only custom samples carry a fee."
     : "The made-to-order MOQ is 200 meters. Standard color cards and small swatches are free. Only custom samples carry a fee.";
   return [intro, details, terms].join(" ");
 }

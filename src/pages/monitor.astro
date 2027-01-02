@@ -1,4 +1,5 @@
 ---
+import GeoReport from "@components/GeoReport.astro";
 import Layout from "@layouts/Layout.astro";
 
 const monitorEndpoint = (import.meta.env.PUBLIC_MONITOR_ENDPOINT ?? "").replace(/\/$/, "");
@@ -62,6 +63,7 @@ const monitorEndpoint = (import.meta.env.PUBLIC_MONITOR_ENDPOINT ?? "").replace(
         <div class="metric-grid" data-funnel></div>
         <p data-mail role="status"></p>
         <section data-buyer hidden>
+          <GeoReport />
           <div class="insight-head"><b>采购行为与有效询盘</b>
             <select data-buyer-channel aria-label="采购指标渠道">
               {Object.entries({all:"全部渠道",Search:"自然搜索",AI:"AI 引荐",Direct:"直接访问",Unknown:"未知来源",Paid:"广告标记",Other:"其他引荐"}).map(([value,label]) => <option value={value}>{label}</option>)}
@@ -245,6 +247,19 @@ const monitorEndpoint = (import.meta.env.PUBLIC_MONITOR_ENDPOINT ?? "").replace(
     function showBuyer(b) {
       field("buyer").hidden = !b;
       if (!b) { field("leads").replaceChildren(); return; }
+      const aiRow = b.channels.find(row => row.channel === "AI");
+      const ai = aiRow && {accepted:0,qualified:0,invalid:0,...aiRow};
+      const g = b.chatgpt;
+      field("geo-since").textContent = g ? "自 " + g.since + " 起统计，首日可能不完整。此前数据未补录。" : "当前统计服务尚未单列 ChatGPT 来源。";
+      field("geo-chatgpt").innerHTML = g ? table(
+        ["会话","加入选样","打开表单","受理询盘","待判定","有效询盘"],
+        [[g.sessions,g.adds,g.opens,g.accepted,g.accepted-g.qualified-g.invalid,g.qualified]]
+      ) : "";
+      field("geo-traffic").innerHTML = ai ? table(
+        ["会话","加入选样","受理询盘","待判定","有效询盘","每百会话有效询盘"],
+        [[ai.sessions,ai.adds,ai.accepted,ai.accepted-ai.qualified-ai.invalid,ai.qualified,
+          ai.sessions ? (100*ai.qualified/ai.sessions).toFixed(2) : "—"]]
+      ) : "此期间没有可识别的 AI 渠道记录";
       const channel = field("buyer-channel").value;
       const rows = b.channels.filter(r=>channel==="all" || channel===r.channel);
       const count = key => rows.reduce((sum,r)=>sum+(r[key] || 0),0);

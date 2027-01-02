@@ -51,13 +51,16 @@ function checkProductAnswer(product, answer, fail) {
   if (!specs.baseMaterial.includes("%")) required.push("confirm", "fiber content");
   const width = specs.width.replace(/("| in)$/, " inches");
   const normalized = answer.toLowerCase().replace(/-inch\b/g, " inches").replace(/(\d)m\b/g, "$1 meters");
-  required.push(width, "200 meters", "standard color cards and small swatches are free", "only custom samples");
-  if (inStock) required.push("50 meters", "stock", "custom");
+  required.push(width, "standard color cards and small swatches are free", "only custom samples");
+  if (inStock) {
+    required.push("50 meters", "stock");
+    if (normalized.includes("200 meters")) fail("Stock answer must use only the stock MOQ");
+  }
   else {
-    required.push("made-to-order");
+    required.push("made-to-order", "200 meters");
     if (normalized.includes("50 meters") || normalized.includes("stock")) fail("Unexpected stock terms");
   }
-  if (productMoq(product) !== (inStock ? "50m Stock / 200m Custom" : "200m")) fail("Review MOQ against the product answer");
+  if (productMoq(product) !== (inStock ? "50m" : "200m")) fail("Review MOQ against the product answer");
   for (const fact of required) if (!normalized.includes(fact.toLowerCase())) fail("Missing product fact " + fact);
   if (!applications.some(use => normalized.includes(use.toLowerCase()))) fail("Missing product application");
 }
@@ -172,6 +175,10 @@ for (const file of readdirSync("dist", { recursive: true })) {
     if (number.replace(/\D/g, "") !== phone) fail("Unexpected telephone number");
   }
 
+  if (/^\/products\/[^/]+\/$/.test(route) && nodes.filter(n => attr(n,"id") === "fabric-checks").length !== 1)
+    fail("Expected one fabric checks section");
+  if (route === "/factory/" && !nodes.some(n => attr(n,"id") === "supplier-facts"))
+    fail("Missing supplier facts");
   const direct = nodes.filter(n => attr(n, "data-answer") === "direct");
   if (answers.has(route)) {
     if (direct.length !== 1) fail("Expected one direct answer, found " + direct.length);

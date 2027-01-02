@@ -26,6 +26,8 @@ If the supplier cannot reserve stock, ask whether a production alternative or sp
 
 ## Align the schedule before confirming production
 
+For example, [two metallic spandex styles start at 50 m](/collections/metallic-spandex-fabric/#metallic-stock). Ask for the exact roll length and shade on hold for each code before you promise a matching set.
+
 The buyer provides the required cutting date and color allocation. The supplier confirms the available route and any reservation conditions. Record both the date goods are needed at the cutting room and the supplier’s estimated dispatch milestone. Keep the written confirmation with the order file.
 
 Review the [stock versus custom guide](/blog/custom-foil-fabric-development-stock-vs-custom/) and [custom development application](https://nixiafabric.com/custom-fabric/). [Ask for color availability](https://nixiafabric.com/contact/#inquiry) with exact SKUs, colors, meters and date needed.

@@ -1,0 +1,52 @@
+---
+import { performanceProducts } from "@data/allProducts";
+import { stockFourWay } from "@data/stockFourWay";
+
+const choices = [
+  ["H2013120107", 160, "Watch how the laser reflection moves over a curved seam."],
+  ["H2013120101", 180, "Check the rainbow face over your lining at full reach."],
+  ["H2015030102", 200, "Check where the gold band falls on mirrored pieces."],
+] as const;
+const options = choices.map(([sku, gsm, check]) => {
+  const item = performanceProducts.find(p => p.sku === sku);
+  const style = stockFourWay.find(s => s.sku === sku);
+  if (!style || !item?.inStock || item.specs.weight !== gsm + " GSM")
+    throw new Error("Review stock swatch weight for " + sku);
+  return {sku, gsm, check, name: style.name};
+});
+---
+<section id="stock-weights" aria-labelledby="stock-weight-heading">
+  <h2 id="stock-weight-heading">160 vs 180 vs 200 GSM: how much weight does a panel add?</h2>
+  <p>For a single layer measuring 0.5 m², the estimated fabric weights are 80 g at 160 GSM, 90 g at 180 GSM and 100 g at 200 GSM. Multiply the area of your flat pattern pieces in square meters by the listed GSM. Allow separately for lining and trim.</p>
+  <div class="options">
+    {options.map(({sku, gsm, check, name}) => (
+      <div>
+        <strong>{gsm} GSM</strong>
+        <a href={"#style-" + sku}>{name} · {sku}</a>
+        <p>{check}</p>
+      </div>
+    ))}
+  </div>
+  <p>These are calculated weights. The bases and finishes also differ. Compare all three swatches under the same light and check opacity and recovery on a sewn panel before choosing a weight.</p>
+  <div class="links">
+    <a id="stock-weight-request" class="request" data-rfq-open data-rfq-intent="sample"
+      data-rfq-selected-products={JSON.stringify(options.map(item => item.sku))}
+      data-cta-location="stock_weight_samples" aria-haspopup="dialog" aria-controls="rfq-quote-modal"
+      href="/contact/">Request all three swatches</a>
+    <a href="/blog/how-to-choose-gsm-dancewear-stage-costume-fabric/">How to choose GSM for dancewear →</a>
+  </div>
+  <small>Standard swatches are free. Buyers pay international shipping. Confirm the size of each cutting if you need to sew a panel.</small>
+</section>
+<style>
+  section { scroll-margin-top:calc(var(--header-height) + 1rem); margin-bottom:2.25rem; line-height:1.6 }
+  h2 { font-size:1.3rem; line-height:1.35; margin-bottom:.65rem }
+  .options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin:1rem 0 }
+  .options div { background:#f4f7fa; padding:1rem; border-radius:.5rem; border-top:3px solid #b89043 }
+  strong { display:block; font-size:1.2rem; color:var(--color-primary) }
+  .options p { margin-top:.45rem; font-size:.94rem }
+  a { color:#174a76; font-weight:600; text-decoration:underline; text-underline-offset:.2em }
+  .links { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; margin:1rem 0 .6rem }
+  .request { background:var(--color-primary); color:white; padding:.7rem 1rem; border-radius:.4rem; text-decoration:none }
+  small { display:block; font-size:.86rem }
+  @media(max-width:800px){.options{grid-template-columns:1fr;gap:.6rem}}
+</style>

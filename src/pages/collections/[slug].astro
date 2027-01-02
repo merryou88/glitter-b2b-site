@@ -1,4 +1,6 @@
 ---
+import { comparisonBase } from "@data/fabricComparison";
+import StockWeightComparison from "@components/StockWeightComparison.astro";
 import WarpKnitComparison from "@components/WarpKnitComparison.astro";
 import IridescentStretchDemo from "@components/IridescentStretchDemo.astro";
 import Layout from "@layouts/Layout.astro";
@@ -21,13 +23,24 @@ const fabrics = group.styles.map(style => {
   const effect = item?.specTable.find(row => ["Surface Effect", "Surface Finish", "Surface"].includes(row.label))?.value;
   const image = images["/public" + item?.mainImageWebp]?.default;
   if (!item || !image || !stretch || !effect || !item.stockStatus || !item.specs.width ||
-      !item.specs.weight || !item.specs.moq || !/spandex/i.test(item.specs.baseMaterial)) {
+      !item.specs.weight || !item.specs.moq || !item.specs.baseMaterial ||
+      (group.slug === "in-stock-4-way-stretch-fabric" ? !item.inStock || !/4-way stretch/i.test(stretch) : !/spandex/i.test(item.specs.baseMaterial))) {
     throw new Error("Check collection specifications and photo for " + style.sku);
   }
   return { ...style, item, stretch, effect, image, path: "/products/" + item.slug + "/" };
 });
 if (new Set(fabrics.map(f => f.sku)).size !== fabrics.length) throw new Error("Duplicate collection SKU");
 if (fabrics.length < 4 || group.faqs.length < 4 || !group.directAnswer?.trim()) throw new Error("Incomplete collection: " + group.slug);
+const pair = group.pair;
+const pairItems = pair?.codes.map((sku, index) => {
+  const fabric = fabrics.find(f => f.sku === sku);
+  const normalize = (value: string) => value.toLowerCase().replace(/[, ]/g, "");
+  if (!fabric || fabric.item.inStock !== pair.stock[index] || fabric.item.specs.weight !== pair.weight ||
+      normalize(fabric.item.specs.baseMaterial) !== normalize(pair.base) || fabric.item.specs.width !== '59"') {
+    throw new Error("Review paired fabric specifications for " + sku);
+  }
+  return fabric;
+});
 const crumbs = [
   { name: "Home", item: site + "/" },
   { name: "Products", item: site + "/products/" },
@@ -44,7 +57,7 @@ const schema = [
       "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer },
     })) },
 ];
-const other = fabricCollections.find(entry => entry.slug !== group.slug);
+const other = fabricCollections.filter(entry => entry.slug !== group.slug);
 ---
 <Layout title={group.title} description={group.description} canonical={canonical} structuredData={schema} footerFocus="foil">
   <div class="collection container">
@@ -59,19 +72,36 @@ const other = fabricCollections.find(entry => entry.slug !== group.slug);
         {group.slug === "iridescent-stretch-fabric" && (
           <a class="jump" style="margin-right:1rem" data-cta-location="collection_stretch_demo" href="#stretch-demo">Watch the hand stretch video ↓</a>
         )}
+        {group.slug === "in-stock-4-way-stretch-fabric" && <a class="jump" style="margin-right:1rem" href="#stock-weights">Compare three weights ↓</a>}
         <a data-cta-location="collection_hero" class="jump" href="#specifications">Compare specifications ↓</a>
       </div>
       <aside>
         <strong>Ordering samples</strong>
+        {pair && <p><a href={"#" + pair.id} data-cta-location={pair.id + "_jump"}>Compare two {pair.weight} finishes and request both ↓</a></p>}
         <p>Standard color cards and small swatches are free. Only custom samples carry a fee. Buyers pay international shipping.</p>
         <a data-cta-location="collection_hero_policy" href="/sample-policy/">Check sample timing and terms</a>
       </aside>
     </header>
+    {group.slug === "metallic-spandex-fabric" && (
+      <section id="metallic-stock" class="shortlist" aria-labelledby="metallic-stock-title">
+        <h2 id="metallic-stock-title">Which metallic spandex fabrics start at 50 m?</h2>
+        <p>For a single stock color, compare these two four-way stretch fabrics. Both are 59 inches wide. Confirm the available length in your shade before booking a cutting date.</p>
+        <div>
+          {fabrics.filter(f => f.item.inStock).map(f => (
+            <a href={"#style-" + f.sku} data-cta-location={"metallic_stock_" + f.sku}>
+              <strong>{f.name} · {f.item.specs.weight}</strong>
+              <span>{f.sku} · {f.item.specs.baseMaterial}</span>
+            </a>
+          ))}
+        </div>
+        <p>Cut the same sleeve from each sample. Check the full-print reflection at the elbow and the position of the gold band on the gradient. For a team order, <a href="/applications/dancewear-fabric-supplier/#supplier-quotes">compare the cost of a 60 m run</a>.</p>
+      </section>
+    )}
     <section aria-labelledby="compare">
       <h2 id="compare">{group.heading}</h2>
       <div class="swatches">
         {fabrics.map((f,i) => (
-          <article data-style={f.sku}>
+          <article id={"style-" + f.sku} data-style={f.sku}>
             <a href={f.path} class="visual">
               <Image src={f.image} alt={f.item.mainImageAlt} widths={[320,480,640].filter(w => w <= f.image.width)}
                 sizes="(max-width: 599px) 94vw, (max-width: 1050px) 46vw, 300px" format="webp" quality={78}
@@ -80,7 +110,7 @@ const other = fabricCollections.find(entry => entry.slug !== group.slug);
               <h3>{f.name}</h3>
             </a>
             <dl>
-              <dt>Base</dt><dd>{f.item.specs.baseMaterial}</dd>
+              <dt>Base</dt><dd>{comparisonBase(f.item)}</dd>
               <dt>Weight</dt><dd>{f.item.specs.weight}</dd>
               <dt>Width</dt><dd>{f.item.specs.width}</dd>
               <dt>Stretch</dt><dd>{f.stretch}</dd>
@@ -99,6 +129,32 @@ const other = fabricCollections.find(entry => entry.slug !== group.slug);
       </div>
     </section>
     {group.slug === "iridescent-stretch-fabric" && <IridescentStretchDemo context="collection" />}
+    {pair && pairItems && (
+      <section class="finish-pair" id={pair.id} aria-labelledby={pair.id + "-title"}>
+        <h2 id={pair.id + "-title"}>{pair.title}</h2>
+        <p>Both fabrics are {pair.weight}, 59 inches wide and {pair.base}.</p>
+        <div class="pair-options">
+          {pairItems.map((f, index) => (
+            <div>
+              <a href={f.path}>
+                <Image src={f.image} alt={f.item.mainImageAlt} widths={[320,480,640].filter(w => w <= f.image.width)}
+                  sizes="(max-width: 640px) 88vw, 480px" format="webp" quality={78} loading="lazy" />
+                {f.name} · {f.sku}
+              </a>
+              <strong>{f.item.inStock ? "Stock" : "Made to order"} · {f.item.specs.moq} minimum</strong>
+              <p>{pair.checks[index]}</p>
+            </div>
+          ))}
+        </div>
+        <p>{pair.test}</p>
+        <a class="request" data-rfq-open data-rfq-intent="sample" data-rfq-selected-products={JSON.stringify(pair.codes)}
+          data-cta-location={pair.id + "_samples"} aria-haspopup="dialog" aria-controls="rfq-quote-modal" href="/contact/">{pair.action}</a>
+        <p>Standard swatches are free. Buyers pay international shipping.</p>
+        {pair.id === "metallic-fabric-pair"
+          ? <p>For a structured jacket, see <a href="/products/gold-silver-metallic-foil-denim-fabric/">non-stretch metallic denim</a>.</p>
+          : <p>See the <a href="#stretch-demo">pink laser hand pull</a> and <a href="/products/iridescent-gradient-laser-ice-silk/#fabric-scenes">gradient video</a> before choosing.</p>}
+      </section>
+    )}
     <section class="specs" aria-labelledby="specifications">
       <h2 id="specifications">Fabric specifications by SKU</h2>
       <p class="scroll-hint">Scroll across to compare all eight columns.</p>
@@ -116,7 +172,7 @@ const other = fabricCollections.find(entry => entry.slug !== group.slug);
               <tr>
                 <th scope="row"><a href={path}>{item.sku}</a></th>
                 <td>{effect}</td>
-                <td>{item.specs.baseMaterial}</td>
+                <td>{comparisonBase(item)}</td>
                 <td>{item.specs.width}</td>
                 <td>{item.specs.weight}</td>
                 <td>{stretch}</td>
@@ -129,6 +185,7 @@ const other = fabricCollections.find(entry => entry.slug !== group.slug);
       </div>
       <p class="terms">Confirm stock and color availability before ordering. Custom development starts at 200 m and depends on the base, foil effect, color and design.</p>
     </section>
+    {group.slug === "in-stock-4-way-stretch-fabric" && <StockWeightComparison />}
     {group.stockHeading && (
       <section aria-labelledby="stock-title">
         <h2 id="stock-title">{group.stockHeading}</h2>
@@ -150,12 +207,25 @@ const other = fabricCollections.find(entry => entry.slug !== group.slug);
         <a href={`/applications/${app.slug}/${app.fragment ?? ""}`}>{app.label}</a>
       ))}
       <a href="/factory/#foil-approval">Check foil finishes before production</a>
-      <a href={collectionPath(other)}>{other.name}</a>
+      {other.map(entry => <a href={collectionPath(entry)}>{entry.name}</a>)}
       <a href={"/blog/" + group.guide + "/"}>{group.guideLabel}</a>
     </nav>
   </div>
 </Layout>
 <style>
+  .finish-pair {scroll-margin-top:calc(var(--header-height) + 1rem);margin-block:2rem;padding:clamp(1rem,3vw,2rem);background:var(--color-bg-alt);border-radius:.7rem}
+  .finish-pair p {max-width:85ch;line-height:1.55}
+  .pair-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin:1.25rem 0}
+  .pair-options img {display:block;width:100%;height:auto;aspect-ratio:2.8;object-fit:cover;border-radius:.5rem;margin-bottom:.65rem}
+  .pair-options strong {display:block;margin:.35rem 0;font-size:.9rem}
+  .finish-pair .request {display:inline-block;margin:1rem 0 .5rem;text-align:center}
+  .finish-pair .request ~ p {font-size:.9rem;margin-top:.4rem}
+  @media(max-width:640px){.pair-options {grid-template-columns:1fr}}
+  .shortlist,[data-style] {scroll-margin-top:calc(var(--header-height) + 1rem)}
+  .shortlist div {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.8rem;margin:.85rem 0}
+  .shortlist div a {display:grid;gap:.25rem;padding:1rem;border:1px solid var(--color-border);border-radius:8px;background:var(--color-bg-alt)}
+  .shortlist strong,.shortlist p a {color:var(--color-primary);text-decoration:underline;text-underline-offset:3px}
+  .shortlist span {font-size:.9rem;color:var(--color-text-secondary)}
   .collection { padding-block: 1.25rem 3rem; color: #38485d; }
   nav, aside, article, .terms { font-size: .9rem; }
   .collection a { color: #174a76; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }

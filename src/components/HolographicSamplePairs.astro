@@ -9,7 +9,7 @@ const groups = [
   {
     id: "holographic-spandex",
     heading: "How much stretch does holographic spandex have?",
-    summary: "Both fabrics contain 8% spandex. The smooth laser has four-way stretch for a fitted bodice. The snakeskin has slight stretch, so start with a loose insert.",
+    summary: "For a fitted bodice, try four-way stretch laser foil. For a loose insert, try slight-stretch snakeskin. Confirm the stretch you need across the seam before ordering both.",
     picks: [["H2013090102", "Smooth laser"], ["H2013090101", "Snakeskin"]],
     test: "Pin equal widths over the same lining. Mark the direction of pull and compare how far each extends at the tension your pattern needs.",
     guide: "stretch-recovery-vs-stretch-amount-fabric-buyers",
@@ -51,9 +51,11 @@ const pairs = await Promise.all(groups.map(async group => {
             </a>
             <span>{product.sku}</span>
             <span>{product.specs.weight} · {stretch}</span>
+            <span>{product.specs.width} wide · {product.inStock ? "Stock from 50 m" : "Made to order from 200 m"}</span>
           </div>
         ))}
       </div>
+      {pair.id === "holographic-spandex" && <p><a href="/products/holographic-snakeskin-stretch-fabric/#fabric-scenes">See the snakeskin drape and reverse</a> at 0:02 and 0:06. Confirm your shade against a physical cutting.</p>}
       <p>{pair.test} <a href={`/blog/${pair.guide}/`}>{pair.label}</a>.</p>
       <a href="#application-samples" class="btn btn--primary" data-rfq-open data-rfq-intent="sample"
         data-cta-location={pair.id + "_pair"} data-rfq-selected-products={JSON.stringify(pair.items.map(item => item.product.sku))}

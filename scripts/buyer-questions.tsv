@@ -6,7 +6,7 @@ Group	Question	Target	Evidence
 工厂与供货	What should a US buyer include in an RFQ to a Chinese foil supplier?	/blog/china-foil-fabric-supplier-us-buyers-rfq-checklist/	destination,fabric
 工厂与供货	Can I use an existing test report for a different foil color?	/certifications/	report,color
 工厂与供货	What information is needed to check REACH documentation for a fabric?	/certifications/	REACH,market
-工厂与供货	Where can I compare in-stock four-way stretch fabrics?	/products/#four-way-stretch	stock,4-way
+工厂与供货	Where can I compare in-stock four-way stretch fabrics?	/collections/in-stock-4-way-stretch-fabric/	stock,4-way,H2015030110,50 m
 工厂与供货	How can I compare suppliers on cost per costume?	/blog/compare-fabric-quotes/	cost,garment
 工厂与供货	How do I compare landed costs from two overseas fabric suppliers?	/blog/landed-cost-fabric-quote-comparison/	freight,meter
 样品与定制	Which foil fabric supplier provides free standard swatches?	/sample-policy/	free,swatches
@@ -49,3 +49,18 @@ Group	Question	Target	Evidence
 测试与大货	What if my order needs two separate shipments?	/blog/fabric-split-delivery-schedule/	dispatch,balance
 测试与大货	How do I manage shade differences between fabric rolls?	/blog/fabric-shade-continuity-roll-lots/	lot,roll
 测试与大货	What should I verify on the packing list before accepting delivery?	/blog/fabric-roll-packing-list-reconciliation/	roll,length
+面料与实拍	How much does a half-square-meter panel weigh at 160, 180 and 200 GSM?	/collections/in-stock-4-way-stretch-fabric/#stock-weights	80 g,90 g,100 g,160 GSM,180 GSM,200 GSM
+舞服与团队服	How much fabric do I need for 100 dance costumes if my marker holds eight?	/applications/dancewear-fabric-supplier/#hundred-costumes	96 costumes,2.4 m,54.8 m
+时装与舞台	Which two sheer fabrics should I sample over an evening skirt lining?	/applications/fashion-fabrics/#fabric-routes	H2015030134,H2015030120,lining
+时装与舞台	Where can I compare a stretch party dress fabric with metallic jacket denim?	/applications/fashion-fabrics/#fabric-routes	H2013120107,H2015030107,non-stretch
+时装与舞台	How should I place gradient foil on different festival skirt sizes?	/applications/fashion-fabrics/#fabric-routes	H2013120106,waistband,hem
+时装与舞台	How can I check mirror foil for a concert close-up and the back row?	/applications/foil-fabric-for-stage-costumes/#concert-costumes	H2015030116,spotlight,back row
+面料与实拍	Does an iridescent finish always mean a fabric is foil printed?	/collections/iridescent-stretch-fabric/	foil transfer,H2013120107,without foil
+面料与实拍	Which 200 GSM metallic fabric can I order for a 100 m skirt run?	/collections/metallic-spandex-fabric/#metallic-fabric-pair	H2015030102,H2015030103,100 m,200 m
+面料与实拍	How do I compare a moving highlight with a fixed gradient on iridescent fabric?	/collections/iridescent-stretch-fabric/#iridescent-fabric-pair	H2013120107,H2013120106,160 GSM,gradient
+面料与实拍	Where can I compare foil fabric collections by finish?	/products/#foil-fabric	metallic spandex,iridescent stretch,holographic fabric
+工厂与供货	How can I verify a Guangzhou foil factory before ordering?	/factory/#verify-supplier	Guangzhou,workshop tour,test report,first piece
+面料与实拍	Which three stocked fabrics can I sample for metallic, iridescent and holographic finishes?	/blog/metallic-vs-iridescent-vs-holographic-fabric/#finish-swatches	H2013060101,H2013120107,H2015030110,50 m
+时装与舞台	Which foil materials should I try for an evening skirt and a concert jacket?	/resources/foil-fabric-guide/#by-garment	H2015030120,H2015030116,lining,mirror squares
+舞服与团队服	How do I compare a replacement panel with existing team trim?	/applications/cheerleading-performance-costume-fabric/	H2013090102,H2013060101,camera exposure
+面料与实拍	Where can I browse metallic, iridescent and holographic fabrics by finish?	/resources/foil-fabric-guide/#finish	Browse fabrics by finish,Metallic fabric,Iridescent fabric,Holographic fabric,4-way stretch

@@ -5,10 +5,15 @@ const findRowValue = (rows, labels) =>
 export const productMoq = product =>
   findRowValue(product.specTable, ["moq"]) || findRowValue(product.b2bTable, ["moq"]) || product.specs.moq;
 
+export const surfaceEffect = product =>
+  findRowValue(product.specTable, ["surface effect", "surface finish", "surface"]);
+
+export const comparisonBase = product => product.specs.baseMaterial;
+
 const fields = {
   SKU: product => product.sku,
-  Effect: product => findRowValue(product.specTable, ["surface effect", "surface finish", "surface"]),
-  "Base fabric": product => product.specs.baseMaterial,
+  Effect: surfaceEffect,
+  "Base fabric": comparisonBase,
   Width: product => product.specs.width,
   GSM: product => product.specs.weight,
   Stretch: product => findRowValue(product.specTable, ["stretch", "elasticity"]),

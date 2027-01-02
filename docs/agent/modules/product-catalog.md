@@ -55,7 +55,7 @@ requirement_docs:
 
 ## 数据与状态
 - 当前产品数据数：65；`/products/` 当前展示 `performanceProducts` 中的 65 个产品
-- MOQ 以每款产品的 `inStock` 状态为准：现货款 `50m Stock / 200m Custom`，按需生产款 `200m`；特殊定制项目按底布、烫印效果、颜色和图案要求单独确认，不附加未经确认的每色起订条件
+- MOQ 以每款产品的 `inStock` 状态为准：现货款 `50m`，按需生产款 `200m`；特殊定制项目按底布、烫印效果、颜色和图案要求单独确认，不附加未经确认的每色起订条件
 - `ProductDetail` 会根据产品对象读取 `specs`、`faqList`、`imageList`、`galleryImages`、`detailImages`
 - `src/pages/products/[slug].astro` 调用 `ProductDetail.astro` 的 `buildProductSchema(product, productUrl)`，通过 `Layout` 的 `structuredData` 数组输出 Product、FAQPage 和 BreadcrumbList 各一份。
 - 2026-09-19 至 2026-10-19 的下一批产品候选筛选记录在 `workflows/next-product-candidate-plan.md`；H2013060104、H2013060102、H2013090101、H2013120101、H2013120103、H2013120104 与 H2013120105 已由用户确认并进入公开产品集合，其余初筛对象仍按计划复核
@@ -72,7 +72,7 @@ requirement_docs:
 - 新增公开产品必须先确认符合当前 performance fabric 定位：foil、holographic、iridescent、stretch、stage costume、dancewear、cosplay、performance wear、props、backdrops 或 event decoration。glitter leather、PU accessory、鞋材、手袋、工艺、玩具等退出定位产品不得加入当前 `allProducts`
 - 新增或修改公开产品详情页必须先读取 `products-data/面料独立站产品数据.xlsx` 的 `Independent Site Product Data` sheet，并以目标 `Product ID` 行作为标题、slug、SEO、应用、规格、MOQ、颜色和来源状态的第一数据源；图片只能补充素材展示，不得替代表格字段
 - 新增公开产品必须一次性写好美国采购商 SEO：`metaTitle` 使用买家搜索词和 `Wholesale Supplier`；H1/title 以材质、效果、弹性和用途开头；`metaDesc` 包含应用、wholesale/supplier、样品/定制/库存/MOQ 等已确认采购事实；`hot-stamping` 作为辅助工艺词，不作为主要搜索词
-- 采购参数中 Width 只使用 inch 写法，例如 `59"`；MOQ 按现有库存状态展示：现货详情 `50m Stock / 200m Custom`、现货卡片 `50m`，无现货 `200m`；该用户指令覆盖原始表旧 MOQ；未知字段写 `To be confirmed` 或省略，不编造
+- 采购参数中 Width 只使用 inch 写法，例如 `59"`；MOQ 按现有库存状态展示：现货详情 `50m`、现货卡片 `50m`，无现货 `200m`；该用户指令覆盖原始表旧 MOQ；未知字段写 `To be confirmed` 或省略，不编造
 - 统一采购展示规则：库存待确认或 `inStock !== true` 时显示 `Made to Order`，自定义样品收费、准备时间为 `3-5 calendar days`，批量生产交期为 `LEAD TIME`、`7-15 days`、`production`；所有产品包装显示 `Roll packing with paper tube inside, plastic bag outside; can follow customer requirement`；现货标准布样免费、准备 1–3 工作日；现货发货单独显示 3–5 天，国际运输另计；正式 sku 与内部 legacySkus 对照见 REQ-PRODUCT-061
 - 候选产品必须先确认可供应、可寄样、可报价，并完成现有产品去重；用户确认前不得修改产品数据、处理上架图片或制作页面
 
@@ -191,7 +191,7 @@ REQ-PRODUCT-089。全息和金属分类各补三款经编选料区，复用真�
 ### REQ-PRODUCT-097 四向弹力筛选与全息询价
 
 - 状态：active
-- 当前规则与验收条件：目录搜索标题突出 Wholesale Stretch Fabric，保留原 H1 和首屏简介。#four-way-stretch 使用现有 Stretch 分类，清除后可恢复完整目录，保留 #in-stock 逻辑。全息页摘要和 FAQ 说明询价所需信息，H2013090102 比例待核实。实现见 products.astro、catalog.ts、applications/[slug].astro。
+- 当前规则与验收条件：目录搜索标题为 Wholesale Stretch Fabric & Foil Fabric，保留 H1，简介覆盖裙装、外套与舞台服。#four-way-stretch 使用现有 Stretch 分类，清除后可恢复完整目录，保留 #in-stock 逻辑。全息页摘要和 FAQ 说明询价所需信息，H2013090102 成分已确认为 92% Polyester, 8% Spandex。实现见 products.astro、catalog.ts、applications/[slug].astro。
 - 验证：npm run build、node scripts/check-internal-links.mjs --main、node scripts/test-home-sourcing.cjs
 - 最后变更编号：CHG-20270101-038-home-sourcing
 
@@ -210,3 +210,62 @@ REQ-PRODUCT-089。全息和金属分类各补三款经编选料区，复用真�
 - 实现：ProductDetail.astro、IridescentStretchDemo.astro、test-fabric-videos.cjs
 - 验证：npm run build、node scripts/test-fabric-videos.cjs、node scripts/check-internal-links.mjs --main
 - 最后变更编号：CHG-20270101-041-brand-scenes
+
+### REQ-PRODUCT-100 面料对比与产品数据
+
+- 状态：active
+- 全息配对区标明门幅与现货或按单门槛，蛇纹链接到实拍。Product 的门幅、克重、颜色可回退到同款现有页面数据，增加表面效果与供货方式。
+- 验证：npm run build、node scripts/test-holographic-pairs.cjs、node scripts/check-internal-links.mjs --main
+- 最后变更编号：CHG-20270101-042-finish-comparison
+
+### REQ-PRODUCT-101 现货四面弹及面料检查
+
+- 状态：active
+- fabricCollections.js 与 stockFourWay.js 生成 /collections/in-stock-4-way-stretch-fabric/。仅收录有现货且明确四面弹的款式，按目录逐款验证，无氨纶成分要求。舞服与啦啦队页提供回链。ProductDetail 引入 FabricChecks.astro，按型号及弹力提供用途限制和取样方法。fabricTests.ts 仅录入可公开且已核实的批次、日期、颜色、方法、指标、结果与证据路径，无记录时隐藏结果。
+- 验证：npm run build、node scripts/check-internal-links.mjs --main、node scripts/test-buyer-monitor.cjs
+- 最后变更编号：CHG-20270102-001-geo
+
+### REQ-PRODUCT-102 舞服比价与反光样布核对
+
+- 状态：active
+- 当前规则与验收条件：舞服用单色 60 m 解释 50 m 现货和 200 m 按单生产的差异。金属页两款现货直达对应款号，全息页区分实拍与同条件测试。
+- 实现：src/components/DancewearSampleGuide.astro、src/components/HolographicBuyerGuide.astro、src/pages/collections/[slug].astro、src/data/fabricCollections.js
+- 验证：npm run build、LOCAL_DIST=1 node scripts/test-buyer-monitor.cjs、node scripts/check-internal-links.mjs --main
+- 最后变更编号：CHG-20270102-003-supplier-quotes
+
+### REQ-PRODUCT-103 三种现货克重与尾版用量
+
+- 状态：active
+- 现货四面弹集合在 #stock-weights 对比三种克重，StockWeightComparison.astro 核对目录克重、库存与专题归属。重量仅为按面积计算的示例。DancewearOrderPlanner.astro 在整版和额外用量之外单列剩余尺码用量，默认 0，按厘米精度累计。
+- 验证：npm run build、node scripts/check-internal-links.mjs --main、LOCAL_DIST=1 node scripts/test-buyer-monitor.cjs、node scripts/test-dancewear-order.cjs
+- 最后变更编号：CHG-20270102-004-stock-weights
+
+### REQ-PRODUCT-104 按服装部位比较六款时装面料
+
+- 状态：active
+- 当前规则与验收条件：时装专题用六款图片和共用选样表展示拟用部位，支持混选三款。舞台页用 H2015030116 与 H2013120107 对比测试方式，避免宣传未验证的成衣效果。
+- 实现：src/pages/applications/[slug].astro、src/data/{applicationBuying,applicationClusters,fabricCollections}.js
+- 验证：npm run build、node scripts/check-buyer-paths.mjs、node scripts/check-internal-links.mjs --main、LOCAL_DIST=1 node scripts/test-buyer-monitor.cjs
+- 最后变更编号：CHG-20270102-005-fashion-stage
+
+### REQ-PRODUCT-105 同克重烫金选样
+
+- 状态：active
+- 当前规则与验收条件：现有金属、幻彩系列分别对比 200 和 160 GSM 两款。构建核对系列成员、克重、成分、幅宽和库存。保留单款规格、库存与起订量。
+- 实现：src/data/fabricCollections.js、src/pages/collections/[slug].astro、src/components/HolographicBuyerGuide.astro
+- 验证：npm run build、node scripts/check-internal-links.mjs --main、node scripts/test-finish-pairs.cjs
+- 最后变更编号：CHG-20270102-007-finish-pairs
+
+### REQ-PRODUCT-106 面料采购指南及效果选样
+
+- 状态：active
+- 舞台服 #concert-costumes 直达三款索样。CheerleadingBuyerGuide.astro 用 H2013090102 和 H2013060101 说明补单饰边复核。目录入口指向选料指南。
+- 验证：npm run build、node scripts/check-internal-links.mjs --main、LOCAL_DIST=1 node scripts/test-buyer-monitor.cjs、node scripts/test-finish-pairs.cjs
+- 最后变更编号：CHG-20270102-008-foil-guide
+
+### REQ-PRODUCT-107 采购词搜索与效果筛选
+
+- 状态：active
+- src/lib/catalog.ts 使用目录属性匹配效果、纤维、现货、四面弹及常用成衣用途。GSM 只比对克重，采购修饰词与具体条件组合时不限制结果。指南片段由 fabricTaxonomy.ts 共享，products.astro 为各效果首款提供无脚本定位。有脚本时激活对应筛选，可清空并继续选样。
+- 验证：npm run build、node scripts/test-catalog-search.cjs、LOCAL_DIST=1 node scripts/test-buyer-monitor.cjs
+- 最后变更编号：CHG-20270102-009-catalog-search

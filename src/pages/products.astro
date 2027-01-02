@@ -5,7 +5,7 @@
  * The static grid shows new releases first. Client-side controls filter or re-sort it.
  */
 import { fabricCollections, collectionPath, collectionsFor } from "@data/fabricCollections";
-import { buildCatalog, catalogStretch, catalogUses } from "@data/fabricTaxonomy";
+import { buildCatalog, catalogStretch, catalogUses, finishShortcuts } from "@data/fabricTaxonomy";
 import Layout from "@layouts/Layout.astro";
 import { performanceProducts } from "@data/allProducts";
 import { Image, getImage } from "astro:assets";
@@ -77,6 +77,10 @@ const firstImage = firstImageSource
   : null;
 
 const { applications, facets, rows } = buildCatalog(sortedProducts);
+// Without JavaScript each guide link still lands on a matching product.
+const finishTargets = finishShortcuts.map(({ effect, id }) => ({
+  id, first: rows.findIndex(row => row.effect.includes(effect)),
+}));
 const productMoqDisplay = (product) => product.specs?.moq || "To be confirmed";
 const catalogTitle = (product) => product.title.split(/ for /i)[0];
 
@@ -92,8 +96,8 @@ const breadcrumbData = {
 const collectionPageData = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  name: "Wholesale Stretch Fabric & Foil Knits",
-  description: "Find wholesale stretch fabric for dancewear and costumes. Filter by stretch, finish and stock. Compare up to three fabrics and request swatches.",
+  name: "Wholesale Stretch Fabric & Foil Fabric",
+  description: "Compare foil fabric for fashion and stage costumes. Filter metallic, iridescent and holographic styles by stretch and stock. Request up to three swatches.",
   url: "https://nixiafabric.com/products/",
 };
 
@@ -101,7 +105,7 @@ const sourcingLinks = [
   {
     href: "/applications/holographic-fabric-wholesale/",
     title: "Holographic Fabric Wholesale",
-    desc: "Compare color-shifting stretch fabrics for dancewear, stage costumes and performance apparel.",
+    desc: "Compare four-way stretch laser foil with slight-stretch snakeskin. Watch the real swatches move before ordering.",
   },
   {
     href: "/applications/dancewear-fabric-supplier/",
@@ -150,7 +154,7 @@ const sourcingLinks = [
     <div class="container">
       <h1>Wholesale Foil &amp; Metallic Fabrics</h1>
       <p class="page-hero__desc">
-        Compare stretch foil fabric for dancewear and stage costumes. Filter by stretch and stock status, then choose a holographic, iridescent or metallic finish.
+        Choose foil fabric for dresses, jackets or stage costumes. Check the base and stretch, then compare up to three swatches.
       </p>
       <div class="catalog-quick-facts" aria-label="Catalog purchasing facts">
         <span>Stock MOQ from 50m</span>
@@ -229,10 +233,12 @@ const sourcingLinks = [
           </div>
         </aside>
         <div class="results">
-      <nav class="compare-finishes" aria-label="Wholesale fabric collections">
+      <nav id="foil-fabric" class="compare-finishes" aria-label="Wholesale fabric collections">
         <strong>Compare styles</strong>
+        <a href="/resources/foil-fabric-guide/" data-cta-location="catalog_guide">Foil fabric guide</a>
         <a href="#four-way-stretch" data-cta-location="catalog_four_way">4-way stretch fabrics</a>
         {fabricCollections.map(group => <a href={collectionPath(group)}>{group.name}</a>)}
+        <a href="/applications/holographic-fabric-wholesale/#holographic-panels" data-cta-location="catalog_holographic_panels">Holographic fabric</a>
       </nav>
       <div class="product-grid" id="product-grid">
         {
@@ -252,6 +258,8 @@ const sourcingLinks = [
               data-moq={parseFloat(productMoqDisplay(item)) || undefined}
               data-search={[item.title, item.sku, ...collectionsFor(item.sku).map(group => group.name), item.shortIntro, item.specs.baseMaterial, item.specs.weight, item.specs.width, catalogStretch(item), ...(item.tags || []), ...catalogUses(item.applications)].join(" ").toLowerCase()}
             >
+              {finishTargets.filter(target => target.first === index).map(target =>
+                <span id={target.id} style="scroll-margin-top:calc(var(--header-height) + 1rem)"></span>)}
               <a href={`/products/${item.slug}/`} class="product-card__link" aria-label={`View ${item.title}`}>
                 <div class="product-card__image-wrap">
                   {catalogImages[`/public${item.mainImageWebp || item.mainImageUrl}`] ? (
@@ -457,6 +465,7 @@ const sourcingLinks = [
   }
 
   .compare-finishes {
+    scroll-margin-top:calc(var(--header-height) + 5rem);
     display: flex;
     align-items: baseline;
     flex-wrap: wrap;

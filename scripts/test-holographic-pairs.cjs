@@ -22,13 +22,32 @@ async function check(browser, width) {
     return fs.existsSync(file) ? route.fulfill({ path: file }) : route.abort();
   });
   const target = "/applications/holographic-fabric-wholesale/";
+  await page.goto(origin+"/blog/metallic-vs-iridescent-vs-holographic-fabric/");
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+  const table = page.locator(".fabric-comparison").first();
+  for (const sku of ["H2013060101","H2013120107"]) {
+    const row = table.locator("tr").filter({hasText:sku});
+    assert.match(await row.innerText(),/160 GSM/);
+  }
+  await page.locator('a[href="'+target+'#holographic-panels"]').first().click();
+  await page.waitForURL("**/#holographic-panels");
+  await page.locator('#holographic-spandex a[href$="#fabric-scenes"]').click();
+  await page.waitForURL("**/#fabric-scenes");
+  assert.match(await page.locator("#fabric-scenes").innerText(),/H2013090101/);
   await page.goto(origin + target);
+  const laserRows = page.locator('main tr:has(td[data-label="Base fabric"])').filter({hasText:"H2013090102"});
+  assert(await laserRows.count() >= 2);
+  for (const row of await laserRows.all()) assert.equal((await row.locator('td[data-label="Base fabric"]').textContent()).trim(), "92% Polyester, 8% Spandex");
   const codes = await page.locator("[data-sample-choice]").evaluateAll(els => els.map(el => el.value));
   assert.equal(new Set(codes).size, 7);
   await page.locator('[data-cta-location="holographic_hero_pairs"]').click();
   await page.waitForURL("**/#fabric-routes");
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
   const pairs = page.locator("#fabric-routes");
+  const stretch = await pairs.locator("#holographic-spandex").innerText();
+  assert.match(stretch,/Stock from 50 m/);
+  assert.match(stretch,/Made to order from 200 m/);
+  assert(!stretch.includes("8%"));
   await pairs.locator("img").evaluateAll(els=>Promise.all(els.map(el=>el.decode())));
   if(process.env.PAIR_SHOTS){
     await page.evaluate(()=>[...document.querySelectorAll("body *")].filter(e=>getComputedStyle(e).position==="fixed").forEach(e=>e.setAttribute("data-capture-hide","")));

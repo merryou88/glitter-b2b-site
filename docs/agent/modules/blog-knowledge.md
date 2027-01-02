@@ -160,3 +160,41 @@ Article 机构署名见 REQ-BLOG-015。采购算例使用报价变量与实物�
 - 实现：src/content/blog、src/data/editorialArticles.js
 - 验证：npm run build、node scripts/test-dancewear-order.cjs、node scripts/check-internal-links.mjs --main
 - 最后变更编号：CHG-20270101-039-dancewear-colors
+
+### REQ-BLOG-045 三篇采购文章的选样入口
+
+- 状态：active
+- 当前规则与验收条件：起订量、留货、样衣用量文章分别链接 #supplier-quotes、#metallic-stock、#supplier-swatch。
+- 实现：src/content/blog/{15,36,47}-*、src/data/editorialArticles.js
+- 验证：npm run build、LOCAL_DIST=1 node scripts/test-buyer-monitor.cjs、node scripts/check-internal-links.mjs --main
+- 最后变更编号：CHG-20270102-003-supplier-quotes
+
+### REQ-BLOG-046 面料克重及用量指南
+
+- 状态：active
+- blogArticles.js 在原克重指南加入半平方米布片的重量计算和三款索样链接，在用量指南列明 100 件示例的整版、剩余排版和试样长度。数值均为假设，非工厂实测或报价。
+- 验证：npm run build、node scripts/check-internal-links.mjs --main、LOCAL_DIST=1 node scripts/test-buyer-monitor.cjs、node scripts/test-dancewear-order.cjs
+- 最后变更编号：CHG-20270102-004-stock-weights
+
+### REQ-BLOG-047 舞台与时装验样指南
+
+- 状态：active
+- 当前规则与验收条件：04、35、59 的正文链接到时装选料或选样，25 链接到演唱会灯光检查。新增段落须在 Markdown 二级标题之下以确保渲染。
+- 实现：src/content/blog/{04,25,35,59}-*、src/data/editorialArticles.js
+- 验证：npm run build、node scripts/check-buyer-paths.mjs、node scripts/check-internal-links.mjs --main、LOCAL_DIST=1 node scripts/test-buyer-monitor.cjs
+- 最后变更编号：CHG-20270102-005-fashion-stage
+
+### REQ-BLOG-048 从验样问题直达系列对比
+
+- 状态：active
+- 当前规则与验收条件：01、42、41、31 四篇正文分别进入幻彩、金属、全息和目录对应段落。
+- 实现：src/content/blog/、src/data/editorialArticles.js
+- 验证：npm run build、node scripts/check-internal-links.mjs --main、node scripts/test-finish-pairs.cjs
+- 最后变更编号：CHG-20270102-007-finish-pairs
+
+### REQ-BLOG-049 面料采购指南及效果选样
+
+- 状态：active
+- 效果对比文章嵌入 FinishSwatches.astro。采用真实目录图并注明分开拍摄，三个 SKU 取自公开目录。工艺指南链接首件检查，泳装指南限定报告覆盖范围，定义指南链接采购导航。
+- 验证：npm run build、node scripts/check-internal-links.mjs --main、LOCAL_DIST=1 node scripts/test-buyer-monitor.cjs、node scripts/test-finish-pairs.cjs
+- 最后变更编号：CHG-20270102-008-foil-guide

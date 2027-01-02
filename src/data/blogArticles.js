@@ -330,7 +330,7 @@ const allBlogArticles = [...editorialArticles,
         table: {
           headers: ["Listed product / code", "Fiber content", "Weight / listed width", "Listed stretch", "Listed MOQ"],
           rows: [
-            ["Rainbow Dot Laser Foil Knit / H2013090104", "100% polyester", "90 GSM / 59 in", "Slight stretch", "50 m stock / 200 m custom"],
+            ["Rainbow Dot Laser Foil Knit / H2013090104", "100% polyester", "90 GSM / 59 in", "Slight stretch", "50m"],
             ["Holographic Mermaid Scale / H2013120105", "92% polyester, 8% spandex", "180 GSM / 59 in", "High stretch / four-way stretch", "200 m"],
             ["Laser Foil Snakeskin / H2013090101", "92% polyester, 8% spandex", "160 GSM / 58 in", "Slight stretch", "200 m"],
             ["Blue-Purple Gradient Laser Foil / H2013120102", "98% polyester, 2% spandex", "180 GSM / 59 in", "Four-way stretch", "200 m"],
@@ -405,6 +405,7 @@ const allBlogArticles = [...editorialArticles,
   {
     title: "How Much Fabric Is Needed for Dancewear or Costume Production?",
     slug: "how-much-fabric-needed-dancewear-costumes",
+    updatedDate: "2027-01-02",
     date: "2026-12-13",
     readTime: "7 min read",
     tags: ["Dancewear Fabric", "Fabric Consumption", "Sourcing Guide"],
@@ -464,6 +465,11 @@ const allBlogArticles = [...editorialArticles,
             ["Net marker fabric", "4.2 m × 3 = 12.6 m", "Add any agreed non-production allowances separately."],
           ],
         },
+        bullets: [
+          "For 100 costumes in one color, 12 copies of this marker cover 96 garments and use 50.4 m.",
+          "Plan the last four sizes separately. If that layout takes 2.4 m, the net total is 52.8 m. With 2 m for trials, the order estimate is 54.8 m.",
+          "At a 50 m stock minimum, ordering just the minimum would leave this example 4.8 m short. Confirm the available length in your color."
+        ],
         callout: "The quotient 12.6 m ÷ 24 = 0.525 m per garment is only the arithmetic average for this hypothetical marker. It is not a factory standard or a quote for another pattern.",
       },
       {
@@ -487,8 +493,8 @@ const allBlogArticles = [...editorialArticles,
         table: {
           headers: ["Listed fabric", "Composition and weight", "Listed width", "Listed MOQ"],
           rows: [
-            ["Full-Print Metallic Foil 4-Way Stretch Fabric", "95% polyester, 5% spandex / 160 GSM", "59 in", "50 m stock / 200 m custom"],
-            ["Rainbow Iridescent Foil 4-Way Stretch Spandex", "92% polyester, 8% spandex / 180 GSM", "59 in", "50 m stock / 200 m custom"],
+            ["Full-Print Metallic Foil 4-Way Stretch Fabric", "95% polyester, 5% spandex / 160 GSM", "59 in", "50m"],
+            ["Rainbow Iridescent Foil 4-Way Stretch Spandex", "92% polyester, 8% spandex / 180 GSM", "59 in", "50m"],
             ["Rainbow Stripe Foil 4-Way Stretch Fabric", "95% polyester, 5% spandex / 180 GSM", "59 in", "200 m"],
           ],
         },
@@ -739,7 +745,7 @@ const allBlogArticles = [...editorialArticles,
   {
     title: "Hot-Stamping Foil Fabric: Process, Performance and Applications",
     slug: "hot-stamping-foil-finish-guide",
-    updatedDate: "2026-12-27",
+    updatedDate: "2027-01-02",
     date: "2026-09-02",
     readTime: "9 min read",
     tags: ["Hot-Stamping", "Foil Fabric"],
@@ -779,6 +785,8 @@ const allBlogArticles = [...editorialArticles,
     sections: [
       {
         heading: "1. What hot-stamping foil fabric means",
+        callout: "At the Nixia Fabric workshop in Guangzhou, the first transfer is compared with the approved sample. Mark the top edge of your cutting and circle a small area of foil that must stay continuous across a seam. Ask for the same area in the first-piece photo.",
+        links: [{ href: "/factory/#foil-approval", label: "Review the first-piece checks by fabric code" }],
         body:
           "Hot-stamping foil fabric is made by transferring a thin metallic, laser or iridescent film onto a prepared fabric surface with heat and pressure. For B2B buyers, that means the finished material should be judged as a combined system: the surface film creates the look, while the base fabric controls stretch, drape, recovery and sewing behavior.\n\nThis is why two fabrics that both use the words hot-stamping foil can perform very differently. A foil on a soft milk-silk spandex base may work for fitted dancewear, while a lighter stretch ice-silk base may feel better for costume panels or performance apparel that needs more drape.",
         table: {
@@ -1046,7 +1054,7 @@ const allBlogArticles = [...editorialArticles,
             ["Width", "59\"", "Affects cutting layout and material usage."],
             ["Weight", "160 GSM", "Helps estimate garment feel and bulk handling."],
             ["Thickness", "0.35-0.40mm", "Helps buyers judge sewing, layering and drape."],
-            ["MOQ", "50m Stock / 200m Custom", "Useful for sample-to-bulk planning."],
+            ["MOQ", "50m", "Useful for sample-to-bulk planning."],
             ["Sample", "Free standard color cards and small swatches. Only custom samples carry a fee. Buyers pay international freight.", "Lets buyers approve color, stretch and surface effect first."],
             ["Bulk Lead Time", "Stock dispatch: 3-5 days after order and stock confirmation; made-to-order production: 7-15 days; transit quoted separately", "Helps buyers plan launch dates and production windows."],
           ],
@@ -1464,7 +1472,7 @@ const allBlogArticles = [...editorialArticles,
   {
     title: "What Is Foil Fabric? A Wholesale Buyer Guide",
     slug: "what-is-foil-fabric-wholesale-buyer-guide",
-    updatedDate: "2026-12-27",
+    updatedDate: "2027-01-02",
     date: "2026-09-16",
     readTime: "9 min read",
     tags: ["Stage Costume Fabric", "Buyer Checklist"],
@@ -1505,6 +1513,8 @@ const allBlogArticles = [...editorialArticles,
     sections: [
       {
         heading: "1. What foil fabric means in wholesale sourcing",
+        callout: "For a first sample request, name the garment panel, how far it needs to stretch and the reflection you want. A photo of the finish alone leaves the base fabric undecided.",
+        links: [{ href: "/resources/foil-fabric-guide/", label: "Choose a first swatch by garment and panel" }],
         body:
           "Short answer: Foil fabric has a thin reflective layer bonded to a textile base. The finish gives the fabric its shine, while the base affects stretch, recovery and drape. For a fitted costume, sew a sample seam and check the reflection at working tension under the intended lights.\n\nWhen a supplier says foil fabric, the word foil normally describes the surface finish rather than the whole textile. The fabric may be a spandex blend, milk-silk base, stretch knit, ice-silk or a more stable decorative base. This distinction matters because the same foil surface can behave very differently depending on what it is bonded to.\n\nFor wholesale buyers, a useful specification should include the surface route, base fabric, width, weight, stretch, MOQ and sample availability. Without those details, two quotes may look comparable even though one fabric is wider, heavier, stretchier or more practical for the intended garment.",
         table: {
@@ -1931,7 +1941,7 @@ const allBlogArticles = [...editorialArticles,
   {
     title: "How to Choose GSM for Dancewear and Stage Costume Fabric",
     slug: "how-to-choose-gsm-dancewear-stage-costume-fabric",
-    updatedDate: "2027-01-01",
+    updatedDate: "2027-01-02",
     date: "2026-11-06",
     readTime: "9 min read",
     tags: ["Fabric GSM", "Dancewear Fabric", "Stage Costume Fabric", "Fabric Selection"],
@@ -1982,7 +1992,9 @@ const allBlogArticles = [...editorialArticles,
       },
       {
         heading: "4. Compare the base fabric and finish with GSM",
+        callout: "For a 50 × 100 cm panel, multiply the listed GSM by 0.5 m². The calculated weights are 80 g for 160 GSM, 90 g for 180 GSM and 100 g for 200 GSM. Each step adds 10 g to that panel. Use the same lining and stretch both samples to the same width to check coverage.",
         links: [
+          { href: "/collections/in-stock-4-way-stretch-fabric/#stock-weights", label: "Request a 160, 180 and 200 GSM stock swatch set" },
           { href: "/applications/dancewear-fabric-supplier/#dancewear-samples", label: "Compare 160 and 180 GSM dancewear fabrics and select swatches" },
           { href: "/applications/foil-fabric-for-stage-costumes/#stage-costume-fabric-comparison", label: "Compare stage costume fabrics by weight, stretch and finish" },
         ],
@@ -3454,7 +3466,7 @@ const allBlogArticles = [...editorialArticles,
     title: "Nylon Spandex vs Polyester Spandex for Foil Fabric: Which Base Should Buyers Choose?",
     slug: "nylon-spandex-vs-polyester-spandex-foil-fabric",
     date: "2026-10-11",
-    updatedDate: "2026-12-04",
+    updatedDate: "2027-01-02",
     readTime: "10 min read",
     tags: ["Nylon Spandex", "Polyester Spandex", "Foil Fabric", "Buyer Guide"],
     category: "Fabric Selection",
@@ -3537,9 +3549,10 @@ const allBlogArticles = [...editorialArticles,
         ],
       },
       {
-        heading: "4. Compare stretch and recovery, not just the phrase 4-way stretch",
+        heading: "4. How much does each foil fabric stretch and recover?",
+        links: [{ href: "/products/#four-way-stretch", label: "Compare four-way stretch fabrics with foil finishes" }],
         body:
-          "The phrase 4-way stretch describes movement in both lengthwise and crosswise directions, but it does not tell the buyer how much the fabric stretches or how well it returns after release. Those are separate checks. The result also depends on the spandex ratio, knit construction, finishing and the way the garment is cut.\n\nUse a marked section of equal length on each sample. Record the relaxed length, the extended length and what happens after release. Repeat the check in both directions if the garment requires movement across the body. Then repeat the review on a sewn panel because a seam can change the fabric's response.",
+          "Four-way stretch means the fabric stretches along both its length and width. A polyester-spandex foil fabric can stretch further in one direction than the other. Compare it with nylon-spandex at the extension your pattern needs, using the same lining and seam.\n\nFor example, mark 10 cm on each relaxed swatch. If the pattern calls for 13 cm between those marks, the required stretch is 30% (3 cm divided by 10 cm). Release both samples and measure again after the same rest period. A gap of 10.5 cm leaves 5% extra length. Record that separately from the 30% stretch. Repeat in the other direction and check whether the foil opens up at either extension.",
         table: {
           headers: ["Test", "Practical method", "What to record"],
           rows: [
@@ -3652,7 +3665,7 @@ const allBlogArticles = [...editorialArticles,
   {
     title: "Metallic vs. Iridescent vs. Holographic Fabric: How Buyers Should Choose",
     slug: "metallic-vs-iridescent-vs-holographic-fabric",
-    updatedDate: "2026-12-31",
+    updatedDate: "2027-01-02",
     date: "2026-10-06",
     readTime: "10 min read",
     tags: ["Metallic Fabric", "Iridescent Fabric", "Holographic Fabric"],
@@ -3662,9 +3675,9 @@ const allBlogArticles = [...editorialArticles,
     imageAlt: "Iridescent metallic foil nylon spandex fabric surface for buyer comparison",
     excerpt:
       "A practical guide to choosing metallic, iridescent or holographic fabric by visual effect, stretch base, garment use, lighting and sampling requirements.",
-    metaTitle: "Metallic vs Iridescent vs Holographic | Nixia Fabric",
+    metaTitle: "Metallic vs Iridescent vs Holographic Fabric | Nixia Fabric",
     metaDesc:
-      "Compare metallic, iridescent and holographic fabric for dancewear, stage costumes, performance apparel and swimwear by appearance, stretch and sampling.",
+      "Compare two 160 GSM stretch fabrics under the same light, then check how a holographic scale pattern looks across a costume seam. See a stretch video and MOQs.",
     focusProducts: [
       "gold-rainbow-gradient-metallic-foil-4-way-stretch-fabric",
       "iridescent-mystic-metallic-foil-nylon-spandex-fabric",
@@ -3694,7 +3707,7 @@ const allBlogArticles = [...editorialArticles,
     sections: [
       {
         heading: "1. Start with the visual result, not the keyword",
-        table: fabricComparison(["H2013060101", "H2015030101", "H2013120105"]),
+        table: fabricComparison(["H2013060101", "H2013120107", "H2015030101", "H2013120105"]),
         callout: "Use a sleeve pattern as a viewing window. Check whether the scales still read as a pattern in that narrow space, then compare the same area in solid foil and iridescent foil.",
         body:
           "A product title may use metallic, iridescent or holographic as a shorthand, but buyers should describe the visual result they need. Do you want a clean reflective base for a full costume, a color-shifting surface that changes as the performer moves, or a more visible multi-color effect that reads strongly from a distance?\n\nThe same fabric can look calm in a flat product photo and much brighter under stage light. A stage costume viewed from the audience may need a stronger effect than a fitted dancewear panel seen at close range. The lighting, garment scale, camera use and movement all affect the final decision.",
@@ -3749,9 +3762,15 @@ const allBlogArticles = [...editorialArticles,
         ],
       },
       {
-        heading: "5. Check the base fabric before comparing the finish",
+        heading: "5. How do two 160 GSM stretch fabrics compare?",
         body:
-          "The base fabric controls much of the garment behavior. Nylon-spandex, spandex, milk-silk and stretch knit bases may all carry a foil finish, but they can differ in weight, drape, recovery and sewing response. Ask for the width, weight, thickness, composition or base material, stretch direction and MOQ for each sample.\n\nWhen comparing suppliers, make sure the samples are reasonably like-for-like. A lighter base or narrower width may make one quotation appear cheaper while changing the cutting yield and finished garment feel. Keep the surface comparison and the construction comparison as two separate steps.",
+          "For a fitted dance top, start with H2013060101 and H2013120107. Both are 59 inches wide, weigh 160 GSM and use a 95% polyester and 5% spandex base with four-way stretch. Both start at 50 m for stock orders. Confirm available colors before planning a run.\n\nPin the same area of each swatch over your lining. Keep the light and camera fixed. Turn the form a quarter turn and compare the broad reflection of full-print foil with the shifting bands on pink laser foil. Then stretch both pieces to the pattern width and check for show-through.",
+        callout: "For a visible scale pattern, add H2013120105. It weighs 180 GSM and starts at 200 m. Mark the seam allowance on two cuttings and check whether the scales meet when the seam is sewn.",
+        links: [
+          { href: "/products/full-print-hot-stamping-spandex-milk-silk/", label: "Check the 160 GSM full-print metallic base" },
+          { href: "/products/iridescent-laser-hot-stamping-stretch-ice-silk/#fabric-scenes", label: "Watch the pink laser foil stretch at 0:02" },
+          { href: "/applications/holographic-fabric-wholesale/#holographic-panels", label: "Compare two 180 GSM panels and request both swatches" },
+        ],
         table: {
           headers: ["Base factor", "Why it changes the decision", "Buyer action"],
           rows: [
@@ -3833,6 +3852,7 @@ const allBlogArticles = [...editorialArticles,
   {
     title: "Best Foil Fabric for Swimwear and Bikinis: A Buyer Guide",
     slug: "best-foil-fabric-for-swimwear-and-bikinis",
+    updatedDate: "2027-01-02",
     date: "2026-10-06",
     readTime: "11 min read",
     tags: ["Swimwear Fabric", "Foil Fabric", "Buyer Guide"],
@@ -3873,6 +3893,8 @@ const allBlogArticles = [...editorialArticles,
     sections: [
       {
         heading: "1. Start with the swimwear construction",
+        callout: "For a lined bikini, ask Nixia Fabric for H2015030102 and H2015030103 to compare two 200 GSM nylon-spandex finishes. Sew each with your lining and elastic. Ask whether a report covers that exact finish and color before making a chlorine or seawater resistance claim.",
+        links: [{ href: "/certifications/#report-checklist", label: "Check which fabric and color a test report covers" }],
         body:
           "Before choosing a foil effect, define the garment. A lined bikini top, one-piece swimsuit, competition-inspired piece and resort swim style may use different pattern shapes, seam tension and support construction. Tell the supplier whether the fabric will be used as the outer shell, a single layer, a lined panel or a decorative overlay.\n\nThe base fabric should be reviewed with the intended fit. A very close-fitting pattern places different demands on stretch and recovery than a looser cover-up. If the brand has a target garment weight, coverage level or hand feel, include that in the initial sample request.",
         bullets: [
@@ -4205,7 +4227,7 @@ const allBlogArticles = [...editorialArticles,
       },
       {
         "heading": "8. Confirm sample availability and order terms",
-        "body": "Nixia’s full-print foil stretch fabric is listed with a 95% polyester and 5% spandex base, a weight of 160 GSM, four-way stretch, and 22 stock colors. The product page includes swimwear and swim caps among its listed applications. Suitability for your cap still needs to be confirmed through sample evaluation and any required testing.\n\nThe listed minimum order quantity is 50m Stock / 200m Custom. Standard color cards and small swatches are free. Stock swatches take 1–3 working days to prepare. The buyer pays international shipping. Confirm current color availability, sample dimensions, shipping charges, and order terms before proceeding. Sample preparation time does not include transit time.\n\nIf you plan to use the fabric for a matching swimsuit and cap, evaluate each item separately and compare the finished samples together. Base the fabric order on the approved cutting layout, size mix, and allowances for cutting waste, sampling, and testing.\n\nFor the swimsuit in a coordinated collection, you can also compare the gold rainbow gradient metallic foil fabric listed below. Its product specifications are 80% nylon and 20% spandex, 200 GSM, and a minimum order quantity of 50m Stock / 200m Custom. It is listed for swimwear; the listing does not confirm suitability for swim caps. Evaluate each fabric for its own intended application.",
+        "body": "Nixia’s full-print foil stretch fabric is listed with a 95% polyester and 5% spandex base, a weight of 160 GSM, four-way stretch, and 22 stock colors. The product page includes swimwear and swim caps among its listed applications. Suitability for your cap still needs to be confirmed through sample evaluation and any required testing.\n\nThe listed minimum order quantity is 50m. Standard color cards and small swatches are free. Stock swatches take 1–3 working days to prepare. The buyer pays international shipping. Confirm current color availability, sample dimensions, shipping charges, and order terms before proceeding. Sample preparation time does not include transit time.\n\nIf you plan to use the fabric for a matching swimsuit and cap, evaluate each item separately and compare the finished samples together. Base the fabric order on the approved cutting layout, size mix, and allowances for cutting waste, sampling, and testing.\n\nFor the swimsuit in a coordinated collection, you can also compare the gold rainbow gradient metallic foil fabric listed below. Its product specifications are 80% nylon and 20% spandex, 200 GSM, and a minimum order quantity of 50m. It is listed for swimwear; the listing does not confirm suitability for swim caps. Evaluate each fabric for its own intended application.",
         "image": "/images/products/H2013060101/main/full-print-hot-stamping-spandex-milk-silk-main-3.webp",
         "imageWebp": "/images/products/H2013060101/main/full-print-hot-stamping-spandex-milk-silk-main-3.webp",
         "imageAlt": "Labeled color samples of full-print metallic foil stretch fabric",
@@ -4240,8 +4262,8 @@ const allBlogArticles = [...editorialArticles,
             ],
             [
               "Minimum order quantity",
-              "50m Stock / 200m Custom",
-              "50m Stock / 200m Custom"
+              "50m",
+              "50m"
             ],
             [
               "Approval required",

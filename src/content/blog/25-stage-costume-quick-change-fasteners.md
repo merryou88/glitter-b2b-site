@@ -6,6 +6,8 @@ For a quick-change costume, approve the fabric around the closure as well as the
 
 Build the opening with the proposed facing, reinforcement and overlap. Mark where the dresser should grip. Try the opening over the real underlayer with the costume in its expected position. Record who opens it, which hand reaches it and where the load lands. Use a spare sample for repeated handling.
 
+For a concert jacket, [film the shoulder under the show lights](/applications/foil-fabric-for-stage-costumes/#concert-costumes) after fastening it. A tilted overlap can move the brightest reflection across the opening.
+
 A [pleated foil knit](https://nixiafabric.com/products/double-layer-pleated-foil-knit-fabric/) lets you investigate whether folds hide the grip point. On a [shiny foil knit](https://nixiafabric.com/products/shiny-foil-4-way-stretch-knit-fabric/), inspect the face for a visible outline from the reinforcement. Select the intended material for the final trial; these examples have different constructions.
 
 ## Check what happens after the change

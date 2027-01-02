@@ -41,6 +41,19 @@ async function check(browser, width) {
     await section.locator(".inputs input").last().blur();
     await section.screenshot({style:"[data-capture-hide]{display:none!important}",path:process.env.PLANNER_SHOTS+"/order"+width+".png"});
   }
+  const remainder = section.locator(".remainder input");
+  await copies.fill("12");
+  await remainder.fill("2.4");
+  assert.match(await result.innerText(), /54.8 m needed. Meets/);
+  await quote.click();
+  assert.equal(await page.locator("#rfq-quantity").inputValue(),"54.8 m (stock estimate)");
+  await page.keyboard.press("Escape");
+  for (const invalid of ["-1","2.123",""]) {
+    await remainder.fill(invalid);
+    assert(await quote.isDisabled());
+    assert.equal(await quote.getAttribute("data-rfq-quantity"),null);
+  }
+  await remainder.fill("0");
   for(const bad of ["0","-1","1.5",""]) {
     await copies.fill(bad);
     assert(await quote.isDisabled());

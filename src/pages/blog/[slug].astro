@@ -1,4 +1,5 @@
 ---
+import FinishSwatches from "@components/FinishSwatches.astro";
 import SaveFabricButton from "../../components/SaveFabricButton.astro";
 /**
  * Blog Article Page — /blog/[slug]
@@ -272,6 +273,7 @@ const faqSchema = {
           </section>
         )}
 
+        {article.slug === "metallic-vs-iridescent-vs-holographic-fabric" && <FinishSwatches />}
         {article.sections.map((section, index) => (
           <section class="article-section" id={sectionNav[index].id}>
             <div class="article-section__heading">

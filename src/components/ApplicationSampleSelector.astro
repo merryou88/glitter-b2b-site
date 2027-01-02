@@ -1,5 +1,6 @@
 ---
 import type { performanceProducts } from "@data/allProducts";
+import { comparisonBase } from "@data/fabricComparison";
 import SampleRequest from "./SampleRequest.astro";
 
 interface Props {
@@ -39,7 +40,7 @@ const rows = products.map(product => {
               </a>
             </th>
             <td data-label="Effect">{effect}</td>
-            <td data-label="Base fabric">{product.specs.baseMaterial}</td>
+            <td data-label="Base fabric">{comparisonBase(product)}</td>
             <td data-label="Width">{product.specs.width}</td>
             <td data-label="GSM">{product.specs.weight}</td>
             <td data-label="Stretch">{stretch}</td>

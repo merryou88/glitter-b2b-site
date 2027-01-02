@@ -101,6 +101,29 @@ const mapUrl = "https://maps.google.com/maps?q=" + encodeURIComponent(factoryAdd
       </div>
     </section>
 
+    <section class="container facts" id="supplier-facts" aria-labelledby="facts-title">
+      <h2 id="facts-title">Supplier facts</h2>
+      <dl>
+        <div><dt>Brand and company</dt><dd>Nixia Fabric · {legalName} Since 2013.</dd></div>
+        <div><dt>Locations in China</dt><dd>Guangzhou factory · Yiwu showroom</dd></div>
+        <div><dt>Stock orders</dt><dd>From 50 m. Dispatch in 3–5 days after order and stock confirmation.</dd></div>
+        <div><dt>Made to order or custom</dt><dd>From 200 m. Made-to-order production takes 7–15 days. Confirm timing for custom development.</dd></div>
+        <div><dt>Samples</dt><dd>Standard color cards and small swatches are free. Custom samples carry a fee. Buyers pay international shipping.</dd></div>
+        <div><dt>Quotes and shipping</dt><dd>We reply by email within 24 hours. Transit time is separate from preparation and production.</dd></div>
+      </dl>
+      <div class="actions"><a href="/collections/in-stock-4-way-stretch-fabric/">Compare stock fabrics →</a><a href="/sample-policy/">Sample terms →</a></div>
+    </section>
+
+    <section class="container facts" id="verify-supplier" aria-labelledby="verify-heading">
+      <h2 id="verify-heading">How can I verify the factory before ordering?</h2>
+      <dl>
+        <div><dt>Check the production site</dt><dd>Watch the <a href="#workshop-video">Guangzhou workshop tour</a> for foil transfer and inspection. To see the line in person, <a href="#visit">arrange a factory visit</a>. The Yiwu showroom is for comparing samples.</dd></div>
+        <div><dt>Check the exact material</dt><dd>Send the SKU, shade and destination market. <a href="/certifications/#report-checklist">Check the scope of any test report</a> against your base fabric and finish before relying on it.</dd></div>
+        <div><dt>Agree on a production reference</dt><dd>Keep a labeled cutting and agree on the face, direction and color before bulk production. <a href="#foil-approval">See how we check the first piece</a>.</dd></div>
+      </dl>
+      <div class="actions"><a href="/resources/foil-fabric-guide/">Choose a swatch by garment →</a><a href="/custom-fabric/">Discuss a custom finish →</a></div>
+    </section>
+
     <section id="workshop-video" class="band">
       <div class="container">
         <div class="row">
@@ -239,6 +262,10 @@ const mapUrl = "https://maps.google.com/maps?q=" + encodeURIComponent(factoryAdd
   [id] { scroll-margin-top: 96px }
   .block, .band { padding-block: clamp(38px, 4vw, 64px) }
   .band { background: #f4f6f9 }
+  .facts { padding-bottom: 3rem; scroll-margin-top: 7rem }
+  .facts dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 300px),1fr)); gap:1.3rem 2rem; margin:1.5rem 0 }
+  .facts dl div { border-top:1px solid #d3dcdf; padding-top:.85rem }
+  .facts dt { font-weight:700; margin-bottom:.3rem }
   h1,h2,h3,p,ol,dl,dd,figure { margin: 0 }
   h2,h3,strong,dd,summary { color: var(--ink) }
   h2 { font-size: clamp(1.65rem, 2.5vw, 2.2rem); line-height: 1.16 }

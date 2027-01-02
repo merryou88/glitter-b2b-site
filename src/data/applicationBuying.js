@@ -1,4 +1,16 @@
 export const applicationBuying = {
+  "fashion-fabrics": {
+    question: "How do I choose foil fabric for a party dress or evening gown?",
+    comparison: "application-samples",
+    routes: [
+      ["H2013120107", "Party dress bodice", "Baste pink laser foil over your lining. Check the bust seam under flash and again in warm indoor light."],
+      ["H2015030120", "Evening dress overlay", "Lay gold botanical chiffon over two lining colors. Gather one edge to see whether the leaves remain distinct."],
+      ["H2015030134", "Sheer skirt layer", "Compare one and two layers of star tulle over the same skirt. Check where motifs overlap at the waist."],
+      ["H2013120106", "Festival skirt", "Ask for a full-width gradient photo. Mark the waistband and hem before cutting the shortest and longest sizes."],
+      ["H2015030107", "Foil denim jacket", "Fold the non-stretch denim into a collar and topstitch through the seam stack. Inspect the fold along the silver or gold face."],
+      ["H2015030131", "Printed skirt panel", "Place the leopard spots across a side seam. Check the repeat and allow extra length if the two sides must match."],
+    ],
+  },
   "foil-fabric-for-stage-costumes": {
     question: "Which finish works for each part of a stage costume?",
     comparison: "stage-costume-fabric-comparison",

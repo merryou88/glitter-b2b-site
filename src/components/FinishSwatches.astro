@@ -1,0 +1,47 @@
+---
+import { performanceProducts } from "@data/allProducts";
+import { responsiveImage } from "../lib/responsive-image";
+const choices = [
+  ["H2013060101", "Metallic", "Look for a continuous reflection across a curved seam."],
+  ["H2013120107", "Iridescent", "Turn the panel slowly and follow the color shift."],
+  ["H2015030110", "Holographic", "Check whether individual dots remain visible from the back row."],
+];
+const swatches = await Promise.all(choices.map(async ([sku, finish, check]) => {
+  const item = performanceProducts.find(p => p.sku === sku);
+  if (!item?.inStock || item.specs.moq !== "50m") throw new Error("Review stock swatch " + sku);
+  return { item, finish, check, photo: await responsiveImage(item.mainImageWebp) };
+}));
+---
+<section id="finish-swatches" aria-labelledby="finish-title">
+  <h2 id="finish-title">Which three foil finishes should I sample together?</h2>
+  <p>For a side-by-side comparison, Nixia Fabric offers metallic H2013060101, iridescent H2013120107 and holographic H2015030110. Each starts at 50 m in available stock colors. Check the length available in your shade before ordering.</p>
+  <div class="trio">
+    {swatches.map(({ item, finish, check, photo }) => (
+      <div data-finish-sku={item.sku}>
+        <a href={"/products/" + item.slug + "/"}>
+          <img src={photo.src} srcset={photo.srcSet.attribute} sizes="(max-width:640px) 90vw, 270px" {...photo.attributes} alt={item.mainImageAlt} loading="lazy" />
+          <strong>{finish}</strong> {item.sku}
+        </a>
+        <span>{item.specs.weight} · {item.specs.baseMaterial}</span>
+        <p>{check}</p>
+      </div>
+    ))}
+  </div>
+  <p>These catalog photos were taken separately. Pin equal pieces over the same lining and film one turn with the light and camera fixed. Check stretch and recovery separately because the bases differ.</p>
+  <a class="btn btn--primary" href="/contact/" data-rfq-open data-rfq-intent="sample" data-rfq-selected-products={JSON.stringify(swatches.map(s => s.item.sku))} data-cta-location="guide_finish_trio" aria-haspopup="dialog" aria-controls="rfq-quote-modal">Request all three swatches</a>
+  <small>Standard swatches are free. Buyers pay international shipping. <a href="/resources/sample-test-checklist/">Print the test checklist</a></small>
+</section>
+<style>
+  section {scroll-margin-top:calc(var(--header-height) + 1rem);margin-block:2rem;padding-block:1.5rem;border-block:1px solid var(--color-border)}
+  h2 {font-size:clamp(1.3rem,2.1vw,1.8rem);line-height:1.2}
+  p {margin-block:.8rem;line-height:1.6}
+  .trio {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.2rem 0}
+  img {display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:.55rem;margin-bottom:.6rem}
+  .trio a,small a {text-decoration:underline;text-underline-offset:.2em;color:var(--color-primary)}
+  .trio a,.trio p,span,small {font-size:.9rem;line-height:1.5}
+  strong,span,small {display:block}
+  strong {font-size:1.07rem}
+  small,span {margin-top:.6rem}
+  .btn {white-space:normal;text-align:center}
+  @media(max-width:660px){.trio{grid-template-columns:1fr}.trio div{display:flow-root}.trio img{width:37%;float:left;margin:0 .8rem .5rem 0}.trio p{margin:.5rem 0}}
+</style>

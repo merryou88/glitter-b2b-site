@@ -40,7 +40,7 @@ const webPageData = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   name: "Wholesale Foil Fabric Supplier | Nixia Fabric",
-  description: "Wholesale foil fabric supplier in Guangzhou for dancewear and stage costumes. Free standard swatches. Stock from 50 m and custom orders from 200 m.",
+  description: "Wholesale foil fabric supplier in Guangzhou for fashion and stage costumes. Free standard swatches. Stock from 50 m and custom orders from 200 m.",
   url: "https://nixiafabric.com",
 };
 
@@ -51,7 +51,7 @@ const homeProductImages = import.meta.glob<{ default: ImageMetadata }>(
 const homeImageSizes = "(max-width: 640px) calc(50vw - 22px), (max-width: 959px) calc(50vw - 34px), (max-width: 1280px) calc(25vw - 27px), 293px";
 
 const featuredFabrics = [
-  { sku: "H2013120107", title: "Iridescent Laser", description: "Smooth color shifts for fitted dancewear" },
+  { sku: "H2013120107", title: "Iridescent Laser", description: "Color shifts for party dresses" },
   { sku: "H2015030116", title: "Mirror Squares", description: "Bold reflections for stage costumes" },
   { sku: "H2013060101", title: "Full-Print Metallic", description: "22 stock colors for team outfits" },
   { sku: "H2015030118", title: "Metallic Mesh", description: "Lightweight overlays for dresses" },
@@ -109,17 +109,10 @@ const applications = [
     featured: true,
   },
   {
-    title: "Performance Wear",
-    linkLabel: "See cheerleading fabrics",
-    desc: "Match team colors across lettering, sleeve stripes and skirt panels before ordering.",
-    href: "/applications/cheerleading-performance-costume-fabric/",
-    featured: true,
-  },
-  {
-    title: "Dancewear",
-    linkLabel: "Select dancewear samples",
-    desc: "Test stretch foil fabric over your lining. Check coverage at full reach and recovery at the elbows.",
-    href: "/applications/dancewear-fabric-supplier/#dancewear-samples",
+    title: "Fashion & Eveningwear",
+    linkLabel: "Compare fashion fabrics",
+    desc: "See how star tulle, gold chiffon and pink laser foil look as dress layers and fitted panels.",
+    href: "/applications/fashion-fabrics/",
     featured: true,
   },
   {
@@ -127,12 +120,19 @@ const applications = [
     linkLabel: "Compare holographic effects",
     desc: "Compare smooth laser foil, gradients, snakeskin and mermaid scales at the size of your costume panel.",
     href: "/applications/holographic-fabric-wholesale/#holographic-effects",
+    featured: true,
   },
   {
-    title: "Party Wear",
-    desc: "For a party dress with a blue-purple gradient, sample this 180 GSM stretch knit under the lighting planned for the event.",
-    href: "/products/blue-purple-gradient-laser-foil-spandex-fabric/",
-    linkLabel: "View blue-purple gradient knit",
+    title: "Dancewear",
+    linkLabel: "Select dancewear samples",
+    desc: "Test stretch foil fabric over your lining. Check coverage at full reach and recovery at the elbows.",
+    href: "/applications/dancewear-fabric-supplier/#dancewear-samples",
+  },
+  {
+    title: "Performance Wear",
+    linkLabel: "See cheerleading fabrics",
+    desc: "Match team colors across lettering, sleeve stripes and skirt panels before ordering.",
+    href: "/applications/cheerleading-performance-costume-fabric/",
   },
   {
     title: "Festival & Carnival Costumes",
@@ -189,7 +189,7 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
 <Layout
   title={webPageData.name}
   description={webPageData.description}
-  keywords="foil fabric supplier, wholesale foil fabric, foil stretch fabric, laser foil fabric, iridescent foil fabric, performance fabric, stage costume fabric"
+  keywords="foil fabric supplier, wholesale foil fabric, foil stretch fabric, laser foil fabric, iridescent foil fabric, fashion fabrics, stage costume fabric"
   structuredData={[webPageData]}
   footerFocus="foil"
 >
@@ -264,7 +264,7 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
     <div class="container">
       <div class="section-header section-header--center section-header--compact">
         <h2>Find foil fabrics by application</h2>
-        <p>Choose the part of the costume you need to test, from a fitted sleeve to a full skirt.</p>
+        <p>Choose a fabric for the garment you’re making, from a sheer evening skirt to a concert bodysuit.</p>
       </div>
 
       <div class="applications-grid" aria-label="Foil fabric applications">
@@ -348,7 +348,7 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
       <div class="section-header section-header--center section-header--compact">
         <span class="eyebrow">WHOLESALE SOURCING</span>
         <h2>How to choose wholesale foil fabric</h2>
-        <p>Start with the finish you want, then check the base fabric, stretch direction and minimum for each color.</p>
+        <p>Browse the <a class="sample-email" href="/products/#foil-fabric">foil fabric catalog</a> by finish, then check the base, stretch direction and minimum for each color.</p>
       </div>
 
       <div class="capability-bar" aria-label="Compare foil finishes and order options">

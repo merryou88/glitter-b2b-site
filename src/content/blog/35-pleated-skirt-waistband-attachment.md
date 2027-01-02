@@ -6,6 +6,8 @@ A pleated foil skirt needs a waistband trial that includes the pleat bulk and fi
 
 Use the planned waistband length, pleat depth, seam allowance and lining. Mark quarter points on both the waistband and skirt edge. Join the sample at those marks, then check whether the gathers remain balanced around the circumference. Include the intended closure if it changes the seam length or overlap.
 
+If the skirt has an overlay, [select an eveningwear swatch](/applications/fashion-fabrics/#application-samples) and include it in the waistband seam. Count every layer at the closure.
+
 The [double-layer pleated foil knit](https://nixiafabric.com/products/double-layer-pleated-foil-knit-fabric/) is listed as a 200 GSM, 58-inch fabric. Compare it with [full-print metallic stretch fabric](https://nixiafabric.com/products/full-print-hot-stamping-spandex-milk-silk/) only if the design calls for a different skirt or waistband construction. The listings describe different product facts, not proven compatibility as one garment.
 
 For a contrast waistband, fold the [160 and 200 GSM metallic spandex options](/collections/metallic-spandex-fabric/#compare) over the same elastic. Check the thickness where the pleats meet the band.

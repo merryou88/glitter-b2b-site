@@ -1,0 +1,45 @@
+---
+import { stockFourWay } from "@data/stockFourWay";
+import { fabricTests } from "@data/fabricTests";
+import { fabricVideoGuide } from "@data/fabricVideoGuide";
+const { product } = Astro.props;
+const { sku, applications, specTable } = product;
+const stretch = specTable.find(row => ["Stretch","Elasticity"].includes(row.label))?.value ?? "";
+const use = applications[0]?.toLowerCase();
+const stock = stockFourWay.find(item => item.sku === sku);
+const results = fabricTests.filter(test => test.sku === sku);
+const [limit, method] = /non-stretch/i.test(stretch)
+  ? ["Avoid close-fitting patterns that rely on fabric stretch for movement.", "Make a mock-up with the intended ease and closure. Check for pulling at seams during movement."]
+  : /slight lengthwise/i.test(stretch)
+  ? ["Keep the greater stretch across the width where the pattern needs it. Avoid rotating panels just to save yardage.", "Cut two strips at right angles. Mark equal lengths and compare extension under the same load before placing the pattern."]
+  : /slight stretch/i.test(stretch)
+  ? ["Avoid compression panels and patterns that require substantial stretch in both directions.", "Baste a panel with the planned seam allowance. Check movement and look for exposed base yarn along the seam."]
+  : /4-way stretch/i.test(stretch)
+  ? ["For compression garments, confirm recovery against an approved sample before cutting.", "Mark 10 cm in each direction. Stretch to the pattern requirement, release and measure again after a fixed rest time. Record both lengths and the rest time."]
+  : ["If the pattern requires four-way stretch, verify both directions before ordering.", "Cut a lengthwise strip and a crosswise strip. Compare extension and recovery against your approved fabric using the same load and rest time."];
+---
+<section class="container checks" id="fabric-checks" aria-labelledby="checks-heading">
+  <h2 id="checks-heading">Before you cut {sku}</h2>
+  <div class="pair">
+    <div><h3>Fit and limitations</h3>
+      <p>{stock?.check ?? (use ? "Consider this fabric for " + use + ". " + limit : limit)}</p>
+      {stock && <a href="/collections/in-stock-4-way-stretch-fabric/#specifications">Compare stock weights and finishes →</a>}
+    </div>
+    <div><h3>Swatch test</h3><p>{method}</p>
+      <a href="/resources/sample-test-checklist/">Print the sample checklist →</a>
+    </div>
+  </div>
+  {fabricVideoGuide[sku] && <p><a href="#fabric-scenes">View the {sku} video</a> · The footage shows appearance and movement. It does not measure stretch recovery.</p>}
+  {results.length > 0 && <div><h3>Fabric test results by lot</h3>
+    {results.map(test => <p><strong>{test.metric} · {test.result}</strong><br/>{test.date} · Lot {test.lot} · {test.color} · {test.method} <a href={test.evidencePath}>View test record</a></p>)}
+  </div>}
+</section>
+<style>
+  .checks { padding-block:2rem; scroll-margin-top:7rem; color:#203145 }
+  h2 { font-size:clamp(1.35rem,2vw,1.85rem); letter-spacing:-.02em }
+  .pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:1rem; margin:1rem 0 }
+  .pair div { background:#f3f6f9; border-radius:12px; padding:1.25rem }
+  h3 { font-size:1.05rem }
+  p { line-height:1.65; margin:.5rem 0; color:#455569 }
+  a { color:#145789; font-weight:600; text-decoration:underline; text-underline-offset:3px }
+</style>

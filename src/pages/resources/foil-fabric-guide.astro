@@ -1,0 +1,105 @@
+---
+import Layout from "@layouts/Layout.astro";
+import { responsiveImage } from "../../lib/responsive-image";
+import { performanceProducts } from "@data/allProducts";
+import { buildCatalog, finishShortcuts } from "@data/fabricTaxonomy";
+const { rows } = buildCatalog(performanceProducts);
+const finishes = finishShortcuts.map(({ effect, id }) => ({
+  effect, id, count: rows.filter(row => row.effect.includes(effect)).length,
+})).filter(link => link.count);
+const title = "Foil Fabric Guide for Wholesale Buyers | Nixia Fabric";
+const description = "Choose a foil finish and base for dresses, stage costumes or team uniforms. Compare stock swatches, check the first piece and prepare a bulk fabric quote.";
+const canonical = "https://nixiafabric.com/resources/foil-fabric-guide/";
+const routes = [
+  ["H2013120107","Fitted bodice","Which way does the fabric stretch?","Mark both directions on a swatch. Compare recovery after release and check the lining at full reach.","/applications/dancewear-fabric-supplier/#dancewear-samples","Compare stretch knits"],
+  ["H2015030120","Evening skirt","How much of the lining shows?","Layer chiffon and tulle over the actual lining. Compare the hem and gathered waist in backlight.","/applications/fashion-fabrics/#fabric-routes","Compare sheer layers"],
+  ["H2015030116","Concert jacket","Can the audience see the pattern?","Film the shoulder from close up and from the back row. Check whether the mirror squares stay distinct.","/applications/foil-fabric-for-stage-costumes/#concert-costumes","Plan the camera test"],
+  ["H2013090102","Team uniform","Will the panel match the trim?","Pin the trim to a curved sample. Turn it under the event lighting and keep an approved cutting for reorders.","/applications/cheerleading-performance-costume-fabric/#cheerleading-shortlist","Review team colors"],
+];
+const examples = await Promise.all(routes.map(async ([sku,name,question,check,href,label])=>{
+  const p=performanceProducts.find(item=>item.sku===sku);
+  if(!p) throw new Error("Unknown guide example "+sku);
+  return {p,name,question,check,href,label,pic:await responsiveImage(p.mainImageWebp)};
+}));
+const structuredData=[
+  {"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[
+    {"@type":"ListItem",position:1,name:"Home",item:"https://nixiafabric.com/"},
+    {"@type":"ListItem",position:2,name:"Foil Fabric Guide",item:canonical}]},
+  {"@context":"https://schema.org","@type":"CollectionPage",name:"Foil Fabric Guide",url:canonical,description,
+   mainEntity:{"@type":"ItemList",itemListElement:examples.map(({name,href},i)=>({"@type":"ListItem",position:i+1,name,url:new URL(href,canonical).href}))}}
+];
+---
+<Layout {title} {description} {canonical} {structuredData} footerFocus="foil">
+  <div class="container guide">
+    <header>
+      <span class="eyebrow">Wholesale sourcing</span>
+      <h1>Foil Fabric Guide</h1>
+      <p>Start with the part of the garment that has to move, hold its shape or catch the light. Choose the base for that job, then compare the finish on a sewn sample.</p>
+      <a href="/blog/what-is-foil-fabric-wholesale-buyer-guide/">What is foil fabric?</a>
+    </header>
+    <section id="by-garment">
+      <h2>What should I check first?</h2>
+      <div class="examples">
+        {examples.map(({p,name,question,check,href,label,pic})=>(
+          <article>
+            <a href={"/products/"+p.slug+"/"}>
+              <img src={pic.src} srcset={pic.srcSet.attribute} {...pic.attributes} alt={p.mainImageAlt} sizes="(max-width:600px) 90vw, 300px" />
+              {p.sku} · {p.specs.weight}
+            </a>
+            <h3>{name}</h3>
+            <strong>{question}</strong><p>{check}</p>
+            <a href={href}>{label} →</a>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section id="finish">
+      <h2>How do I specify a finish?</h2>
+      <p>Ask for metallic foil for a continuous reflection, iridescent foil for shifting color or holographic dots for separate flashes. A gradient describes where the colors fall across the fabric. Send a marked photo showing which band should meet the waist or hem.</p>
+      <h3>Browse fabrics by finish</h3>
+      <nav aria-label="Catalog by finish">
+        {finishes.map(({ effect, id, count }) =>
+          <a href={`/products/#${id}`}>{effect} fabric ({count} styles)</a>)}
+      </nav>
+      <p>Some styles combine finishes. For a fitted bodice, narrow the list to 4-way stretch, then check the swatch over your lining.</p>
+      <nav aria-label="Finish comparisons">
+        <a href="/blog/metallic-vs-iridescent-vs-holographic-fabric/#finish-swatches">Sample three finishes</a>
+        <a href="/blog/hot-stamping-foil-finish-guide/">How heat transfer works</a>
+        <a href="/applications/holographic-fabric-wholesale/#holographic-panels">Compare pattern sizes</a>
+        <a href="/blog/gradient-foil-placement/">Plan gradient placement</a>
+      </nav>
+    </section>
+    <section id="order">
+      <h2>From a swatch to a production order</h2>
+      <ol>
+        <li><strong>Choose a supply option.</strong> Nixia Fabric offers <a href="/collections/in-stock-4-way-stretch-fabric/">stock four-way stretch fabrics</a> from 50 m. For <a href="/custom-fabric/">custom development</a> or made-to-order styles, allow a minimum of 200 m. Confirm the available length in each shade.</li>
+        <li><strong>Request the right sample.</strong> Standard color cards and small swatches are free. Buyers pay international shipping. Ask for a larger cutting and its cost if you need a full panel. <a href="/sample-policy/">Check sample terms</a>.</li>
+        <li><strong>Approve the construction.</strong> Use the <a href="/resources/sample-test-checklist/">printable checklist</a> to record the fabric code, direction, lining and light. Keep a matching reference for the <a href="/factory/#foil-approval">first production check</a>.</li>
+        <li><strong>Request a quote.</strong> Send the SKU, shade, <a href="/applications/dancewear-fabric-supplier/#dancewear-order">estimated meters</a>, usable width, destination and cutting date. Ask for dispatch and transit times separately.</li>
+      </ol>
+      <a href="/contact/" class="btn btn--primary" data-rfq-open data-rfq-intent="sample-and-quote" data-cta-location="foil_guide_quote" aria-haspopup="dialog" aria-controls="rfq-quote-modal">Request samples and a quote</a>
+    </section>
+  </div>
+</Layout>
+<style>
+  .guide {padding-block:clamp(2rem,5vw,4rem);color:#34465c;line-height:1.65}
+  header,section {margin-bottom:2rem}
+  header p,section>p,ol {max-width:77ch;margin:.75rem 0 1rem}
+  h1 {font-size:clamp(2rem,5vw,3.6rem)}
+  h2 {font-size:clamp(1.4rem,3vw,2rem);margin-bottom:1rem}
+  h3 {font-size:1.24rem;margin:.65rem 0}
+  a:not(.btn) {color:#174a76;text-decoration:underline;text-underline-offset:.2em;font-weight:600}
+  .examples {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem}
+  article {display:flex;flex-direction:column;font-size:.94rem}
+  article p {margin:.4rem 0 .8rem}
+  article a:last-child {margin-top:auto}
+  img {display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:.6rem;margin-bottom:.65rem}
+  #finish {padding:clamp(1rem,3vw,2rem);background:#f2f6fa;border-radius:.75rem}
+  nav {display:flex;flex-wrap:wrap;gap:.65rem 1.6rem}
+  ol {list-style:decimal;padding-left:1.4rem}
+  li {margin-bottom:.8rem;padding-left:.3rem}
+  section {scroll-margin-top:calc(var(--header-height) + 1rem)}
+  .btn {white-space:normal;text-align:center}
+  @media(max-width:960px){.examples{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:580px){.examples{grid-template-columns:minmax(0,1fr)}}
+</style>

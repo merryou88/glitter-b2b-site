@@ -1,6 +1,8 @@
 ---
+import { surfaceEffect, productMoq } from "@data/fabricComparison";
 import { brand } from "@data/companyLocations";
 import { fabricVideoGuide } from "@data/fabricVideoGuide";
+import FabricChecks from "./FabricChecks.astro";
 import VideoSample from "./VideoSample.astro";
 import FabricPhotos from "./FabricPhotos.astro";
 /**
@@ -93,7 +95,16 @@ export interface Props {
 
 export function buildProductSchema(product: Props["product"], canonicalUrl: string) {
   const specs = new Map(product.specTable.map(({ label, value }) => [label, value]));
-  const properties = ["Width", "Weight", "Stretch", "MOQ", "Color", "Pattern / Construction"];
+  const properties = [
+    ["Width", specs.get("Width") || product.specs.width],
+    ["Weight", specs.get("Weight") || product.specs.weight],
+    ["Stretch", specs.get("Stretch") || specs.get("Elasticity")],
+    ["MOQ", productMoq(product)],
+    ["Stock status", product.stockStatus],
+    ["Surface effect", surfaceEffect(product)],
+    ["Color", specs.get("Color") || product.availableColors],
+    ["Pattern / Construction", specs.get("Pattern / Construction") || specs.get("Pattern") || specs.get("Construction")],
+  ];
   // Only use swatches or gallery close-ups when the SKU has fewer than two details.
   const images = new Set([
     product.mainImageUrl,
@@ -123,8 +134,8 @@ export function buildProductSchema(product: Props["product"], canonicalUrl: stri
     category: "Foil fabric",
     material: specs.get("Base Fabric") || specs.get("Base Material") || specs.get("Material") || specs.get("Composition"),
     additionalProperty: properties
-      .filter(name => specs.get(name)?.trim())
-      .map(name => ({ "@type": "PropertyValue", name, value: specs.get(name) })),
+      .filter(([, value]) => value?.trim())
+      .map(([name, value]) => ({ "@type": "PropertyValue", name, value })),
   };
 }
 
@@ -1313,6 +1324,8 @@ const heroVideo = product.video
     </div>
   </section>
 )}
+
+<FabricChecks product={product} />
 
 <!-- Related Products -->
 {relatedProducts.length > 0 && (

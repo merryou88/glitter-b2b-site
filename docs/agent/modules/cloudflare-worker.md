@@ -71,3 +71,11 @@ RFQ 传入 sampleSkus 时验证 1–3 个不重复的公开 SKU，顺序和 prod
 
 ## 采购事件与询盘判定
 新增日汇总与伪匿名判定记录，保留 180 天。仅持有监控密钥且来自正式站的管理 POST 可按原状态更新为 pending、qualified 或 invalid，过期状态返回 409。排除统计的管理员仍可判定。受理日期和渠道保持不变，发信结果按随机编号关联，禁止记录表单原文。（REQ-WORKER-007）
+
+### REQ-WORKER-008 ChatGPT 来源去重
+
+- 状态：active
+- 当前规则与验收条件：仅在 AI 渠道内按来源匹配。按中国日及会话去重，受理编号关联人工判定，180 天清理，不新增上报字段，不重复累计渠道。
+- 实现：rfq-worker/src/buyerFunnel.ts
+- 验证：node scripts/test-monitor-conversions.mjs、npm run deploy:dry-run（rfq-worker）
+- 最后变更编号：CHG-20270102-003-supplier-quotes

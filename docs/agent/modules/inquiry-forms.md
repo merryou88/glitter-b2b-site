@@ -143,3 +143,33 @@ REQ-FORM-023。仅同页同款已播放时给询盘附加 video_status，复用�
 - 实现：DancewearOrderPlanner.astro、scripts/test-dancewear-order.cjs
 - 验证：npm run build、node scripts/test-dancewear-order.cjs、node scripts/check-internal-links.mjs --main
 - 最后变更编号：CHG-20270101-039-dancewear-colors
+
+### REQ-FORM-029 舞服现货双款询价
+
+- 状态：active
+- 当前规则与验收条件：舞服供应商比较按钮复用现有弹窗，准确带入 H2013060101 和 H2013120101，保留自选入口。
+- 实现：src/components/DancewearSampleGuide.astro
+- 验证：npm run build、LOCAL_DIST=1 node scripts/test-buyer-monitor.cjs、node scripts/check-internal-links.mjs --main
+- 最后变更编号：CHG-20270102-003-supplier-quotes
+
+### REQ-FORM-030 三款现货索样与尾版预填
+
+- 状态：active
+- RFQQuoteModal.astro 允许集合页展示的款号参与多款索样，三款为 H2013120107、H2013120101、H2015030102。舞服询价沿用原数量字段，剩余排版留空、负数或超过两位小数时清除预填并禁用报价入口。
+- 验证：npm run build、node scripts/check-internal-links.mjs --main、LOCAL_DIST=1 node scripts/test-buyer-monitor.cjs、node scripts/test-dancewear-order.cjs
+- 最后变更编号：CHG-20270102-004-stock-weights
+
+### REQ-FORM-031 系列页双款索样
+
+- 状态：active
+- 当前规则与验收条件：复用系列页已有款号校验，按固定顺序传入两款，类型为 sample。模拟提交验证 sampleSkus 和 productSku。
+- 实现：src/pages/collections/[slug].astro、src/components/RFQQuoteModal.astro
+- 验证：npm run build、node scripts/check-internal-links.mjs --main、node scripts/test-finish-pairs.cjs
+- 最后变更编号：CHG-20270102-007-finish-pairs
+
+### REQ-FORM-032 面料采购指南及效果选样
+
+- 状态：active
+- RFQQuoteModal.astro 按 #finish-swatches 的可见款号允许三款联合索样。H2013060101、H2013120107、H2015030110 均应为 50m 现货，状态变化时需复核。沿用 sampleSkus。
+- 验证：npm run build、node scripts/check-internal-links.mjs --main、LOCAL_DIST=1 node scripts/test-buyer-monitor.cjs、node scripts/test-finish-pairs.cjs
+- 最后变更编号：CHG-20270102-008-foil-guide

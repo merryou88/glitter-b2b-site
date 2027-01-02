@@ -24,6 +24,8 @@ Closing the gap in a relaxed sample is insufficient if the seam then cannot exte
 
 Retain the approved seam sample with machine setup reference, thread, orientation, garment zone and inspector's decision. If the line opens only in one size, revisit fit strain before changing every machine setting. A production instruction should identify the approved construction and the condition that triggers a hold.
 
+When a seam joins [four-way stretch foil to slight-stretch snakeskin](/applications/holographic-fabric-wholesale/#holographic-spandex), mark equal lengths on each side of the join. Note which side pulls tight first as the wearer moves.
+
 For [cheerleading uniform fabrics](https://nixiafabric.com/applications/cheerleading-performance-costume-fabric/), [send front and reverse seam photos and the movement brief](https://nixiafabric.com/contact/#inquiry).
 
 **What if the seam closes as soon as the wearer relaxes?** Record the same seam at rest and at the point in the movement where the gap opens. Label both photos with the garment size and seam location so the machinist can repeat the check.

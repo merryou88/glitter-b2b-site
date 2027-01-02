@@ -23,6 +23,8 @@ Imagine a designer wants the transition halfway down two finished panels. For a 
 |Size rule|Half the finished panel length|
 |Exception|Show side seam mismatch for approval before cutting|
 
+If the skirt comes in several lengths, [compare a gradient with a repeating scale pattern](/applications/holographic-fabric-wholesale/#holographic-panels). Shorten the paper template at the hem and see which part of each design disappears.
+
 These are design instructions, not manufacturing tolerances. Give the pattern maker a transparent outline for each size and ask for a trial layout. If the layout wastes too much material, consider moving the gradient to a smaller insert or allowing a wider placement range.
 
 **Can the opposite panel simply be turned around?** Check two face-up cuttings side by side. Turning one may reverse the transition or change its reflected appearance. Approve the pair before authorizing mirrored layouts.

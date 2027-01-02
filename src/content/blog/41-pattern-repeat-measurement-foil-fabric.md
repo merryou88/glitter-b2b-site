@@ -6,6 +6,8 @@ To measure a fabric pattern repeat, choose an identifiable point on one motif an
 
 On a [holographic mermaid-scale knit](https://nixiafabric.com/products/holographic-mermaid-scale-milk-silk-stretch-fabric/), the tip of a scale makes a better reference than its brightest reflection. On [rainbow stripe foil fabric](https://nixiafabric.com/products/rainbow-stripe-foil-4-way-stretch-fabric/), look for the return of the whole color sequence. The distance between adjacent stripes can be much smaller than the distance between two equivalent blue stripes.
 
+For a small skirt panel, [compare the holographic scale motif with a blue-purple gradient](/applications/holographic-fabric-wholesale/#holographic-panels). Count complete scales inside the seam line and mark the gradient boundary separately.
+
 Lay the sample flat without pulling it. Mark the lengthwise direction. If adjacent rows are staggered, sketch the offset and follow a single column until its starting arrangement returns. When the motif disappears beyond a small swatch, ask for a larger cutting or a ruler photograph showing two complete cycles.
 
 On [round foil discs](/products/round-sequin-effect-stretch-rib-knit/), measure from center to center along one row. On [paired half moons](/products/half-moon-sequin-effect-stretch-rib-knit/), start at the gap within a pair and find the next matching gap. Counting each half as a new repeat can give the cutter the wrong spacing.

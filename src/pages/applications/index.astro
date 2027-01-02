@@ -13,11 +13,11 @@ function fabric(sku: string) {
 
 const scenes = [
   { title: "Stage Costumes", note: "Metallic shine under stage lights", image: "/shots/application-costume-foil.webp", href: "/applications/foil-fabric-for-stage-costumes/" },
+  { title: "Fashion Apparel", note: "Evening layers, party dresses and foil denim", image: "/images/applications/fashion.webp", href: "/applications/fashion-fabrics/" },
   { title: "Dancewear", note: "Four-way stretch for movement", image: "/images/applications/dance.webp", href: "/applications/dancewear-fabric-supplier/" },
   { title: "Cheerleading", note: "Team colors and foil accents", image: "/images/applications/cheer.webp", href: "/applications/cheerleading-performance-costume-fabric/" },
   { title: "Gymnastics", note: "Blue-purple gradient foil for leotards", image: "/images/applications/gymnastics.webp", href: fabric("H2013120102").href },
   { title: "Festival & Rave Wear", note: "Color shifts in changing light", image: "/images/applications/festival.webp", href: fabric("H2013120106").href },
-  { title: "Fashion Apparel", note: "Iridescent finishes for dresses and skirts", image: "/images/applications/fashion.webp", href: fabric("H2013120107").href },
 ];
 const picks = [
   { ...fabric("H2013060101"), label: "Full-Print Metallic Foil" },
@@ -34,8 +34,8 @@ const [banner, processPhoto, ...covers] = await Promise.all(
 const pageSchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  name: "Performance Costume & Dancewear Fabric Applications",
-  description: "Application guides for buyers sourcing foil, holographic, iridescent and stretch fabrics for performance costumes and dancewear.",
+  name: "Foil Fabrics for Fashion and Stage",
+  description: "Application guides for buyers sourcing foil, holographic, iridescent and stretch fabrics for fashion, stage costumes and dancewear.",
   url: "https://nixiafabric.com/applications/",
 };
 
@@ -50,9 +50,9 @@ const breadcrumbData = {
 ---
 
 <Layout
-  title="Performance Fabric Applications | Nixia Fabric"
-  description="Explore foil, holographic, iridescent and stretch fabric applications for stage costumes, dancewear and performance apparel buyers."
-  keywords="performance costume fabric, dancewear fabric supplier, stage costume fabric supplier, holographic fabric wholesale, foil fabric supplier, custom foil fabric manufacturer"
+  title="Fashion & Stage Fabric Applications | Nixia Fabric"
+  description="Explore foil, holographic, iridescent and stretch fabric applications for evening dresses, festival outfits, stage costumes and dancewear."
+  keywords="fashion fabric, dancewear fabric supplier, stage costume fabric supplier, holographic fabric wholesale, foil fabric supplier, custom foil fabric manufacturer"
   canonical="https://nixiafabric.com/applications/"
   structuredData={[breadcrumbData, pageSchema]}
   footerFocus="foil"
@@ -61,8 +61,8 @@ const breadcrumbData = {
     <img src={hero} srcset={banner.srcSet.attribute} sizes="(max-width: 700px) 100vw, 62vw" alt="" fetchpriority="high" />
     <div class="container">
       <span class="eyebrow">Fabric Applications</span>
-      <h1>Fabrics for Every<br />Performance</h1>
-      <p>Explore metallic, holographic and iridescent stretch fabrics for stage costumes, dancewear and performance apparel.</p>
+      <h1>Foil Fabrics for<br />Fashion &amp; Stage</h1>
+      <p>Compare sheer layers for evening dresses, stretch knits for dancewear and mirror finishes for concert costumes.</p>
       <div class="actions">
         <CTAButton href="#by-use" data-cta-location="applications_explore">Explore Applications ↓</CTAButton>
         <CTAButton href="/contact/" variant="secondary" data-cta-location="applications_hero_sample" rfq rfqIntent="sample">Request Samples</CTAButton>

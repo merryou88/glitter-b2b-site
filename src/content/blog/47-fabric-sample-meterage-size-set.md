@@ -16,6 +16,8 @@ Ask for a continuous length where a panel needs one. Several short offcuts total
 
 ## Hand over an allocation sheet
 
+For a reflective size set, [ask the supplier for matched views of each foil sample](/applications/holographic-fabric-wholesale/#supplier-swatch) before allocating trial lengths. Check the selected finish again on the sewn garment.
+
 Label each cut with color, size, destination and marker revision. Keep any requested remake reserve as a separate line with a reason. A buyer can then reduce optional duplicates or defer another color without accidentally consuming the technical team's fit sample.
 
 See the [production fabric consumption guide](/blog/how-much-fabric-needed-dancewear-costumes/) for the later bulk estimate. For [dancewear sampling](https://nixiafabric.com/applications/dancewear-fabric-supplier/), [send the size matrix, usable width and marker lengths](https://nixiafabric.com/contact/#inquiry).

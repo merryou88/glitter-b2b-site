@@ -50,17 +50,23 @@ function requireOne(file, type) {
 const apps = Object.keys(applicationTitles);
 for (const [name, list, expected] of [
   ["products", performanceProducts, 65],
-  ["applications", apps, 4],
-  ["collections", fabricCollections, 2],
+  ["applications", apps, 5],
+  ["collections", fabricCollections, 3],
 ]) {
   if (list.length !== expected) errors.push(name + ": expected " + expected + " entries, found " + list.length);
 }
 
 const catalog = "dist/llms.txt";
-const skus = fs.existsSync(catalog)
-  ? new Set(fs.readFileSync(catalog, "utf8").split(/\r?\n/).map(line => line.split("|", 1)[0].trim()))
-  : null;
-if (!skus) errors.push("Missing " + catalog);
+const catalogRows = new Map();
+if (fs.existsSync(catalog)) {
+  for (const line of fs.readFileSync(catalog, "utf8").split(/\r?\n/)) {
+    if (!/^H\d+ \|/.test(line)) continue;
+    const fields = line.split(" | ");
+    if (fields.length !== 9 || catalogRows.has(fields[0])) errors.push("Invalid catalog row " + fields[0]);
+    catalogRows.set(fields[0], fields);
+  }
+}
+if (catalogRows.size !== performanceProducts.length) errors.push("Incorrect product count in " + catalog);
 if (new Set(performanceProducts.map(item => item.sku)).size !== 65) errors.push("Expected 65 distinct SKUs");
 const companyId = "https://nixiafabric.com/#organization";
 for (const [file, nodes] of pages) {
@@ -75,12 +81,32 @@ for (const file of ["factory/index.html", "contact/index.html"]) {
   for (const value of [legalName, factoryAddress, showroomAddress])
     if (!main.includes(value)) errors.push(file + ": missing visible company information " + value);
 }
-for (const { slug, sku, video } of performanceProducts) {
+for (const item of performanceProducts) {
+  const { slug, sku, video } = item;
   const file = "products/" + slug + "/index.html";
   const product = requireOne(file, "Product");
   if (product && (!sku?.trim() || product.sku !== sku)) {
     errors.push(file + ": missing or incorrect Product.sku, expected " + sku);
   }
+  const specs = new Map(item.specTable.map(row => [row.label, row.value]));
+  const props = new Map(product?.additionalProperty?.map(row => [row.name, row.value]));
+  const expected = {
+    Width: specs.get("Width") || item.specs.width,
+    Weight: specs.get("Weight") || item.specs.weight,
+    Stretch: specs.get("Stretch") || specs.get("Elasticity"),
+    MOQ: specs.get("MOQ") || item.specs.moq,
+    "Stock status": item.stockStatus,
+    "Surface effect": specs.get("Surface Effect") || specs.get("Surface") || specs.get("Surface Finish"),
+    Color: specs.get("Color") || item.availableColors,
+  };
+  for (const [name,value] of Object.entries(expected)) {
+    if (!value || props.get(name) !== value) errors.push(file + ": check Product " + name);
+  }
+  const row = catalogRows.get(sku);
+  const columns = [sku, item.title, product?.url, item.specs.width, item.specs.weight,
+    expected.Stretch, expected.MOQ, expected["Stock status"], expected["Surface effect"]];
+  if (!row || columns.some((value, index) => value !== row[index]))
+    errors.push(file + ": product index differs from catalog data");
   if (product?.brand?.["@id"] !== brand["@id"] || product?.manufacturer?.["@id"] !== companyId)
     errors.push(file + ": missing product brand or manufacturer link");
   if (video) {
@@ -92,11 +118,17 @@ for (const { slug, sku, video } of performanceProducts) {
         !html.includes(video.src + "#t=" + time + '"') || !html.includes(label)))
       errors.push(file + ": invalid fabric scene guide");
   }
-  if (skus && !skus.has(sku)) errors.push(catalog + ": missing SKU " + sku);
+
 }
 requireOne("custom-fabric/index.html", "Service");
 requireOne("custom-fabric/index.html", "FAQPage");
 for (const slug of apps) requireOne("applications/" + slug + "/index.html", "FAQPage");
+const stockGroup = fabricCollections.find(group => group.slug === "in-stock-4-way-stretch-fabric");
+const expectedStock = performanceProducts.filter(item => item.inStock && item.specTable.some(
+  row => ["Stretch", "Elasticity"].includes(row.label) && /^(high stretch \/ )?4-way stretch/i.test(row.value)
+)).map(item => item.sku).sort();
+if (expectedStock.join() !== stockGroup?.styles.map(style => style.sku).sort().join())
+  errors.push("Update the stock four-way comparison to match catalog eligibility");
 for (const { slug } of fabricCollections) requireOne("collections/" + slug + "/index.html", "FAQPage");
 
 const org = requireOne("index.html", "Organization");
@@ -120,5 +152,5 @@ if (errors.length) {
   process.exitCode = 1;
 } else {
   console.log("Schema validation passed: " + pages.size + " HTML pages, " + blocks +
-    " JSON-LD blocks, 65 products and SKUs in llms.txt, 7 FAQ pages and homepage Organization.");
+    " JSON-LD blocks, 65 products and SKUs in llms.txt, " + (apps.length + fabricCollections.length + 1) + " FAQ pages and homepage Organization.");
 }

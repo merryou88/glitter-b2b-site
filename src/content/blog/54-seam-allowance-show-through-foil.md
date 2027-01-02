@@ -25,6 +25,8 @@ A smooth [shiny foil stretch knit](https://nixiafabric.com/products/shiny-foil-4
 |Narrower allowance looks better but slips out of the finish|Keep the sample on hold and review a different construction.|
 |Appearance changes after pressing|Keep a matched unpressed control and document the operation for the technical team.|
 
+Use the [pink laser foil hand pull and reverse view](/products/iridescent-laser-hot-stamping-stretch-ice-silk/#fabric-scenes) to identify the two faces. Fold a physical swatch to the intended allowance width and check the ridge under side lighting.
+
 Have the buyer view the selected sample both hanging and on the intended fit form. Record the approved seam section, viewing conditions and remaining allowance, plus a reverse-side photograph the sewing line can use. For [stage costume materials](https://nixiafabric.com/applications/foil-fabric-for-stage-costumes/), [send the panel drawing and both sides of the trial seam](https://nixiafabric.com/contact/#inquiry).
 
 **Will adding a lining hide the ridge?** A lining behind the allowance may leave the same outline at the shell. Sample the intended layer order and check whether the lining itself adds a second edge.

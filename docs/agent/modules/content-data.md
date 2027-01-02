@@ -85,3 +85,18 @@ REQ-DATA-008。三款使用各自 video/1.mp4，说明仅描述画面。
 - 实现：companyLocations.js、fabricVideoGuide.js
 - 验证：npm run build、node scripts/test-fabric-videos.cjs、node scripts/check-internal-links.mjs --main
 - 最后变更编号：CHG-20270101-041-brand-scenes
+
+### REQ-DATA-011 面料对比与产品数据
+
+- 状态：active
+- fabricComparison.js 共用表面效果取值，底布统一取 specs.baseMaterial。H2013090102 已确认为 92% Polyester, 8% Spandex，所有对比及选样表沿用该值。
+- 验证：npm run build、node scripts/test-holographic-pairs.cjs、node scripts/check-internal-links.mjs --main
+- 最后变更编号：CHG-20270102-006-laser-composition
+
+### REQ-DATA-012 按用途设置产品购买指南
+
+- 状态：active
+- 当前规则与验收条件：按已有应用、底布和弹力配置专题入口。通用舞台链接名称不再包含舞服。保留产品规格、原网址及库存事实。
+- 实现：src/data/{allProducts,applicationClusters}.js
+- 验证：npm run build、node scripts/check-buyer-paths.mjs、node scripts/check-internal-links.mjs --main、LOCAL_DIST=1 node scripts/test-buyer-monitor.cjs
+- 最后变更编号：CHG-20270102-005-fashion-stage

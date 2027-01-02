@@ -22,6 +22,8 @@ The first cut can reveal a wrong marker, reversed surface direction, unclear rol
 
 ## Release the remaining lay
 
+For a holographic skirt, [check the gradient or scale layout](/applications/holographic-fabric-wholesale/#holographic-panels) on the first cut. Photograph both side seams beside the approved template before stacking more layers.
+
 The cutter records the accepted first-cut ID and informs the next shift. The buyer or authorized quality owner records any condition. If the roll changes, marker is revised or the next color starts, confirm whether another first-cut check is required by the agreed control plan. Keep the first cut or a labeled control piece with the cutting ticket.
 
 Read the [pre-shipment quality checklist](/blog/pre-shipment-quality-control-checklist-foil-stretch-fabric/) and [dancewear supplier page](https://nixiafabric.com/applications/dancewear-fabric-supplier/). [Request a pre-production cutting review](https://nixiafabric.com/contact/#inquiry) with the marker, color, size ratio and planned start date.

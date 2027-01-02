@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { performanceProducts } from "@data/allProducts";
+import { surfaceEffect, productMoq } from "@data/fabricComparison";
 import { applicationTitles } from "@data/applicationClusters";
 import { collectionPath, fabricCollections } from "@data/fabricCollections";
 import { blogArticles } from "@data/blogArticles";
@@ -18,11 +19,14 @@ export const GET: APIRoute = ({ site }) => {
   const lines = [
     "# Nixia Fabric",
     "",
-    "> Wholesale foil, holographic and iridescent stretch fabric for stage costumes, dancewear, cheerleading uniforms and swimwear. Guangzhou, China. Since 2013.",
+    "> Wholesale foil fabrics with metallic, iridescent and holographic finishes for fashion, stage costumes and dancewear. Bases include stretch knits, chiffon, tulle and denim. Guangzhou, China. Since 2013.",
     "",
     "## Key pages",
     "",
     link("Home", "/"),
+    link("Foil fabric guide by garment", "/resources/foil-fabric-guide/"),
+    link("Compare three stock finishes", "/blog/metallic-vs-iridescent-vs-holographic-fabric/#finish-swatches"),
+    link("Verify the factory and production reference", "/factory/#verify-supplier"),
     link("Product catalog", "/products/"),
     link("Custom Fabric Development", "/custom-fabric/"),
     ...Object.entries(applicationTitles).map(([slug, title]) => link(title, `/applications/${slug}/`)),
@@ -35,7 +39,10 @@ export const GET: APIRoute = ({ site }) => {
     "",
     "## Buying decisions",
     "",
+    link("Supplier facts and dispatch times", "/factory/#supplier-facts"),
     link("Guangzhou factory and Yiwu showroom", "/factory/#about"),
+    link("Compare 160, 180 and 200 GSM stock swatches", "/collections/in-stock-4-way-stretch-fabric/#stock-weights"),
+    link("Estimate fabric for 100 costumes with a partial final layout", "/applications/dancewear-fabric-supplier/#hundred-costumes"),
     link("Check quantities by color for a dance team", "/applications/dancewear-fabric-supplier/#dancewear-order"),
     link("Convert cheer uniform yardage to meters", "/applications/cheerleading-performance-costume-fabric/#cheer-yardage"),
     link("H2013120107 hand stretch video and swatch checks", "/collections/iridescent-stretch-fabric/#stretch-demo"),
@@ -51,12 +58,12 @@ export const GET: APIRoute = ({ site }) => {
     "",
     "## Products",
     "",
-    "SKU | Name | URL | Width | Weight | Stretch | MOQ | Stock status",
-    "--- | --- | --- | --- | --- | --- | --- | ---",
+    "SKU | Name | URL | Width | Weight | Stretch | MOQ | Stock status | Surface effect",
+    "--- | --- | --- | --- | --- | --- | --- | --- | ---",
     ...performanceProducts.map(item => {
       const stretch = item.specTable.find(row => ["Stretch", "Elasticity"].includes(row.label))?.value;
       const fields = [item.sku, item.title, url(`/products/${item.slug}/`), item.specs.width,
-        item.specs.weight, stretch, item.specs.moq, item.stockStatus];
+        item.specs.weight, stretch, productMoq(item), item.stockStatus, surfaceEffect(item)];
       if (fields.some(value => !value || /[|\r\n]/.test(value))) throw new Error(`Invalid llms.txt row: ${item.sku}`);
       return fields.join(" | ");
     }),

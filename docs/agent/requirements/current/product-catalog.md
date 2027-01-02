@@ -126,7 +126,7 @@ status: current
 
 ### REQ-PRODUCT-017：H2013060105 公开产品页聚焦 Performance & Party Wear
 - 状态：active
-- 当前规则：`shiny-foil-4-way-stretch-knit-fabric` 是 H2013060105 的公开详情页，H1 使用 `Shiny Foil 4-Way Stretch Knit Fabric for Performance & Party Wear`，SEO 标题和描述按当前 B2B Performance & Party Wear 定位输出。页面应用重点为 Stage Costumes、Dancewear、Performance Wear、Concert Outfits、Party Wear、Festival Costumes、Performance Bodysuits，不把 Shoes、Bags、Crafts 或 Hair Accessories 作为主要应用。详情页不展示独立 `Product Description` 模块，避免和统一详情页模板的信息层级冲突。产品规格只能使用已确认的 H2013060105 数据：57"、150 GSM、MOQ 50m Stock / 200m Custom、30 colors、100% Polyester、高弹/4-way stretch、90S、Hot-stamping foil。
+- 当前规则：`shiny-foil-4-way-stretch-knit-fabric` 是 H2013060105 的公开详情页，H1 使用 `Shiny Foil 4-Way Stretch Knit Fabric for Performance & Party Wear`，SEO 标题和描述按当前 B2B Performance & Party Wear 定位输出。页面应用重点为 Stage Costumes、Dancewear、Performance Wear、Concert Outfits、Party Wear、Festival Costumes、Performance Bodysuits，不把 Shoes、Bags、Crafts 或 Hair Accessories 作为主要应用。详情页不展示独立 `Product Description` 模块，避免和统一详情页模板的信息层级冲突。产品规格只能使用已确认的 H2013060105 数据：57"、150 GSM、MOQ 50m、30 colors、100% Polyester、高弹/4-way stretch、90S、Hot-stamping foil。
 - 验收条件：详情页可生成并显示 Key Features、Recommended Applications、Why Choose、Ready Stock & Custom Development、Sample CTA 和 FAQ；CTA 带当前产品上下文进入现有询盘流程；页面主要定位不出现退出应用方向；规格不编造 Composition、Width、Weight、MOQ 或颜色信息；`Specifications Table for B2B Buyers` 前不出现 `Product Description` 模块。
 - 影响模块：`product-catalog`、`content-data`、`inquiry-forms`
 - 代码路径：`src/data/allProducts.js`、`src/components/ProductDetail.astro`
@@ -136,8 +136,8 @@ status: current
 
 ### REQ-PRODUCT-018：H2013060106 公开产品页聚焦舞台与活动装饰应用
 - 状态：active
-- 当前规则：`dense-dot-foil-suede-look-fabric` 是 H2013060106 的公开详情页，旧地址 `non-shedding-glitter-suede-look-laser-foil-fabric` 永久 301 重定向到新地址。H1 使用 `Dense Dot Foil Suede-Look Fabric`，标题下方描述使用已确认的 Soft suede-like base、subtle scattered metallic sparkles、wrinkle-resistant 和 flexible performance 文案，并将应用扩展为 evening dresses、fashion apparel、handbags、upholstery、stage decor 和 photo backdrops。详情页不展示独立 `Product Description` 模块。产品规格只能使用已确认数据：59"、130 GSM、MOQ 50m Stock / 200m Custom、16 colors、Slight Stretch、210T、75D*75DD、Foil、Foil embossing 和 Suede-look fabric；Availability 为 In-Stock，Stock Dispatch 为 3-5 days。
-- 验收条件：详情页可生成并显示 Availability: In-Stock、Stock Dispatch: 3-5 days、Custom projects: MOQ 50m Stock / 200m Custom、Key Features、Recommended Applications、Why Choose、Ready Stock & Custom Development、Sample CTA 和 FAQ；详情图按内容顺序连续编号为 `x1`–`x12`，Application 拼图独立位于 `application/1`；PNG/JPG 原图保持无水印，主图首张 WebP 与 Application WebP 不加水印，其余主图和详情图 WebP 每张使用 3 个低透明度、逆时针 45 度倾斜域名水印。
+- 当前规则：`dense-dot-foil-suede-look-fabric` 是 H2013060106 的公开详情页，旧地址 `non-shedding-glitter-suede-look-laser-foil-fabric` 永久 301 重定向到新地址。H1 使用 `Dense Dot Foil Suede-Look Fabric`，标题下方描述使用已确认的 Soft suede-like base、subtle scattered metallic sparkles、wrinkle-resistant 和 flexible performance 文案，并将应用扩展为 evening dresses、fashion apparel、handbags、upholstery、stage decor 和 photo backdrops。详情页不展示独立 `Product Description` 模块。产品规格只能使用已确认数据：59"、130 GSM、MOQ 50m、16 colors、Slight Stretch、210T、75D*75DD、Foil、Foil embossing 和 Suede-look fabric；Availability 为 In-Stock，Stock Dispatch 为 3-5 days。
+- 验收条件：详情页可生成并显示 Availability: In-Stock、Stock Dispatch: 3-5 days、Custom projects: MOQ 200m、Key Features、Recommended Applications、Why Choose、Ready Stock & Custom Development、Sample CTA 和 FAQ；详情图按内容顺序连续编号为 `x1`–`x12`，Application 拼图独立位于 `application/1`；PNG/JPG 原图保持无水印，主图首张 WebP 与 Application WebP 不加水印，其余主图和详情图 WebP 每张使用 3 个低透明度、逆时针 45 度倾斜域名水印。
 - 影响模块：`product-catalog`、`content-data`、`inquiry-forms`
 - 代码路径：`src/data/allProducts.js`、`src/components/ProductDetail.astro`、`public/images/products/H2013060106/`
 - 测试路径：`npm run validate:products`、`npm run build`，手动检查 `/products/dense-dot-foil-suede-look-fabric/`，并确认旧地址 301 到新地址
@@ -156,7 +156,7 @@ status: current
 
 ### REQ-PRODUCT-020：新增公开产品必须自带美国买家 SEO 与采购参数
 - 状态：active
-- 当前规则：新增公开产品写入 `src/data/allProducts.js` 时必须同时完成产品定位、SEO 标题、详情页 H1、Meta Description、采购参数和 FAQ 的优化，不允许先新增再二次补 SEO。产品必须符合当前 performance fabric 定位；不符合定位的 glitter leather、PU accessory、鞋材、手袋、工艺、玩具等产品不得加入当前主产品数据。新增产品的 `metaTitle` 应使用美国采购商搜索习惯，优先表达 `holographic`、`iridescent`、`foil`、`stretch`、`spandex`、`knit`、`fabric`、应用场景和 `Wholesale Supplier`；`title`/H1 以买家识别的材质、效果、弹性和用途开头，不以内部工艺词或 slug 开头。`hot-stamping` 可作为工艺说明或规格项出现，但不作为主要搜索词。`metaDesc` 必须包含应用场景、wholesale/supplier 采购意图、样品/定制/库存/MOQ 等已确认事实。规格和 FAQ 中的 Width 必须只使用 inch 写法，例如 `59"`；MOQ 按 REQ-PRODUCT-042 使用米数：现货 50m Stock / 200m Custom，无现货 200m；未知字段必须写 `To be confirmed` 或省略，不能编造。
+- 当前规则：新增公开产品写入 `src/data/allProducts.js` 时必须同时完成产品定位、SEO 标题、详情页 H1、Meta Description、采购参数和 FAQ 的优化，不允许先新增再二次补 SEO。产品必须符合当前 performance fabric 定位；不符合定位的 glitter leather、PU accessory、鞋材、手袋、工艺、玩具等产品不得加入当前主产品数据。新增产品的 `metaTitle` 应使用美国采购商搜索习惯，优先表达 `holographic`、`iridescent`、`foil`、`stretch`、`spandex`、`knit`、`fabric`、应用场景和 `Wholesale Supplier`；`title`/H1 以买家识别的材质、效果、弹性和用途开头，不以内部工艺词或 slug 开头。`hot-stamping` 可作为工艺说明或规格项出现，但不作为主要搜索词。`metaDesc` 必须包含应用场景、wholesale/supplier 采购意图、样品/定制/库存/MOQ 等已确认事实。规格和 FAQ 中的 Width 必须只使用 inch 写法，例如 `59"`；MOQ 按 REQ-PRODUCT-042 使用米数：现货 50m，无现货 200m；未知字段必须写 `To be confirmed` 或省略，不能编造。
 - 前置数据规则：新增或修改公开产品详情页必须先读取 `products-data/面料独立站产品数据.xlsx` 的 `Independent Site Product Data` sheet，并以目标 `Product ID` 行作为标题、slug、SEO、应用、规格、MOQ、颜色和来源状态的第一数据源；图片只能补充素材展示，不得替代表格字段。`metaTitle` 优先使用表格中 `SEO Title`，`title`/H1 优先使用表格中 `English Product Name/H1`，`metaDesc` 必须以表格中 `Meta Description`、`Applications2`、规格、MOQ 和颜色政策为基础；未知字段才允许写 `To be confirmed`。
 - 验收条件：新增产品在第一次提交时已经具备美国买家搜索习惯的 `metaTitle`、`metaDesc`、H1、采购型 FAQ、样品/定制/MOQ/库存信息和中美单位表达；`npm run validate:products` 与 `npm run build` 通过；公开目录和 sitemap 只包含当前定位产品。
 - 影响模块：`product-catalog`、`content-data`
@@ -167,7 +167,7 @@ status: current
 
 ### REQ-PRODUCT-021：H2013090104 公开产品页聚焦彩虹圆点镭射针织面料
 - 状态：active
-- 当前规则：`rainbow-dot-laser-foil-knit-fabric` 是 H2013090104 的公开详情页，H1 使用 `Rainbow Dot Laser Foil Knit Fabric for Stage Costumes`，SEO 标题按美国采购商搜索习惯补充 `Wholesale Supplier`，标题下方描述、应用和规格以 `面料独立站产品数据.xlsx` 中 H2013090104 及业务确认信息为准。详情页不展示独立 `Product Description` 模块。产品规格只能使用已确认数据：59"、90 GSM、MOQ 50m Stock / 200m Custom、28 colors、stock dispatch 3-5 days / production 7-15 days、slight stretch、90S、hot-stamping foil、knit fabric 和 100% Polyester；测试合规未在来源数据确认时保持 to be confirmed。
+- 当前规则：`rainbow-dot-laser-foil-knit-fabric` 是 H2013090104 的公开详情页，H1 使用 `Rainbow Dot Laser Foil Knit Fabric for Stage Costumes`，SEO 标题按美国采购商搜索习惯补充 `Wholesale Supplier`，标题下方描述、应用和规格以 `面料独立站产品数据.xlsx` 中 H2013090104 及业务确认信息为准。详情页不展示独立 `Product Description` 模块。产品规格只能使用已确认数据：59"、90 GSM、MOQ 50m、28 colors、stock dispatch 3-5 days / production 7-15 days、slight stretch、90S、hot-stamping foil、knit fabric 和 100% Polyester；测试合规未在来源数据确认时保持 to be confirmed。
 - 验收条件：详情页可生成并显示 Key Features、Recommended Applications、Why Choose、Ready Stock & Custom Development、Sample CTA 和 FAQ；详情图按内容顺序连续编号为 `x1`–`x23`；PNG/JPG 原图保持无水印，主图首张 WebP 不加水印，其余主图和详情图 WebP 每张使用 3 个低透明度、逆时针 45 度倾斜域名水印；`Specifications Table for B2B Buyers` 前不出现 `Product Description` 模块。
 - 影响模块：`product-catalog`、`content-data`、`inquiry-forms`
 - 代码路径：`src/data/allProducts.js`、`src/components/ProductDetail.astro`、`public/images/products/H2013090104/`
@@ -267,7 +267,7 @@ status: current
 
 ### REQ-PRODUCT-031：H2013120101 公开产品页聚焦彩虹幻彩金属箔四面弹面料
 - 状态：active
-- 当前规则：`rainbow-iridescent-laser-foil-nylon-spandex-fabric` 是 H2013120101 的公开详情页，标题及相关命名以用户 2026-10-12 的纠正为准，其余产品事实必须以 `面料独立站产品数据.xlsx` 的 `Independent Site Product Data` sheet 中 H2013120101 行为准。H1 使用 `Rainbow Iridescent Foil 4-Way Stretch Spandex Fabric`，SEO 数据标题使用 `Rainbow Iridescent Foil 4-Way Stretch Spandex`，站点自动追加品牌后缀以保持总长度不超过 60 字符，Meta Description、正文、图片 alt、标签、FAQ 和 CTA 同步去除错误的 Laser / Nylon 命名，底材使用已确认的 Polyester-Spandex；应用和规格以表格为准。保留现有 slug 和图片路径以兼容已收录链接。产品规格只能使用已确认数据：59"、180 GSM、MOQ 50m Stock / 200m Custom、15 colors、4-way stretch、110T、75D*70D、hot-stamping foil、hot-stamping foil construction 和 92% Polyester 8% Spandex。库存以用户 2026-10-21 确认为有现货（inStock: true，In-Stock），采用免费现货样品政策；不将 15 色全部视为已确认库存色。测试合规和贸易条款未在来源数据确认时保持 `To be confirmed` 或项目确认表述。
+- 当前规则：`rainbow-iridescent-laser-foil-nylon-spandex-fabric` 是 H2013120101 的公开详情页，标题及相关命名以用户 2026-10-12 的纠正为准，其余产品事实必须以 `面料独立站产品数据.xlsx` 的 `Independent Site Product Data` sheet 中 H2013120101 行为准。H1 使用 `Rainbow Iridescent Foil 4-Way Stretch Spandex Fabric`，SEO 数据标题使用 `Rainbow Iridescent Foil 4-Way Stretch Spandex`，站点自动追加品牌后缀以保持总长度不超过 60 字符，Meta Description、正文、图片 alt、标签、FAQ 和 CTA 同步去除错误的 Laser / Nylon 命名，底材使用已确认的 Polyester-Spandex；应用和规格以表格为准。保留现有 slug 和图片路径以兼容已收录链接。产品规格只能使用已确认数据：59"、180 GSM、MOQ 50m、15 colors、4-way stretch、110T、75D*70D、hot-stamping foil、hot-stamping foil construction 和 92% Polyester 8% Spandex。库存以用户 2026-10-21 确认为有现货（inStock: true，In-Stock），采用免费现货样品政策；不将 15 色全部视为已确认库存色。测试合规和贸易条款未在来源数据确认时保持 `To be confirmed` 或项目确认表述。
 - 验收条件：详情页可生成并显示 Key Features、Recommended Applications、Why Choose、Ready Stock & Custom Development、Sample CTA 和 FAQ；主图读取 `public/images/products/H2013120101/main/a1.webp` 至 `a5.webp`；详情图连续读取 `x1.webp` 至 `x12.webp`；应用拼图独立读取 `application/1.webp`；PNG 原图归档到 `products-data/original-images/images/products/H2013120101/`，线上目录只保留 WebP 展示图；主图首张 WebP 不加水印，其余主图和详情图 WebP 添加 3 个低透明度、逆时针 45 度倾斜域名水印；应用图不加水印；`Specifications Table for B2B Buyers` 前不出现独立 `Product Description` 模块。
 - 影响模块：`product-catalog`、`content-data`、`inquiry-forms`
 - 代码路径：`src/data/allProducts.js`、`src/components/ProductDetail.astro`、`public/images/products/H2013120101/`、`products-data/original-images/images/products/H2013120101/`
@@ -307,9 +307,9 @@ status: current
 
 ### REQ-PRODUCT-035：H2013120107 产品页统一使用海外采购商易懂定位
 - 状态：active
-- 当前规则：`iridescent-laser-hot-stamping-stretch-ice-silk` 保持现有 URL，但产品 H1 统一为 `Iridescent Laser Foil 4-Way Stretch Fabric`，不再把 `Ice-Silk` 或 `Hot-Stamping` 放在核心产品名称中。页面明确展示 `95% Polyester 5% Spandex` 和 `4-Way Stretch`，产品列表卡片 Material 只展示一份数据源成分文本 `95% Polyester 5% Spandex`；该产品 MOQ 显示为 `50m Stock / 200m Custom`，Lead Time 显示为 `7-15 days` / `production`；应用聚焦 `Stage Costumes`、`Performance Wear`、`Dancewear`、`Party Wear` 和 `Show Costumes`。产品页及首页对应产品卡片不得使用 Glitter、Shoes & Bags、Footwear 或 Synthetic Leather 等旧定位内容。
+- 当前规则：`iridescent-laser-hot-stamping-stretch-ice-silk` 保持现有 URL，但产品 H1 统一为 `Iridescent Laser Foil 4-Way Stretch Fabric`，不再把 `Ice-Silk` 或 `Hot-Stamping` 放在核心产品名称中。页面明确展示 `95% Polyester 5% Spandex` 和 `4-Way Stretch`，产品列表卡片 Material 只展示一份数据源成分文本 `95% Polyester 5% Spandex`；该产品 MOQ 显示为 `50m`，Lead Time 显示为 `7-15 days` / `production`；应用聚焦 `Stage Costumes`、`Performance Wear`、`Dancewear`、`Party Wear` 和 `Show Costumes`。产品页及首页对应产品卡片不得使用 Glitter、Shoes & Bags、Footwear 或 Synthetic Leather 等旧定位内容。
 - 前置数据与确认：产品对应 `H2013120107`；`Independent Site Product Data` sheet 提供产品英文名，95% Polyester 5% Spandex、4-way stretch 及五类应用由用户本次确认后写入公开字段。
-- 验收条件：详情页 H1、Meta、描述、规格、FAQ、应用和首页产品卡片均使用新定位；产品列表卡片 Material 不重复拼接成分文本，并显示为 `95% Polyester 5% Spandex`；产品列表 MOQ 显示 `50m`、详情页显示 `50m Stock / 200m Custom`；详情页 Lead Time 显示为 `7-15 days` / `production`；详情页核心文案不出现旧的 Ice-Silk 核心命名或退出行业应用；询盘上下文使用 `H2013120107`。
+- 验收条件：详情页 H1、Meta、描述、规格、FAQ、应用和首页产品卡片均使用新定位；产品列表卡片 Material 不重复拼接成分文本，并显示为 `95% Polyester 5% Spandex`；产品列表 MOQ 显示 `50m`、详情页显示 `50m`；详情页 Lead Time 显示为 `7-15 days` / `production`；详情页核心文案不出现旧的 Ice-Silk 核心命名或退出行业应用；询盘上下文使用 `H2013120107`。
 - 影响模块：`product-catalog`、`content-data`
 - 代码路径：`src/data/allProducts.js`、`src/pages/index.astro`、`src/pages/products.astro`、`src/components/ProductDetail.astro`
 - 测试路径：`npm run validate:products`、`npm run build`，检查 `/products/iridescent-laser-hot-stamping-stretch-ice-silk/`
@@ -318,7 +318,7 @@ status: current
 
 ### REQ-PRODUCT-036：H2015030102 公开产品页聚焦金色彩虹金属箔尼龙氨纶四面弹面料
 - 状态：active
-- 当前规则：`gold-rainbow-gradient-metallic-foil-4-way-stretch-fabric` 是 H2015030102 的公开详情页，产品事实必须以 `面料独立站产品数据.xlsx` 的 `Independent Site Product Data` sheet 中 H2015030102 行为准。H1 使用 `Gold Rainbow Gradient Metallic Foil 4-Way Stretch Fabric`，SEO 标题使用 `Glitter Holographic Foil Nylon Spandex Swimsuit Bikini Fabric | Nixia Fabric`，应用和规格均以表格为准。产品规格只能使用已确认数据：59"、200 GSM、MOQ 50m Stock / 200m Custom、41 stock colors or customized colors、4-way stretch、40D*40D、foil finish、foil construction 和 80% Nylon 20% Spandex。测试合规和贸易条款未在来源数据确认时保持 `To be confirmed` 或项目确认表述。
+- 当前规则：`gold-rainbow-gradient-metallic-foil-4-way-stretch-fabric` 是 H2015030102 的公开详情页，产品事实必须以 `面料独立站产品数据.xlsx` 的 `Independent Site Product Data` sheet 中 H2015030102 行为准。H1 使用 `Gold Rainbow Gradient Metallic Foil 4-Way Stretch Fabric`，SEO 标题使用 `Glitter Holographic Foil Nylon Spandex Swimsuit Bikini Fabric | Nixia Fabric`，应用和规格均以表格为准。产品规格只能使用已确认数据：59"、200 GSM、MOQ 50m、41 stock colors or customized colors、4-way stretch、40D*40D、foil finish、foil construction 和 80% Nylon 20% Spandex。测试合规和贸易条款未在来源数据确认时保持 `To be confirmed` 或项目确认表述。
 - 验收条件：详情页可生成并显示 Key Features、Recommended Applications、Why Choose、Ready Stock & Custom Development、Sample CTA、FAQ 和 Color Options；主图读取 `public/images/products/H2015030102/main/gold-rainbow-gradient-metallic-foil-4-way-stretch-fabric-main-1.webp` 至 `main-4.webp`；色卡读取 17 张 WebP 色卡作为 SKU Color Gallery；JPG 原图归档到 `products-data/original-images/images/products/H2015030102/`，线上目录只保留 WebP 展示图；主图首张 WebP 不加水印，其余主图 WebP 添加 3 个低透明度、逆时针 45 度倾斜域名水印；色卡 WebP 不加水印；`Specifications Table for B2B Buyers` 前不出现独立 `Product Description` 模块。
 - 影响模块：`product-catalog`、`content-data`、`inquiry-forms`
 - 代码路径：`src/data/allProducts.js`、`src/components/ProductDetail.astro`、`public/images/products/H2015030102/`、`products-data/original-images/images/products/H2015030102/`
@@ -418,12 +418,12 @@ status: current
 
 ### REQ-PRODUCT-042：全站 MOQ 按库存状态使用米数
 - 状态：active
-- 当前规则：以现有 `inStock` 状态为准：有现货且支持定制的产品详情参数、描述、FAQ 与 SEO 使用 `50m Stock / 200m Custom`；无现货/按需生产产品使用 `200m`。首页、列表和相关产品卡显示现货 `50m`、无现货 `200m`。特殊定制项目根据底布、烫印效果、颜色和图案开发要求单独确认；不得增加未经确认的颜色或图案维度起订门槛。博客产品引用、旧版摘要与询盘示例同步；不改变库存状态，不再自动换算为 yd。最新用户指令覆盖原始产品表的旧 MOQ，原始表不修改。
+- 当前规则：以现有 `inStock` 状态为准：所有现货产品的规格表、对比表、详情参数、描述、FAQ、SEO 与 llms.txt 仅使用 `50m`；无现货/按需生产产品使用 `200m`。首页、列表和相关产品卡显示现货 `50m`、无现货 `200m`。特殊定制项目根据底布、烫印效果、颜色和图案开发要求单独确认；不得增加未经确认的颜色或图案维度起订门槛。博客产品引用、旧版摘要与询盘示例同步；不改变库存状态，不再自动换算为 yd。最新用户指令覆盖原始产品表的旧 MOQ，原始表不修改。
 - 验收条件：65 款产品中 10 款现货、55 款无现货；参数、描述、B2B 表、FAQ、元数据及推荐内容无旧 MOQ 冲突；非 MOQ 的宽度、卷长和数量换算不受影响。
 - 影响模块：`product-catalog`、`content-data`
 - 代码路径：`src/data/allProducts.js`、`src/data/products.json`、`src/data/productDecisionGuides.js`、`src/data/blogArticles.js`、`src/pages/index.astro`、`src/pages/products.astro`、`src/components/ProductDetail.astro`、`src/components/ContactForm.astro`、`src/components/RfqQuoteForm.astro`
 - 测试路径：定向文本扫描、`npm run validate:products`、`npm run build`
-- 最后变更编号：CHG-20261021-007-sitewide-stock-custom-moq
+- 最后变更编号：CHG-20270102-002-stock-moq
 - 待确认事项：无
 
 ### REQ-PRODUCT-043：公开产品 Width 只使用 inch 写法
@@ -458,12 +458,12 @@ status: current
 
 ### REQ-PRODUCT-046：B2B MOQ 与库存规则一致
 - 状态：active
-- 当前规则：所有产品详情页 B2B Specifications Table 的 MOQ 行与产品规格一致：有现货 `50m Stock / 200m Custom`，无现货 `200m`；不再用定制 MOQ 待确认文案覆盖已确认门槛。
+- 当前规则：所有产品详情页 B2B Specifications Table 的 MOQ 行与产品规格一致：有现货 `50m`，无现货 `200m`；不再用定制 MOQ 待确认文案覆盖已确认门槛。
 - 验收条件：65 个详情页的 B2B MOQ 与产品参数一致。
 - 影响模块：`product-catalog`
 - 代码路径：`src/components/ProductDetail.astro`
 - 测试路径：`npm run validate:products`、`npm run build`，检查生成的产品详情页 HTML
-- 最后变更编号：CHG-20261021-007-sitewide-stock-custom-moq
+- 最后变更编号：CHG-20270102-002-stock-moq
 - 待确认事项：无
 
 ### REQ-PRODUCT-047：移动端产品卡片库存提示样式统一
@@ -498,7 +498,7 @@ status: current
 
 ### REQ-PRODUCT-050：Full-Print 产品采购详情样板
 - 状态：active
-- 当前规则：仅 `full-print-hot-stamping-spandex-milk-silk` 使用精简采购详情；产品显示标题为 `Metallic Foil 4-Way Stretch Fabric for Swimwear`，保留原slug；主图库仅保留图1至图5，已删除的图6、图7不再配置；详情图保持原配置。首屏介绍按面料与工艺、160 GSM及59英寸规格、四面弹与光泽特点、客户应用、22种现货色与定制颜色的顺序描述；规格摘要不显示SKU。首屏展示用途、幅宽、克重、颜色、MOQ与生产交期，分别提供带产品上下文的 quote/sample RFQ 入口。首屏采用 REQ-PRODUCT-069 的采购决策条。MOQ 为 `50m Stock / 200m Custom`，不增加设计维度的起订条件或 `Minimum`。生产交期按 REQ-PRODUCT-029 展示。下方以原创 SVG 线条图标展示四面弹、烫金光泽、柔软手感、定制颜色，以及泳衣、泳帽、舞蹈服、舞台服和表演服饰紧身裤（Costume leggings）、派对吊带裙（Party slip dresses）用途；首屏介绍也补充Costume leggings和Party slip dresses作为可选用途，不表述为已有客户使用事实或运动健身性能承诺；用途图标区标题为 `Recommended Uses`；FAQ保留4条：抗氯/UV性能是否验证、烫金反复拉伸洗涤表现、定制样品确认、如何报价；未确认的性能明确无已验证测试结果，建议按实际成衣与护理流程测试样品；用户确认定制订单须客户确认样品后才开始大货；用途、MOQ、现货样品政策、通用定制范围、检测服务、库存和交期不重复为FAQ；该产品跳过通用FAQ自动补充，页面和FAQ结构化数据保持一致；用途图标按Swimwear、Swim caps、Dancewear、Stage costumes、Costume leggings、Party slip dresses排序，应用数据同步优先顺序，以已确认的泳装客户用途优先，不作为市场规模排名；护理采用用户确认的40°C机洗、低温滚筒烘干、低温熨烫、可干洗、不可漂白。合并重复规格和采购说明，保留详情图片、样品入口和FAQ。该产品成分由用户确认为95%涤纶、5%氨纶，首屏介绍、Fabric features及规格表的Composition和Base Material均展示此成分，Base Material不再显示Milk-silk；不得增加未确认的耐氯、UV等性能承诺。
+- 当前规则：仅 `full-print-hot-stamping-spandex-milk-silk` 使用精简采购详情；产品显示标题为 `Metallic Foil 4-Way Stretch Fabric for Swimwear`，保留原slug；主图库仅保留图1至图5，已删除的图6、图7不再配置；详情图保持原配置。首屏介绍按面料与工艺、160 GSM及59英寸规格、四面弹与光泽特点、客户应用、22种现货色与定制颜色的顺序描述；规格摘要不显示SKU。首屏展示用途、幅宽、克重、颜色、MOQ与生产交期，分别提供带产品上下文的 quote/sample RFQ 入口。首屏采用 REQ-PRODUCT-069 的采购决策条。MOQ 为 `50m`，不增加设计维度的起订条件或 `Minimum`。生产交期按 REQ-PRODUCT-029 展示。下方以原创 SVG 线条图标展示四面弹、烫金光泽、柔软手感、定制颜色，以及泳衣、泳帽、舞蹈服、舞台服和表演服饰紧身裤（Costume leggings）、派对吊带裙（Party slip dresses）用途；首屏介绍也补充Costume leggings和Party slip dresses作为可选用途，不表述为已有客户使用事实或运动健身性能承诺；用途图标区标题为 `Recommended Uses`；FAQ保留4条：抗氯/UV性能是否验证、烫金反复拉伸洗涤表现、定制样品确认、如何报价；未确认的性能明确无已验证测试结果，建议按实际成衣与护理流程测试样品；用户确认定制订单须客户确认样品后才开始大货；用途、MOQ、现货样品政策、通用定制范围、检测服务、库存和交期不重复为FAQ；该产品跳过通用FAQ自动补充，页面和FAQ结构化数据保持一致；用途图标按Swimwear、Swim caps、Dancewear、Stage costumes、Costume leggings、Party slip dresses排序，应用数据同步优先顺序，以已确认的泳装客户用途优先，不作为市场规模排名；护理采用用户确认的40°C机洗、低温滚筒烘干、低温熨烫、可干洗、不可漂白。合并重复规格和采购说明，保留详情图片、样品入口和FAQ。该产品成分由用户确认为95%涤纶、5%氨纶，首屏介绍、Fabric features及规格表的Composition和Base Material均展示此成分，Base Material不再显示Milk-silk；不得增加未确认的耐氯、UV等性能承诺。
 - 验收条件：该产品出现三个图标分区和单一规格采购表；quote/sample 分别打开现有 RFQ 并带产品名；护理描述不再与旧版冷洗/自然晾干说明混用；移动端分区堆叠；其他产品继续原布局。
 - 影响模块：`product-catalog`
 - 代码路径：`src/components/ProductDetail.astro`、`src/components/FullPrintBuyingDetails.astro`、`src/data/allProducts.js`
@@ -609,7 +609,7 @@ status: current
 - 验收条件：65 款、10 现货/55 按需生产；无错成分、颜色库存、旧码公开展示和厘米残留；FAQ 与正文、应用对比同源。
 - 代码路径：`src/data/allProducts.js`、`src/data/productDecisionGuides.js`、`src/components/ProductDetail.astro`、`src/components/FullPrintBuyingDetails.astro`、`src/components/CheerleadingBuyerGuide.astro`、`src/pages/products.astro`、`src/data/products.json`、`src/components/HolographicBuyerGuide.astro`
 - 测试路径：`npm run build`，生成 HTML 正文与 JSON-LD 核对
-- 最后变更编号：CHG-20261211-001-confirm-three-fabric-compositions
+- 最后变更编号：CHG-20270102-006-laser-composition
 - 待确认事项：无；具体报告覆盖范围按款号与买家要求确认，不推断测试结果。
 
 ### REQ-PRODUCT-062：舞蹈服三款对比与样品选择
@@ -652,7 +652,7 @@ status: current
 ### REQ-PRODUCT-066：第一周三个产品页搜索意图优化
 - 状态：active
 - 当前规则：第一周产品详情页范围包含 H2013120107、H2013120106 和 H2013060105。三个页面保留现有 URL、SKU、询盘流程、FAQ、canonical 和应用页内链。页面首屏使用海外采购商易懂的产品名，并将已确认的成分、幅宽、克重、颜色、库存、MOQ、样品和定制范围放在可见采购上下文中。
-- 验收条件：H2013120107 页面使用 `Iridescent Laser Foil 4-Way Stretch Fabric`，展示 95% Polyester 5% Spandex、4-Way Stretch、59 in、160 GSM、1 standard color、In-Stock 和 50m Stock / 200m Custom；H2013120106 页面使用 `Iridescent Gradient Foil Stretch Fabric for Dancewear & Costumes`，展示 95% Polyester 5% Spandex、19 colors、59 in、160 GSM、In-Stock 和 50m Stock / 200m Custom；H2013060105 页面使用 `Shiny Foil 4-Way Stretch Knit Fabric for Performance & Party Wear`，展示 100% Polyester、4-Way Stretch、57 in、150 GSM、30 colors、In-Stock 和 50m Stock / 200m Custom。三个页面均包含按款样品 CTA、应用说明和现有应用页内链，不新增未经确认的测试或性能结论。
+- 验收条件：H2013120107 页面使用 `Iridescent Laser Foil 4-Way Stretch Fabric`，展示 95% Polyester 5% Spandex、4-Way Stretch、59 in、160 GSM、1 standard color、In-Stock 和 50m；H2013120106 页面使用 `Iridescent Gradient Foil Stretch Fabric for Dancewear & Costumes`，展示 95% Polyester 5% Spandex、19 colors、59 in、160 GSM、In-Stock 和 50m；H2013060105 页面使用 `Shiny Foil 4-Way Stretch Knit Fabric for Performance & Party Wear`，展示 100% Polyester、4-Way Stretch、57 in、150 GSM、30 colors、In-Stock 和 50m。三个页面均包含按款样品 CTA、应用说明和现有应用页内链，不新增未经确认的测试或性能结论。
 - 选样规则：H2013120107 说明灯光下的变色及试缝回弹，H2013120106 说明沿幅宽渐变、拼缝对色和弹力方向，H2013060105 说明背光下的里布和覆盖检查。主图、详情和应用图按实际画面描述。三款都提供舞台服与舞蹈服入口，渐变款按已确认弹性描述。
 - 询样及检测：按 REQ-PRODUCT-029 区分现货布样和收费定制样，注明国际运费承担及另计的运输时间。样品按钮关联当前产品，检测入口直达报告清单。现有报告适用范围按款号、颜色、市场及检测项目核对，必要时按项目安排补测。页面 FAQ 与 FAQPage 同源。
 - 影响模块：`product-catalog`、`site-shell`、`inquiry-forms`
@@ -714,7 +714,7 @@ status: current
 
 ### REQ-PRODUCT-073：应用页、集合页与全部产品页的直接回答
 - 状态：active
-- 当前规则：4 个公开应用页、2 个集合页及 全部公开产品的首屏各展示一个英文段落，按空白分词为 40–60 词。段落使用 `class="direct-answer"` 和 `data-answer="direct"`，位于唯一 H1 与正文第一个 H2 之间。使用浅色背景和左侧强调色边框，沿用所在区域的正文字号与行高，不加图标和链接，手机单列无横向溢出。
+- 当前规则：4 个公开应用页、3 个集合页及 全部公开产品的首屏各展示一个英文段落，按空白分词为 40–60 词。段落使用 `class="direct-answer"` 和 `data-answer="direct"`，位于唯一 H1 与正文第一个 H2 之间。使用浅色背景和左侧强调色边框，沿用所在区域的正文字号与行高，不加图标和链接，手机单列无横向溢出。
 - 位置：`applicationPages` 与 `fabricCollections` 的 `directAnswer` 为必填字符串。应用页保留 `intro` 为原样首段，紧接答案，再显示已有的 `heroFacts` 或按钮。集合页在 `introExtra` 后、`Compare specifications ↓` 前显示。产品优先读取编辑答案，其余由 productAnswer 根据款号、品名、用途、成分、门幅、克重和供货状态生成。缺失的成分和克重明确要求确认。产品答案在 `.detail-cta` 后、`.detail-jumps` 前静态显示，保留 `detail-info__desc` 类。
 - 事实口径：说明面料及用途、起订量和样品条件。规格、效果、库存和 MOQ 以 `allProducts.js` 为准，现货 50m 起，定制或按需生产 200m 起。标准色卡和小样均免费，现货布样准备需 1–3 个工作日，国际运费由买家承担。定制样收费，确认后需 3–5 个自然日。回复时限为 24 小时。H2013120106 的渐变沿幅宽方向，不推断四面弹。
 - 验收条件：全部公开应用、集合和产品详情页各有一处标记（旧版仅三款产品的范围 superseded）。另有 REQ-SHELL-045 清单页使用同样的回答标记。泳装应用仍不生成。原导语、标题、描述、H1、采购事实、产品介绍、CTA、FAQ 和 JSON-LD 不变。
@@ -733,7 +733,7 @@ status: current
 
 ### REQ-PRODUCT-075：多产品规格对比统一八列
 - 状态：active
-- 当前规则：四个应用页的主表与选样表、两个集合的规格表及三篇采购指南的 fabricComparison 表均包含 SKU、Effect、Base fabric、Width、GSM、Stretch、MOQ、Stock status。表头使用 th scope="col"。数据来自 allProducts.js 的对应产品，缺失信息不能手写推断。全息表缺失值显示 Confirm by sample，效果仍定位至实拍卡片。
+- 当前规则：五个应用页的主表与选样表、三个集合的规格表及三篇采购指南的 fabricComparison 表均包含 SKU、Effect、Base fabric、Width、GSM、Stretch、MOQ、Stock status。表头使用 th scope="col"。数据来自 allProducts.js 的对应产品，缺失信息不能手写推断。全息表缺失值显示 Confirm by sample，效果仍定位至实拍卡片。
 - 验收条件：保留行序、产品链接、选样、询价与追踪属性。适用表格保留用途、比较理由、回弹、遮透和样品操作。移动端堆叠字段用 data-label，其他宽表在可聚焦区域内滚动。375px 下页面无横向溢出。此规则补充 REQ-PRODUCT-058、059、060、062、067。
 - 代码路径：`src/data/fabricComparison.js`、`src/pages/applications/[slug].astro`、`src/components/{ApplicationSampleSelector,CheerleadingBuyerGuide,DancewearSampleGuide,HolographicBuyerGuide}.astro`、`src/styles/application-comparison.css`、`src/data/blogArticles.js`、`src/pages/blog/[slug].astro`
 - 测试路径：npm run build，逐表对照目录规格、交互与手机布局。
@@ -914,7 +914,7 @@ status: current
 ### REQ-PRODUCT-097 四向弹力筛选与全息询价
 
 - 状态：active
-- 当前规则与验收条件：目录搜索标题突出 Wholesale Stretch Fabric，保留原 H1 和首屏简介。#four-way-stretch 使用现有 Stretch 分类，清除后可恢复完整目录，保留 #in-stock 逻辑。全息页摘要和 FAQ 说明询价所需信息，H2013090102 比例待核实。实现见 products.astro、catalog.ts、applications/[slug].astro。
+- 当前规则与验收条件：目录搜索标题为 Wholesale Stretch Fabric & Foil Fabric，保留 H1，简介覆盖裙装、外套与舞台服。#four-way-stretch 使用现有 Stretch 分类，清除后可恢复完整目录，保留 #in-stock 逻辑。全息页摘要和 FAQ 说明询价所需信息，H2013090102 成分已确认为 92% Polyester, 8% Spandex。实现见 products.astro、catalog.ts、applications/[slug].astro。
 - 验证：npm run build、node scripts/check-internal-links.mjs --main、node scripts/test-home-sourcing.cjs
 - 最后变更编号：CHG-20270101-038-home-sourcing
 
@@ -933,3 +933,62 @@ status: current
 - 实现：ProductDetail.astro、IridescentStretchDemo.astro、test-fabric-videos.cjs
 - 验证：npm run build、node scripts/test-fabric-videos.cjs、node scripts/check-internal-links.mjs --main
 - 最后变更编号：CHG-20270101-041-brand-scenes
+
+### REQ-PRODUCT-100 面料对比与产品数据
+
+- 状态：active
+- 全息配对区标明门幅与现货或按单门槛，蛇纹链接到实拍。Product 的门幅、克重、颜色可回退到同款现有页面数据，增加表面效果与供货方式。
+- 验证：npm run build、node scripts/test-holographic-pairs.cjs、node scripts/check-internal-links.mjs --main
+- 最后变更编号：CHG-20270101-042-finish-comparison
+
+### REQ-PRODUCT-101 现货四面弹及面料检查
+
+- 状态：active
+- fabricCollections.js 与 stockFourWay.js 生成 /collections/in-stock-4-way-stretch-fabric/。仅收录有现货且明确四面弹的款式，按目录逐款验证，无氨纶成分要求。舞服与啦啦队页提供回链。ProductDetail 引入 FabricChecks.astro，按型号及弹力提供用途限制和取样方法。fabricTests.ts 仅录入可公开且已核实的批次、日期、颜色、方法、指标、结果与证据路径，无记录时隐藏结果。
+- 验证：npm run build、node scripts/check-internal-links.mjs --main、node scripts/test-buyer-monitor.cjs
+- 最后变更编号：CHG-20270102-001-geo
+
+### REQ-PRODUCT-102 舞服比价与反光样布核对
+
+- 状态：active
+- 当前规则与验收条件：舞服用单色 60 m 解释 50 m 现货和 200 m 按单生产的差异。金属页两款现货直达对应款号，全息页区分实拍与同条件测试。
+- 实现：src/components/DancewearSampleGuide.astro、src/components/HolographicBuyerGuide.astro、src/pages/collections/[slug].astro、src/data/fabricCollections.js
+- 验证：npm run build、LOCAL_DIST=1 node scripts/test-buyer-monitor.cjs、node scripts/check-internal-links.mjs --main
+- 最后变更编号：CHG-20270102-003-supplier-quotes
+
+### REQ-PRODUCT-103 三种现货克重与尾版用量
+
+- 状态：active
+- 现货四面弹集合在 #stock-weights 对比三种克重，StockWeightComparison.astro 核对目录克重、库存与专题归属。重量仅为按面积计算的示例。DancewearOrderPlanner.astro 在整版和额外用量之外单列剩余尺码用量，默认 0，按厘米精度累计。
+- 验证：npm run build、node scripts/check-internal-links.mjs --main、LOCAL_DIST=1 node scripts/test-buyer-monitor.cjs、node scripts/test-dancewear-order.cjs
+- 最后变更编号：CHG-20270102-004-stock-weights
+
+### REQ-PRODUCT-104 按服装部位比较六款时装面料
+
+- 状态：active
+- 当前规则与验收条件：时装专题用六款图片和共用选样表展示拟用部位，支持混选三款。舞台页用 H2015030116 与 H2013120107 对比测试方式，避免宣传未验证的成衣效果。
+- 实现：src/pages/applications/[slug].astro、src/data/{applicationBuying,applicationClusters,fabricCollections}.js
+- 验证：npm run build、node scripts/check-buyer-paths.mjs、node scripts/check-internal-links.mjs --main、LOCAL_DIST=1 node scripts/test-buyer-monitor.cjs
+- 最后变更编号：CHG-20270102-005-fashion-stage
+
+### REQ-PRODUCT-105 同克重烫金选样
+
+- 状态：active
+- 当前规则与验收条件：现有金属、幻彩系列分别对比 200 和 160 GSM 两款。构建核对系列成员、克重、成分、幅宽和库存。保留单款规格、库存与起订量。
+- 实现：src/data/fabricCollections.js、src/pages/collections/[slug].astro、src/components/HolographicBuyerGuide.astro
+- 验证：npm run build、node scripts/check-internal-links.mjs --main、node scripts/test-finish-pairs.cjs
+- 最后变更编号：CHG-20270102-007-finish-pairs
+
+### REQ-PRODUCT-106 面料采购指南及效果选样
+
+- 状态：active
+- 舞台服 #concert-costumes 直达三款索样。CheerleadingBuyerGuide.astro 用 H2013090102 和 H2013060101 说明补单饰边复核。目录入口指向选料指南。
+- 验证：npm run build、node scripts/check-internal-links.mjs --main、LOCAL_DIST=1 node scripts/test-buyer-monitor.cjs、node scripts/test-finish-pairs.cjs
+- 最后变更编号：CHG-20270102-008-foil-guide
+
+### REQ-PRODUCT-107 采购词搜索与效果筛选
+
+- 状态：active
+- src/lib/catalog.ts 使用目录属性匹配效果、纤维、现货、四面弹及常用成衣用途。GSM 只比对克重，采购修饰词与具体条件组合时不限制结果。指南片段由 fabricTaxonomy.ts 共享，products.astro 为各效果首款提供无脚本定位。有脚本时激活对应筛选，可清空并继续选样。
+- 验证：npm run build、node scripts/test-catalog-search.cjs、LOCAL_DIST=1 node scripts/test-buyer-monitor.cjs
+- 最后变更编号：CHG-20270102-009-catalog-search

@@ -9,7 +9,12 @@ const { choices } = Astro.props;
     <h2 id="order-heading">How much dancewear fabric should I order?</h2>
     <p>When comparing dancewear fabric suppliers, use the same size mix and confirm the usable width for each fabric. Use a cutting layout for one shade or enter known quantities for up to three colors of the same fabric.</p>
     <p><strong>Example for 24 costumes</strong><br />A 4.2 m cutting layout (marker) for eight costumes repeated three times takes 12.6 m. With 2 m for trials, you need 14.6 m. That leaves 35.4 m unused if you buy the 50 m stock minimum.</p>
-    <p>Use a separate layout for any remaining sizes. Ask whether colors can share a minimum before combining them.</p>
+    <section id="hundred-costumes" aria-labelledby="hundred-heading">
+      <h3 id="hundred-heading">How much fabric do I need for 100 costumes?</h3>
+      <p>For one color, suppose a 4.2 m marker fits eight costumes. Twelve copies cover 96 costumes in 50.4 m. If a separate layout for the last four takes 2.4 m, adding 2 m for trials gives <strong>54.8 m</strong> in total.</p>
+      <p>Measure the last layout for the remaining sizes. It may take more than half a marker. Recheck the layout if the usable width or print direction changes.</p>
+    </section>
+    <p>Ask whether colors can share a minimum before combining them.</p>
     <a href="/blog/how-much-fabric-needed-dancewear-costumes/">Check the marker and size mix</a>
   </div>
   <div class="planner" hidden data-planner>
@@ -36,7 +41,10 @@ const { choices } = Astro.props;
       <label>Copies<input type="number" min="1" step="1" inputmode="numeric" required placeholder="3" /></label>
       <label>Extra (m)<input type="number" min="0" step="0.01" inputmode="decimal" value="0" required /></label>
     </div>
-    <small>Include samples and cutting allowances in extra meters.</small>
+    <label class="remainder">Separate layout for remaining sizes (m)
+      <input type="number" min="0" step="0.01" inputmode="decimal" value="0" required />
+    </label>
+    <small>Keep this layout separate from extra meters for samples and cutting allowances. Leave it at 0 for complete repeats.</small>
     </div>
     <div data-colors hidden>
       <small>Enter one to three colors. Leave unused rows blank. We check each color separately until a shared minimum is confirmed.</small>
@@ -57,7 +65,7 @@ const { choices } = Astro.props;
   const planner = document.querySelector<HTMLElement>("[data-planner]");
   if (planner) {
     const fabric = planner.querySelector("select")!;
-    const inputs = [...planner.querySelectorAll<HTMLInputElement>(".inputs input")];
+    const inputs = [...planner.querySelectorAll<HTMLInputElement>("[data-layout] input")];
     const mode = planner.querySelector<HTMLSelectElement>("#plan-mode")!;
     const layout = planner.querySelector<HTMLElement>("[data-layout]")!;
     const colors = planner.querySelector<HTMLElement>("[data-colors]")!;
@@ -115,15 +123,15 @@ const { choices } = Astro.props;
         quote.dataset.rfqQuantity = [meters(total) + " (" + option.dataset.route + " estimate)", ...lines].join(" | ");
         return;
       }
-      const [length, copies, extra] = inputs.map(input => input.valueAsNumber);
-      const need = Math.round(length * 100) * copies + Math.round(extra * 100);
+      const [length, copies, extra, remainder] = inputs.map(input => input.valueAsNumber);
+      const need = Math.round(length * 100) * copies + Math.round(extra * 100) + Math.round(remainder * 100);
       quote.disabled = inputs.some(input => !input.validity.valid) || !Number.isSafeInteger(need) || need <= 0;
       if (quote.disabled) {
         delete quote.dataset.rfqQuantity;
         delete quote.dataset.rfqSku;
         result.textContent = inputs.some(input => !input.validity.valid && !input.validity.valueMissing)
-          ? "Use whole copies, a positive marker length and nonnegative extra meters. Enter meters to two decimal places."
-          : "Enter the marker length, copies and extra meters to see your estimate.";
+          ? "Use whole copies, a positive marker length and zero or more meters for each additional amount. Enter meters to two decimal places."
+          : "Enter the marker length and copies. Use 0 for any unused amounts.";
         return;
       }
       const difference = need < minimum
@@ -150,6 +158,9 @@ const { choices } = Astro.props;
   select,input {box-sizing:border-box;width:100%;min-width:0;background:white;color:var(--color-primary);border:1px solid #91a1b4;border-radius:6px;font-size:1rem;padding:.55rem;min-height:44px}
   .shade {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:.25rem .65rem;margin-top:.8rem;align-items:end}
   .shade small {grid-column:1/-1}
+  #hundred-costumes {scroll-margin-top:calc(var(--header-height) + 1rem)}
+  #hundred-heading {font-size:1.1rem;line-height:1.4}
+  .remainder { margin-block:.65rem }
   .inputs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;align-items:end}
   output {font-weight:600;color:var(--color-primary);line-height:1.45}
   small {font-size:.85rem;line-height:1.45}
