@@ -1,4 +1,6 @@
 ---
+import { brand } from "@data/companyLocations";
+import { fabricVideoGuide } from "@data/fabricVideoGuide";
 import VideoSample from "./VideoSample.astro";
 import FabricPhotos from "./FabricPhotos.astro";
 /**
@@ -116,7 +118,7 @@ export function buildProductSchema(product: Props["product"], canonicalUrl: stri
     url: canonicalUrl,
     image: [...images].slice(0, 4).map(src => new URL(src, canonicalUrl).href),
     description: product.shortIntro?.trim() || product.metaDesc,
-    brand: { "@type": "Brand", name: "Nixia Fabric" },
+    brand,
     manufacturer: { "@id": "https://nixiafabric.com/#organization" },
     category: "Foil fabric",
     material: specs.get("Base Fabric") || specs.get("Base Material") || specs.get("Material") || specs.get("Composition"),
@@ -467,6 +469,7 @@ const buyingAdvice = [...features, ...decisionGuide].filter((item, index, items)
 // Video poster is required and read from the product's main/ directory.
 const thumbnails = galleryImages.slice(1);
 if (product.sku === "H2013120107" && thumbnails.length >= 3) thumbnails.unshift(...thumbnails.splice(2, 1));
+const guide = fabricVideoGuide[product.sku as keyof typeof fabricVideoGuide];
 const heroVideo = product.video
   ? { ...product.video, poster: galleryMainPath + product.video.poster }
   : null;
@@ -677,6 +680,17 @@ const heroVideo = product.video
             </button>
           ))}
         </div>
+        {heroVideo && guide && (
+          <section class="scene-guide" id="fabric-scenes" aria-label="Fabric video guide">
+            <strong>Watch {product.sku} in motion</strong>
+            <div>{guide.scenes.map(([time, label]) => (
+              <a href={heroVideo.src + "#t=" + time} data-scene={time} aria-controls="p-hero-video">
+                <span>0:{String(time).padStart(2, "0")}</span> {label}
+              </a>
+            ))}</div>
+            <small>{guide.note}</small>
+          </section>
+        )}
         {heroVideo && (
           <div class="video-details" hidden>
             <div id="fabric-video-caption">{heroVideo.description}</div>
@@ -1374,6 +1388,16 @@ const heroVideo = product.video
     const heroVid = document.getElementById('p-hero-video');
     const thumbs = gallery.querySelectorAll('.p-hero-gallery__thumb');
 
+    const videoThumb = gallery.querySelector('[data-type="video"]');
+    gallery.querySelectorAll('[data-scene]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (!heroVid || !videoThumb || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        videoThumb.click();
+        heroVid.currentTime = Number(link.dataset.scene);
+        heroVid.scrollIntoView({ block: "center", behavior: "instant" });
+      });
+    });
     thumbs.forEach(thumb => {
       thumb.addEventListener('click', () => {
         thumbs.forEach(t => t.classList.remove('p-hero-gallery__thumb--active'));
@@ -3001,6 +3025,11 @@ const heroVideo = product.video
     font-weight: 600;
     padding: 3px;
   }
+  .scene-guide { grid-column:1/-1;min-width:0;font-size:.9rem;line-height:1.5;padding:.85rem;background:var(--color-bg-alt);border-radius:8px;scroll-margin-top:calc(var(--header-height) + 1rem) }
+  .scene-guide div {display:flex;gap:0 1rem;flex-wrap:wrap}
+  .scene-guide a {display:inline-flex;align-items:center;gap:.35rem;min-height:44px;color:var(--color-primary);text-decoration:underline;text-underline-offset:3px}
+  .scene-guide span {font-variant-numeric:tabular-nums;font-weight:700}
+  .scene-guide small {display:block;font-size:inherit;color:var(--color-text-secondary);margin:0}
   .video-details { grid-column: 1 / -1; }
   #fabric-video-caption { margin: .65rem 0; color: var(--color-text-secondary); }
   .p-hero-gallery:has(.video-thumb.p-hero-gallery__thumb--active) .detail-info__badge--gallery { display: none; }

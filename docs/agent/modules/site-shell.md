@@ -144,3 +144,18 @@ REQ-SHELL-055。按页面及款号记录视频开始与完播，博客正文到�
 - 当前规则与验收条件：首页保留既定首屏 H1 与按钮，搜索标题突出 Wholesale Foil Fabric Supplier。推荐区直达四向弹力筛选，金属和幻彩入口定位到对比段落，制造商介绍链接工厂。实现见 index.astro、HomeHero.astro。
 - 验证：npm run build、node scripts/check-internal-links.mjs --main、node scripts/test-home-sourcing.cjs
 - 最后变更编号：CHG-20270101-038-home-sourcing
+
+### REQ-SHELL-059 公开搜索访问与采购问题验收
+
+- 状态：active
+- 首页 verified-factory 直达分色估算、实拍、工厂视频与报告范围。llms.txt 辅助索引保留产品及采购路径。问题表每行记录分类、英文问题、路径与正文核对词，锚点存在时只在目标段落核对。核对词不代表语义审核或实际引用。
+- 验证运行 npm run build、node scripts/test-home-sourcing.cjs 和 python3 scripts/check-public-search.py。加 --live 只读检查生产站现有前缀规则与五个公开页面，不冒用机器人。规则语法变化时人工复核。防火墙日志需单独验证。
+- 最后变更编号：CHG-20270101-040-search-questions
+
+### REQ-SHELL-060 品牌信息与实拍视频
+
+- 状态：active
+- 全站组织引用同一品牌标识，广州工厂作为主地址，义乌展厅单列。首页与页脚使用统一的公司名称。
+- 实现：Layout.astro、Footer.astro、index.astro、validate-schema.mjs
+- 验证：npm run build、node scripts/test-fabric-videos.cjs、node scripts/check-internal-links.mjs --main
+- 最后变更编号：CHG-20270101-041-brand-scenes

@@ -20,6 +20,14 @@ async function check(browser, width) {
     await page.screenshot({path:process.env.FABRIC_SHOTS+"/"+name+width+".png"});
   }
   await home();
+  const checks = page.locator("#verified-factory .buyer-checks a");
+  assert.equal(await checks.count(),4);
+  for (const href of await checks.evaluateAll(links => links.map(a => a.href))) {
+    await page.goto(href);
+    await page.locator(new URL(href).hash).waitFor({state:"visible"});
+    await verify();
+  }
+  await home();
   const hero = page.locator(".home-hero");
   assert.equal(await hero.locator("h1").count(),1);
   assert.equal(await hero.locator("img").count(),1);

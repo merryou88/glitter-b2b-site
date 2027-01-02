@@ -1,4 +1,5 @@
 ---
+import { legalName } from "@data/companyLocations";
 import SaveFabricButton from "../components/SaveFabricButton.astro";
 /**
  * index.astro — Nixia Fabric Home Page
@@ -481,7 +482,7 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
       <div class="section-header section-header--center section-header--compact">
         <span class="eyebrow">PRODUCTION</span>
         <h2>Production &amp; Quality Control</h2>
-        <p>Nixia Fabric is the fabric brand of Guangzhou Jiahong Fabric Co., Ltd. Our Guangzhou factory transfers the foil, inspects the finish and packs the rolls.</p>
+        <p>Nixia Fabric is the fabric brand of {legalName} Our Guangzhou factory transfers the foil, inspects the finish and packs the rolls.</p>
       </div>
 
       <div class="capability-bar" aria-label="Manufacturing capabilities">
@@ -582,9 +583,14 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
       <div class="section-header section-header--left section-header--compact">
         <span class="eyebrow">B2B SUPPORT</span>
         <h2>What to ask a foil fabric supplier</h2>
-        <p>Use the same fabric code, color quantities and delivery destination when you compare quotes.</p>
+        <p>Nixia Fabric supplies foil fabrics from Guangzhou, China. Orders start at 50 m for stock styles and 200 m for custom or made-to-order styles. Send the fabric code, meters per color and destination so we can confirm availability and freight.</p>
       </div>
 
+      <div class="buyer-checks">
+        <p><strong>Planning a team order?</strong> <a href="/applications/dancewear-fabric-supplier/#dancewear-order">Check meters by color</a> before you combine shades. Ask whether they can share a minimum.</p>
+        <p><strong>Choosing a stretch fabric?</strong> <a href="/collections/iridescent-stretch-fabric/#stretch-demo">Watch the H2013120107 hand pull</a> to see the foil under tension. Test recovery on a swatch.</p>
+        <p><strong>Checking a supplier?</strong> <a href="/factory/#workshop-video">See the Guangzhou workshop</a> and <a href="/certifications/#report-checklist">check test report coverage</a> for your color and market.</p>
+      </div>
       <details class="support-details">
         <summary>Four questions to ask before placing a bulk order</summary>
         <div class="support-grid grid grid--4">
@@ -659,6 +665,10 @@ const RFQ_ENDPOINT = WORKER_URL ? `${WORKER_URL}/api/rfq` : "https://nixiafabric
   .section-header { margin-bottom: clamp(1.25rem, 2.4vw, 2rem); }
   .section-header h2 { margin-bottom: .6rem; text-wrap: balance; }
   .section-header p { font-size: 1rem; line-height: 1.55; }
+  .buyer-checks {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.25rem;margin-bottom:1.5rem}
+  .buyer-checks p {line-height:1.6;margin:0}
+  .buyer-checks strong {display:block;color:var(--color-primary)}
+  .buyer-checks a {color:var(--color-primary);text-decoration:underline;text-underline-offset:.2em}
   .support-details { max-width: 100%; border-block: 1px solid var(--color-border); }
   .support-details summary { cursor: pointer; color: var(--color-primary); font-weight: 600; padding-block: 1rem; }
   .support-details[open] { padding-bottom: 1rem; }

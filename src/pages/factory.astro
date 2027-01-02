@@ -1,5 +1,5 @@
 ---
-import { factoryAddress, showroomAddress } from "@data/companyLocations";
+import { factoryAddress, showroomAddress, legalName, factory, showroom } from "@data/companyLocations";
 import SaveFabricButton from "../components/SaveFabricButton.astro";
 import { teamFabricChecks } from "@data/teamFabricChecks";
 import Layout from "@layouts/Layout.astro";
@@ -35,11 +35,8 @@ const factoryPageData = {
     "@type": "Organization",
     name: "Nixia Fabric",
     "@id": "https://nixiafabric.com/#organization",
-    legalName: "Guangzhou Jiahong Fabric Co., Ltd.",
-    location: [
-      { "@type": "Place", name: "Guangzhou factory", address: factoryAddress },
-      { "@type": "Place", name: "Yiwu showroom", address: showroomAddress },
-    ],
+    legalName,
+    location: [factory, showroom],
   },
 };
 
@@ -56,7 +53,7 @@ const steps = [
   ["Inspection", "We check color, gloss, coverage and pattern alignment during production and inspect finished rolls for defects."],
   ["Packing", "We protect each roll and verify quantities, batch labels and shipping marks against the packing list."],
 ];
-const mapUrl = "https://maps.google.com/maps?q=No.63%20Chuangqi%20Road%2C%20Shilou%20Town%2C%20Panyu%20District%2C%20Guangzhou%2C%20China";
+const mapUrl = "https://maps.google.com/maps?q=" + encodeURIComponent(factoryAddress);
 ---
 
 <Layout
@@ -90,7 +87,7 @@ const mapUrl = "https://maps.google.com/maps?q=No.63%20Chuangqi%20Road%2C%20Shil
     <section id="about" class="container block visit profile" aria-labelledby="about-title">
       <div>
         <h2 id="about-title">About Nixia Fabric</h2>
-        <p>Nixia Fabric is the fabric brand of Guangzhou Jiahong Fabric Co., Ltd. Since 2013, we’ve supplied ready-stock and custom foil fabrics to dancewear brands, costume makers and fabric distributors.</p>
+        <p>Nixia Fabric is the fabric brand of {legalName} Since 2013, we’ve supplied ready-stock and custom foil fabrics to dancewear brands, costume makers and fabric distributors.</p>
         <p>Our <strong>Guangzhou factory</strong> handles foil transfer, inspection and packing. At our <strong>Yiwu showroom</strong>, you can compare colors, finishes and base fabrics before choosing a sample.</p>
         <div class="actions">
           <a href="/products/">Explore our fabrics →</a>

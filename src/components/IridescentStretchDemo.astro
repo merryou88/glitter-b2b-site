@@ -29,7 +29,7 @@ const demoPhotos = await Promise.all([0, 3].map(async index => {
       <video data-video-sku={demo.sku} controls muted playsinline preload="none" poster={demoPhotos[1].image.src} aria-label="H2013120107 hand stretch and reverse side">
         <source src={demo.video.src} type="video/mp4" />
       </video>
-      <figcaption>Watch the foil stretch, then see the reverse side.</figcaption>
+      <figcaption>Watch the hand pull at 0:02 and the lilac reverse at 0:07. <a href={`/products/${demo.slug}/#fabric-scenes`}>Jump to a video scene</a>.</figcaption>
     </figure>
   </div>
   <VideoSample product={demo} location={collection ? "iridescent_video" : "holographic_video"} details />

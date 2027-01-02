@@ -83,3 +83,11 @@ status: current
 - 实现：src/data/allProducts.js、src/data/productRecommendations.js、src/components/ProductDetail.astro、scripts/validate-products.mjs
 - 验证：npm run build、node scripts/check-buyer-paths.mjs、node scripts/check-internal-links.mjs
 - 最后变更编号：CHG-20270101-036-product-intent
+
+### REQ-DATA-010 品牌信息与实拍视频
+
+- 状态：active
+- 企业名称及两处地址统一维护。三款面料按原始视频画面记录秒数和观察说明，不将手拉画面换算为性能数值。
+- 实现：companyLocations.js、fabricVideoGuide.js
+- 验证：npm run build、node scripts/test-fabric-videos.cjs、node scripts/check-internal-links.mjs --main
+- 最后变更编号：CHG-20270101-041-brand-scenes

@@ -26,7 +26,13 @@ async function check(browser, width) {
       return route.fulfill({ status: 204, headers: { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "*", "Access-Control-Allow-Methods": "POST" } });
     }
     if (url.origin !== origin || req.method() !== "GET") return route.abort();
-    if (url.pathname.endsWith(".mp4")) requests++;
+    if (url.pathname.endsWith(".mp4")) {
+      requests++;
+      const bytes = fs.readFileSync("dist" + url.pathname);
+      const start = Number(req.headers().range?.match(/^bytes=(\d+)-/)?.[1] ?? 0);
+      return route.fulfill({status:206,contentType:"video/mp4",body:bytes.subarray(start),
+        headers:{"Accept-Ranges":"bytes","Content-Range":"bytes "+start+"-"+(bytes.length-1)+"/"+bytes.length}});
+    }
     const file = "dist" + url.pathname + (url.pathname.endsWith("/") ? "index.html" : "");
     return fs.existsSync(file) ? route.fulfill({ path: file }) : route.abort();
   });
@@ -51,11 +57,38 @@ async function check(browser, width) {
     if (gallery) {
       const thumbs = page.locator(".p-hero-gallery__thumb");
       assert.equal(await thumbs.nth(1).getAttribute("data-type"), "video");
+      const scenes = page.locator("#fabric-scenes [data-scene]");
+      assert.equal(await scenes.count(), sku === "H2013090101" ? 4 : 3);
+      if (process.env.VIDEO_SHOTS && sku === "H2013120107") {
+        await page.locator("#fabric-scenes").screenshot({path:process.env.VIDEO_SHOTS+"/guide"+width+".png",
+          style:"header, [class*=floating], .mobile-inquiry-bar {visibility:hidden!important}"});
+      }
+      for (const scene of (await scenes.all()).reverse()) {
+        const time = Number(await scene.getAttribute("data-scene"));
+        await scene.click();
+        await page.waitForFunction(t => {
+          const v = document.querySelector("video[data-video-sku]");
+          return !v.paused && !v.seeking && v.currentTime >= t && v.currentTime < t + 1;
+        }, time);
+        assert(await video.isVisible());
+        if (sku === "H2013090101" && time === 13) {
+          await video.evaluate(v => new Promise(resolve => {
+            v.onended = () => { v.onended = null; v.playbackRate = 1; resolve(); };
+            v.playbackRate = 8;
+          }));
+          assert.equal((await events("fabric_video_complete")).length, 0);
+        }
+      }
+      await video.evaluate(v => { v.pause(); v.currentTime = 0; });
       await thumbs.nth(1).click();
     } else await video.evaluate(v => v.play());
     await page.waitForFunction(() => document.querySelector("video[data-video-sku]").currentTime > 0);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
-    await video.evaluate(async v => { v.pause(); v.playbackRate = 8; await v.play(); });
+    await video.evaluate(v => new Promise((resolve,reject) => {
+      v.addEventListener("ended", () => resolve(), {once:true});
+      v.playbackRate = 8;
+      v.play().catch(reject);
+    }));
     await page.waitForFunction(() => document.querySelector("video[data-video-sku]").ended);
     assert.deepEqual((await events("fabric_video_start")).map(e => e.fabric_sku), [sku]);
     assert.deepEqual((await events("fabric_video_complete")).map(e => e.fabric_sku), [sku]);
@@ -92,6 +125,6 @@ async function check(browser, width) {
 }
 (async () => {
   const browser = await chromium.launch({ channel: "chrome", headless: true });
-  try { await Promise.all([390, 1440].map(width => check(browser, width))); }
+  try { await Promise.all([320, 390, 1440].map(width => check(browser, width))); }
   finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

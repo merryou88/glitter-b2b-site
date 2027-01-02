@@ -202,3 +202,11 @@ REQ-PRODUCT-089。全息和金属分类各补三款经编选料区，复用真�
 - 实现：DancewearOrderPlanner.astro、DancewearSampleGuide.astro、src/pages/applications/[slug].astro
 - 验证：npm run build、node scripts/test-dancewear-order.cjs、node scripts/check-internal-links.mjs --main
 - 最后变更编号：CHG-20270101-039-dancewear-colors
+
+### REQ-PRODUCT-099 品牌信息与实拍视频
+
+- 状态：active
+- 65 款产品的品牌与制造商关联一致。三款视频详情页支持按时间跳转，切换回照片暂停视频。幻彩及全息页可直达 H2013120107 视频分段。
+- 实现：ProductDetail.astro、IridescentStretchDemo.astro、test-fabric-videos.cjs
+- 验证：npm run build、node scripts/test-fabric-videos.cjs、node scripts/check-internal-links.mjs --main
+- 最后变更编号：CHG-20270101-041-brand-scenes

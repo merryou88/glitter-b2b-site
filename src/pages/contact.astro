@@ -1,5 +1,5 @@
 ---
-import { factoryAddress, showroomAddress } from "@data/companyLocations";
+import { factoryAddress, showroomAddress, legalName } from "@data/companyLocations";
 /**
  * Contact Page — /contact
  * Form submission via Cloudflare Worker (/api/contact)
@@ -68,6 +68,7 @@ const contactPageData = {
         <aside class="contact-sidebar">
           <div class="contact-info-card">
             <h3 class="contact-info-card__title">Contact Information</h3>
+            <p class="contact-info-card__value">Nixia Fabric is a brand of {legalName} See <a href="/factory/#about" style="text-decoration:underline">where we make and display fabrics</a> before planning a visit.</p>
             <div class="contact-info-card__item">
               <span class="contact-info-card__icon">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

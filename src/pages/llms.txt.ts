@@ -33,6 +33,14 @@ export const GET: APIRoute = ({ site }) => {
     link("About Nixia Fabric – Guangzhou factory and Yiwu showroom", "/factory/"),
     link("Contact", "/contact/"),
     "",
+    "## Buying decisions",
+    "",
+    link("Guangzhou factory and Yiwu showroom", "/factory/#about"),
+    link("Check quantities by color for a dance team", "/applications/dancewear-fabric-supplier/#dancewear-order"),
+    link("Convert cheer uniform yardage to meters", "/applications/cheerleading-performance-costume-fabric/#cheer-yardage"),
+    link("H2013120107 hand stretch video and swatch checks", "/collections/iridescent-stretch-fabric/#stretch-demo"),
+    link("Check test report coverage by fabric and market", "/certifications/#report-checklist"),
+    "",
     "## Buyer guides",
     "",
     ...guideSlugs.map(slug => {
@@ -60,7 +68,7 @@ export const GET: APIRoute = ({ site }) => {
     "- Only custom samples (such as changes to the color or base fabric) carry a fee. They take 3–5 calendar days after details are confirmed.",
     "- Buyers pay international shipping. Transit time is separate.",
     "- We reply by email within 24 hours.",
-    "- Bulk production takes 7–15 days.",
+    "- Stock dispatch takes 3–5 days after order and stock confirmation. Made-to-order production takes 7–15 days. Transit is separate.",
     "",
   ];
   return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });

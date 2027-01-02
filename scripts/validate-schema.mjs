@@ -4,6 +4,9 @@ import { performanceProducts } from "../src/data/allProducts.js";
 import { applicationTitles } from "../src/data/applicationClusters.js";
 import { fabricCollections } from "../src/data/fabricCollections.js";
 
+import { factory, showroom, legalName, brand, factoryAddress, showroomAddress } from "../src/data/companyLocations.js";
+import { fabricVideoGuide } from "../src/data/fabricVideoGuide.js";
+
 const errors = [];
 const pages = new Map();
 let blocks = 0;
@@ -59,11 +62,35 @@ const skus = fs.existsSync(catalog)
   : null;
 if (!skus) errors.push("Missing " + catalog);
 if (new Set(performanceProducts.map(item => item.sku)).size !== 65) errors.push("Expected 65 distinct SKUs");
-for (const { slug, sku } of performanceProducts) {
+const companyId = "https://nixiafabric.com/#organization";
+for (const [file, nodes] of pages) {
+  for (const org of nodes.filter(node => node["@type"] === "Organization")) {
+    if (org["@id"] !== companyId || org.legalName !== legalName || org.brand?.["@id"] !== brand["@id"] ||
+        JSON.stringify(org.location) !== JSON.stringify([factory, showroom]))
+      errors.push(file + ": inconsistent company, brand or production/showroom addresses");
+  }
+}
+for (const file of ["factory/index.html", "contact/index.html"]) {
+  const main = fs.readFileSync("dist/" + file, "utf8").match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] || "";
+  for (const value of [legalName, factoryAddress, showroomAddress])
+    if (!main.includes(value)) errors.push(file + ": missing visible company information " + value);
+}
+for (const { slug, sku, video } of performanceProducts) {
   const file = "products/" + slug + "/index.html";
   const product = requireOne(file, "Product");
   if (product && (!sku?.trim() || product.sku !== sku)) {
     errors.push(file + ": missing or incorrect Product.sku, expected " + sku);
+  }
+  if (product?.brand?.["@id"] !== brand["@id"] || product?.manufacturer?.["@id"] !== companyId)
+    errors.push(file + ": missing product brand or manufacturer link");
+  if (video) {
+    const guide = fabricVideoGuide[sku];
+    const html = fs.readFileSync("dist/" + file, "utf8");
+    const seconds = Number(video.duration.match(/^PT([\d.]+)S$/)?.[1]);
+    if (!guide?.scenes.length || !fs.existsSync("dist" + video.src) ||
+      guide.scenes.some(([time, label]) => !(time >= 0 && time < seconds) ||
+        !html.includes(video.src + "#t=" + time + '"') || !html.includes(label)))
+      errors.push(file + ": invalid fabric scene guide");
   }
   if (skus && !skus.has(sku)) errors.push(catalog + ": missing SKU " + sku);
 }

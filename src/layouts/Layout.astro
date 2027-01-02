@@ -13,6 +13,7 @@
  * - Font preconnect + preload
  * - Skip link for accessibility
  */
+import { brand, factory, showroom, legalName } from "@data/companyLocations";
 import { socialProfiles } from "@components/SocialLinks.astro";
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
@@ -63,7 +64,7 @@ const {
   loadAnalyticsImmediately = false,
 } = Astro.props;
 
-const siteName = "Nixia Fabric";
+const siteName = brand.name;
 const siteUrl = "https://nixiafabric.com";
 const isHomePage = Astro.url.pathname === "/";
 const pageTitle = title
@@ -94,7 +95,7 @@ const orgStructuredData = {
   "@type": "Organization",
   "@id": `${siteUrl}/#organization`,
   name: siteName,
-  legalName: "Guangzhou Jiahong Fabric Co., Ltd.",
+  legalName,
   alternateName: ["nixiafabric"],
   sameAs: Object.values(socialProfiles),
   foundingDate: "2013",
@@ -106,17 +107,12 @@ const orgStructuredData = {
     areaServed: "Worldwide",
     availableLanguage: ["English", "Chinese"],
   },
-  brand: { "@type": "Brand", name: siteName },
-  description: "Guangzhou Jiahong Fabric Co., Ltd. manufactures foil and performance fabrics under the Nixia Fabric brand, with its own production facility, ready-stock styles and custom development support.",
+  brand,
+  description: legalName + " manufactures foil and performance fabrics under the Nixia Fabric brand, with its own production facility, ready-stock styles and custom development support.",
   url: siteUrl,
   logo: `${siteUrl}/logo.png`,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "No.63 Chuangqi Road, Shilou Town, Panyu District",
-    addressLocality: "Guangzhou",
-    addressRegion: "Guangdong",
-    addressCountry: "CN",
-  },
+  address: factory.address,
+  location: [factory, showroom],
   areaServed: ["Worldwide"],
   knowsAbout: [
     "Hot-Stamping Performance Fabric",

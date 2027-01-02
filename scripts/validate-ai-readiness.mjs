@@ -6,6 +6,11 @@ import { applicationTitles } from "../src/data/applicationClusters.js";
 import { fabricCollections, collectionPath } from "../src/data/fabricCollections.js";
 
 const errors = [];
+// Check that buying questions still lead to the relevant rendered content.
+const questions = readFileSync("scripts/buyer-questions.tsv", "utf8").trim().split(/\r?\n/).slice(1)
+  .map(row => row.split("\t"));
+if (questions.length < 50 || new Set(questions.map(row => row[1])).size !== questions.length)
+  errors.push("Expected at least 50 distinct buyer questions");
 const site = "https://nixiafabric.com";
 const brand = "Nixia Fabric";
 const phone = "8613616899303";
@@ -113,7 +118,7 @@ function checkSchema(nodes, route, fail) {
     if (org?.name !== brand || org?.legalName !== "Guangzhou Jiahong Fabric Co., Ltd." || String(org?.foundingDate) !== "2013")
       fail("Invalid Organization name, legalName or foundingDate");
     const address = Object.values(org?.address ?? {}).join(" ");
-    if (!address.includes("No.63 Chuangqi Road") || !address.includes("Panyu District")) fail("Invalid Organization.address");
+    if (!address.includes("No. 63 Chuangqi Road") || !address.includes("Panyu District")) fail("Invalid Organization.address");
     if (![org?.contactPoint].flat().some(p => p?.email === "info@nixiafabric.com" && String(p.telephone).replace(/\D/g, "") === phone))
       fail("Invalid Organization.contactPoint");
   }
@@ -143,6 +148,15 @@ for (const file of readdirSync("dist", { recursive: true })) {
   const html = readFileSync("dist/" + file, "utf8");
   const doc = parse(html);
   const nodes = [...elements(doc)];
+  for (const [, question, target, terms] of questions) {
+    const [path, id] = target.split("#");
+    if (path !== route) continue;
+    const section = nodes.find(n => id ? attr(n, "id") === id : n.tagName === "main");
+    const body = section ? normalize(text(section)).toLowerCase() : "";
+    for (const term of terms.split(",")) {
+      if (!term || !body.includes(term.toLowerCase())) fail(question + " Missing " + term + " at " + target);
+    }
+  }
   const labels = nodes.flatMap(n => n.attrs.filter(a =>
     ["alt", "title", "aria-label", "placeholder"].includes(a.name) ||
     (n.tagName === "meta" && a.name === "content")).map(a => a.value));
@@ -210,6 +224,9 @@ for (const { sku } of performanceProducts) {
 for (const route of [...dates.keys(), checklist]) {
   if (!llms.includes("(" + site + route + ")")) errors.push("dist/llms.txt: missing " + route);
 }
+for (const [, question, target] of questions) {
+  if (!seen.has(target.split("#")[0])) errors.push(question + " Missing target " + target);
+}
 if (errors.length) {
   console.error("AI readiness validation failed:\n" + errors.join("\n"));
   process.exitCode = 1;
@@ -217,5 +234,5 @@ if (errors.length) {
   console.log("AI readiness passed: " + counts.html + " HTML pages, " + counts.answers + " direct answers, " +
     counts.tables + " comparison tables, " + counts.dates + " collection dates, " + counts.products +
     " products, " + counts.articles + " articles, " + counts.phones + " phone references, " +
-    performanceProducts.length + " SKUs in llms.txt.");
+    performanceProducts.length + " SKUs in llms.txt, " + questions.length + " buyer questions checked.");
 }

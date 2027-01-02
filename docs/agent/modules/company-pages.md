@@ -114,3 +114,11 @@ src/pages/custom-fabric.astro 按现有款换色或换底布、寄样匹配、�
 - 实现：src/pages/factory.astro、src/pages/resources/sample-test-checklist.astro
 - 验证：npm run build、买家路径与双宽度浏览器测试
 - 最后变更编号：CHG-20270101-029-supplier-links
+
+### REQ-COMPANY-027 品牌信息与实拍视频
+
+- 状态：active
+- 工厂、联系页正文及结构化信息引用同一组地址。联系页说明品牌与公司的关系，并指向工厂和展厅介绍。
+- 实现：factory.astro、contact.astro、companyLocations.js
+- 验证：npm run build、node scripts/test-fabric-videos.cjs、node scripts/check-internal-links.mjs --main
+- 最后变更编号：CHG-20270101-041-brand-scenes
